@@ -1,5 +1,3 @@
-# Optimistic Concurrency
-
 Optimistic concurrency is an alternative to locking and holding locks on records for the duration of a transaction only releasing the lock when you've written the updated contents of a record. Instead of locking, optimistic concurrency uses a concurrency token that is created or retrieved after a record is read. When you're ready to update the record, using the concurrency token, check that the record hasn't changed since you read it. If the record hasn't changed, then its written. If the record has been changed, there are a few options for conflict resolution. Its possible to merge the record using hand written code, or you can just abort the transaction and try again. 
 
 ## Why not locks
