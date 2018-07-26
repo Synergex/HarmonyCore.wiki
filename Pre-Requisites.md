@@ -1,0 +1,2 @@
+* Keys must be accurately defined to match the key definition in an ISAM file exactly.
+* Key definitions in repository structures must be declared in the correct sequence, with all access keys defined before any foreign keys.
