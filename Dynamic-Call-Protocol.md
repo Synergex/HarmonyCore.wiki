@@ -19,7 +19,7 @@ A message sent with a member property `Name` set to a routine name will either b
 
 ## Dynamic Dispatch
 
-Dynamic dispatch, meaning routine dispatch that has not been pre generated requires that passed in metadata is sufficient to populate an arguments list and make an RCB API call with it. This precludes dispatching of structures and Synergy real/pseudo arrays. If you need to pass Synergy structures to a routine for dynamic dispatch, the routine needs to be declared as taking a data object. For collections, an ArrayList should be used.
+Dynamic dispatch, meaning routine dispatch that has not been pre generated requires that passed in metadata is sufficient to populate an arguments list and make an RCB API call with it. This precludes dispatching of structures and Synergy real/pseudo arrays. If you need to pass Synergy structures to a routine for dynamic dispatch, the routine needs to be declared as taking a [`data object`](DataObject.md). For collections, an ArrayList should be used.
 
 ## Argument Encoding
 
@@ -44,7 +44,7 @@ Primitive Collections are encoded similarly, but instead of being a scalar value
 }
 ```
 
-Scalar Complex types, meaning Synergy structures and data objects are passed similarly to primitives with one significant change, the value passed for `PassedValue` fits the following format. `Value` is the contents of a non-binary Synergy record/structure area. `Base64Value` is a base64 encoded Synergy record/structure. `GRFA` is a base64 encoded grfa or rfa depending on the size of it.
+Scalar Complex types, meaning Synergy structures and [`data objects`](DataObject.md) are passed similarly to primitives with one significant change, the value passed for `PassedValue` fits the following format. `Value` is the contents of a non-binary Synergy record/structure area. `Base64Value` is a base64 encoded Synergy record/structure. `GRFA` is a base64 encoded grfa or rfa depending on the size of it.
 
 ```
 {

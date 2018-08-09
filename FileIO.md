@@ -1,6 +1,6 @@
-If you're reading this, you almost certainly have data stored in a Synergy data file of some kind. And if you expose this data as a [data object](DataObject.md), you'll need a way to read, write, update, and delete records in your files.
+If you're reading this, you almost certainly have data stored in a Synergy data file of some kind. And if you expose this data as a [`data object`](DataObject.md), you'll need a way to read, write, update, and delete records in your files.
 
-This is where `Harmony.Core.FileIO.DataObjectIOBase<T>` comes in. With this class, we've implemented all the glue that's needed between a Synergy record in memory and a usable data object.
+This is where `Harmony.Core.FileIO.DataObjectIOBase<T>` comes in. With this class, we've implemented all the glue that's needed between a Synergy record in memory and a usable [`data object`](DataObject.md).
 
 Using `DataObjectIOBase` as a starting point, we made `Harmony.Core.FileIO.IsamDataObjectIO<T>` with a default implementation that should work for most Synergy data. However, if you already have routines that perform file I/O operations along with validation or other business logic, you can implement your own I/O class.
 
