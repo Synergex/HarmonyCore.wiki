@@ -1,5 +1,5 @@
 ### CodeGen
-[CodeGen](https://github.com/SteveIves/CodeGen/releases) is required for Harmony Core development. Currently the minimum CodeGen version required is 4.3.5.
+[CodeGen](https://github.com/SteveIves/CodeGen/releases) is required for Harmony Core development. Currently the minimum CodeGen version required is 5.3.6.
 ### Repository Setup
 * Keys must be accurately defined to match the key definition in an ISAM file exactly.
 * Key definitions in repository structures must be declared in the correct sequence, with all access keys defined before any foreign keys.
