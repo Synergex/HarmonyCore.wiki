@@ -1,8 +1,8 @@
-#Welcome to the HarmonyCore wiki!
+# Welcome to the HarmonyCore wiki!
 
 Harmony Core is a software development framework that is designed to help Synergy/DE developers build and expose RESTful Web Services APIs that expose Synergy data and business logic, with minimal effort.
 
-Harmony Core is built on top of insustry standard tools, APIs and environments, including:
+Harmony Core is built on top of industry standard tools, APIs and environments, including:
 
 * ASP.NET Core
 * ASP.NET Core Web API
