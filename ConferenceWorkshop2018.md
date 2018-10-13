@@ -15,9 +15,9 @@ This document details the steps necessary to complete the Harmony Core Workshop 
 * [Adding Individual Property Endpoints](#adding-individual-property-endpoints)
 * [Adding Query Support](#adding-query-support)
 * [Expanding Relations](#expanding-relations)
-* [Adding Create, Update and Delete Endpoints](#adding-create,-update-and-delete-endpoints)
+* [Adding Create, Update and Delete Endpoints](#adding-create-update-and-delete-endpoints)
 * [Adding Custom Code Endpoints](#adding-custom-code-endpoints)
-* [Adding Authentication, Authorization and Field Security](#adding-authentication,-authorization-and-field-security)
+* [Adding Authentication, Authorization and Field Security](#adding-authentication-authorization-and-field-security)
 * [Adding Unit Tests](#adding-unit-tests)
 
 ## Required Software
