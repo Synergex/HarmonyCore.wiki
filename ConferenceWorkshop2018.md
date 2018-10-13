@@ -24,6 +24,8 @@ This document details the steps necessary to complete the Harmony Core Workshop 
 
 ## Required Software
 
+[Back to top](#devpartner-2018-workshop)
+
 To complete the workshop, and to undertake Harmony Core development generally, you will need the following:
 
 * Visual Studio 2017 V15.8 or later (but vvoid 15.8.2 which was a disaster!).
@@ -46,6 +48,8 @@ To complete the workshop, and to undertake Harmony Core development generally, y
     * Necessary in order to download the [Harmony Core NuGet Packages](https://www.nuget.org/packages?q=Harmony.Core).
 
 ## Preparing the Environment
+
+[Back to top](#devpartner-2018-workshop)
 
 ### Verifying your .NET Core SDK Version
 
@@ -244,6 +248,8 @@ We won’t be using the Books sample code any more, so let’s remove it.
     `BooksData.dbl`
 
 ## Building Basic Web Services
+
+[Back to top](#devpartner-2018-workshop)
 
 ### Introduction
 
@@ -582,6 +588,8 @@ The response is essentially indicating an empty array of type Customer. Our cont
 
 ## Configuring a Self-Hosting Environment
 
+[Back to top](#devpartner-2018-workshop)
+
 The next thing we need to do is provide some additional code into the Services.Host project; adding self-hosting code that knows about our Harmony Core environment that our Services project is exposing.
 
 Again we will be using CodeGen to provide the base environment that we need.
@@ -669,6 +677,8 @@ You will notice that the program has been logging the activity that resulted fro
 
 ## Generating API Documentation
 
+[Back to top](#devpartner-2018-workshop)
+
 Every good web API includes documentation that assists developers to understand how to interact with the service, and in many cases allows developers to actually interact with the service in real time to experience how the service works.
 
 In the world of RESTful web services a set of open source tools called Swagger (from SMARTBEAR) has emerged as a very popular way of modelling and documenting RESTful API’s.
@@ -736,6 +746,8 @@ Notice that at the top of the page there is a link to the underlying swagger fil
 
 ## Generating Postman Tests
 
+[Back to top](#devpartner-2018-workshop)
+
 Another tool frequently used by developers to interact with HTTP-based services is an application called Postman. If you don’t already have it installed, you might want to download it from https://www.getpostman.com 
 
 **STEVE: DEMONSTRATE POSTMAN**
@@ -789,6 +801,8 @@ If you want to continue using Postman for testing during the remainder of the wo
 
 ## Adding Alternate Key Endpoints
 
+[Back to top](#devpartner-2018-workshop)
+
 Currently our environment allows us to read all or specific records for each of our entity types, all of which happens by accessing the underlying data files by primary key.
 
 But it is likely that most ISAM files have several alternate keys that provide efficient access to the data in other ways, and if it made sense for the original application to be able to access the date that way, then it almost certainly makes sense for the web service to offer endpoints to allow the data to be accessed via those keys.
@@ -817,6 +831,8 @@ Let’s build and test the changes:
 
 ## Adding Support for Result Set Counts
 
+[Back to top](#devpartner-2018-workshop)
+
 OData services has an optional feature that allows operations that return a collection of entities to instead only return the count of entities that would have been returned.
 
 Relational databases have the SELECT COUNT(COLUMN feature that very efficiently obtains the number of rows that match some query, where as in ISAM it is still necessary to run the full query in order to know the result count, but all of that work happens in the back end, and does not propagate all the way through the web service, so it can still be a useful feature to use.
@@ -842,6 +858,8 @@ The content of the Output window will be the same as previously, but additional 
 109.	Close the self-host program.
 
 ## Adding Individual Property Endpoints
+
+[Back to top](#devpartner-2018-workshop)
 
 In addition to returning entire entities, a customer for example, OData services have the ability to return individual properties of an entity. For example a client could request only the Name of a customer, or only the price of an inventory item.
 
@@ -881,6 +899,8 @@ Let’s build and test the new features:
 115.	Close the self-host program.
 
 ## Adding Query Support
+
+[Back to top](#devpartner-2018-workshop)
 
 One of the most powerful features of OData services is the ability to:
 
@@ -930,6 +950,8 @@ No new files were generated, this is what changed:
 
 ## Expanding Relations
 
+[Back to top](#devpartner-2018-workshop)
+
 Another extremely powerful feature of OData services, if your repository metadata supports it by including information about relations between structures, is the ability to expose and follow relations between entities when querying.
 
 For example, in our sample data we have customers. Each of those customers may have orders, each of which has one or more order line items, and each line items refers to an inventory item, each of which is supplied by a specific vendor.
@@ -961,6 +983,8 @@ Once again no additional files were generated, but additional code was generated
 128.	Close the self-host program.
 
 ## Adding Create, Update and Delete Endpoints
+
+[Back to top](#devpartner-2018-workshop)
 
 Everything we have done so far has resulted in endpoints that allow us to query data in a variety of ways by issuing HTTP GET requests. But many web services also allow data to be created, updated and deleted. Next we will extend our web service to support those operations.
 
@@ -1006,6 +1030,8 @@ The content of the Output window will be the same as previously, but additional 
 
 ## Adding Custom Code Endpoints
 
+[Back to top](#devpartner-2018-workshop)
+
 Any code can be an operation
 
 139. Uncomment ENABLE_SPROC
@@ -1030,11 +1056,11 @@ Any code can be an operation
 
 ## Adding Authentication, Authorization and Field Security
 
+[Back to top](#devpartner-2018-workshop)
+
 * User authentication
 * Role-based authorization on controllers & methods
 * Role-based authorization on field / property visibility
-
-**STEVE: DOESN’T WORK RIGHT NOW!!!!**
 
 139.	Edit `regen.bat` and remove the comment from the `ENABLE_AUTHENTICATION` and `ENABLE_FIELD_SECURITY` options
 
@@ -1090,6 +1116,8 @@ Endpoints now have Authorize attributes too.
 160.	Stop server
  
 ## Adding Unit Tests
+
+[Back to top](#devpartner-2018-workshop)
 
 * ENABLE_UNIT_TEST_GENERATION
 * Regen
