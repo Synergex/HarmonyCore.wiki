@@ -18,7 +18,7 @@ This document details the steps necessary to complete the Harmony Core Workshop 
 * [Adding Create, Update and Delete Endpoints](#Adding-Create,-Update-and-Delete-Endpoints)
 * [Adding Custom Code Endpoints](#Adding-Custom-Code-Endpoints)
 * [Adding Authentication, Authorization and Field Security](#Adding-Authentication,-Authorization-and-Field-Security)
-* [Adding Unit Tests](#Adding-Unit-Tests)
+* [Adding Unit Tests](#adding-unit-tests)
 
 ## Required Software
 
