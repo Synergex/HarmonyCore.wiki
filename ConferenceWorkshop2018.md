@@ -5,7 +5,7 @@
 This document details the steps necessary to complete the Harmony Core Workshop that was presented during the post-conference event at the [DevPartner 2018](http://conference.synergex.com) conference.
 
 * [Required Software](#required-software)
-* [Preparing Your Environment](#preparing-your-environment)
+* [Preparing the Environment](#preparing-the-environment)
 * [Building Basic Web Services](#building-basic-web-services)
 * [Configuring a Self-Hosting Environment](#configuring-a-self-hosting-environment)
 * [Generating API Documentation](#generating-api-documentation)
