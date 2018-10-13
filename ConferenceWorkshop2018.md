@@ -2,6 +2,8 @@
 
 # DevPartner 2018 Workshop
 
+**THIS DOCUMENT IS A WORK IN PROGRESS. IF YOU ATTENDED THE WORKSHOP YOU MAY BE ABLE TO FOLLOW THE DOCUMENT AND COMPLETE THE WORKSHOP, BUT IF NOT THEN PLEASE WAIT A FEW DAYS FOR THE DOCUMENT TO BE COMPLETED.**
+
 This document details the steps necessary to complete the Harmony Core Workshop that was presented during the post-conference event at the [DevPartner 2018](http://conference.synergex.com) conference.
 
 * [Required Software](#required-software)
@@ -960,19 +962,20 @@ Once again no additional files were generated, but additional code was generated
 
 ## Adding Create, Update and Delete Endpoints
 
-Everything we have done so far has resulted in endpoints that allow us to query data in a variety of ways, but many web services also allow data to be created, updated and even deleted. So now we’ll extend out service to allow those types of interaction to take place.
+Everything we have done so far has resulted in endpoints that allow us to query data in a variety of ways by issuing HTTP GET requests. But many web services also allow data to be created, updated and deleted. Next we will extend our web service to support those operations.
 
 Once again we’ll be generating additional operation methods into our web service controller classes, and once again we can control which operations are added by enabling various options within our regen script.
 
 The operations are as follows:
 
-        HTTP METHOD		Capability
-        POST			Create a new entity; primary key values are automatically assigned by the service.
-        PUT			Replace (full update) an existing entity, creating a new one if it does not exist.
-        PATCH			Update an existing entity, altering specific properties only.
-        DELETE			Delete an entity.
+HTTP METHOD | Capability
+- | -
+POST | Create a new entity; primary key values are automatically assigned by the service.
+PUT | Replace (full update) an existing entity, creating a new one if it does not exist.
+PATCH | Update an existing entity, altering specific properties only.
+DELETE | Delete an entity.
 
-129.	Edit regen.bat, locate and un-comment the following options
+129.	Edit `regen.bat` then locate and un-comment the following options
 
        ENABLE_PUT
        ENABLE_POST
@@ -1088,23 +1091,22 @@ Endpoints now have Authorize attributes too.
  
 ## Adding Unit Tests
 
-•	ENABLE_UNIT_TEST_GENERATION
-•	Regen
-•	Caused several changes
-o	Generate classes to load test data to memory
-o	Generate client-side model classes
-o	Generate unit test classes
-o	Generate unit test self host program
-o	Generate unit test environment classes
-•	Add files to Services.Test project (4 folders)
-•	Copy values from values.default to values
-•	Build
-•	Examine a data generator class
-•	Examine a client side model class
-•	Examine a unit test class
-•	Examine TestConstants.Values class
-•	Examine TestEnvironment class
-•	Examine UnitTestEnvironent class
-•	DOTNET TEST
- 
+* ENABLE_UNIT_TEST_GENERATION
+* Regen
+* Caused several changes
+* Generate classes to load test data to memory
+* Generate client-side model classes
+* Generate unit test classes
+* Generate unit test self host program
+* Generate unit test environment classes
+* Add files to Services.Test project (4 folders)
+* Copy values from values.default to values
+* Build
+* Examine a data generator class
+* Examine a client side model class
+* Examine a unit test class
+* Examine TestConstants.Values class
+* Examine TestEnvironment class
+* Examine UnitTestEnvironent class
+* DOTNET TEST
  
