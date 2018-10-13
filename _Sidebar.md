@@ -9,7 +9,7 @@
   * [Optimistic Concurrency](Optimistic-Concurrency)
   * [Primary Key Generation](Primary-Key-Generation)
   * [Logging](Logging)
-  * [Dynamic Call Procedure](Dynamic-Call-Procedure)
+  * [Dynamic Call Protocol](Dynamic-Call-Protocol)
 
 * [Tutorials](Tutorials)
   * [DevPartner 2018 Workshop](ConferenceWorkshop2018)
