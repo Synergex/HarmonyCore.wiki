@@ -1,4 +1,4 @@
-![Harmony Core Logo](/images/logo.png)
+![Harmony Core Logo](images/logo.png)
 
 With Synergy applications of any significant size and complexity developers generally find it necessary to manage the lifetimes of non-memory resources. For maximum performance with Synergy data files this means you should minimize opening and closing of these files. And for SQL Connection it's better to reuse cursors than close and reopen them. 
 

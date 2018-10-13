@@ -1,4 +1,4 @@
-![Harmony Core Logo](/images/logo.png)
+![Harmony Core Logo](images/logo.png)
 
 If you're reading this, you almost certainly have data stored in a Synergy data file of some kind. And if you expose this data as a [`data object`](DataObject.md), you'll need a way to read, write, update, and delete records in your files.
 

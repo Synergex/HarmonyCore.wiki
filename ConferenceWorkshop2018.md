@@ -1,4 +1,4 @@
-![Harmony Core Logo](/images/logo.png)
+![Harmony Core Logo](images/logo.png)
 
 # DevPartner 2018 Workshop
 
@@ -73,7 +73,7 @@ You may see a message saying “A valid HTTPS certificate is already present”.
 
 If no certificate was previously trusted then you’ll see a confirmation dialog, and should click the Yes button to trust the certificate.
 
-![Certificate trust](/images/CertificateTrust.png)
+![Certificate trust](images/CertificateTrust.png)
 
 If your developer certificate is already trusted see a message “A valid HTTPS certificate is already present”. No problem.
 
@@ -81,7 +81,7 @@ If your developer certificate is already trusted see a message “A valid HTTPS 
 
 If you use the Chrome browser there is a great extension called JSON Viewer:
 
-![JSON Viewer Plugin](/images/JsonViewerPlugin.png)
+![JSON Viewer Plugin](images/JsonViewerPlugin.png)
 
 This plugin will format and color code JSON data when viewed in the browser, and makes in-browser testing of a REST APIs GET operations a much better experience.
 
@@ -103,7 +103,7 @@ The next thing we will do is download and install the Harmony Core project templ
 
 You should see a list of installed project templates, and you should see two Synergy templates named hcworkshop and harmonycore:
 
-![Project Templates](/images/ProjectTemplates.png)
+![Project Templates](images/ProjectTemplates.png)
 
 The harmonycore project template is the main Harmony Core template that is intended for mainstream use. It provides a Visual Studio solution containing the projects suggested for getting started with Harmony Core development. Specifically the template provides:
 
@@ -162,7 +162,7 @@ We should now be able to build and even run the environment:
 
 You should see the project build, like this:
 
-![First Build](/images/FirstBuild.png)
+![First Build](images/FirstBuild.png)
 
 12.	And then run the project:
 
@@ -170,7 +170,7 @@ You should see the project build, like this:
 
 You should see an application start and it should display output like this:
 
-![First Run](/images/FirstRun.png)
+![First Run](images/FirstRun.png)
 
 The environment provided by the project template implements a single very simple OData web service known as the Books service.
 
@@ -180,7 +180,7 @@ The environment provided by the project template implements a single very simple
 
 You should see that the web service responds with a collection of two values, like this:
 
-![Books Data](/images/BooksData.png)
+![Books Data](images/BooksData.png)
 
 This confirms that the base environment is configured and working correctly. For now let’s shut down the server process:
 
@@ -555,7 +555,7 @@ We now have an Entity Framework / OData environment, and a basic (albeit read on
 
 You should see something like this:
 
-![OData Endpoints](/images/ODataEndPoints.png)
+![OData Endpoints](images/ODataEndPoints.png)
 
 The hyperlink at the top of the page exposes the metadata for our services:
 
@@ -1011,7 +1011,7 @@ Any code can be an operation
 
 **STEVE: Explain startup class change**
 
-![Custom Code Routing](/images/CustomCodeRouting.png)
+![Custom Code Routing](images/CustomCodeRouting.png)
 
 141. Unload the Services project
 

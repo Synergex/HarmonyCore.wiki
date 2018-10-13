@@ -1,4 +1,4 @@
-![Harmony Core Logo](/images/logo.png)
+![Harmony Core Logo](images/logo.png)
 
 The `data object` is the fundamental building block in HarmonyCore, and are defined by classes that expose properties, each of which represents a field in a Synergy record. One of the main features of the code in these classes is to manage Synergy data internally, while exposing field properties as CLS types (so as to be useful in a wide variety of Synergy and non-Synergy applications). `Data objects` are instances of such a class.
 

@@ -1,4 +1,4 @@
-![Harmony Core Logo](/images/logo.png)
+![Harmony Core Logo](images/logo.png)
 
 The body of a POST to create a new record wont contain the primary key. If it does contain the primary key, you would instead use PUT. So for POST it has to come from somewhere. We’ve created an IPrimaryKeyFactory that is extremely generic and an abstract class, RecordPrimaryKeyFactory, that does most of the work for how we think most customers generate keys. Still within that there is some variance, and at least a little bit of the code has to be written by hand. So we’ve implemented one scenario [here](https://github.com/Synergex/HarmonyCore/blob/master/Services/PrimaryKeyGenerator.dbl)
 

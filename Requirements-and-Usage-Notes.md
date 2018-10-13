@@ -1,4 +1,4 @@
-![Harmony Core Logo](/images/logo.png)
+![Harmony Core Logo](images/logo.png)
 
 ### .NET Core SDK
 In order to develop using Harmony Core you must have the .NET Core SDK version 2.1 (or higher) installed on your development system, and the .NET Core Runtime (same version) installed on any runtime systems. You can download these from [here](https://www.microsoft.com/net/download).
