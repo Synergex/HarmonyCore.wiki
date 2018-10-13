@@ -1,12 +1,14 @@
 ![Harmony Core Logo](images/logo.png)
 
+# Contexts
+
 With Synergy applications of any significant size and complexity developers generally find it necessary to manage the lifetimes of non-memory resources. For maximum performance with Synergy data files this means you should minimize opening and closing of these files. And for SQL Connection it's better to reuse cursors than close and reopen them. 
 
-### Channel Basics
+## Channel Basics
 
 In the most basic case you can just use a [file channel pool](Reference/IFileChannelManager.md) for Synergy data files. This takes care of opening a file channel in a given mode for a given filename. If a channel that matches the given parameters is available, it will be used. Otherwise the channel pool will make a call to [OPEN](http://docs.synergyde.com/#lrm/lrmChap4OPEN.htm). When you are finished with a channel you simply call `ReturnChannel` to put it back into the pool for the next request.
 
-### Basic State
+## Basic State
 
 In addition to managing channels for Synergy data files you might have other non-trivial setup that needs to be carried out prior to processing requests. This could involve reading configuration data or opening SQL Connection channels. If the resulting state can be placed into an object that implements [IContextBase](Reference/IContextBase.md) then the library can pool it using a [free threaded context pool](Reference/FreeThreadedContextPool.md). This allows the state object to be created and initialized as needed and reused by later requests, rather than being thrown away.
 
@@ -14,7 +16,7 @@ If you need these state objects to be created per user session, you should also 
 
 `ITimeoutContext` is needed because HTTP is a stateless protocol and a user can disappear at any time. With an `ITimeoutContext` you can control how long you want the session to stay alive between requests.
 
-### xfServer
+## xfServer
 
 If there isn't a significant load on your server it's possible to use xfServer with a simple file channel pool (described above). However, if you need additional scaling beyond a single connection to xfServer you will need to make a call to [s_server_thread_init](http://docs.synergyde.com/#lrm/lrmChap9SSERVERTHREADINIT.htm).
 
@@ -26,7 +28,7 @@ Rather than relying on ASP<span></span>.NET Core to choose which thread we shoul
 
 If configured, threads created by `ThreadedContextPool` will be called by `s_server_thread_init` and `s_server_thread_shutdown` when necessary. This allows you to make use of a per-thread `IFileChannelManager` without having to worry about getting threads mixed up.
 
-### Isolation
+## Isolation
 
 Multi-threading is an important part of achieving reasonable scalability in ASP<span></span>.NET Core, so handling non-thread-safe code is equally as important. The use of global data sections, commons, static records, static class fields, or hard-coded channel numbers results in code that cannot be run on multiple threads at the same time. 
 
@@ -40,7 +42,7 @@ An `AppDomain` can be created or unloaded on demand. Using an `AppDomain` within
 
 There is currently one additional limitation; it is not possible to unload an `AssemblyLoadContext`, making it a requirement to pool and reuse them. There are also some upsides to `AssemblyLoadContext`; it is significantly more lightweight and poses no performance cost when making calls from code running in one context to another. There is no marshaling of arguments and much less memory is taken up by a running `AssemblyLoadContext`. 
 
-### Traditional Synergy
+## Traditional Synergy
 
 If you have logic written in traditional Synergy but one of the following conditions exits, you can make use of [IDynamicCallProvider](Reference/DynamicCallProvider.md) to invoke that logic, passing arguments and returning data.
 

@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+# Dynamic Call Protocol
+
 Traditional bridge uses a Length Prefixed JSON object protocol, this means that any time you send or receive a top level message, it will be prefixed by zero filled 10 digits of length. 
 
 ## Initial Handshake
