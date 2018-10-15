@@ -18,7 +18,7 @@ This document details the steps necessary to complete the Harmony Core Workshop 
 * [Adding Query Support](#adding-query-support)
 * [Expanding Relations](#expanding-relations)
 * [Adding Create, Update and Delete Endpoints](#adding-create-update-and-delete-endpoints)
-* [Adding Custom Code Endpoints](#adding-custom-code-endpoints)
+* [Adding Custom Code Endpoints via "SPROC"](#adding-custom-code-endpoints-via-sproc)
 * [Adding Authentication, Authorization and Field Security](#adding-authentication-authorization-and-field-security)
 * [Adding Unit Tests](#adding-unit-tests)
 
@@ -1028,31 +1028,43 @@ The content of the Output window will be the same as previously, but additional 
 
 138.	Use DELETE to delete an entity.
 
-## Adding Custom Code Endpoints
+## Adding Custom Code Endpoints via "SPROC"
 
 [Back to top](#devpartner-2018-workshop)
 
-Any code can be an operation
+Thus far all of the endpooints and functionality that we have exposed from our service has been based on simple data-related endpoints. We have build a fairly powerful REST service, but it is entirely based on pre-defined rules and conventions, and on automatically generated code.
 
-139. Uncomment ENABLE_SPROC
+While the functionality of our service is impressive, and may completely satisfy the requirements of some applications, it is likely that it will be necessary to expose hand-crafted custom functionality.
 
-140. Generate code
+There are several ways of adding custom coded functionality in a Harmony Core environment, one of which is the "Stored Procedure" or "SPROC" mechanism, and that is what we'll use here.
 
-**STEVE: Explain startup class change**
+The "SPROC" mechanism enables arbitrary code in the public methods of a class to be exposed as web service operations. In order to enable this functionality classes containing such functionality are decorated with a `{Controller}` attribute.
+
+First off we need to make a change to our Startup class to enable the use of SPROC support:
+
+139. Edit `regen.bat` then locate and un-comment the `ENABLE_SPROC` option.
+
+140. Type `Ctrl + S` to save changes.
+     
+141. From the Visual Studio menu select `Tools > Generate Code`.
+
+Enabling this option caused one additional line of code to be inserted into the Startup class:
 
 ![Custom Code Routing](images/CustomCodeRouting.png)
 
-141. Unload the Services project
+This code extends the Web API routing rules by adding a mechanism to route inbound requests directly to methods in classes thatn are decorated with a `{Controller}` attribute.
 
-142. Set CustomFunctionality\OrdersMethods.dbl to build
+1.   Unload the Services project
 
-143. Reload the project
+2.   Set CustomFunctionality\OrdersMethods.dbl to build
 
-144. In StartupCustom, uncomment this line:
+3.   Reload the project
+
+4.   In StartupCustom, uncomment this line:
 
     services.TryAddEnumerable(ServiceDescriptor.Singleton<IActionInvokerProvider, HarmonySprocActionInvokerProvider>())
 
-145. Build
+5.   Build
 
 ## Adding Authentication, Authorization and Field Security
 
