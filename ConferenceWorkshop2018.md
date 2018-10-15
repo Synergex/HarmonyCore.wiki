@@ -2,12 +2,15 @@
 
 # DevPartner 2018 Workshop
 
-**THIS DOCUMENT IS A WORK IN PROGRESS. IF YOU ATTENDED THE WORKSHOP YOU MAY BE ABLE TO FOLLOW THE DOCUMENT AND COMPLETE THE WORKSHOP, BUT IF NOT THEN PLEASE WAIT A FEW DAYS FOR THE DOCUMENT TO BE COMPLETED.**
+> ***NOTE:** THIS DOCUMENT REPRESENTS A WORK IN PROGRESS. IF YOU ATTENDED THE WORKSHOP DURING THE CONFERENCE YOU SHOULD BE ABLE TO FOLLOW THE INSTRUCTIONS AND COMPLETE THE WORKSHOP. HOWEVER IF YOU WERE NOT PRESENT FOR THE WORKSHOP YOU MAY NEED TO WAIT A FEW DAYS FOR THE DOCUMENT TO BE COMPLETED.*
 
-This document details the steps necessary to complete the Harmony Core Workshop that was presented during the post-conference event at the [DevPartner 2018](http://conference.synergex.com) conference.
+This document details the steps necessary to complete the **Harmony Core Workshop** that was presented during the post-conference event at the [DevPartner 2018](http://conference.synergex.com) conference.
+
+The workshop consists of the following modules, which should be completed in the order listed.
 
 * [Required Software](#required-software)
-* [Preparing the Environment](#preparing-the-environment)
+* [Preparing your Environment](#preparing-your-environment)
+* [Creating a Development Environment](#creating-a-development-environment)
 * [Building Basic Web Services](#building-basic-web-services)
 * [Configuring a Self-Hosting Environment](#configuring-a-self-hosting-environment)
 * [Generating API Documentation](#generating-api-documentation)
@@ -18,7 +21,7 @@ This document details the steps necessary to complete the Harmony Core Workshop 
 * [Adding Query Support](#adding-query-support)
 * [Expanding Relations](#expanding-relations)
 * [Adding Create, Update and Delete Endpoints](#adding-create-update-and-delete-endpoints)
-* [Adding Custom Code Endpoints via "SPROC"](#adding-custom-code-endpoints-via-sproc)
+* [Adding Custom Endpoints via "SPROC"](#adding-custom-endpoints-via-sproc)
 * [Adding Authentication, Authorization and Field Security](#adding-authentication-authorization-and-field-security)
 * [Adding Unit Tests](#adding-unit-tests)
 
@@ -28,26 +31,26 @@ This document details the steps necessary to complete the Harmony Core Workshop 
 
 To complete the workshop, and to undertake Harmony Core development generally, you will need the following:
 
-* Visual Studio 2017 V15.8 or later (but vvoid 15.8.2 which was a disaster!).
+* **`Visual Studio 2017`** V15.8 or later (but vvoid 15.8.2 which was a disaster!).
     * If you don't already have Visual Studion then you can [download a trial version](https://info.microsoft.com/visual-studio-enterprise-2015-trial.html?wt.mc_id=AID521310_QSG_136228) 
     * Or if you qualify you can download [Visual Studio Community Edition](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=15)
 
-* .NET Core SDK 2.1 or later
+* **`.NET Core SDK`** 2.1 or later
     * You can download the SDK from [here](https://www.microsoft.com/net/download).
 
-* Synergy/DE V10.3.3f or later (SDE32, SDE64 and SDI)
+* **`Synergy/DE`** V10.3.3f or later (SDE32, SDE64 and SDI)
     * You can download these from the [Synergy/DE Resource Center](http://resourcecenter.synergex.com)
 
-* CodeGen 5.3.6 or later
+* **`CodeGen`** 5.3.6 or later
     * You can download this from the [CodeGen GitHub Repository](https://github.com/SteveIves/CodeGen/releases)
 
-* Postman
+* **`Postman`**
     * You can download this from the [Postman Web Site](https://www.getpostman.com)
 
-* Internet access
+* **`Internet access`**
     * Necessary in order to download the [Harmony Core NuGet Packages](https://www.nuget.org/packages?q=Harmony.Core).
 
-## Preparing the Environment
+## Preparing Your Environment
 
 [Back to top](#devpartner-2018-workshop)
 
@@ -59,33 +62,38 @@ The first thing we need to do is verify the version of the .NET Core SDK that yo
 
 2. Open a Command Prompt window and type the following command:
 
-    `dotnet --version`
-
+```
+    dotnet --version
+```
 If you don’t get a response, or if you see a version number lower than 2.1 then you don’t have the required SDK and you must remedy that. You can download the .NET Core SDK from https://www.microsoft.com/net/download
 
 ### Create and Trust an HTTPS Developer Certificate
 
 We’ll be using HTTPS to access the services that we create, so we’ll be needing a trusted SSL certificate. Fortunately .NET Core now has the tools needed to both create a certificate, and make the certificate trusted on the local machine.
 
-3. In a command prompt window, execute this command to generate an SSL certificate:
-
-    `dotnet dev-certs https`
-
+3. In the command prompt window, execute this command to generate an SSL certificate:
+```
+    dotnet dev-certs https
+```
 You may see a message saying “A valid HTTPS certificate is already present”. If so, no problem, you already have a certificate.
 
 4. Next use the following command to register the certificate as a trusted certificate on the local system:
-
-    `dotnet dev-certs https --trust`
-
-If no certificate was previously trusted then you’ll see a confirmation dialog, and should click the Yes button to trust the certificate.
+```
+    dotnet dev-certs https --trust
+```
+If no certificate was previously trusted then you’ll see a confirmation dialog, and should click the **`Yes`** button to trust the certificate.
 
 ![Certificate trust](images/CertificateTrust.png)
 
-If your developer certificate is already trusted see a message “A valid HTTPS certificate is already present”. No problem.
+If your developer certificate is already trusted you will see a message similar to this:
+```
+    A valid HTTPS certificate is already present.
+```
+In this case no further action is needed.
 
 ### Recommended Chrome Plugin
 
-If you use the Chrome browser there is a great extension called JSON Viewer:
+If you use the Chrome browser there is a great extension called **`JSON Viewer`**:
 
 ![JSON Viewer Plugin](images/JsonViewerPlugin.png)
 
@@ -96,18 +104,18 @@ This plugin will format and color code JSON data when viewed in the browser, and
 The next thing we will do is download and install the Harmony Core project templates. The templates are provided by NuGet packages hosted on www.nuget.org. 
 
 5. Type the following command to install the Harmony Core project template:
-
-    `dotnet new -i Harmony.Core.ProjectTemplates`
-
+```
+    dotnet new -i Harmony.Core.ProjectTemplates
+```
 6. Next type this command to install the DevPartner 2018 Harmony Core workshop specific project template:
-
-    `dotnet new -i Harmony.Core.WorkshopTemplates2018`
-
+```
+    dotnet new -i Harmony.Core.WorkshopTemplates2018
+```
 7. Now let’s verify that the project templates were successfully installed. Type this command:
-
-    `dotnet new --list`
-
-You should see a list of installed project templates, and you should see two Synergy templates named hcworkshop and harmonycore:
+```
+    dotnet new --list
+```
+You should see a list of installed project templates, and you should see two Synergy templates named **`hcworkshop`** and **`harmonycore`**:
 
 ![Project Templates](images/ProjectTemplates.png)
 
@@ -125,8 +133,9 @@ The harmonycore project template is the main Harmony Core template that is inten
 
 * The various projects have the necessary project and NuGet package references already in place.
 
-This template is intended for every day use in your actual development environments, but it is only a time saver, a way of quickly creating a starter environment that will be well suited to most requirements. But you could also choose to setup the environment completely from scratch in Visual Studio by creating and configuring individual projects.
-The hcworkshop project template provides everything that the harmonycore template provides, and in addition:
+The **`harmonycore`** template is intended for every day use in your actual development environments, but it is only a time saver, a way of quickly creating a starter environment that will be well suited to most requirements. You may also choose to setup the environment completely from scratch in Visual Studio by creating and configuring individual projects.
+
+The **`hcworkshop`** template includes everything that the **`harmonycore`** template provides, and in addition provides:
 
 * A repository schema populated with a sample data set.
 * Sample data in the form of sequential files.
@@ -134,8 +143,11 @@ The hcworkshop project template provides everything that the harmonycore templat
 * A .NET Core project named Services.Test which is a placeholder for implementing unit tests for services.
 * A pre-configured and working instance of IdentityServer 4 Community Edition, a popular OAuth / OpenID Connect server that can be used to testing environments requiring authentication and authorization.
 
-This template was specifically designed for use in this workshop, and should not be used for other purposes.
-Create a Development Environment
+This template was specifically designed for use in this workshop and should not be used for other purposes.
+
+## Creating a Development Environment
+
+[Back to top](#devpartner-2018-workshop)
 
 We now have the basic components that we need to create a new Harmony Core development environment that we will work in for the remainder of the workshop.
 
@@ -1028,7 +1040,7 @@ The content of the Output window will be the same as previously, but additional 
 
 138.	Use DELETE to delete an entity.
 
-## Adding Custom Code Endpoints via "SPROC"
+## Adding Custom Endpoints via "SPROC"
 
 [Back to top](#devpartner-2018-workshop)
 
@@ -1054,17 +1066,71 @@ Enabling this option caused one additional line of code to be inserted into the 
 
 This code extends the Web API routing rules by adding a mechanism to route inbound requests directly to methods in classes thatn are decorated with a `{Controller}` attribute.
 
-1.   Unload the Services project
+The project template that we used to create the solution that we are curently working in included a sample class containing code that can be exposed via the "SPROC" mechanism, but that source file was set to not be compiled. We need to change that now.
 
-2.   Set CustomFunctionality\OrdersMethods.dbl to build
+145. In `Solution Explorer` right-click on the `Services` project and select `Unload Project`.
+     
+146. Right-click on the `Services` project again and select `Edit Services.synproj`.
 
-3.   Reload the project
+147. Locate the project file entry for the file CustomFunctionality\OrdersMethods.dbl, which will look like this:
 
-4.   In StartupCustom, uncomment this line:
+```
+    <None Include="CustomFunctionality\OrdersMethods.dbl" />
+```
 
+148. Change the line so that the file is included in the build, like this:
+
+```
+    <Compile Include="CustomFunctionality\OrdersMethods.dbl" />
+```
+
+149. In `Solution Explorer` right-click on the `Services` project one more time and select `Reload Project`.
+     
+150. When prompted to close the open document, click `Yes`.
+     
+151. When prompted to save changes, click `Yes`.
+
+> ***Note:** We would generally change the build action of a file via the Properties window, in this case changing the value of the Build Action property from None to Compile. Unfortunately, at the time of writing, there are some issues in this area in Visual Studio and we were finding that changes to the project file via the Properties window were not being reliably saved. This is why we just edited the project file manually!*
+
+We need to make one more change in order to enable the "SPROC" routing support:
+
+152. Edit `StartupCustom.dbl` and remove the comment character from this statement:
+
+```
     services.TryAddEnumerable(ServiceDescriptor.Singleton<IActionInvokerProvider, HarmonySprocActionInvokerProvider>())
+```
 
-5.   Build
+153. Type **`Ctrl + Shift + B`** to build the solution then check the **`Output`** window and verify that the build was successful.
+
+126.	Press **`F5`** to start the hosting application.
+
+You should now be able to use **`Postman`** to test the new custom operation. You can do this by:
+
+128. Importing annother Postman file named `Harmony Core Custom Functionality.postman_collection.json` which you will find in your main `HarmonyCoreWorkshop` solution directory.
+
+You will find that a new test collection is created, containing two tests.
+
+![Create New OrderTests](images/CreateNewOrderTests.png)
+
+The `Create New Order (Method)` test calls the CreateNewOrder method in the OrdersMethods class via the SPROC routing convention. If you examine the request body of this test you will notice that the JSON data being pased to the method includes both a new order, and two new order items:
+
+![Create New Order](images/CreateNewOrder.png)
+
+The structure of this data coresponds to the parameters defined in the CreateNewOrder method.
+
+![Create New Order Parameters](images/CreateNewOrderParameters.png)
+
+129. Execute the test. You should see a response like this:
+
+![Create New Order Result](images/CreateNewOrderResult.png)
+
+Notice that the HTTP response code is **`200 OK`** which indicates a successful completion of the method, and that the response from the method includes the value **`11`**; which is the order number associated with the newly created order.
+
+130. The second test named **`Read Order and Items`** is pre-configured to retrieve order 11, so go ahead and **`execute`** it. You should see the order successfully retrieved, like this:
+
+![Create New Order Confirmation](images/CreateNewOrderConfirmation.png)
+
+131. Close the self-host program.
 
 ## Adding Authentication, Authorization and Field Security
 
