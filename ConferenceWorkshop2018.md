@@ -291,10 +291,10 @@ The tokens already contain data, and these values are pre-configured to provide 
 
 To specify a value for a user defined token we simply type the value between the opening and closing tags. Notice that towards the top of the file there are some user defined tokens like this:
 
-<SERVICES_NAMESPACE>Services</SERVICES_NAMESPACE>
-<MODELS_NAMESPACE>Services.Models</MODELS_NAMESPACE>
-<CLIENT_MODELS_NAMESPACE>Services.Test.Models</CLIENT_MODELS_NAMESPACE>
-<UNIT_TESTS_NAMESPACE>Services.Test.UnitTests</UNIT_TESTS_NAMESPACE>
+    <SERVICES_NAMESPACE>Services</SERVICES_NAMESPACE>
+    <MODELS_NAMESPACE>Services.Models</MODELS_NAMESPACE>
+    <CLIENT_MODELS_NAMESPACE>Services.Test.Models</CLIENT_MODELS_NAMESPACE>
+    <UNIT_TESTS_NAMESPACE>Services.Test.UnitTests</UNIT_TESTS_NAMESPACE>
 
 These tokens, for example, are used to determine the namespaces that will be used when generating code. You will notice that their values correspond to some of the project names provided by the project template.
 
