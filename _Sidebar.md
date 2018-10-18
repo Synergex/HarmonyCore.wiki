@@ -1,4 +1,3 @@
-
 * [Home](Home)
   * [Requirements & Usage Notes](Requirements-and-Usage-Notes)
 
@@ -12,7 +11,7 @@
   * [Dynamic Call Protocol](Dynamic-Call-Protocol)
 
 * Developing with Harmony Core
-  * [Required Tools](developing/Required-Tools)
+  * [Required Tools](developing/Required-Tools.md)
   * [Environment Setup](developing/Environment-Setup)
   * [Repository Setup](developing/Repository-Setup)
   * [Creating a Development Solution](developing/Development-Solution)
