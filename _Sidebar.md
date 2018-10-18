@@ -11,7 +11,7 @@
   * [Dynamic Call Protocol](Dynamic-Call-Protocol)
 
 * Developing with Harmony Core
-  * [Required Tools](Required-Tools.md)
+  * [Required Tools](Required-Tools)
   * [Environment Setup](Environment-Setup)
   * [Repository Setup](Repository-Setup)
   * [Creating a Development Solution](Development-Solution)
