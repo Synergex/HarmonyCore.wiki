@@ -2,7 +2,7 @@
 * [Home](Home)
   * [Requirements & Usage Notes](Requirements-and-Usage-Notes)
 
-* [Technology](Technology)
+* Technology
   * [Data Objects](DataObject)
   * [File I/O](FileIO)
   * [Contexts](Contexts)
@@ -11,7 +11,7 @@
   * [Logging](Logging)
   * [Dynamic Call Protocol](Dynamic-Call-Protocol)
 
-* [Developing with Harmony Core](developing/Developing)
+* Developing with Harmony Core
   * [Required Tools](developing/Required-Tools)
   * [Environment Setup](developing/Environment-Setup)
   * [Repository Setup](developing/Repository-Setup)
@@ -36,5 +36,5 @@
   * [Data Authorization](developing/Data-Authorization)
   * [Unit Testing](developing/Unit-Testing)
 
-* [Tutorials](Tutorials)
+* Tutorials
   * [DevPartner 2018 Workshop](ConferenceWorkshop2018)
