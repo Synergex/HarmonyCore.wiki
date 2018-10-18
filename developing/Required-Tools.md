@@ -1,0 +1,12 @@
+![Harmony Core Logo](../images/logo.png)
+
+# Required Tools
+
+To undertake Harmony Core development you will need the following:
+
+* [Visual Studio 2017](https://visualstudio.microsoft.com/downloads/) V15.8 or later (but don't use 15.8.2).
+* [.NET Core SDK](https://www.microsoft.com/net/download) 2.1 or later.
+* [Synergy/DE](http://resourcecenter.synergex.com) V10.3.3f or later (SDE32, SDE64 and SDI)
+* [CodeGen](https://github.com/SteveIves/CodeGen/releases) 5.3.6 or later
+* [Postman](https://www.getpostman.com) (optional, but recommended).
+* Internet access to allow you to initially download the [Harmony Core NuGet Packages](https://www.nuget.org/packages?q=Harmony.Core).
