@@ -1,4 +1,4 @@
-![Harmony Core Logo](../images/logo.png)
+![Harmony Core Logo](images/logo.png)
 
 # Creating a Development Solution
 
@@ -178,7 +178,7 @@ The environment provided by the project template includes a simple static home p
 
 You will see that the web server that is built in to the self hosting program serves up the default home page (index.html)
 
-![Books Data](../images/HomePage.png)
+![Books Data](images/HomePage.png)
 
 Try clicking on the various links offered by the page, which expose:
 
@@ -190,7 +190,7 @@ Try clicking on the various links offered by the page, which expose:
 
 You should see that the web service responds with a collection of two books, like this:
 
-![Books Data](../images/BooksData.png)
+![Books Data](images/BooksData.png)
 
 This confirms that the base environment is configured and working correctly. For now let’s shut down the server process:
 
