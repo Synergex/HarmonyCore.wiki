@@ -1,4 +1,4 @@
-![Harmony Core Logo](../images/logo.png)
+![Harmony Core Logo](images/logo.png)
 
 # Alternate Key Endpoints
 
