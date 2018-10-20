@@ -2,6 +2,8 @@
 
 # Required Tools
 
+---
+
 To undertake Harmony Core development you will need the following:
 
 * [Visual Studio 2017](https://visualstudio.microsoft.com/downloads/) V15.8 or later (but don't use 15.8.2).
@@ -10,3 +12,9 @@ To undertake Harmony Core development you will need the following:
 * [CodeGen](https://github.com/SteveIves/CodeGen/releases) 5.3.6 or later
 * [Postman](https://www.getpostman.com) (optional, but recommended).
 * Internet access to allow you to initially download the [Harmony Core NuGet Packages](https://www.nuget.org/packages?q=Harmony.Core).
+
+---
+
+Continue with [Environment Setup](Environment-Setup).
+
+---

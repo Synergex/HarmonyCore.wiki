@@ -2,6 +2,8 @@
 
 # Creating a Development Solution
 
+---
+
 [Back to top](#devpartner-2018-workshop)
 
 This document will walk you through the process of using the **`harmonycore`** project template to create a new Harmony Core development environment that consists of a new Visual Studio solution and several projects.
@@ -478,3 +480,9 @@ Hopefully the sample books code gave you an understyanding of the basics of how 
     Services.Models\BooksModels.dbl
     
 ```
+
+---
+
+Continue with [Code Generation](Code-Generation)
+
+---

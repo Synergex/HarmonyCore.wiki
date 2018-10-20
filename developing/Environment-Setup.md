@@ -2,6 +2,8 @@
 
 # Environment Setup
 
+---
+
 ## Verifying your .NET Core SDK Version
 
 The first thing we need to do is verify the version of the .NET Core SDK that you have installed. We require at least version 2.1: 
@@ -123,4 +125,8 @@ If you use the Chrome browser there are several Chrome extensions that improve h
 
 One such extension that we have used and can reccomend is [JSON Viewer](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh).
 
- extension called **`JSON Viewer`**:
+---
+
+Continue with [Repository Setup](Repository-Setup)
+
+---

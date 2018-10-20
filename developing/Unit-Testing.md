@@ -2,4 +2,25 @@
 
 # Unit Testing
 
-Coming soon. For now please refer to the [DevPartner Conference Workshop instructions](ConferenceWorkshop2018).
+## Adding Unit Tests
+
+[Back to top](#devpartner-2018-workshop)
+
+* ENABLE_UNIT_TEST_GENERATION
+* Regen
+* Caused several changes
+* Generate classes to load test data to memory
+* Generate client-side model classes
+* Generate unit test classes
+* Generate unit test self host program
+* Generate unit test environment classes
+* Add files to Services.Test project (4 folders)
+* Copy values from values.default to values
+* Build
+* Examine a data generator class
+* Examine a client side model class
+* Examine a unit test class
+* Examine TestConstants.Values class
+* Examine TestEnvironment class
+* Examine UnitTestEnvironent class
+* DOTNET TEST
