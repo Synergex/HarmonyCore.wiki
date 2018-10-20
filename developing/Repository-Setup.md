@@ -25,7 +25,8 @@ Repository allows a lot of metadata relating to fields to be defined, but most o
 * Field name and description
 * Data type and size (and precision for implied decimal fields)
 * Array dimensions (for array fields)
-* Required flag (for fields that must have a value)
+* Required flag (causes the corresponding property to be decorated with a `{Required}` data annotation attribute)
+* Read only flag (causes the set method of the corresponding) property to throw an exception if used)
 
 ### Overlay Fields
 

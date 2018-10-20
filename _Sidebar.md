@@ -18,7 +18,7 @@
   * [Creating a Development Solution](Development-Solution)
   * [Code Generation](Code-Generation)
   * [Basic Environment](Basic-Environment)
-  * [Read Only Data Endpoints](Read-Only-Data-Endpoints)
+  * [Data Endpoints](Data-Endpoints)
   * [Self Hosting](Self-Hosting)
   * [API Documentation](Api-Documentation)
   * [Postman Tests](Postman-Tests)

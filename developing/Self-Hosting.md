@@ -4,6 +4,10 @@
 
 ---
 
+> Before implementing this feature you must have [created a development solution](Development-Solution) and generated a [basic environment](Basic-Environment).
+
+---
+
 ## Configuring a Self-Hosting Environment
 
 [Back to top](#devpartner-2018-workshop)

@@ -4,9 +4,9 @@
 
 ---
 
-## Adding Create, Update and Delete Endpoints
+> Before implementing this feature you must have [created a development solution](Development-Solution) and generated a [basic environment](Basic-Environment).
 
-[Back to top](#devpartner-2018-workshop)
+---
 
 Everything we have done so far has resulted in endpoints that allow us to query data in a variety of ways by issuing HTTP GET requests. But many web services also allow data to be created, updated and deleted. Next we will extend our web service to support those operations.
 

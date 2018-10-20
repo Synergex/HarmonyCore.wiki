@@ -4,9 +4,9 @@
 
 ---
 
-## Expanding Relations
+> Before implementing this feature you must have [created a development solution](Development-Solution) and generated a [basic environment](Basic-Environment).
 
-[Back to top](#devpartner-2018-workshop)
+---
 
 Another extremely powerful feature of OData services, if your repository metadata supports it by including information about relations between structures, is the ability to expose and follow relations between entities when querying.
 

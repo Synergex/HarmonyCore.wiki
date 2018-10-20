@@ -2,9 +2,11 @@
 
 # Stored Procedure Routing
 
-## Adding Custom Endpoints via "SPROC"
+---
 
-[Back to top](#devpartner-2018-workshop)
+> Before implementing this feature you must have [created a development solution](Development-Solution) and generated a [basic environment](Basic-Environment).
+
+---
 
 Thus far all of the endpooints and functionality that we have exposed from our service has been based on simple data-related endpoints. We have build a fairly powerful REST service, but it is entirely based on pre-defined rules and conventions, and on automatically generated code.
 
@@ -93,3 +95,9 @@ Notice that the HTTP response code is **`200 OK`** which indicates a successful 
 ![Create New Order Confirmation](images/CreateNewOrderConfirmation.png)
 
 131. Close the self-host program.
+
+---
+
+Continue with [Isolating Code](Isolating-Code)
+
+---

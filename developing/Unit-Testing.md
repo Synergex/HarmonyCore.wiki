@@ -2,9 +2,11 @@
 
 # Unit Testing
 
-## Adding Unit Tests
+---
 
-[Back to top](#devpartner-2018-workshop)
+> Before implementing this feature you must have [created a development solution](Development-Solution) and generated a [basic environment](Basic-Environment).
+
+---
 
 * ENABLE_UNIT_TEST_GENERATION
 * Regen

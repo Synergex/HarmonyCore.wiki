@@ -4,9 +4,9 @@
 
 ---
 
-## Adding Authentication, Authorization and Field Security
+> Before implementing this feature you must have [created a development solution](Development-Solution) and generated a [basic environment](Basic-Environment).
 
-[Back to top](#devpartner-2018-workshop)
+---
 
 * User authentication
 * Role-based authorization on controllers & methods
