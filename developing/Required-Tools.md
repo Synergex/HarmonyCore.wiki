@@ -2,6 +2,8 @@
 
 # Required Tools
 
+
+
 ---
 
 To undertake Harmony Core development you will need the following:

@@ -9,6 +9,7 @@
   * [Primary Key Generation](Primary-Key-Generation)
   * [Logging](Logging)
   * [Dynamic Call Protocol](Dynamic-Call-Protocol)
+  * [File Specs at Runtime](Runtime-File-Specs)
 
 * Developing with Harmony Core
   * [Required Tools](Required-Tools)
@@ -31,7 +32,7 @@
   * [Traditional Synergy Endpoints](Traditional-Synergy-Endpoints)
   * [Stored Procedure Routing](Stored-Procedure-Routing)
   * [Isolating Code](Isolating-Code)
-  * [Authentication](Authentication)
+  * [User Authentication](Authentication)
   * [Endpoint Authorization](Endpoint-Authorization)
   * [Data Authorization](Data-Authorization)
   * [Unit Testing](Unit-Testing)
