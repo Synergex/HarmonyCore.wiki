@@ -1,8 +1,8 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Environment Setup
-
 [<Previous Topic](Required-Tools) | [Next Topic>](Repository-Setup)
+
+# Environment Setup
 
 ---
 

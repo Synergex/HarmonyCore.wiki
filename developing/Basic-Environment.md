@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-[<Previous Topic](Code Generation) | [Next Topic>](Data-Endpoints)
+[<Previous Topic](Code-Generation) | [Next Topic>](Data-Endpoints)
 
 # Basic Environment
 
