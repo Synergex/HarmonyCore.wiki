@@ -4,41 +4,72 @@
 
 ---
 
-Before you can generate code into your Harmony Core development environment you must configur your repository so that it completely and accurately describes. Your repository must contain at least:
+Before you can generate code into your Harmony Core development environment you must configure your repository so that it completely and accurately describes your record layouts and data files. Your repository must contain at least:
 
-* Structure definitions (record layous) associated with the data files that your REST API will expose. Each structure definition should include:
+* STRUCTURE definitions (record layous) associated with the data files that your REST API will expose. Each structure definition should include:
     * Field names, data types and sizes.
     * Key definitions.
     * Tag definitions (for structures associated with multi record format files).
     * Relation definitions that declare the relationships from the fields / keys in the current structure, to keys in other structures.
 
-* File definitions for all data files to be exposed via your REST API. Each file definition must include:
+* FILE definitions for all data files to be exposed via your REST API. Each file definition must include:
     * A file specification that includes the logical name used to determine the location of the file.
     * Assignments to all structure(s) that define the record layout(s) stored in the file. 
 
 ---
 
+## Defining Structures
+
+All structures must be declared either as type **`DBL ISAM`** or **`RELATIVE`**. Structures defined as **`ASCII`** or **`USER DEFINED`** are not currently supported.
+
+ISAM structures must have at least a primary key defined. Relative structures will have a virtual key named **`RecordNumber`** (int) defined in generated data model classes.
+
+By default all structures will have all enabled operation endpoints made available. For example, if the **`POST`** operation is enabled (via **`ENABLE_POST`** in the code generation batch file, regen.bat) then all exposed structures will have a POST endpoint.
+
+If you wish to override this behavior on a structure by structure basis then you can do so by adding speciual "token values" in a structures user defined text or long description fields, as follows:
+
+```
+    NO_GET_ALL_ENDPOINT
+    NO_GET_ENDPOINT
+    NO_POST_ENDPOINT
+    NO_PUT_ENDPOINT
+    NO_PATCH_ENDPOINT
+    NO_DELETE_ENDPOINT
+    NO_ALTERNATE_KEY_ENDPOINTS
+    NO_PROPERTY_ENDPOINTS
+```
+
+Adding any of these values in the manner described causes that type of endpoint to be excluded from the controller that is generated for the structure.
+
+---
+
 ## Defining Fields
 
-Repository allows a lot of metadata relating to fields to be defined, but most of that metadata is really only used by UI Toolkit applications. In order to support code generation for Harmony Core, you only need to define the following field characteristics:
+Repository supports entering a lot of metadata relating to fields, but most of that data is only really used by UI Toolkit applications.
 
-* Field name and description
-* Data type and size (and precision for implied decimal fields)
-* Array dimensions (for array fields)
-* Required flag (causes the corresponding property to be decorated with a `{Required}` data annotation attribute)
-* Read only flag (causes the set method of the corresponding) property to throw an exception if used)
+To support code generation for Harmony Core you only need to define the following field attributes:
+
+* Field name and description.
+* Data type and size, and precision for implied decimal fields.
+* Array dimensions for array fields.
+* Required flag (causes the corresponding property to be decorated with a `{Required}` data annotation attribute).
+* Read only flag (causes the set method of the corresponding) property to throw an exception if used).
 
 ### Overlay Fields
 
-By default CodeGen excludes overlay fields when processing structures, so by default only non-overlay fields are exposed as data model properties, and only real fields can be used as key segments.
+By default CodeGen excludes overlay fields when processing structures. So by default only non-overlay fields will be exposed as data model class properties, and only real fields will be usable as key segments.
 
-If a structure includes overlay fields that must be exposed as model class properties, or contains overlay fields that are used to define key segments, then the Harmony Core code generation environment has an option to enable the inclusion of overlay fields. If necessary this option can be enabled by removing the **`rem`** comment from the **`ENABLE_OVERLAYS`**.
+If a structure includes overlay fields that must be exposed as model class properties, or that are used to define key segments, then the Harmony Core environment has an option to enable the inclusion of overlay fields when generating model and metadata classes.
 
-It is best not to enable overlays unless you really need to, because the result is that parts of the synergy record are exposed by more that one property, which can be confusing. So before enabling overlays, think about whether it is possible to re-organize the structure in some other way to achieve the desired outcome without the use of overlays.
+If really necessary, this option can be enabled by removing the **`rem`** comment from the **`ENABLE_OVERLAYS`**.
+
+It is always best not to enable overlays unless you really need to. Exposing overlays results in parts of the underlying record being exposed by more that one property, which can be really confusing.
+
+Before enabling overlays think about whether it is possible to re-organize the structure in some other way to achieve the desired outcome without the use of overlays. If not, go ahead and enable overlays.
 
 ### Excluding Fields
 
-If you wish to prevent a particular field from being exposed via Harmony Core services you can add the text **`HARMONY_EXCLUDE`** to the fields long description. You must NOT exclude fields that are used as key segments.
+If you wish to prevent a particular field from being exposed via Harmony Core endpoints then you can add the text **`HARMONY_EXCLUDE`** to the fields long description. You must NOT exclude fields that are used as key segments.
 
 ### Formating Numeric Fields
 
