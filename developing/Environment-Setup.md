@@ -45,7 +45,7 @@ Execute the following command:
     dotnet dev-certs https --trust
 ```
 
-If no certificate was previously trusted then you’ll see a confirmation dialog, and should click the **`Yes`** button to trust the certificate.
+If no certificate was previously trusted then you’ll see a confirmation dialog, and should click the `Yes` button to trust the certificate.
 
 ![Certificate trust](images/CertificateTrust.png)
 
@@ -80,7 +80,7 @@ You can verify that the template has been installed by typing:
 ```
     dotnet new --list
 ```
-You will see a list of installed project templates, and you should see the **`Harmony Core Starter Solution`** template named **`harmonycore`** included in the list:
+You will see a list of installed project templates, and you should see the `Harmony Core Starter Solution` template named `harmonycore` included in the list:
 
 ```
 Templates                                         Short Name         Language          Tags
@@ -109,30 +109,30 @@ Web Config                                        webconfig                     
 Solution File                                     sln                                  Solution
 ```
 
-The **`harmonycore`** template allows you to create a Visual Studio solution containing various projects that are recommended for getting started with Harmony Core development. Specifically the template provides:
+The `harmonycore` template allows you to create a Visual Studio solution containing various projects that are recommended for getting started with Harmony Core development. Specifically the template provides:
 
-* A solution folder named **`Solution Items`** containing a CodeGen user-defined templates file and a batch file containing the typical CodeGen commands that can be used to generate code to define, configure host, test and document Harmony Core services.
+* A solution folder named `Solution Items` containing a CodeGen user-defined templates file and a batch file containing the typical CodeGen commands that can be used to generate code to define, configure host, test and document Harmony Core services.
 
-* A solution folder named **`Templates`** containing the Harmony Core CodeGen templates that can be used to automatically generate services based on your repository.
+* A solution folder named `Templates` containing the Harmony Core CodeGen templates that can be used to automatically generate services based on your repository.
 
-* A repository project named **`Repository`**, containing an empty repository schema file. This is a placeholder for you to add or reference your own repository.
+* A repository project named `Repository`, containing an empty repository schema file. This is a placeholder for you to add or reference your own repository.
 
-* A .NET Core class library project named **`Services`**. This is where the core ASP.NET Web API and OData environments are defined and configured. Initially the project contains three things:
-    * A **`wwwroot`** folder that will contain any static files that are to be served by the web server that exposes the web services that we will build. Initially the folder contains a simple home page that has links to the endpoints exposed by the sample data environment
-    * A **`BooksData.dbl`** file that contains a class that exposes an Entity Data Model for a simple sample dataset.
-    * A **`Startup`** class containing initialization and configuration code.
+* A .NET Core class library project named `Services`. This is where the core ASP.NET Web API and OData environments are defined and configured. Initially the project contains three things:
+    * A `wwwroot` folder that will contain any static files that are to be served by the web server that exposes the web services that we will build. Initially the folder contains a simple home page that has links to the endpoints exposed by the sample data environment
+    * A `BooksData.dbl` file that contains a class that exposes an Entity Data Model for a simple sample dataset.
+    * A `Startup` class containing initialization and configuration code.
 
-* A .NET Standard class library project named **`Services.Controllers`**. As its name suggests, this project is where web service controller classes will be created.
+* A .NET Standard class library project named `Services.Controllers`. As its name suggests, this project is where web service controller classes will be created.
 
-* A .NET Core console application project named **`Services.Host`** which contains a minimal self-hosting program pre-configured configured to host and expose services defined in the Services.Controllers project.
+* A .NET Core console application project named `Services.Host` which contains a minimal self-hosting program pre-configured configured to host and expose services defined in the Services.Controllers project.
 
-* A .NET Standard class library project named **`Services.Isolated`**. If you need to expose code that needs to be [isolated](Isolating-Code.md) from other instances of the same code then this is where you will define that code.
+* A .NET Standard class library project named `Services.Isolated`. If you need to expose code that needs to be [isolated](Isolating-Code.md) from other instances of the same code then this is where you will define that code.
 
-* A .NET Standard class library project named **`Services.Models`**. This is where the data model and metadata classes will be defined, and is also where the Entity Framework database context class that provides runtime access to data will be defined.
+* A .NET Standard class library project named `Services.Models`. This is where the data model and metadata classes will be defined, and is also where the Entity Framework database context class that provides runtime access to data will be defined.
 
 All of these projects have the necessary project and NuGet package references in place and are ready for use.
 
-The **`harmonycore`** template is designed to get you up and running with a suggested configuration for your development environment, but it is only a time saver. You could alse setup the environment manually in Visual Studio by creating and configuring individual projects to meet your exact needs.
+The `harmonycore` template is designed to get you up and running with a suggested configuration for your development environment, but it is only a time saver. You could alse setup the environment manually in Visual Studio by creating and configuring individual projects to meet your exact needs.
 
 ### Removing the Harmony Core Project Template
 

@@ -10,25 +10,25 @@ The first step in building any Harmony Core REST API is to generate a base set o
 
 ## Specify Structures to Process
 
-To build a basic environment you simply need to list the repository structures related to the records that you wish to expose in the **`DATA_STRUCTURES`** environment variable in **`regen.bat`**, leave all of the various optional components disabled for the time being.
+To build a basic environment you simply need to list the repository structures related to the records that you wish to expose in the `DATA_STRUCTURES` environment variable in `regen.bat`, leave all of the various optional components disabled for the time being.
 
 When you execute the regen.bat batch file you will be generating the following files:
 
 * For each of the structures that you list
-    * A **`model`** class will be generated in the **`Services.Models`** folder.
-    * a **`metadata`** class will be generated in the **`Services.Models`** folder.
-    * A **`controller`** class will be generated in the **`Services.Controllers`** folder.
-* An entity framework **`DbContext`** class will be generated in the **`Services.Models`** folder.
-* An entity framework **`EdmBuilder`** class will be generated in the **`Services`** folder.
-* A **`Startup`** class will be generated in the **`Services`** folder.
+    * A `model` class will be generated in the `Services.Models` folder.
+    * a `metadata` class will be generated in the `Services.Models` folder.
+    * A `controller` class will be generated in the `Services.Controllers` folder.
+* An entity framework `DbContext` class will be generated in the `Services.Models` folder.
+* An entity framework `EdmBuilder` class will be generated in the `Services` folder.
+* A `Startup` class will be generated in the `Services` folder.
 
 ## Generating the Code
 
 You are now ready to generate the coe for your basic environment, and you will do that by executing the regen.bat batch file.
 
-If you have added a custom **`Generate Code`** tool to your Visual Studio Tools menu then go ahead and execute that tool. If not then from the Visual Studio Tools menu, open a command promot, go to the main soluton folder and execute regen.bat.
+If you have added a custom `Generate Code` tool to your Visual Studio Tools menu then go ahead and execute that tool. If not then from the Visual Studio Tools menu, open a command promot, go to the main soluton folder and execute regen.bat.
 
-You should see messages as the code generation process completes, and if all is well the final message should say **`DONE`**.
+You should see messages as the code generation process completes, and if all is well the final message should say `DONE`.
 
 ## Adding the Code to the Projects
 
@@ -38,7 +38,7 @@ Richt-click on each of the projects that you need to add code to (refer to the l
 
 ## Examine a Model Class
 
-Look in your **`Services.Models`** project and select and open one of the data model classes that you have generated. The data model classes have the same name as the structure they represent.
+Look in your `Services.Models` project and select and open one of the data model classes that you have generated. The data model classes have the same name as the structure they represent.
 
 Model classes are data classes that represents the data of a particular record. Instances of data model classes are referred to as data objects.
 
@@ -52,7 +52,7 @@ A data class is generated for each of the structures being processed.
 
 ## Examine a MetaData Class
 
-Look in your **`Services.Models`** project and select and open one of the metadata classes that you have generated. The metadata classes have the same name as the structure they represent, suffixed with the word "MetaData".
+Look in your `Services.Models` project and select and open one of the metadata classes that you have generated. The metadata classes have the same name as the structure they represent, suffixed with the word "MetaData".
 
 As the name suggests, metadata classes expose additional metadata related to the structure being represented. This metadata is used by the internal code within Harmony Core.
 
@@ -66,7 +66,7 @@ A metadata class is generated for each of the structures being processed.
 
 ## Examine the EdmBuilder Class
 
-Look in your **`Services`** project and select and open the source file **`EdmBuilder.dbl`**.
+Look in your `Services` project and select and open the source file `EdmBuilder.dbl`.
 
 EdmBuilder stands for “Enterprise Data Model Builder” and is an Entity Framework class that is responsible for describing the structure of the data being used.
 
@@ -96,7 +96,7 @@ You may also notice is code that declares any alternate keys that are present wi
 
 ## Examine the DbContext Class
 
-Look in your **`Services.Models`** project and select and open the source file **`DbContext.dbl`**.
+Look in your `Services.Models` project and select and open the source file `DbContext.dbl`.
 
 A DB Context is an Entity Framework type that represents the overall database being used; it exposes members through which the underlying data can be accessed and manipulated.
 
@@ -117,7 +117,7 @@ An instance of the DbContext class provides the mechanism by which your code int
 
 ## Examine a Controller Class
 
-Look in your **`Services.Controllers`** project and select and open one of the controller classes that you have generated. The controller classes have the same name as the structure they represent, suffixed with the word "Controller".
+Look in your `Services.Controllers` project and select and open one of the controller classes that you have generated. The controller classes have the same name as the structure they represent, suffixed with the word "Controller".
 
 If you have ever worked in an ASP.NET MVC or ASP.NET Web API environment then you will already be familiar with the concept of controller classes, which are the place where the individual operations (the URL’s or “endpoints”) of a web application or service are implemented. The same is true here.
 
@@ -147,7 +147,7 @@ Once again additional code will be added to the Startup class as we progress thr
 
 ## Building the Code
 
-Once you have added the newly generated files to the projects you should be able to build the solution by typing **`Ctrl + Shift + B`**.
+Once you have added the newly generated files to the projects you should be able to build the solution by typing `Ctrl + Shift + B`.
 
  Check the output window, you should see something like this:
 
@@ -166,8 +166,8 @@ Once you have added the newly generated files to the projects you should be able
 
  If the build succeeds, try to run the project:
 
- * Right-click on the **`Services.Host`** project and select **`Set as StartUp Project`**
- * Press **`F5`** to run the self hosting program.
+ * Right-click on the `Services.Host` project and select `Set as StartUp Project`
+ * Press `F5` to run the self hosting program.
 
 You should see a console window open, and the application should start up like this:
 

@@ -22,11 +22,11 @@ Before you can generate code into your Harmony Core development environment you 
 
 ## Defining Structures
 
-All structures must be declared either as type **`DBL ISAM`** or **`RELATIVE`**. Structures defined as **`ASCII`** or **`USER DEFINED`** are not currently supported.
+All structures must be declared either as type `DBL ISAM` or `RELATIVE`. Structures defined as `ASCII` or `USER DEFINED` are not currently supported.
 
-ISAM structures must have at least a primary key defined. Relative structures will have a virtual key named **`RecordNumber`** (int) defined in generated data model classes.
+ISAM structures must have at least a primary key defined. Relative structures will have a virtual key named `RecordNumber` (int) defined in generated data model classes.
 
-By default all structures will have all enabled operation endpoints made available. For example, if the **`POST`** operation is enabled (via **`ENABLE_POST`** in the code generation batch file, regen.bat) then all exposed structures will have a POST endpoint.
+By default all structures will have all enabled operation endpoints made available. For example, if the `POST` operation is enabled (via `ENABLE_POST` in the code generation batch file, regen.bat) then all exposed structures will have a POST endpoint.
 
 If you wish to override this behavior on a structure by structure basis then you can do so by adding speciual "token values" in a structures user defined text or long description fields, as follows:
 
@@ -63,7 +63,7 @@ By default CodeGen excludes overlay fields when processing structures. So by def
 
 If a structure includes overlay fields that must be exposed as model class properties, or that are used to define key segments, then the Harmony Core environment has an option to enable the inclusion of overlay fields when generating model and metadata classes.
 
-If really necessary, this option can be enabled by removing the **`rem`** comment from the **`ENABLE_OVERLAYS`**.
+If really necessary, this option can be enabled by removing the `rem` comment from the `ENABLE_OVERLAYS`.
 
 It is always best not to enable overlays unless you really need to. Exposing overlays results in parts of the underlying record being exposed by more that one property, which can be really confusing.
 
@@ -71,23 +71,23 @@ Before enabling overlays think about whether it is possible to re-organize the s
 
 ### Excluding Fields
 
-If you wish to prevent a particular field from being exposed via Harmony Core endpoints then you can add the text **`HARMONY_EXCLUDE`** to the fields long description. You must NOT exclude fields that are used as key segments.
+If you wish to prevent a particular field from being exposed via Harmony Core endpoints then you can add the text `HARMONY_EXCLUDE` to the fields long description. You must NOT exclude fields that are used as key segments.
 
 ### Formating Numeric Fields
 
 If a structure includes decimal or implied decimal fields that have display format strings you can choose to expose the field as a formatted string property instead of the actual numeric value.
 
-This option is enabled by adding the text **`HARMONY_AS STRING`** to the fields long description.
+This option is enabled by adding the text `HARMONY_AS STRING` to the fields long description.
 
 ### Restricting Field Visibility
 
 If you intend to enable user authentication or authorization in your REST API then you can optionally restrict the visibility of individual fields in one of two ways.
 
-To restrict the visibility of a field to only authenticated users you can add the text **`HARMONY_AUTHENTICATE`** to the fields long description.
+To restrict the visibility of a field to only authenticated users you can add the text `HARMONY_AUTHENTICATE` to the fields long description.
 
-To restrict the visibility of a field to only authenticated users who are members of one or more roles you can add the text **`HARMONY_ROLES=role1,role2;`** to the fields long description.
+To restrict the visibility of a field to only authenticated users who are members of one or more roles you can add the text `HARMONY_ROLES=role1,role2;` to the fields long description.
 
-Note that field visibility restrictions will only be effective if both the **`ENABLE_AUTHENTICATION`** and **`ENABLE_FIELD_SECURITY`** code generation options are enabled in regen.bat.
+Note that field visibility restrictions will only be effective if both the `ENABLE_AUTHENTICATION` and `ENABLE_FIELD_SECURITY` code generation options are enabled in regen.bat.
 
 ---
 
@@ -103,7 +103,7 @@ Defining relations is not mandatory, but much of the power of OData queries is d
 
 A relationship is defined by declaring that a a key in the current structure is associated with a key in some other structure.
 
-Occasionally you may come across a situation where a logical relationship exists, but there is no source key in the local structure to enable the relationship to be defined. To address this situation you should declare a **`foreign key`** in the local structure. A foreign key is a "pretend" key that only exists for the purposes of defining a relationship to a key in another structure.
+Occasionally you may come across a situation where a logical relationship exists, but there is no source key in the local structure to enable the relationship to be defined. To address this situation you should declare a `foreign key` in the local structure. A foreign key is a "pretend" key that only exists for the purposes of defining a relationship to a key in another structure.
 
 If you define any foreign keys you should ensure that they are deifned AFTER any real (access) keys that are defined.
 

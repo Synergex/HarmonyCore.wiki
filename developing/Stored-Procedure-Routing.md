@@ -66,11 +66,11 @@ We need to make one more change in order to enable the "SPROC" routing support:
     services.TryAddEnumerable(ServiceDescriptor.Singleton<IActionInvokerProvider, HarmonySprocActionInvokerProvider>())
 ```
 
-153. Type **`Ctrl + Shift + B`** to build the solution then check the **`Output`** window and verify that the build was successful.
+153. Type `Ctrl + Shift + B` to build the solution then check the `Output` window and verify that the build was successful.
 
-126.	Press **`F5`** to start the hosting application.
+126.	Press `F5` to start the hosting application.
 
-You should now be able to use **`Postman`** to test the new custom operation. You can do this by:
+You should now be able to use `Postman` to test the new custom operation. You can do this by:
 
 128. Importing annother Postman file named `Harmony Core Custom Functionality.postman_collection.json` which you will find in your main `HarmonyCoreWorkshop` solution directory.
 
@@ -90,9 +90,9 @@ The structure of this data coresponds to the parameters defined in the CreateNew
 
 ![Create New Order Result](images/CreateNewOrderResult.png)
 
-Notice that the HTTP response code is **`200 OK`** which indicates a successful completion of the method, and that the response from the method includes the value **`11`**; which is the order number associated with the newly created order.
+Notice that the HTTP response code is `200 OK` which indicates a successful completion of the method, and that the response from the method includes the value `11`; which is the order number associated with the newly created order.
 
-130. The second test named **`Read Order and Items`** is pre-configured to retrieve order 11, so go ahead and **`execute`** it. You should see the order successfully retrieved, like this:
+130. The second test named `Read Order and Items` is pre-configured to retrieve order 11, so go ahead and `execute` it. You should see the order successfully retrieved, like this:
 
 ![Create New Order Confirmation](images/CreateNewOrderConfirmation.png)
 

@@ -22,7 +22,7 @@ This document will demonstrate how to expose these two endpoints for each of you
 
 ## Exposing an "All Entities" Endpoint
 
-To create an endpoint that exposes all instances of each entity you must activate the **`ENABLE_GET_ALL`** option in the regen.bat batch file by removing the rem comment from the beginning of the line, like this:
+To create an endpoint that exposes all instances of each entity you must activate the `ENABLE_GET_ALL` option in the regen.bat batch file by removing the rem comment from the beginning of the line, like this:
 
 ```
     ENABLE_GET_ALL=-define ENABLE_GET_ALL
@@ -45,7 +45,7 @@ Doing so will cause an additional method to be generated in each of your control
 
 ## Exposing a "Single Entity" Endpoint
 
-To create an endpoint that exposes a single instances of each entity by primary key, you must activate the **`ENABLE_GET_ONE`** option in the regen.bat batch file by removing the rem comment from the beginning of the line, like this:
+To create an endpoint that exposes a single instances of each entity by primary key, you must activate the `ENABLE_GET_ONE` option in the regen.bat batch file by removing the rem comment from the beginning of the line, like this:
 
 ```
     ENABLE_GET_ONE=-define ENABLE_GET_ONE
@@ -75,7 +75,7 @@ Ensure that you have saved the changes to the regen.bat batch file, then re-exec
 
 ## Examine a Controller Class
 
-Look in your **`Services.Controllers`** project and select and open one of the controller classes that you have re-generated.
+Look in your `Services.Controllers` project and select and open one of the controller classes that you have re-generated.
 
 As mentioned earlier, each controller now has two additional methods (operations or endpoints) defined:
 
@@ -83,13 +83,13 @@ As mentioned earlier, each controller now has two additional methods (operations
 
 * A Get method that accepts primary key data and returns a single entity (e.g. a single customer by primary key).
 
-Notice how **`{ODataRoute}`** Attributes are used to declare the “route” (or URL path) that the operation is available at. For example the get all customers operation is available at the base address of the service, suffixed by /Customers.
+Notice how `{ODataRoute}` Attributes are used to declare the “route” (or URL path) that the operation is available at. For example the get all customers operation is available at the base address of the service, suffixed by /Customers.
 
-Notice also how the **`{EnableQuery}`** attribute has been used to configure various behaviors and capabilities of the OData environment. You will learn more about OData queries later in this documentation.
+Notice also how the `{EnableQuery}` attribute has been used to configure various behaviors and capabilities of the OData environment. You will learn more about OData queries later in this documentation.
 
 ## Build and Run the Project
 
-Ensure that **`Services.Host`** is the StartUp Project, then press **`F5`** to build and run the program. You should see the service start like this:
+Ensure that `Services.Host` is the StartUp Project, then press `F5` to build and run the program. You should see the service start like this:
 
 ```
 Hosting environment: Development

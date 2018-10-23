@@ -31,23 +31,23 @@ The workshop consists of the following modules, which should be completed in the
 
 To complete the workshop, and to undertake Harmony Core development generally, you will need the following:
 
-* **`Visual Studio 2017`** V15.8 or later (but vvoid 15.8.2 which was a disaster!).
+* `Visual Studio 2017` V15.8 or later (but vvoid 15.8.2 which was a disaster!).
     * If you don't already have Visual Studion then you can [download a trial version](https://info.microsoft.com/visual-studio-enterprise-2015-trial.html?wt.mc_id=AID521310_QSG_136228) 
     * Or if you qualify you can download [Visual Studio Community Edition](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=15)
 
-* **`.NET Core SDK`** 2.1 or later
+* `.NET Core SDK` 2.1 or later
     * You can download the SDK from [here](https://www.microsoft.com/net/download).
 
-* **`Synergy/DE`** V10.3.3f or later (SDE32, SDE64 and SDI)
+* `Synergy/DE` V10.3.3f or later (SDE32, SDE64 and SDI)
     * You can download these from the [Synergy/DE Resource Center](http://resourcecenter.synergex.com)
 
-* **`CodeGen`** 5.3.6 or later
+* `CodeGen` 5.3.6 or later
     * You can download this from the [CodeGen GitHub Repository](https://github.com/SteveIves/CodeGen/releases)
 
-* **`Postman`**
+* `Postman`
     * You can download this from the [Postman Web Site](https://www.getpostman.com)
 
-* **`Internet access`**
+* `Internet access`
     * Necessary in order to download the [Harmony Core NuGet Packages](https://www.nuget.org/packages?q=Harmony.Core).
 
 ## Preparing Your Environment
@@ -81,7 +81,7 @@ You may see a message saying “A valid HTTPS certificate is already present”.
 ```
     dotnet dev-certs https --trust
 ```
-If no certificate was previously trusted then you’ll see a confirmation dialog, and should click the **`Yes`** button to trust the certificate.
+If no certificate was previously trusted then you’ll see a confirmation dialog, and should click the `Yes` button to trust the certificate.
 
 ![Certificate trust](images/CertificateTrust.png)
 
@@ -93,7 +93,7 @@ In this case no further action is needed.
 
 ### Recommended Chrome Plugin
 
-If you use the Chrome browser there is a great extension called **`JSON Viewer`**:
+If you use the Chrome browser there is a great extension called `JSON Viewer`:
 
 ![JSON Viewer Plugin](images/JsonViewerPlugin.png)
 
@@ -115,7 +115,7 @@ The next thing we will do is download and install the Harmony Core project templ
 ```
     dotnet new --list
 ```
-You should see a list of installed project templates, and you should see two Synergy templates named **`hcworkshop`** and **`harmonycore`**:
+You should see a list of installed project templates, and you should see two Synergy templates named `hcworkshop` and `harmonycore`:
 
 ![Project Templates](images/ProjectTemplates.png)
 
@@ -133,9 +133,9 @@ The harmonycore project template is the main Harmony Core template that is inten
 
 * The various projects have the necessary project and NuGet package references already in place.
 
-The **`harmonycore`** template is intended for every day use in your actual development environments, but it is only a time saver, a way of quickly creating a starter environment that will be well suited to most requirements. You may also choose to setup the environment completely from scratch in Visual Studio by creating and configuring individual projects.
+The `harmonycore` template is intended for every day use in your actual development environments, but it is only a time saver, a way of quickly creating a starter environment that will be well suited to most requirements. You may also choose to setup the environment completely from scratch in Visual Studio by creating and configuring individual projects.
 
-The **`hcworkshop`** template includes everything that the **`harmonycore`** template provides, and in addition provides:
+The `hcworkshop` template includes everything that the `harmonycore` template provides, and in addition provides:
 
 * A repository schema populated with a sample data set.
 * Sample data in the form of sequential files.
@@ -1100,11 +1100,11 @@ We need to make one more change in order to enable the "SPROC" routing support:
     services.TryAddEnumerable(ServiceDescriptor.Singleton<IActionInvokerProvider, HarmonySprocActionInvokerProvider>())
 ```
 
-153. Type **`Ctrl + Shift + B`** to build the solution then check the **`Output`** window and verify that the build was successful.
+153. Type `Ctrl + Shift + B` to build the solution then check the `Output` window and verify that the build was successful.
 
-126.	Press **`F5`** to start the hosting application.
+126.	Press `F5` to start the hosting application.
 
-You should now be able to use **`Postman`** to test the new custom operation. You can do this by:
+You should now be able to use `Postman` to test the new custom operation. You can do this by:
 
 128. Importing annother Postman file named `Harmony Core Custom Functionality.postman_collection.json` which you will find in your main `HarmonyCoreWorkshop` solution directory.
 
@@ -1124,9 +1124,9 @@ The structure of this data coresponds to the parameters defined in the CreateNew
 
 ![Create New Order Result](images/CreateNewOrderResult.png)
 
-Notice that the HTTP response code is **`200 OK`** which indicates a successful completion of the method, and that the response from the method includes the value **`11`**; which is the order number associated with the newly created order.
+Notice that the HTTP response code is `200 OK` which indicates a successful completion of the method, and that the response from the method includes the value `11`; which is the order number associated with the newly created order.
 
-130. The second test named **`Read Order and Items`** is pre-configured to retrieve order 11, so go ahead and **`execute`** it. You should see the order successfully retrieved, like this:
+130. The second test named `Read Order and Items` is pre-configured to retrieve order 11, so go ahead and `execute` it. You should see the order successfully retrieved, like this:
 
 ![Create New Order Confirmation](images/CreateNewOrderConfirmation.png)
 

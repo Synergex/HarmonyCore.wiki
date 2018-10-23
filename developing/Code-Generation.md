@@ -8,7 +8,7 @@
 
 In most Harmony Core development environments CodeGen will be used to generate much of the code required to build the API.
 
-The **`harmonycore`** project template provides two files that can be used to drive the required code generation. These files can both be found in the Solution Items folder in the Visual Studio solution, and are named:
+The `harmonycore` project template provides two files that can be used to drive the required code generation. These files can both be found in the Solution Items folder in the Visual Studio solution, and are named:
 
 * regen.bat
 * UserDefinedTokens.tkn
@@ -54,7 +54,7 @@ rem                 only list ONE of the structures assigned to each file, so th
 rem                 will be a subset of DATA_STRUCTURES.
 ```
 
-The **`DATA_STRUCTURES`** environment variable is used to define which repository structures will be processed by CodeGen, and hence which source files will be produced. Simply list the named of those structures, separated by spaces, like this:
+The `DATA_STRUCTURES` environment variable is used to define which repository structures will be processed by CodeGen, and hence which source files will be produced. Simply list the named of those structures, separated by spaces, like this:
 
 ```
 set DATA_STRUCTURES=CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS
@@ -100,7 +100,7 @@ rem set ENABLE_OVERLAYS=-f o
 
 Each of these represents an option to enable a certain piece of functionality in your Harmony Core environment. Some of these options cause addiditional files to be generated, while others affect what code is generated in some of the source files.
 
-As you can see all of the options are commented out by default, so they are not active. You can remove the **`rem`** statement before an option in order to enable the option.
+As you can see all of the options are commented out by default, so they are not active. You can remove the `rem` statement before an option in order to enable the option.
 
 All of these options and exactly what each option is used for is discussed throughout the various pages of this documentation.
 
