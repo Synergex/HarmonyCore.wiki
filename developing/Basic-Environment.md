@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+[<Previous Topic](Code Generation) | [Next Topic>](Data-Endpoints)
+
 # Basic Environment
 
 ---
@@ -213,6 +215,6 @@ Thst's pretty much all you can do with your web service at this point, because w
 
 ---
 
-Continue with [Data Endpoints](Data-Endpoints).
+[<Previous Topic](Code Generation) | [Next Topic>](Data-Endpoints)
 
 ---

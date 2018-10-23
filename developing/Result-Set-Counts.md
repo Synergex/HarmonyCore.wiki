@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+[<Previous Topic](Alternate-Key-Endpoints) | [Next Topic>](Individual-Property-Endpoints)
+
 # Result Set Counts
 
 ---
@@ -38,6 +40,6 @@ The content of the Output window will be the same as previously, but additional 
 
 ---
 
-Continue with [Individual Property Endpoints](Individual-Property-Endpoints)
+[<Previous Topic](Alternate-Key-Endpoints) | [Next Topic>](Individual-Property-Endpoints)
 
 ---

@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+[<Previous Topic](Postman-Tests) | [Next Topic>](Result-Set-Counts)
+
 # Alternate Key Endpoints
 
 ---
@@ -40,6 +42,6 @@ Let’s build and test the changes:
 
 ---
 
-Continue with [Result Set Counts](Result-Set-Counts)
+<Previous Topic](Postman-Tests) | [Next Topic>](Result-Set-Counts)
 
 ---

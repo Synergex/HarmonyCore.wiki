@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+[<Previous Topic](Repository-Setup) | [Next Topic>](Code-Generation)
+
 # Creating a Development Solution
 
 ---
@@ -483,6 +485,6 @@ Hopefully the sample books code gave you an understyanding of the basics of how 
 
 ---
 
-Continue with [Code Generation](Code-Generation)
+[<Previous Topic](Repository-Setup) | [Next Topic>](Code-Generation)
 
 ---

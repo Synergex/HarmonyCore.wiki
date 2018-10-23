@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+[<Previous Topic](Environment-Setup) | [Next Topic>](Development-Solution)
+
 # Repository Setup
 
 ---
@@ -133,6 +135,6 @@ If your repository does not contain actual file specifications, perhaps because 
 
 ---
 
-Continue with [Creating a Development Solution](Development-Solution)
+[<Previous Topic](Environment-Setup) | [Next Topic>](Development-Solution)
 
 ---

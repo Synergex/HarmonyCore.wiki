@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+[<Previous Topic](Expanding-Relations) | [Next Topic>](Custom-Endpoints)
+
 # Create, Update and Delete
 
 ---
@@ -52,6 +54,6 @@ The content of the Output window will be the same as previously, but additional 
 
 ---
 
-Continue with [Custom Endpoints](Custom-Endpoints)
+[<Previous Topic](Expanding-Relations) | [Next Topic>](Custom-Endpoints)
 
 ---

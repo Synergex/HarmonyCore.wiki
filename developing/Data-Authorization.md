@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+[<Previous Topic](Endpoint-Authorization) | [Next Topic>](Unit-Testing)
+
 # Data Authorization
 
 ---
@@ -12,6 +14,6 @@ Coming soon. For now please refer to the [DevPartner Conference Workshop instruc
 
 ---
 
-Continue with [Unit Testing](Unit-Testing)
+[<Previous Topic](Endpoint-Authorization) | [Next Topic>](Unit-Testing)
 
 ---

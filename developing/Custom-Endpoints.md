@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+[<Previous Topic](Create-Update-Delete) | [Next Topic>](Traditional-Synergy-Endpoints)
+
 # Custom Endpoints
 
 ---
@@ -12,6 +14,6 @@ Coming soon. For now please refer to the [DevPartner Conference Workshop instruc
 
 ---
 
-Continue with [Traditional Synergy Endpoints](Traditional-Synergy-Endpoints)
+[<Previous Topic](Create-Update-Delete) | [Next Topic>](Traditional-Synergy-Endpoints)
 
 ---

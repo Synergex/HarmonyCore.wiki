@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+[<Previous Topic](Authentication) | [Next Topic>](Data-Authorization)
+
 # Endpoint Authorization
 
 ---
@@ -12,6 +14,6 @@ Coming soon. For now please refer to the [DevPartner Conference Workshop instruc
 
 ---
 
-Continue with [Data Authorization](Data-Authorization)
+[<Previous Topic](Authentication) | [Next Topic>](Data-Authorization)
 
 ---

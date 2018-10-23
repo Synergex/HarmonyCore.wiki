@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+[<Previous Topic](Isolating-Code) | [Next Topic>](Endpoint-Authorization)
+
 # Authentication
 
 ---
@@ -67,6 +69,6 @@ Endpoints now have Authorize attributes too.
 
 ---
 
-Continue with [Endpoint Authorization](Endpoint-Authorization)
+[<Previous Topic](Isolating-Code) | [Next Topic>](Endpoint-Authorization)
 
 ---

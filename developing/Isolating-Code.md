@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+[<Previous Topic](Stored-Procedure-Routing) | [Next Topic>](Authentication)
+
 # Isolating Code
 
 ---
@@ -13,6 +15,6 @@ Coming soon. For now please refer to the [DevPartner Conference Workshop instruc
 
 ---
 
-Continue with [User Authentication](Authentication)
+[<Previous Topic](Stored-Procedure-Routing) | [Next Topic>](Authentication)
 
 ---

@@ -2,6 +2,8 @@
 
 # Environment Setup
 
+[<Previous Topic](Required-Tools) | [Next Topic>](Repository-Setup)
+
 ---
 
 ## Verifying your .NET Core SDK Version
@@ -127,6 +129,6 @@ One such extension that we have used and can reccomend is [JSON Viewer](https://
 
 ---
 
-Continue with [Repository Setup](Repository-Setup)
+[<Previous Topic](Required-Tools) | [Next Topic>](Repository-Setup)
 
 ---

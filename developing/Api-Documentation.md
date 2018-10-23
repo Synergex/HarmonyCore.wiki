@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+[<Previous Topic](Self-Hosting) | [Next Topic>](Postman-Tests)
+
 # API Documentation
 
 ---
@@ -79,6 +81,6 @@ Notice that at the top of the page there is a link to the underlying swagger fil
 
 ---
 
-Continue with [Postman Tests](Postman-Tests)
+[<Previous Topic](Self-Hosting) | [Next Topic>](Postman-Tests)
 
 ---

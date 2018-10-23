@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+[<Previous Topic](Development-Solution) | [Next Topic>](Basic-Environment)
+
 # Code Generation
 
 ---
@@ -176,6 +178,6 @@ Having taken these steps you can now use the menu option `Tools > Generate Code`
 
 ---
 
-Continue with [Basic Environment](Basic-Environment)
+[<Previous Topic](Development-Solution) | [Next Topic>](Basic-Environment)
 
 ---

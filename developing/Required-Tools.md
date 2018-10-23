@@ -1,8 +1,8 @@
 ![Harmony Core Logo](images/logo.png)
 
+<Previous Topic | [Next Topic>](Environment-Setup)
+
 # Required Tools
-
-
 
 ---
 
@@ -17,6 +17,6 @@ To undertake Harmony Core development you will need the following:
 
 ---
 
-Continue with [Environment Setup](Environment-Setup).
+<Previous Topic | [Next Topic>](Environment-Setup)
 
 ---

@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+[<Previous Topic](Result-Set-Counts) | [Next Topic>](OData-Query-Support)
+
 # Individual Property Endpoints
 
 ---
@@ -51,6 +53,6 @@ Let’s build and test the new features:
 
 ---
 
-Continue with [OData Query Support](OData-Query-Support)
+[<Previous Topic](Result-Set-Counts) | [Next Topic>](OData-Query-Support)
 
 ---

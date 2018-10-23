@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+[<Previous Topic](Api-Documentation) | [Next Topic>](Alternate-Key-Endpoints)
+
 # Postman Tests
 
 ---
@@ -65,6 +67,6 @@ If you want to continue using Postman for testing during the remainder of the wo
 
 ---
 
-Continue with [Alternate Key Endpoints](Alternate-Key-Endpoints)
+[<Previous Topic](Api-Documentation) | [Next Topic>](Alternate-Key-Endpoints)
 
 ---

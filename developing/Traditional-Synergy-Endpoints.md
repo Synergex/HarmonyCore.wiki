@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+[<Previous Topic](Custom-Endpoints) | [Next Topic>](Stored-Procedure-Routing)
+
 # Traditional Synergy Endpoints
 
 ---
@@ -12,6 +14,6 @@ Coming soon. For now please refer to the [DevPartner Conference Workshop instruc
 
 ---
 
-Continue with [Stored Procedure Routing](Stored-Procedure-Routing)
+[<Previous Topic](Custom-Endpoints) | [Next Topic>](Stored-Procedure-Routing)
 
 ---

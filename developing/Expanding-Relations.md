@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+[<Previous Topic](OData-Query-Support) | [Next Topic>](Create-Update-Delete)
+
 # Expanding Relations
 
 ---
@@ -40,6 +42,6 @@ Once again no additional files were generated, but additional code was generated
 
 ---
 
-Continue with [Create, Update and Delete](Create-Update-Delete)
+[<Previous Topic](OData-Query-Support) | [Next Topic>](Create-Update-Delete)
 
 ---

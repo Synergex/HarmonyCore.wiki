@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+[<Previous Topic](Data-Environment) | [Next Topic>](Api-Documentation)
+
 # Self Hosting
 
 ---
@@ -99,6 +101,6 @@ You will notice that the program has been logging the activity that resulted fro
 
 ---
 
-Continue with [API Documentation](Api-Documentation)
+[<Previous Topic](Data-Environment) | [Next Topic>](Api-Documentation)
 
 ---

@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+[<Previous Topic](Individual-Property-Endpoints) | [Next Topic>](Expanding-Relations)
+
 # OData Query Support
 
 ---
@@ -60,6 +62,6 @@ No new files were generated, this is what changed:
 
 ---
 
-Continue with [Expanding Relations](Expanding-Relations)
+[<Previous Topic](Individual-Property-Endpoints) | [Next Topic>](Expanding-Relations)
 
 ---
