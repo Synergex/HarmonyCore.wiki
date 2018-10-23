@@ -1,4 +1,4 @@
-![Harmony Core Logo](/images/logo.png)
+![Harmony Core Logo](images/logo.png)
 
 [<Previous Topic](Required-Tools) | [Next Topic>](Repository-Setup)
 
@@ -47,7 +47,7 @@ Execute the following command:
 
 If no certificate was previously trusted then you’ll see a confirmation dialog, and should click the **`Yes`** button to trust the certificate.
 
-![Certificate trust](/images/CertificateTrust.png)
+![Certificate trust](images/CertificateTrust.png)
 
 If your developer certificate is already trusted you will see a message similar to this:
 ```

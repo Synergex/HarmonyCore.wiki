@@ -1,4 +1,4 @@
-![Harmony Core Logo](/images/logo.png)
+![Harmony Core Logo](images/logo.png)
 
 [<Previous Topic](Repository-Setup) | [Next Topic>](Code-Generation)
 
@@ -181,7 +181,7 @@ To view the home page, use a browser to navigate to:
 
 You should the home page, which looks like this:
 
-![Books Data](/images/HomePage.png)
+![Books Data](images/HomePage.png)
 
 Try clicking on the various links offered by the page, which expose:
 
@@ -191,7 +191,7 @@ Try clicking on the various links offered by the page, which expose:
 
 If you click on the first of the three sample data links you should see that the REST API responds with a collection of two books, like this:
 
-![Books Data](/images/BooksData.png)
+![Books Data](images/BooksData.png)
 
 This confirms that the base environment is configured and working correctly.
 
