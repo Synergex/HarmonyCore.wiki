@@ -8,11 +8,9 @@
 
 ## Verifying your .NET Core SDK Version
 
-The first thing we need to do is verify the version of the .NET Core SDK that you have installed. We require at least version 2.1: 
+Before attempting to develop with Harmony Core you should verify the version of the installed .NET Core SDK. Harmony Core development requires at least version 2.1 of the SDK. 
 
-1. Verify that your computer is connected to the Internet.
-
-2. Open a Command Prompt window and type the following command:
+Open a Command Prompt and type the following command:
 
 ```
     dotnet --version
@@ -29,22 +27,24 @@ If you don’t get a response, or if you see a version number lower than 2.1 the
 
 ## Creating an HTTPS Developer Certificate
 
-We’ll be using HTTPS to access the services that we create, so we’ll be needing a trusted SSL certificate. Fortunately .NET Core now has the tools needed to both create a certificate, and make the certificate trusted on the local machine.
+Harmony Core defaults to requiring HTTPS comminication between consumers and the Harmony Core service, and to be able to use HTTP on a local development system it is necessary to obtain, install and trust an HTTPS certificate. Most development systems use a "self signed" certificate for this purpose, and fortunately the .NET Core SDK now has tooling to make the creation, installation and trusting of such a certificate very easy.
 
-3. In the command prompt window, execute this command to generate an SSL certificate:
+In a command prompt window, execute the following command to generate and install a self-signed HTTPS certificate on your local system:
 ```
     dotnet dev-certs https
 ```
 You may see a message saying “A valid HTTPS certificate is already present”. If so, no problem, you already have a certificate.
 
-## Trusting the HTTPS Developer Certificate
+### Trusting the HTTPS Developer Certificate
 
-Having created an HTTPS developer certificate the next step is to register the certificate as trusted on your local system.
+Having created a self signed HTTPS certificate the next step is to register the certificate as trusted on your local system.
 
-4. Execute the following command:
+Execute the following command:
+
 ```
     dotnet dev-certs https --trust
 ```
+
 If no certificate was previously trusted then you’ll see a confirmation dialog, and should click the **`Yes`** button to trust the certificate.
 
 ![Certificate trust](images/CertificateTrust.png)
@@ -55,19 +55,32 @@ If your developer certificate is already trusted you will see a message similar 
 ```
 In this case no further action is needed.
 
-## Install Harmony Core Project Template
+### Removing the HTTPS Certificate
 
-The next thing we will do is download and install the Harmony Core project template, which is provided via a NuGet package  [Harmony.Core.ProjectTemplates](https://www.nuget.org/packages/Harmony.Core.ProjectTemplates). 
+If at any time you wish to remove the self-signed HTTPS certificate from your system, you can do so by executing the following command:
 
-5. Type the following command to install the Harmony Core project template:
+```
+    dotnet dev-certs --clean
+```
+
+## Installing the Harmony Core Project Template
+
+The easiest way to get started with Harmony Core development is to download and install a project template that can be used to create pre-configured Harmony Core development environments.
+
+The template is provided via a NuGet package [Harmony.Core.ProjectTemplates](https://www.nuget.org/packages/Harmony.Core.ProjectTemplates). 
+
+Type the following command to download and install the template:
+
 ```
     dotnet new -i Harmony.Core.ProjectTemplates
 ```
-6. Next verify that the project template was installed successfully. Type this command:
+
+You can verify that the template has been installed by typing:
+
 ```
     dotnet new --list
 ```
-You swill see a list of installed project templates, and you should see the Harmony Core template named **`harmonycore`** included in the list:
+You will see a list of installed project templates, and you should see the **`Harmony Core Starter Solution`** template named **`harmonycore`** included in the list:
 
 ```
 Templates                                         Short Name         Language          Tags
@@ -121,11 +134,21 @@ All of these projects have the necessary project and NuGet package references in
 
 The **`harmonycore`** template is designed to get you up and running with a suggested configuration for your development environment, but it is only a time saver. You could alse setup the environment manually in Visual Studio by creating and configuring individual projects to meet your exact needs.
 
+### Removing the Harmony Core Project Template
+
+Should you ever qish to remove the Harmony Core project template from your system, you can do so by typing the following command:
+
+```
+    dotnet new -u Harmony.Core.ProjectTemplates
+```
+
 ## Recommended Chrome Plugin
 
-If you use the Chrome browser there are several Chrome extensions that improve how JSON data is rendered within the browser. This can make testing of GET operations in the browser a much more pleasant experience.
+A convenient way to test the GET operations of a REST API is simply to use a web browser and type in the URL of the operation that you wish to exercise. But most web browsers don't do a great job of rendering JSON data in a way that is easy for a human to read.
 
-One such extension that we have used and can reccomend is [JSON Viewer](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh).
+If you use the popular [Google Chrome](https://www.google.com/chrome/index.html) browser then there are several [JSON Chrome Extensions](https://chrome.google.com/webstore/search/JSON) that improve how JSON data is rendered within the browser. This can make testing of GET operations in the browser a much more pleasant experience.
+
+In particular, one such extension that we have used and can reccomend is [JSON Viewer](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh).
 
 ---
 
