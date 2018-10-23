@@ -1,4 +1,4 @@
-![Harmony Core Logo](images/logo.png)
+![Harmony Core Logo](/images/logo.png)
 
 [<Previous Topic](Repository-Setup) | [Next Topic>](Code-Generation)
 
@@ -8,21 +8,26 @@
 
 [Back to top](#devpartner-2018-workshop)
 
-This document will walk you through the process of using the **`harmonycore`** project template to create a new Harmony Core development environment that consists of a new Visual Studio solution and several projects.
+This document will walk you through the process of using the `harmonycore` project template to create a new Harmony Core development environment that consists of a new Visual Studio solution and several projects.
 
-1. Open a Windows command prompt and move to a location where you would like the new developemnt solution to be created. A new sub-folder will be created below that location and all new files will be created in or below that sub-folder.
+Open a `Windows command prompt` and move to a location where you would like the new developemnt solution to be created. A new sub-folder will be created below that location and all new files will be created in or below that sub-folder.
 
-2. Choose a name for your new development solution.
-   
-3. Type the following command to create the new solution, replacing solutionName with the name of the solution that you wish to create, and replacing folderName with the name of the folder that you wish to create the soluition in. Often these will be the same value:
+Next, choose a name for your new development solution, then type the following command to create the new solution, replacing solutionName with the name of the solution that you wish to create, and replacing folderName with the name of the folder that you wish to create the soluition in:
 
 ```
     dotnet new harmonycore -n solutionName -o folderName
 ```
-You will see various messages scroll by as the new solution is created. The output will look something like this:
+You should see various messages scroll by as the new solution is created, but if you see a message like this:
 
 ```
-D:\>dotnet new harmonycore -n MyWebServices -o MyWebServices
+    No templates matched the input template name: harmonycore.
+```
+
+Then you may not have the Harmony Core project template installed, and you should refer to the [Environment Setup](Environment-Setup) notes.
+
+If all is well then you will see output like this:
+
+```
 The template "Harmony Core Starter Solution" was created successfully.
 
 Processing post-creation actions...
@@ -88,32 +93,29 @@ Restore succeeded.
 D:\>
 ```
 
-You may notice that a warning was displayed early on in the creation of the new solution:
+You may notice that a warning is being displayed early in the creation of the new solution:
 
 ```
 D:\MyWebServices\Repository\Repository.synproj : warning NU1503: Skipping restore for project 'D:\MyWebServices\Repository\Repository.synproj'. The project file may be invalid or missing targets required for restore. [D:\MyWebServices\MyWebServices.sln]
 ```
 
-Son't worry about the warning, it occurs because one of the projects that is created by the project template (the Repository project) is not a .NET Core project. Seeing this message is normal and will not prevent anything from working.
+Don't worry about this warning, it occurs because one of the projects created by the project template (specifically the Repository project) is not a .NET Core project. This message is normal and will not prevent cause problems.
 
-You should now be able to build and even run the new environment:
-
-4.	Change directory into the location of the self hosting program like this, replacing folderName with the name of the folder you used earlier:
+You should now be able to build and even run the new environment. To do so, first change directory into the location of the self hosting program:
 
 ```
     cd folderName\Services.Host
 ```
 
-5.	And build the project, like this:
+Then build the project:
 
 ```
     dotnet build
 ```
 
-You will see various messages displayed as the project builds, like this:
+You will see messages displayed as the project builds:
 
 ```
-D:\MyWebServices\Services.Host>dotnet build
 Microsoft (R) Build Engine version 15.8.169+g1ccb72aefa for .NET Core
 Copyright (C) Microsoft Corporation. All rights reserved.
 
@@ -148,22 +150,19 @@ Build succeeded.
     0 Error(s)
 
 Time Elapsed 00:00:11.00
-
-D:\MyWebServices\Services.Host>
 ```
 
-Hopefully you see a **`Build succeeded`** message towards the end of the output. If so then you are now ready to run your new Harmony Core RESRful web services application for the very first time. 
+You should see a `Build succeeded` message towards the end of the output; if you do then your Harmony Core application is ready to run. 
 
-6. Start the self hosting program by typing the following command:
+Start the self hosting program by typing:
 
 ```
     dotnet run
 ```
 
-You should see an application start and it should display output like this:
+You should see a console application start and it should display output like this:
 
 ```
-D:\MyWebServices\Services.Host>dotnet run
 Using launch settings from D:\MyWebServices\Services.Host\Properties\launchSettings.json...
 info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[0]
       User profile is available. Using 'C:\Users\YourUserName\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
@@ -174,31 +173,29 @@ Now listening on: https://localhost:8086
 Application started. Press Ctrl+C to shut down.
 ```
 
-The environment provided by the project template includes a simple static home page, and implements a single very simple OData web service known as the Books service.
+The environment provided by the project template implements a very simple OData web service known as the Books service and includes a simple static home page.
 
-7.	Open a web browser and navigate to the following URL:
+To view the home page, use a browser to navigate to:
 
     https://localhost:8086
 
-You will see that the web server that is built in to the self hosting program serves up the default home page (index.html)
+You should the home page, which looks like this:
 
-![Books Data](images/HomePage.png)
+![Books Data](/images/HomePage.png)
 
 Try clicking on the various links offered by the page, which expose:
 
 * A link to the [list of entities](https://localhost:8086/odata) being exposed by the OData environment.
 * A link to the [OData service metadata](https://localhost:8086/odata/$metadata).
-* Three links to various endpoints qnd queries.
+* Links to various endpoints and OData queries.
 
-8. Click on the first of the three sample data links.
+If you click on the first of the three sample data links you should see that the REST API responds with a collection of two books, like this:
 
-You should see that the web service responds with a collection of two books, like this:
+![Books Data](/images/BooksData.png)
 
-![Books Data](images/BooksData.png)
+This confirms that the base environment is configured and working correctly.
 
-This confirms that the base environment is configured and working correctly. For now let’s shut down the server process:
-
-9.	Close the browser and return to the command prompt window that is running the application, then type Ctrl+C to stop the application.
+Close the browser window, then stop the server application by switching focus to the console application and typing `Ctrl + C`.
 
 .NET Core is a platform independent environment and does not depend on any particular IDE such as Visual Studio. You could continue to develop using a text editor and the .NET Core CLI tools to build, test and run your application. But there is a more productive way to work!
 
@@ -206,40 +203,34 @@ This confirms that the base environment is configured and working correctly. For
 
 Continuing to work at the command prompt would not be very productive, so let’s jump into something a little more advanced, like Visual Studio:
 
-10.	Move back up into the solution folder, then open the development environment in Visual Studio, like this, but replacing solutionName with the name of the solution that you picked earlier:
+In the command prompt window, change directory back up to the solution folder, then open the development environment in Visual Studio, like this (replacing solutionName with the name of the solution that you picked earlier):
 
 ```
     cd ..
     solutionName.sln
 ```
 
-Visual Studio 2017 should start, and should open your development solution.
+Visual Studio 2017 should start and should open your development solution.
 
-11.	If Solution Explorer is not visible then open it by typing:
+If Solution Explorer is not visible then open it by typing `Ctrl + Alt + L`, then click the `Collapse All` button in the Solution Explorer toolbar.
 
-```
-    Ctrl + Alt + L
-```
-
-12.	In the Solution Explorer toolbar locate and click the **`Collapse All`** button.
-
-13.	Right-click on the **`Services.Host`** project and then select **`Set as StartUp Project`**.
+Next, right-click on the `Services.Host` project and then `Set as StartUp Project`. This will ensure that the correct project will start when you tell Visual Studio to `run` or `debug` your code.
  
 ## Explore the Books Sample
 
-As you have already seen, the environment provided by the **`harmonycore`** project template includes code that exposes a very simple REST API. If you would like to understand how that API is defined then continue with this section, otherwise skip forward to the next section where the sample API will be removed from the solution.
+As you have already seen, the environment provided by the `harmonycore` project template includes code that exposes a very simple REST API. If you would like to understand how that API is defined then continue with this section, otherwise skip forward to the next section where the sample API will be removed from the solution.
 
 ### Review BooksModels.dbl
 
-14.	Edit the source file **`Services.Models\BooksModels.dbl`**
+Edit and review the source file `Services.Models\BooksModels.dbl`
 
-Model classes define the attributes of the data entities that are exposed by the web service. Each entity (record) is defined by a class, and the individual attributes of the entity (fields) are exposed by publis properties within the class.
+Model classes define the attributes of the data entities that are exposed by the web service. Each entity (record) is defined by a class, and the individual attributes of the entity (fields) are exposed by public properties within the class.
 
-As you can see there are several classes defined in the source file, the main two being **`Book`** and **`Press`**.
+As you can see there are several classes defined in the source file, the main two being `Book` and `Press`.
 
-If you look closely you will notice that the Book class has two properties that are defined by other classes. These are **`Address`** and **`Press`**.
+If you look closely you will notice that the Book class has two properties that are defined by other classes. These are `Address` and `Press`.
 
-The Address property is defined as an instance of the **`Location`** class, which in turn has two properties, **`City`** and **`Street`**. But notice that the `Location` class is decorated with an **`{Owned}`** attribute. This is importantm as it tells OData that the attributes of the **`Location`** object are "owned by" the parent class, in other words, to the outside world, they are part of the containing entity. This is essentially very similar to the way a **`GROUP`** works in a Synergy **`RECORD`**.
+The Address property is defined as an instance of the `Location` class, which in turn has two properties, `City` and `Street`. But notice that the `Location` class is decorated with an `{Owned}` attribute. This is importantm as it tells OData that the attributes of the `Location` object are "owned by" the parent class, in other words, to the outside world, they are part of the containing entity. This is essentially very similar to the way a `GROUP` works in a Synergy `RECORD`.
 
 When the an instance of Book is serialized, the resulting JSON will look like this:
 
@@ -257,9 +248,9 @@ When the an instance of Book is serialized, the resulting JSON will look like th
     }
 ```
 
-In contrast, the **`Press`** property is defined as being of type **`@Press`**, but the Press class is not decorated with an **`{Owned}`** attribute. This causes a different behavior in OData; the **`Press`** property is known as a **`navigation property`** and defines a relationship to another entity or collection of entities.
+In contrast, the `Press` property is defined as being of type `@Press`, but the Press class is not decorated with an `{Owned}` attribute. This causes a different behavior in OData; the `Press` property is known as a `navigation property` and defines a relationship to another entity or collection of entities.
 
-In this case the code is defining that the **`Book`** class has a relationship to the **`Press`** class, defining that each book has a relationship to one press, the press that printed the book.
+In this case the code is defining that the `Book` class has a relationship to the `Press` class, defining that each book has a relationship to one press, the press that printed the book.
 
 In Harmony Core data models are produced in one of two ways:
 
@@ -268,25 +259,25 @@ In Harmony Core data models are produced in one of two ways:
 
 ### Review BooksData.dbl
 
-15.	Edit the source file **`Services\BooksData.dbl`**
+Edit and review the source file `Services\BooksData.dbl`
 
 Having defined the individial data entities that are to be exosed by the web service, the next step is to define code that produces an Entity Framework "Entity Data Model" that defines all of the entities that are available in the environment, and in more complex scenarios than this one, can also describe the relationships between those entities; the heirarchy of the data. In this case the relationship between Book and Press is simple, and is defined by the navigation property that was described earlier.
 
 ### Review BooksDbContext.dbl
 
-16. Edit the source file **`Services.Models\BooksDbContext.dbl`**
+Edit and review the source file `Services.Models\BooksDbContext.dbl`
 
 The code in this file defines an Entity Framework "DB Context" class named BooksDbContext, instances of which can be used to actually access and interact with the underlying data.
 
 In the Harmony Core environment, application scaffolding makes instances of DbContext class available to web service controller code via dependency injection. More on that later.
 
-In this code you will see that the BooksDbContext class exposes two public methods named **`Books`** and **`Presses`**. The underlying data is accessed via these properties.
+In this code you will see that the BooksDbContext class exposes two public methods named `Books` and `Presses`. The underlying data is accessed via these properties.
 
-Further down in the source file you will see the code for a class named **`BooksDataSource`**. This class is simply used to provide a small amount of hard-coded data into the environment; you will see how it is used when you review the next source file.
+Further down in the source file you will see the code for a class named `BooksDataSource`. This class is simply used to provide a small amount of hard-coded data into the environment; you will see how it is used when you review the next source file.
 
 ### Review BooksController.dbl
 
-17.	Edit the source file **`Services.Controllers\BooksController.dbl`**
+Edit and review the source file `Services.Controllers\BooksController.dbl`
 
 The code in this file defines an OData controller class that defines a simple but typical set of operations that, together with similar code in other controllers, comprise the external interface of the REST API.
 
@@ -296,12 +287,13 @@ The code in this file defines an OData controller class that defines a simple bu
 
 There are two important things to note about the statement that declares the class.
 
-* The name of the class is **`BooksController`**. By convention this means that the operations exposed by the controller will be accessed via the URL path /Books.
+* The name of the class is `BooksController`. By convention this means that the operations exposed by the controller will be accessed via the URL path /Books.
+
 * The class inherits functionality from a parent class named ODataController. Thhis means that the class IS an OData controller, and has lots of capabilities because of that.
 
-By the way, the ODataController class in turn inherits from an ASP.NET Web API class called **`ApiController`**, so in addition to having all of the attributes and behaviors of an ODataController, our class also has all of the attributes and behaviors of **`ApiController`**.
+By the way, the ODataController class in turn inherits from an ASP.NET Web API class called `ApiController`, so in addition to having all of the attributes and behaviors of an ODataController, our class also has all of the attributes and behaviors of `ApiController`.
 
-Notice the constructor method named **`BooksController`**, and specifically its context parameter that accepts an instance of a BooksDbContext class and stores a reference to it in the private field called db. This is the typical dependency injection pattern.
+Notice the constructor method named `BooksController`, and specifically its context parameter that accepts an instance of a BooksDbContext class and stores a reference to it in the private field called db. This is the typical dependency injection pattern.
 
 ```
     private db, @BooksDbContext
@@ -327,7 +319,7 @@ When the hosting application creates an instance of BooksController (as the resu
 
 The remaining code in the constructor method simply populates some hard-coded data for testing purposes.
 
-The remaining code in the controller is comprised of two public methods. Notice that they are both named **`Get`**, but have different signatures.
+The remaining code in the controller is comprised of two public methods. Notice that they are both named `Get`, but have different signatures.
 
 #### Get All Books
 
@@ -342,9 +334,9 @@ The first public method in the controller looks like this:
     endmethod
 ```
 
-This method defines an endpoint of the REST API. Notice how the code returns **`OK(db.Books)`**. **`OK`** is an extension method that generates an HTTP 200 "OK" response back to the consumer. By referencing db.Books the code references the collection of data that represents all books, and by passing that value to the OK method, the data for all books is embedded within the HTTP response body that is returned to the consumer.
+This method defines an endpoint of the REST API. Notice how the code returns `OK(db.Books)`. `OK` is an extension method that generates an HTTP 200 "OK" response back to the consumer. By referencing db.Books the code references the collection of data that represents all books, and by passing that value to the OK method, the data for all books is embedded within the HTTP response body that is returned to the consumer.
 
-The name of the method is **`Get`** which identifies that this method will be called in response to an HTTP GET operation. There is nothing here that defines any **`route`** information, so the URL that is used to access the method is the base URL of the controller, which as noted earlier is **`/Books`**.
+The name of the method is `Get` which identifies that this method will be called in response to an HTTP GET operation. There is nothing here that defines any `route` information, so the URL that is used to access the method is the base URL of the controller, which as noted earlier is `/Books`.
 
 So if a consumer issues a GET request to the URL /Books, it will receive JSON data for all books.
 
@@ -377,23 +369,23 @@ Again the EF provider (the DB context) is used to actually obtain and return the
     db.Books.FindQuery(key)
 ```
 
-By the way, notice how both methods are decorated with the **`{EnableQuery}`** attribute. This means that consumers are allowed to use [OData query syntax](OData-Query-Support.md) in the URL in order to shape the data being returned in specific ways.
+Notice how both methods are decorated with the `{EnableQuery}` attribute, which means that consumers are able to use [OData query syntax](OData-Query-Support.md) in the URL in order to shape the data being returned in specific ways.
 
 ### Review Startup.dbl
 
-18.	Edit the source file **`Services\Startup.dbl`**
+Edit and review the source file `Services\Startup.dbl`
 
 The final source code to review is the startup class, which is a central and cruicial part of all Web API and OData REST services.
 
 The startup class has two main roles:
 
-* To instantiate and configure the **`services`** that will be made available throughout the environment via dependency injection.
+* To instantiate and configure the `services` that will be made available throughout the environment via dependency injection.
 
 * To configure the Web API and OData runtime environments in which the hosted REST APIs operate.
 
 #### Configuring Services
 
-Services are configured in the **`ConfigureServices`** method, which in the initial sample environment looks like this:
+Services are configured in the `ConfigureServices` method, which in the initial sample environment looks like this:
 
 ```
     public method ConfigureServices, void
@@ -420,7 +412,7 @@ Three services are loaded in this simple sample environment:
 
 #### Configuring the Runtime Environment
 
-The runtime environment is configured in the **`Configure`** method, which in the initial sample environment looks like this:
+The runtime environment is configured in the `Configure` method, which in the initial sample environment looks like this:
 
 ```
     public method Configure, void
@@ -473,7 +465,7 @@ The code in thsi initial environment does three things:
 
 Hopefully the sample books code gave you an understyanding of the basics of how an ASP.NET Web API and OData service works, and how Entity Framework can be used to define, represent and access underlying data. You won’t need to use any of the books data going forward, so now is a good time to remove it.
 
-19.	Use Solution Explorer to remove and delete the following files:
+Use Solution Explorer to remove and delete the following files:
 
 ```
     Services\BooksData.dbl

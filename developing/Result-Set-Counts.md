@@ -1,4 +1,4 @@
-![Harmony Core Logo](images/logo.png)
+![Harmony Core Logo](/images/logo.png)
 
 [<Previous Topic](Alternate-Key-Endpoints) | [Next Topic>](Individual-Property-Endpoints)
 

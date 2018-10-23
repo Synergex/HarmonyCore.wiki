@@ -1,4 +1,4 @@
-![Harmony Core Logo](images/logo.png)
+![Harmony Core Logo](/images/logo.png)
 
 [<Previous Topic](Individual-Property-Endpoints) | [Next Topic>](Expanding-Relations)
 

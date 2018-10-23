@@ -1,4 +1,4 @@
-![Harmony Core Logo](images/logo.png)
+![Harmony Core Logo](/images/logo.png)
 
 Harmony Core is a software development framework that is designed to help Synergy/DE developers build and expose RESTful Web Services APIs that expose Synergy data and business logic with minimal effort.
 

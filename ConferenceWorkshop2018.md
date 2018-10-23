@@ -1,4 +1,4 @@
-![Harmony Core Logo](images/logo.png)
+![Harmony Core Logo](/images/logo.png)
 
 # DevPartner 2018 Workshop
 
@@ -83,7 +83,7 @@ You may see a message saying “A valid HTTPS certificate is already present”.
 ```
 If no certificate was previously trusted then you’ll see a confirmation dialog, and should click the **`Yes`** button to trust the certificate.
 
-![Certificate trust](images/CertificateTrust.png)
+![Certificate trust](/images/CertificateTrust.png)
 
 If your developer certificate is already trusted you will see a message similar to this:
 ```
@@ -95,7 +95,7 @@ In this case no further action is needed.
 
 If you use the Chrome browser there is a great extension called **`JSON Viewer`**:
 
-![JSON Viewer Plugin](images/JsonViewerPlugin.png)
+![JSON Viewer Plugin](/images/JsonViewerPlugin.png)
 
 This plugin will format and color code JSON data when viewed in the browser, and makes in-browser testing of a REST APIs GET operations a much better experience.
 
@@ -117,7 +117,7 @@ The next thing we will do is download and install the Harmony Core project templ
 ```
 You should see a list of installed project templates, and you should see two Synergy templates named **`hcworkshop`** and **`harmonycore`**:
 
-![Project Templates](images/ProjectTemplates.png)
+![Project Templates](/images/ProjectTemplates.png)
 
 The harmonycore project template is the main Harmony Core template that is intended for mainstream use. It provides a Visual Studio solution containing the projects suggested for getting started with Harmony Core development. Specifically the template provides:
 
@@ -180,7 +180,7 @@ We should now be able to build and even run the environment:
 
 You should see the project build, like this:
 
-![First Build](images/FirstBuild.png)
+![First Build](/images/FirstBuild.png)
 
 12.	And then run the project:
 
@@ -188,7 +188,7 @@ You should see the project build, like this:
 
 You should see an application start and it should display output like this:
 
-![First Run](images/FirstRun.png)
+![First Run](/images/FirstRun.png)
 
 The environment provided by the project template implements a single very simple OData web service known as the Books service.
 
@@ -198,7 +198,7 @@ The environment provided by the project template implements a single very simple
 
 You should see that the web service responds with a collection of two values, like this:
 
-![Books Data](images/BooksData.png)
+![Books Data](/images/BooksData.png)
 
 This confirms that the base environment is configured and working correctly. For now let’s shut down the server process:
 
@@ -575,7 +575,7 @@ We now have an Entity Framework / OData environment, and a basic (albeit read on
 
 You should see something like this:
 
-![OData Endpoints](images/ODataEndPoints.png)
+![OData Endpoints](/images/ODataEndPoints.png)
 
 The hyperlink at the top of the page exposes the metadata for our services:
 
@@ -1062,7 +1062,7 @@ First off we need to make a change to our Startup class to enable the use of SPR
 
 Enabling this option caused one additional line of code to be inserted into the Startup class:
 
-![Custom Code Routing](images/CustomCodeRouting.png)
+![Custom Code Routing](/images/CustomCodeRouting.png)
 
 This code extends the Web API routing rules by adding a mechanism to route inbound requests directly to methods in classes thatn are decorated with a `{Controller}` attribute.
 
@@ -1110,25 +1110,25 @@ You should now be able to use **`Postman`** to test the new custom operation. Yo
 
 You will find that a new test collection is created, containing two tests.
 
-![Create New OrderTests](images/CreateNewOrderTests.png)
+![Create New OrderTests](/images/CreateNewOrderTests.png)
 
 The `Create New Order (Method)` test calls the CreateNewOrder method in the OrdersMethods class via the SPROC routing convention. If you examine the request body of this test you will notice that the JSON data being pased to the method includes both a new order, and two new order items:
 
-![Create New Order](images/CreateNewOrder.png)
+![Create New Order](/images/CreateNewOrder.png)
 
 The structure of this data coresponds to the parameters defined in the CreateNewOrder method.
 
-![Create New Order Parameters](images/CreateNewOrderParameters.png)
+![Create New Order Parameters](/images/CreateNewOrderParameters.png)
 
 129. Execute the test. You should see a response like this:
 
-![Create New Order Result](images/CreateNewOrderResult.png)
+![Create New Order Result](/images/CreateNewOrderResult.png)
 
 Notice that the HTTP response code is **`200 OK`** which indicates a successful completion of the method, and that the response from the method includes the value **`11`**; which is the order number associated with the newly created order.
 
 130. The second test named **`Read Order and Items`** is pre-configured to retrieve order 11, so go ahead and **`execute`** it. You should see the order successfully retrieved, like this:
 
-![Create New Order Confirmation](images/CreateNewOrderConfirmation.png)
+![Create New Order Confirmation](/images/CreateNewOrderConfirmation.png)
 
 131. Close the self-host program.
 

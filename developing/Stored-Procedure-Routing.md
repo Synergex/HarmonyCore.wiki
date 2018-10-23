@@ -1,4 +1,4 @@
-![Harmony Core Logo](images/logo.png)
+![Harmony Core Logo](/images/logo.png)
 
 [<Previous Topic](Traditional-Synergy-Endpoints) | [Next Topic>](Isolating-Code)
 
@@ -28,7 +28,7 @@ First off we need to make a change to our Startup class to enable the use of SPR
 
 Enabling this option caused one additional line of code to be inserted into the Startup class:
 
-![Custom Code Routing](images/CustomCodeRouting.png)
+![Custom Code Routing](/images/CustomCodeRouting.png)
 
 This code extends the Web API routing rules by adding a mechanism to route inbound requests directly to methods in classes thatn are decorated with a `{Controller}` attribute.
 
@@ -76,25 +76,25 @@ You should now be able to use **`Postman`** to test the new custom operation. Yo
 
 You will find that a new test collection is created, containing two tests.
 
-![Create New OrderTests](images/CreateNewOrderTests.png)
+![Create New OrderTests](/images/CreateNewOrderTests.png)
 
 The `Create New Order (Method)` test calls the CreateNewOrder method in the OrdersMethods class via the SPROC routing convention. If you examine the request body of this test you will notice that the JSON data being pased to the method includes both a new order, and two new order items:
 
-![Create New Order](images/CreateNewOrder.png)
+![Create New Order](/images/CreateNewOrder.png)
 
 The structure of this data coresponds to the parameters defined in the CreateNewOrder method.
 
-![Create New Order Parameters](images/CreateNewOrderParameters.png)
+![Create New Order Parameters](/images/CreateNewOrderParameters.png)
 
 129. Execute the test. You should see a response like this:
 
-![Create New Order Result](images/CreateNewOrderResult.png)
+![Create New Order Result](/images/CreateNewOrderResult.png)
 
 Notice that the HTTP response code is **`200 OK`** which indicates a successful completion of the method, and that the response from the method includes the value **`11`**; which is the order number associated with the newly created order.
 
 130. The second test named **`Read Order and Items`** is pre-configured to retrieve order 11, so go ahead and **`execute`** it. You should see the order successfully retrieved, like this:
 
-![Create New Order Confirmation](images/CreateNewOrderConfirmation.png)
+![Create New Order Confirmation](/images/CreateNewOrderConfirmation.png)
 
 131. Close the self-host program.
 
