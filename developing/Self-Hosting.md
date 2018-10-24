@@ -10,23 +10,23 @@
 
 ---
 
-## Configuring a Self-Hosting Environment
+Having [generated a basic environment](Basic-Environment) and generated some [data endpoints](Data-Endpoints) the next thing you will need to do is provide additional code into your `Services.Host` project; adding code that knows about and exposes the API's that are now presented by your `Services.Models` and `Services.Controllers` projects.
 
-[Back to top](#devpartner-2018-workshop)
+Again, the code that you will need to do this can be generated using CodeGen.
 
-The next thing we need to do is provide some additional code into the Services.Host project; adding self-hosting code that knows about our Harmony Core environment that our Services project is exposing.
+## Generating a Self-Hosting Program
 
-Again we will be using CodeGen to provide the base environment that we need.
+The code generation batch file (regen.bat) is pre-configured to generate an appropriate self-hosting console application, and this functionality is unlocked by enabling the `ENABLE_SELF_HOST_GENERATION` option.
 
-### Generate a new Self-Host Program
+In addition, if you are working with the Harmony Core sample data, you can generate additional code that will cause the sample ISAM files to be created and loaded each time your server application starts, and deleted again when your server application stops. This functionality is unlocked by enabling the `ENABLE_CREATE_TEST_FILES` option in regen.bat.
 
-63.	In Solution Items edit regen.bat and un-comment the set commands for ENABLE_SELF_HOST_GENERATION and ENABLE_CREATE_TEST_FILES.
+If you are not using the Harmony Core sample data, and instead are building an API using your own data, then the easiest way to get started and make your data available is to drop a copy of all of your data files into the `SampleData` folder that you will find below 
 
 These two options cause two things to happen
 * An additional CodeGen command to be executed to generate a new SelfHost.dbl program:
 
         codegen -s %FILE_STRUCTURES% -ms ^
-                -t ODataStandAloneSelfHost ^
+                -t ODataSelfHost ODataSelfHostEnvironment ^
                 -o %SolutionDir%%HostProject% ^
                 -n %HostProject% ^
                     %STDOPTS%
@@ -56,6 +56,35 @@ The Initialize and Cleanup methods are below, they essentially:
 * Create a new set of data files in the data folder
 
 The idea is to ensure that in our development environment the data is reset to a known state each time the self-hosting program runs. This behavior is set by the ENABLE_CREATE_TEST_FILES option that we enabled earlier; if that setting is not present then the data files will not be created and deleted on startup and shutdown, but the default environment will still set logical names to the SampleData folder and assume that all files are present in that location.
+
+### Examine the Self Host Environment Class
+
+
+## Provide Custom Code to Set Logical Names
+
+```
+    import System.Collections.Generic
+
+    namespace Services.Host
+
+        public partial class SelfHostEnvironment
+                
+            partial static method SetLogicalsCustom, void
+                required in logicals, @List<string>
+            proc
+                data logical, string
+                data sts, i4
+                foreach logical in logicals
+                begin
+                    xcall setlog(logical,"D:\HarmonyData",sts)
+                end
+            endmethod
+
+        endclass
+
+    endnamespace
+```
+
 
 ### Start the Self-Host Program
 
