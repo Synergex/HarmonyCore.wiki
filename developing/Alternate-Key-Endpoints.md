@@ -47,6 +47,6 @@ If you build the new code and then run the self host program, you should be able
 
 ---
 
-<Previous Topic](Postman-Tests) | [Next Topic>](Result-Set-Counts)
+[<Previous Topic](Postman-Tests) | [Next Topic>](Result-Set-Counts)
 
 ---
