@@ -2,7 +2,7 @@
 
 [<Previous Topic](Api-Documentation) | [Next Topic>](Alternate-Key-Endpoints)
 
-# Postman Tests
+# Generating Postman Tests
 
 ---
 
@@ -10,60 +10,34 @@
 
 ---
 
-## Generating Postman Tests
+[Postman](https://www.getpostman.com) is a tool that is frequently used by web service developers; it allows them to fully interact with HTTP-based services, using all of the required HTTP methods, without writing code.
 
-[Back to top](#devpartner-2018-workshop)
+In a Harmony Core environment, if you have chosen to generate and expose OData endpoints, then you also have the option of generating Postman tests that allow you to exercise those endpoints and operations. This provides you with a quick and easy way to validating whether your REST API is behaving as expected.
 
-Another tool frequently used by developers to interact with HTTP-based services is an application called Postman. If you don’t already have it installed, you might want to download it from https://www.getpostman.com 
+To generate a postman tests file you simply need to edit the code generation batch file (`regen.bat`) and un-comment the `ENABLE_POSTMAN_TESTS` option. Having done this, make sure to save your changes to the batch file, then execute it to regenerate your code.
 
-**STEVE: DEMONSTRATE POSTMAN**
+Having ebabled this new option you will find that one additional CodeGen command is executed:
 
-87.	Edit `regen.bat` then locate and un-comment the `ENABLE_POSTMAN_TESTS` option then type `Ctrl + S` to save changes.
+```
+    codegen -s %DATA_STRUCTURES% -ms ^
+            -t ODataPostManTests ^
+            -o %SolutionDir% ^
+               %STDOPTS%
+```
 
-Enabling this option causes one additional CodeGen command to be executed:
+This command generates a single file containing data in the same format that Postman exports information about tests that have been defined manually via its UI. The name of the generated file is `PostManTests.postman_collection.json` and you will find it in the main solution folder of your developoment environment.
 
-        codegen -s %DATA_STRUCTURES% -ms ^
-                -t ODataPostManTests ^
-                -o %SolutionDir% ^
-                   %STDOPTS%
+## Importing the Generated Test File
 
-This command generates a single file, this time containing data in the same format that Postman exports information about tests that have been defined in the UI. It is possible to import these tests from the generated file into the Postman UI for use.
+Having generated the file you can then use the `Import` function within Postman to load the tests into the UI ready for use. You can do this via the `File > Import` menu option. You should see a dialog saying `Drop Files Here` and you should notice a button saying 'Choose Files'. Ckick the button, then browse for and pick the generated tests file.
 
-88.	Select `Tools > Generate Code` from the menu. The content of the `Output` window should end with:
+Having imported the test file you should see a new `Collection` named `Harmony Core Sample API`, and you should see the tests displayed below there, categorized by data entity type.
 
-            Task complete, 1 file generated.
+## Configuring Postman to Allow Self-Signed Certificates
 
-            - PostManTests.postman_collection.json
+The first time you start Postman you will need to allow communication with web sites that are using self-signed TLS certificates.
 
-We just generated was a JSON file that conforms to the structure of a Postman export file. We can import that file into Postman in order to add tests for our environment.
-
-89.	Start Postman
-
-The first time you start Postman you will need to configure it to enable communication with web sites that are using self-signed TLS certificates.
-
-90.	From the Postman menu select `File > Settings`.
-
-91.	Ensure that the `SSL Certificate Verification` option is turned `OFF`.
-
-92.	Close the settings window
-
-Now we can import our test definitions
-
-93.	From the Postman menu select `File > Import`.
-
-94.	Click the `Choose Files` button
-
-95.	Browse to your `HarmonyCoreWorkshop` folder, select the file `PostManTests.postman_collection.json` and click `Open`.
-
-You should now see a new tests collection named Harmony Core Sample API and below it are several tests you can use. Note that you need to provide data in several places, for example in URL parameters and sometimes in the body of requests.
-
-**STEVE: Demonstrate basic functionality**
-
-96.	Close Postman
-
-97.	Switch to the console application that is hosting the services and type `Ctrl + C` to close the application.
-
-If you want to continue using Postman for testing during the remainder of the workshop then each time we make a change you will need to re-import the Postman tests, like we just did. This is because additional information is generated to the file as we enable more and more optional features.
+You can do this by selecting From the Postman menu select `File > Settings` from the Postman menu. You should then see a `SETTINGS` dialog containing an option `SSL Certificate Verification`. Ensure that the switch control to the right of that option is turned `OFF`.
 
 ---
 
