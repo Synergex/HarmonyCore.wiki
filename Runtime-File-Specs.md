@@ -9,9 +9,9 @@ This document describes the procedure for providing code that will be used to de
 The basic process is to write a class that:
 
 * Inherits from Harmony.Core.FileIO.FileChannelManager
-* Overrides the OpenChannel method
+* Overrides the GetChannel method
 * Provides a custom value for fileName
-* Calls parent.OpenChannel
+* Calls parent.GetChannel
 
 An example can be found in Harmony.Core.FileIO.HookableFileChannelManager which provides support for adding I/O Hooks classes in a Harmony Core environment.
 
