@@ -10,10 +10,6 @@
 
 ---
 
-## Adding Individual Property Endpoints
-
-[Back to top](#devpartner-2018-workshop)
-
 In addition to returning entire entities, a customer for example, OData services have the ability to return individual properties of an entity. For example a client could request only the Name of a customer, or only the price of an inventory item.
 
 These properties allow client developers to be really specific about exactly what data they need at any point in time, and these endpoints are very efficient and fast because they return such a small amount of targeted data.

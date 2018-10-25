@@ -10,10 +10,6 @@
 
 ---
 
-## Adding Query Support
-
-[Back to top](#devpartner-2018-workshop)
-
 One of the most powerful features of OData services is the ability to:
 
 * Specify selection criteria to define a subset of properties to be returned, via $select.

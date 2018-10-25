@@ -10,10 +10,6 @@
 
 ---
 
-## Adding Support for Result Set Counts
-
-[Back to top](#devpartner-2018-workshop)
-
 OData services has an optional feature that allows operations that return a collection of entities to instead only return the count of entities that would have been returned.
 
 Relational databases have the SELECT COUNT(COLUMN feature that very efficiently obtains the number of rows that match some query, where as in ISAM it is still necessary to run the full query in order to know the result count, but all of that work happens in the back end, and does not propagate all the way through the web service, so it can still be a useful feature to use.
