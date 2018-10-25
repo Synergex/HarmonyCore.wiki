@@ -2,7 +2,7 @@
 
 [<Previous Topic](Alternate-Key-Endpoints) | [Next Topic>](Individual-Property-Endpoints)
 
-# Result Set Counts
+# Enabling Result Set Counts
 
 ---
 
@@ -10,29 +10,23 @@
 
 ---
 
-OData services has an optional feature that allows operations that return a collection of entities to instead only return the count of entities that would have been returned.
+OData services have an optional feature that allows operations that return a collection of entities to instead only return the number of entities in a particular result set. This is concepually similar to the SQL `SELECT COUNT` operation.
 
-Relational databases have the SELECT COUNT(COLUMN feature that very efficiently obtains the number of rows that match some query, where as in ISAM it is still necessary to run the full query in order to know the result count, but all of that work happens in the back end, and does not propagate all the way through the web service, so it can still be a useful feature to use.
+Remember though that underlying data is still held within ISAM or relative files; it's still necessary to run the full query in order to determine the result count, but at least all of that work happens in the back end environment and does not propagate all the way through the web service. Because of this it can still be a useful feature.
 
-The feature is used by appending /$count to the end of a query URL, but the feature must first be enabled in the service:
+To obtain the count of a result set a consumer appeands `/$count` to the end of a query URL, but in order to be supported you must first enabled the capability in your REST API. That is done by editing the code generation batch file (`regen.bat`) and removing the comment from the `ENABLE_COUNT` line.
 
-104.	Edit `regen.bat`, locate and un-comment the `ENABLE_COUNT` option then type `Ctrl + S` to save changes.
+Having done this, make sure you save your changes to the batch file, then execute it to regenerate your code.
 
-105.	From the Visual Studio menu, select `Tools > Generate`.
+The `ENABLE_COUNT` option doen't cause any additional files to be generated, but does cause additional content to be generated into various files, specifically:
 
-The content of the Output window will be the same as previously, but additional content has been generated into the controller classes, documentation files, etc.
+* A new statement `builder.Count()` is added to the OData configuration section of the `Startup` class in the `Services` project.
+* Additional endpoints are documented in the [swagger file](Api-Documentation), if enabled.
+* Additional tests were added to the [postman file](Postman-Tests), if enabled.
 
-* The Startup class now has a new statement builder.Count() in the OData configuration section.
-* Additional endpoints were documented in the swagger file.
-* Additional tests were added to the postman file.
+If you build the new code and then run the self host program, you should be able to interact with the additional endpoints.
 
-106.	Type `Ctrl + Shift + B` to build the solution and check the `Output` window and verify that the build was successful.
-
-107.	Press `F5` to start the hosting application.
-
-108.	Use the API documentation or Postman to explore the new collection count endpoints.
-
-109.	Close the self-host program.
+> **NOTE:** At the time of writing (mid October 2018) there is a known issue with $count functionality that is currently causing it to only work with the main collection endpoint of each entiry. This is documented in Issue #38.
 
 ---
 
