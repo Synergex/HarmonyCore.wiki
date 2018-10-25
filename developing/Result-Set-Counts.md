@@ -22,7 +22,7 @@ The `ENABLE_COUNT` option doen't cause any additional files to be generated, but
 
 * A new statement `builder.Count()` is added to the OData configuration section of the `Startup` class in the `Services` project.
 * Additional endpoints are documented in the [swagger file](Api-Documentation), if enabled.
-* Additional tests were added to the [postman file](Postman-Tests), if enabled.
+* Additional tests are added to the [postman file](Postman-Tests), if enabled.
 
 If you build the new code and then run the self host program, you should be able to interact with the additional endpoints.
 

@@ -36,7 +36,7 @@ Having done so, save the changes to the batch file and execute it to regenerate 
 The `ENABLE_PROPERTY_ENDPOINTS` option doen't cause any additional files to be generated, but causes additional content to be generated into various files, specifically:
 
 * Additional endpoint methods are added to controller classes.
-* Additional endpoints are documented to the [swagger file](Api-Documentation), if enabled.
+* Additional endpoints are documented in the [swagger file](Api-Documentation), if enabled.
 * Additional tests are added to the [postman file](Postman-Tests), if enabled.
 
 This is an example of an individual property endpoint method:

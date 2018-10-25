@@ -10,51 +10,38 @@
 
 ---
 
-One of the most powerful features of OData services is the ability to:
+One of the most powerful features of OData services is the ability for consumers to supply query expressions in the URL and for the OData, and in the case of Harmony Core the underlying Entity Framework provider, to respond to and leverage those queries when accessing the underlying data.
 
-* Specify selection criteria to define a subset of properties to be returned, via $select.
-* Specify expressions to restrict the entities that are returned in a collection, via $filter.
-* Specify ordering criteria for collections, via $orderby.
-* Restrict the number of entities that are returned in a collection, via $top.
-* Specify that a certain number of entities should be ignored before starting to return a collection, via $skip.
+OData queries allow the consumers of the REST API to:
 
-By using one or more of these capabilities it is possible for client applications to really focus in on exactly what data they need, and without the developer of a service to anticipate the needs of client applications and having to provide a myriad of alternate endpoints and 
+* Use `$select` to specify which properties of entities are to be returned.
+* Use `$filter` to build logical expressions to restrict the entities to be returned.
+* Use `$orderby` to specify ordering criteria for collections of entities.
+* Use `$top` to constran the number of entities returned.
+* Use `$skip` (in conjunction with `$top`) to access data `pages` with a size of their choosing.
 
-Again these are all individual features that can be enabled if required, and that’s what we’re going to do now:
+By using one or more of these capabilities it is possible for client applications to focus in on exactly the data that they need, and obtain that data with optimal performance, and without the developer of a service having to anticipate the needs of the consumers of the REST API.
 
-116.	Edit `regen.bat` and locate and un-comment the following options:
+Without the capabilities of OData queries a large-scale REST API might need to define hundreds of endpoints, each of which satisfies a specific use case. With OData queries, API's typically expose significantly less endpoints, and are therefor easier and faster to build and maintain, and as a result are less prone to errors.
 
+In the Harmony Core environment each of the query features mentioned above can be individually enabled as needed. This is achieved by editing the code generation batch file (`regen.bat`) and removing the comment from a number of options:
+
+```
     ENABLE_SELECT
     ENABLE_FILTER
     ENABLE_ORDERBY
     ENABLE_TOP
     ENABLE_SKIP
+```
 
-117.	Type `Ctrl + S` to save changes.
-118.	From the Visual Studio menu select `Tools > Generate`.
+Having enabled the options that you requirs, save the changes to the batch file and execute it to regenerate your code.
 
-No new files were generated, this is what changed:
+The OData query options doen't cause any additional files to be generated, but cause additional content to be generated into various files, specifically:
 
-* Some new OData configuration options were added in the Startup code.
-* Additional capabilities were declared in the swagger file.
+* Additiona OData configuration options were specified in the code of the Startup class.
+* Additional capabilities are documented in the [swagger file](Api-Documentation), if enabled.
 
-119.	Type `Ctrl + Shift + B` to build the solution then check the `Output` window and verify that the build was successful.
-
-120.	Press `F5` to start the hosting application.
-
-121.	Use a browser, the API documentation or Postman to explore the new query parameter options. Try these operations:
-
-        a. [All customers, customer number and name only.](https://localhost:8086/odata/Customers?$select=CustomerNumber,Name)
-
-        b. [Customers in Washington state.](https://localhost:8086/odata/Customers$filter=State%20eq%20%27WA%27)
-
-        c.  [Customer credit limits, highest to lowest](https://localhost/odata/Customers?$select=CustomerNumber,Name,CreditLimit&$filter=CreditLimit%20gt%207000&$orderby=CreditLimit%20desc)
-
-        d.  [Three most expensive items](https://localhost/odata/Items?$orderby=UnitPrice%20desc&$top=3&$select=ItemNumber,CommonName,UnitPrice)
-
-        e.  [Next three most expensive items](https://localhost/odata/Items?$orderby=UnitPrice%20desc&$top=3&$skip=3&$select=ItemNumber,CommonName,UnitPrice)
-
-122.	Close the self-host program.
+If you build the new code and then run the self host program, you should be able to test the OData query capabilities with most of your current endpoints.
 
 ---
 
