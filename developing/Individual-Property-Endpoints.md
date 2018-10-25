@@ -10,42 +10,60 @@
 
 ---
 
-In addition to returning entire entities, a customer for example, OData services have the ability to return individual properties of an entity. For example a client could request only the Name of a customer, or only the price of an inventory item.
+In addition to returning entire entities, a customer entity for example, OData services can return individual properties of an entity. For example a consumer could request only the Name of a customer, or only the price of an inventory item.
 
-These properties allow client developers to be really specific about exactly what data they need at any point in time, and these endpoints are very efficient and fast because they return such a small amount of targeted data.
+In many cases, supporting this feature allows client developers to target exactly the data they need, and obtain that data with minimal overhead and optimal performance; the endpoints are very efficient and fast because they return such a small amount of data.
 
-An example of the data returned by one of these endpoints might look like this:
+An example of the data returned by one of these endpoints looks like this:
 
-        {
-            "@odata.context": "https://localhost:8086/odata/$metadata#Customers(8)/Name",
-            "value": "Broadway Nursery"
-        }
+```
+    {
+        "@odata.context": "https://localhost:8086/odata/$metadata#Customers(8)/Name",
+        "value": "Broadway Nursery"
+    }
+```
 
 As you can see, the data returned is fairly minimal. But there is another option that is even more efficient in terms of the size of the data returned. By appending “/$value” to the URL it is possible to request that only the raw value of the data is returned, like this:
 
-        Broadway Nursery
+```
+    Broadway Nursery
+```
 
-The Harmony Core CodeGen templates include an option to generate these individual property endpoints, and that’s what we are going to do now:
+In the Harmony Core environment this capability is enabled by editing the code generation batch file (`regen.bat`) and removing the comment from the `ENABLE_PROPERTY_ENDPOINTS` option.
 
-110.	Edit `regen.bat`, locate and un-comment the `ENABLE_PROPERTY_ENDPOINTS` option then type `Ctrl + S` to save changes.
+Having done so, save the changes to the batch file and execute it to regenerate your code.
 
-111.	From the Visual Studio menu select `Tools > Generate Code`.
+The `ENABLE_PROPERTY_ENDPOINTS` option doen't cause any additional files to be generated, but causes additional content to be generated into various files, specifically:
 
-Again, no new files were generated, but additional content has been added to several files:
+* Additional endpoint methods are added to controller classes.
+* Additional endpoints are documented to the [swagger file](Api-Documentation), if enabled.
+* Additional tests are added to the [postman file](Postman-Tests), if enabled.
 
-* A large number of new endpoint methods were added to all controllers.
-* Additional endpoints were documented in the swagger file.
-* Additional tests were added to the postman file.
+This is an example of an individual property endpoint method:
 
-Let’s build and test the new features:
+```
+    {ODataRoute("Customers({key})/Name")}
+    ;;; <summary>
+    ;;; Get the Name property of a single Customer, by primary key.
+    ;;; </summary>
+    ;;; <param name="key">Customer name</param>
+    ;;; <returns>
+    ;;; Returns a string containing the value of the requested property.
+    ;;;</returns>
+    public method GetName, @IActionResult
+        {FromODataUri}
+        required in key, int
+    proc
+        data result = DBContext.Customers.Find(key)
+        if (result==^null)
+            mreturn NotFound()
+        mreturn OK(result.Name)
+    endmethod
+```
 
-112.	Type `Ctrl + Shift + B` to build the solution and check the `Output` window and verify that the build was successful.
+As you can see from the sample code, the entity framework provider (represented by DBContext) is used to obtain the full entity requested, but only the value of a single property (Name in this case) is returned to the consumer of the REST API.
 
-113.	Press `F5` to start the hosting application.
-
-114.	Use the API documentation or Postman to explore the new individual property endpoints.
-
-115.	Close the self-host program.
+If you build the new code and then run the self host program, you should be able to interact with the additional endpoints.
 
 ---
 

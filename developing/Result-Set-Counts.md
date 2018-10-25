@@ -16,9 +16,9 @@ Remember though that underlying data is still held within ISAM or relative files
 
 To obtain the count of a result set a consumer appeands `/$count` to the end of a query URL, but in order to be supported you must first enabled the capability in your REST API. That is done by editing the code generation batch file (`regen.bat`) and removing the comment from the `ENABLE_COUNT` line.
 
-Having done this, make sure you save your changes to the batch file, then execute it to regenerate your code.
+Having done so, save the changes to the batch file and execute it to regenerate your code.
 
-The `ENABLE_COUNT` option doen't cause any additional files to be generated, but does cause additional content to be generated into various files, specifically:
+The `ENABLE_COUNT` option doen't cause any additional files to be generated, but causes additional content to be generated into various files, specifically:
 
 * A new statement `builder.Count()` is added to the OData configuration section of the `Startup` class in the `Services` project.
 * Additional endpoints are documented in the [swagger file](Api-Documentation), if enabled.
