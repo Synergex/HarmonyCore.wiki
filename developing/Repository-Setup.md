@@ -107,6 +107,8 @@ Occasionally you may come across a situation where a logical relationship exists
 
 If you define any foreign keys you should ensure that they are deifned AFTER any real (access) keys that are defined.
 
+When defining relations you should also bear in ming which structures are included in your Harmony Core code generation environment. For a relation to be useful and usable then the structure that the relation targets must also be included in the code generation environment, and further the code must be generated at the same time (in the same run of CodeGen). If you break apart your code generation into multiple CodeGen tasks then it is important to process all structures with relationships at the same time. The templates are configured in such a way that if a relation is encountered that targets a structure for which code is not CURRENTLY being generated, that relation will be ignored.
+
 ---
 
 ## Defining Tags
