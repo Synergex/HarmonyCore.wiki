@@ -16,12 +16,12 @@ Once again we’ll be generating additional operation methods into our web servi
 
 The operations are as follows:
 
-HTTP METHOD | Capability
-- | -
-POST | Create a new entity; primary key values are automatically assigned by the service.
-PUT | Replace (full update) an existing entity, creating a new one if it does not exist.
-PATCH | Update an existing entity, altering specific properties only.
-DELETE | Delete an entity.
+| HTTP METHOD | Capability  |
+| ----------- | ----------- |
+| POST        | Create a new entity; primary key values are automatically assigned by the service. |
+| PUT         | Replace (full update) an existing entity, creating a new one if it does not exist. |
+| PATCH       | Update an existing entity, altering specific properties only. |
+| DELETE      | Delete an entity. |
 
 Each of these operations can be enabled individually by editing the code generation batch file (`regen.bat`) and removing the comment comment from one or more of the following options:
 
