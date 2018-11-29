@@ -10,7 +10,7 @@
 
 ---
 
-Everything we have done so far has resulted in endpoints that allow us to query data in a variety of ways by issuing HTTP GET requests. But many web services also allow data to be created, updated and deleted. Next we will extend our web service to support those operations.
+Everything that has been discussed so far has been related to endpoints that allow data to be queryied in a variety of ways by issuing HTTP GET requests. But many web services also allow data to be created, updated and deleted. This topic explores how to extend our generated web service to support those operations.
 
 Once again we’ll be generating additional operation methods into our web service controller classes, and once again we can control which operations are added by enabling various options within our regen script.
 
@@ -23,34 +23,34 @@ PUT | Replace (full update) an existing entity, creating a new one if it does no
 PATCH | Update an existing entity, altering specific properties only.
 DELETE | Delete an entity.
 
-129.	Edit `regen.bat` then locate and un-comment the following options
+Each of these operations can be enabled individually by editing the code generation batch file (`regen.bat`) and removing the comment comment from one or more of the following options:
 
        ENABLE_PUT
        ENABLE_POST
        ENABLE_PATCH
        ENABLE_DELETE
 
-130.	Type `Ctrl + S` to save changes.
-
-131.	From the Visual Studio menu select `Tools > Generate Code`.
+Having enabled the options that you requirs, save the changes to the batch file and execute it to regenerate your code.
 
 The content of the Output window will be the same as previously, but additional content has been generated into the controller classes, documentation files, etc.
 
-132.	Type `Ctrl + Shift + B` to build the solution.
+## The PUT Method
 
-133.	Check the `Output` window and verify that the build was successful.
+Use PUT to update an existing entity.
 
-**STEVE: Explain what changed**
+Use PUT to create a new entity.
 
-134.	Use PUT to create a new entity.
+## The POST Method
 
-135.	Use PUT to update an existing entity.
+Use POST to create a new entity.
 
-136.	Use POST to create a new entity.
+## The PATCH Method
 
-137.	Use PATCH to update an entity .
+Use PATCH to update an entity .
 
-138.	Use DELETE to delete an entity.
+## The DELETE Method
+
+Use DELETE to delete an entity.
 
 ---
 
