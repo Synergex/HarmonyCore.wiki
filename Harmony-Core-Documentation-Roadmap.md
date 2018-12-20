@@ -14,3 +14,9 @@
 * What to do when you need to change generated code
 * Versioning with nuget
 * Hosting in IIS
+## Deep Dives
+* Flow of translation from Remotion Linq Query Model to `PreparedQuery`
+* Execution of Prepared query and Materialization of returned `DataObjects`
+* `AssemblyLoadContext` Isolation where do dlls get loaded, why and what are the restrictions
+* Relations, Multi segment keys and how EF Core ties it all togeather
+* OData EDM Model construction and routing
