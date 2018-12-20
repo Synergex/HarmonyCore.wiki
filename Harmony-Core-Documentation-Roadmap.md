@@ -8,3 +8,9 @@
 * Exposing a traditional synergy routine using Traditional Bridge
 * Standalone usage of EF core, with an example to show what happens when a transaction fails
 * Custom FileIO examples,this might be a good place to put custom file name mapping stuff
+## Missing Process documentation
+* How to stay up to date with nuget packages
+* How to stay up to date with Templates
+* What to do when you need to change generated code
+* Versioning with nuget
+* Hosting in IIS
