@@ -99,7 +99,11 @@ Key definitions in repository structures must be declared in the correct sequenc
 
 When tags are used to identify record types in multi-record format files the key that we are targeting in the "to structure" will typically be prefixed with the tag character, but the source key in the "from" structure typically won't have that same prefix.
 
-In this case we add a foreign key that includes the tag value as a literal segment, followed by the segment(s) of the key being targeted in the "to structure". We name the foreign key "FK_" followed by the name of the key related to the same segment(s) in the "from" structure.
+In this case we add a foreign key that includes the tag value as a literal segment, followed by the segment(s) of the key being targeted in the "to structure". There are two options for how to name the new foreign key:
+
+1. We name the foreign key "FK_" followed by the name of the access key related to the same segment(s) in the "from" structure.
+
+2. We name the foreign key "FK_" followed by any arbitrary name, and we name the associated access key in the new foreign key description field.
 
 For example, imagine an ORDER file where the primary key is the literal value "O" followed by a D8 order number. Items for the order are stored in an ORDER_LINE file where the primary key is the literal value "L" followed by a D8 order number and a D3 line item number.
 
