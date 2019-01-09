@@ -95,6 +95,28 @@ Note that field visibility restrictions will only be effective if both the `ENAB
 
 Key definitions in repository structures must be declared in the correct sequence, with all access keys defined before any foreign keys.
 
+### Defining Keys When Tags are Present
+
+When tags are used to identify record types in multi-record format files the key that we are targeting in the "to structure" will typically be prefixed with the tag character, but the source key in the "from" structure typically won't have that same prefix.
+
+In this case we add a foreign key that includes the tag value as a literal segment, followed by the segment(s) of the key being targeted in the "to structure". We name the foreign key "FK_" followed by the name of the key related to the same segment(s) in the "from" structure.
+
+For example, imagine an ORDER file where the primary key is the literal value "O" followed by a D8 order number. Items for the order are stored in an ORDER_LINE file where the primary key is the literal value "L" followed by a D8 order number and a D3 line item number.
+
+In the repository the primary key on the ORDER structure is named ORDER_NUMBER and has two segments, an A1 field representing the tag value "O" for each record and a D8 field representing the order number.
+
+The primary key in the ORDER_LINE structure is named ORDER_LINE and would be similarly defined, this time with three segments; an A1 field containing the tag value "L" for each record, a D8 field representing the order number and a D3 field representing the line item number.
+
+Despite the fact that keys are present in both structures, it is not possible to express the two RELATIONs between the structures (one from ORDER to ORDER_LINE and one from ORDER_LINE back to ORDER) using these keys because of the presence of the tag prefix fields.
+
+To resolve this, for Harminy Core, we must define two foreign keys, one in each structure, and use these foreign keys to express the RELATIONs between the two structures.
+
+The foreign key in the ORDER structure would be named FK_ORDER_NUMBER (because the access key is named ORDER_NUMBER) and would contain two segments, a literal value "L" and a D8 field representing the order number. This key provides for a "one to many" partial key match in the ORDER_LINE file that identifies all ORDER_LINE records for a single ORDER record.
+
+The foreign key in the ORDER_LINE structure would be named FK_ORDER_LINE (because the access key is named ORDER_LINE) and would contain two segments, a literal value "O" and a D8 field representing the order number. This key provides for a "one to one" key match in the ORDER file that identifies the ORDER record associated with each ORDER_LINE record.
+
+Harmony Core considers the relationship to be a "one to many to one" (or type D) relationship, because one ORDER can have multiple ORDER_LINE records, each of which has one associated ORDER record.
+
 ---
 
 ## Defining Relations
@@ -108,6 +130,30 @@ Occasionally you may come across a situation where a logical relationship exists
 If you define any foreign keys you should ensure that they are deifned AFTER any real (access) keys that are defined.
 
 When defining relations you should also bear in ming which structures are included in your Harmony Core code generation environment. For a relation to be useful and usable then the structure that the relation targets must also be included in the code generation environment, and further the code must be generated at the same time (in the same run of CodeGen). If you break apart your code generation into multiple CodeGen tasks then it is important to process all structures with relationships at the same time. The templates are configured in such a way that if a relation is encountered that targets a structure for which code is not CURRENTLY being generated, that relation will be ignored.
+
+## Harmony Core Relation Types
+
+Harmony Core categorizes the relationships between data structures into five specific types:
+
+#### Many to One to Many (Type A)
+
+Many records in the "from file" are associated with a sigle record in the "to file", and a reverse relationship is present.
+
+#### One to One to One (Type B)
+
+Each record in the "from file" is associated with one record in the "to file", and a reverse relationship is present.
+
+#### One to One (Type C)
+
+Each record in the "from file" is associated with one record in the "to file", but no reverse relationship is present.
+
+#### One to Many to One (Type D)
+
+Each record in the "from file" is associated with one or more records in the "to file", and a reverse relationship is present.
+
+#### One to Many (Type E)
+
+Each record in the "from file" is associated with one or more records in the "to file", but no reverse relationship is present.
 
 ---
 
