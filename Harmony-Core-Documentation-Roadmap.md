@@ -14,6 +14,7 @@
 * What to do when you need to change generated code
 * Versioning with nuget
 * Hosting in IIS
+* Long description codes for Repository. A Table perhaps, listing all of the codes what they do and where you should use them. Examples are `SAMPLE_DATA`, `HARMONY_ROLES`, `HARMONY_AUTHENTICATE`
 ## Deep Dives
 * Flow of translation from Remotion Linq Query Model to `PreparedQuery`
 * Execution of Prepared query and Materialization of returned `DataObjects`
