@@ -2,20 +2,22 @@
 
 # Dynamic Call Protocol
 
-Traditional bridge uses a Length Prefixed JSON object protocol, this means that any time you send or receive a top level message, it will be prefixed by zero filled 10 digits of length. 
+Traditional bridge uses the JSON-RPC 2.0 Protocol with an added Content-Length and optional Content-Type header. The addition of Content-Length and Content-Type are compatible with the additions documented [here](https://microsoft.github.io/language-server-protocol/specification) in the base protocol section.
 
 ## Initial Handshake
-In order to signal that the server process is ready and has opened the standard in/out channel, the server process writes `READY` followed by CRLF on all platforms. Once the client receives `READY\r\n` It sends a protocol challenge message in the form of a JSON object with a single member property `ProtocolVersion` containing the highest protocol the client can support. The Server will respond with a JSON object containing the member property `ProtocolSupported` with its value set to true if the protocol is supported. If the protocol is supported and has additional extended functionality, member properties can be returned here to indicate that. Currently there are no protocol extensions. If the Client supports additional lower protocol versions It can continue this negotiation process until it receives a `ProtocolSupported` member property that equals true.
+In order to signal that the server process is ready and has opened the standard in/out channel, the server process writes `READY` followed by CRLF on all platforms.
 
 ## System Messages
+System methods are prefixed with `rpc.` and are called like other methods.
 
-### IsPingRequest
+### Shutdown
 
-A message sent with an `IsPingRequest` member property set to true will cause the server to response with a JSON message with the `IsAlive` member property set to true. The intent of this message is to verify that the dispatcher is functioning and that nothing has gotten stuck or out of step. When regular requests have failed for some reason or we're returning a connection to a pool we may pass one of these messages to verify that things are still in working order.
+`rpc.shutdown` will cause the server to gracefully shut down. Channels will be closed and destructors will be fired.
+`rpc.ping` will will cause the server to respond with a normal method response having its return value set to 0
+`rpc.serializer_protocol` will respond with the protocol version, currently 1.0
+`rpc.set_log_level` takes a single numeric parameter and sets the current server log level to the value of its parameter
+`rpc.chain` this causes the process to recycle itself, stop chaining back into itself
 
-### IsShutdownRequest
-
-A message sent with it's `IsShutdownRequest` member property set to true will cause the server to gracefully shut down. Channels will be closed and destructors will be fired.
 
 ## User Messages
 
@@ -87,41 +89,35 @@ Below is an example of the return JSON object for a method that returns a struct
 
 ```
 {
-    "IsError":false,
-    "Result": {
-        "ReturnParameters":[
-            {
-                "Position":0,
-                "Value":{
-                    "DataType":"StructureName",
-                    "Value": "SynergyRecordData",
-                    "Base64Value":"EncodedRecordData"
-                    "GRFA":"Base64EncodedGRFA"
-                }
-            },
-            {
-                "Position":2,
-                "Value":{
-                    "PassedValue":[
-                        {
-                            "DataType":"StructureName",
-                            "Value": "SynergyRecordData",
-                            "Base64Value":"EncodedRecordData"
-                            "GRFA":"Base64EncodedGRFA"
-                        },
-                        {
-                            "DataType":"StructureName",
-                            "Value": "SynergyRecordData",
-                            "Base64Value":"EncodedRecordData"
-                            "GRFA":"Base64EncodedGRFA"
-                        }
-                    ]
-                }
+    "result": [{
+        "Position": 0,
+        "Value": {
+            "DataType": 16
+            "PassedValue" : {
+                "Type": "StructureName",
+                "Value": "SynergyRecordData",
+                "Base64Value": "EncodedRecordData"
+                "GRFA": "Base64EncodedGRFA"
             }
-        ],
-        "DataType":16,
-        "ElementSize":10
-    }
+        }
+    }, {
+        "Position": 2,
+        "Value": {
+            "DataType": 32
+            "PassedValue": [{
+                "Type": "StructureName",
+                "Value": "SynergyRecordData",
+                "Base64Value": "EncodedRecordData"
+                "GRFA": "Base64EncodedGRFA"
+            }, {
+                "Type": "StructureName",
+                "Value": "SynergyRecordData",
+                "Base64Value": "EncodedRecordData"
+                "GRFA": "Base64EncodedGRFA"
+            }]
+        }
+    }]
+
 }
 ```
 Return parameter encoding for primitives is the same as it is on the way in. So if we had an alpha out parameter at position 1, the parameter JSON object would look like this.
@@ -138,4 +134,4 @@ Return parameter encoding for primitives is the same as it is on the way in. So 
 
 ## Errors
 
-When an unhandled error is encountered it will be trapped by the dispatcher library. If an error is trapped by the dispatcher, the client will receive a JSON object with `IsError` set to true and the `Exception` property set to the string value that comes from calling `Exception.ToString` for the caught exception.
+When an unhandled error is encountered it will be trapped by the dispatcher library. If an error is trapped by the dispatcher, the client will receive a JSON object and error member where there is a `code`, `message` and `data` member to represent the error being returned.
