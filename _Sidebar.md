@@ -10,6 +10,7 @@
   * [Logging](Logging)
   * [Dynamic Call Protocol](Dynamic-Call-Protocol)
   * [File Specs at Runtime](Runtime-File-Specs)
+  * [Field Level Security](Field-Level-Security)
 
 * Developing with Harmony Core
   * [Required Tools](Required-Tools)
