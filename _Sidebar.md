@@ -11,6 +11,7 @@
   * [Dynamic Call Protocol](Dynamic-Call-Protocol)
   * [File Specs at Runtime](Runtime-File-Specs)
   * [Field Level Security](Field-Level-Security)
+  * [Adapters](Adapters)
 
 * Developing with Harmony Core
   * [Required Tools](Required-Tools)
