@@ -13,7 +13,7 @@ You can then customize various aspects of your Harmony Core environment by addin
 
 ## Customizing Relation Names
 
-To customize relation names you must add a property named **CustomRelationNames **to the JSON object. This property must be an array of objects, each of which provides a custom name for a relationship, like this:
+To customize relation names you must add a property named **CustomRelationNames** to the JSON object. This property must be an array of objects, each of which provides a custom name for a relationship, like this:
 
 ```
 {
