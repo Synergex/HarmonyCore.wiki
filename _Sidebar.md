@@ -38,6 +38,7 @@
   * [Endpoint Authorization](Endpoint-Authorization)
   * [Data Authorization](Data-Authorization)
   * [Unit Testing](Unit-Testing)
+  * [Customization File](Customization-File)
 
 * Tutorials
   * [DevPartner 2018 Workshop](ConferenceWorkshop2018)
