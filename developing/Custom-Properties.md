@@ -1,8 +1,6 @@
 # Adding Custom Properties to a Model
 
-Harmony Core allows developers to extend code generated data models by adding custom properties. One common use case for this capability is to add "calculated" properties.
-
-or other properties that might be useful to a consumer of the data
+Harmony Core allows developers to extend code generated data models by adding custom properties. One common use case for this capability is to add "calculated" properties, or other properties that might be useful to a consumer of the data.
 
 * If the affected data model class has not already been customized via the addition of a custom partial class, then do so.
 
@@ -18,9 +16,9 @@ or other properties that might be useful to a consumer of the data
     endnamespace
     ```
 
-* Add a property to the custom data object partial class to represent the calculated field
-  * Add a getter method to the property and add code that returns the calculated value.
-  * Add a setter method to the property. If it is valid for the value of the calculated property to be updated then have the setter method update the value, otherwise have the setter method throw an exception.
+* Add a property to the custom data object partial class to represent the custom property.
+  * Add a getter method to the property and add code that returns the custom property value.
+  * Add a setter method to the property. If it is valid for the value of the custom property to be updated then have the setter method update the value, otherwise have the setter method throw an exception.
 
   For example, you might add a property like this:
 
