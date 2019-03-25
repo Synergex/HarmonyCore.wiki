@@ -38,6 +38,7 @@
   * [Endpoint Authorization](Endpoint-Authorization)
   * [Data Authorization](Data-Authorization)
   * [Unit Testing](Unit-Testing)
+  * [Calculated Fields](Calculated-Fields)
   * [Customization File](Customization-File)
 
 * Tutorials
