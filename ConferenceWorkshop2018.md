@@ -2,9 +2,7 @@
 
 # DevPartner 2018 Workshop
 
-> ***NOTE:** This document details the steps necessary to complete the Harmony Core Workshop that was presented during the post-conference event at the DevPartner 2018 conference. In order to complete the workshop you must also watch the [accompanying videos](https://www.youtube.com/watch?v=uovr7_tcNQ4&list=PLP_Ryl6KlCA2QATmqJG__dHghXIar830b) for additional instructions.*
-
-This document details the steps necessary to complete the **Harmony Core Workshop** that was presented during the post-conference event at the [DevPartner 2018](http://conference.synergex.com) conference.
+This document details the steps necessary to complete the **Harmony Core Workshop** that was presented during the post-conference event at the [DevPartner 2018](http://conference.synergex.com)conference. In order to complete the workshop you must also watch the [accompanying videos](https://www.youtube.com/watch?v=uovr7_tcNQ4&list=PLP_Ryl6KlCA2QATmqJG__dHghXIar830b) for additional instructions.
 
 The workshop consists of the following modules, which should be completed in the order listed.
 
