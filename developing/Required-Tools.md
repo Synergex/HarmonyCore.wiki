@@ -6,15 +6,19 @@
 
 ---
 
-To undertake Harmony Core development you will need the following:
+The following are required for any Harmony Core development:
 
-* [Visual Studio 2017](https://visualstudio.microsoft.com/downloads/) V15.8 or later (but don't use 15.8.2).
-* [.NET Core SDK](https://www.microsoft.com/net/download) 2.1 or later.
-* [.NET Framework Runtime 4.7.2 or later](https://dotnet.microsoft.com/download)
-* [Synergy/DE](http://resourcecenter.synergex.com) V10.3.3f or later (SDE32, SDE64 and SDI)
-* [CodeGen](https://github.com/Synergex/CodeGen/releases) 5.3.9 or later
-* [Postman](https://www.getpostman.com) (optional, but recommended).
-* Internet access to allow you to initially download the [Harmony Core NuGet Packages](https://www.nuget.org/packages?q=Harmony.Core).
+* [Visual Studio](https://visualstudio.microsoft.com/downloads/) 2019 or 2017 (version 15.8 or higher)
+* [.NET Core SDK](https://www.microsoft.com/net/download) 2.1 or higher
+* [.NET Framework Runtime](https://dotnet.microsoft.com/download) 4.7.2 or higher
+* [Synergy/DE](http://resourcecenter.synergex.com) 10.3.3g or higher (both 32-bit and 64-bit) and SDI
+* [CodeGen](https://github.com/Synergex/CodeGen/releases) 5.3.16 or higher
+* Internet access (required to download [Harmony Core NuGet Packages](https://www.nuget.org/packages?q=Harmony.Core))
+
+The following are recommended:
+
+* [Postman](https://www.getpostman.com), a popular tool for interacting with (e.g., testing) HTTP-based services 
+* [JSON Viewer](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh), a Chrome extension that formats and color-codes JSON data viewed in Chrome
 
 ---
 
