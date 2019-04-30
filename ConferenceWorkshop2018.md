@@ -27,7 +27,7 @@ The workshop consists of the following modules, which should be completed in the
 
 [Back to top](#devpartner-2018-workshop)
 
-To complete the workshop, your machine must have the software listed in [Required Tools](developing/Required-Tools.md). Note that Postman is required for the testing steps in this workshop. The JSON Viewer extension to Chrome is optional.
+To complete the workshop, your machine must have the software listed in [Required Tools](developing/Required-Tools). Note that Postman is required for the testing steps in this workshop. The JSON Viewer extension to Chrome is optional.
 
 
 ## Preparing Your Environment
