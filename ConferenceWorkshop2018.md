@@ -2,7 +2,7 @@
 
 # DevPartner 2018 Workshop
 
-This document details the steps necessary to complete the **Harmony Core Workshop** that was presented during the post-conference event at the [DevPartner 2018](http://conference.synergex.com) conference. In order to complete the workshop you must also watch the [accompanying videos](https://www.youtube.com/watch?v=uovr7_tcNQ4&list=PLP_Ryl6KlCA2QATmqJG__dHghXIar830b) for additional instructions.
+This document details the steps necessary to complete the **Harmony Core Workshop** that was presented during the post-conference event at the [2018 DevPartner](http://conference.synergex.com) conference. To complete the workshop, you must also watch the [workshop videos](https://www.youtube.com/watch?v=uovr7_tcNQ4&list=PLP_Ryl6KlCA2QATmqJG__dHghXIar830b) for additional instructions.
 
 The workshop consists of the following modules, which should be completed in the order listed.
 
@@ -27,26 +27,8 @@ The workshop consists of the following modules, which should be completed in the
 
 [Back to top](#devpartner-2018-workshop)
 
-To complete the workshop, and to undertake Harmony Core development generally, you will need the following:
+To complete the workshop, your machine must have the software listed in [Required Tools](developing/Required-Tools.md). Note that Postman is required for the testing steps in this workshop. The JSON Viewer extension to Chrome is optional.
 
-* `Visual Studio 2017` V15.8 or later (but vvoid 15.8.2 which was a disaster!).
-    * If you don't already have Visual Studion then you can [download a trial version](https://info.microsoft.com/visual-studio-enterprise-2015-trial.html?wt.mc_id=AID521310_QSG_136228) 
-    * Or if you qualify you can download [Visual Studio Community Edition](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=15)
-
-* `.NET Core SDK` 2.1 or later
-    * You can download the SDK from [here](https://www.microsoft.com/net/download).
-
-* `Synergy/DE` V10.3.3f or later (SDE32, SDE64 and SDI)
-    * You can download these from the [Synergy/DE Resource Center](http://resourcecenter.synergex.com)
-
-* `CodeGen` 5.3.6 or later
-    * You can download this from the [CodeGen GitHub Repository](https://github.com/SteveIves/CodeGen/releases)
-
-* `Postman`
-    * You can download this from the [Postman Web Site](https://www.getpostman.com)
-
-* `Internet access`
-    * Necessary in order to download the [Harmony Core NuGet Packages](https://www.nuget.org/packages?q=Harmony.Core).
 
 ## Preparing Your Environment
 
