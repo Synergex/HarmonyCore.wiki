@@ -40,6 +40,7 @@
   * [Unit Testing](Unit-Testing)
   * [Custom Properties](Custom-Properties)
   * [Customization File](Customization-File)
+  * [Multi-Tenancy](Supporting-Multi-Tenancy)
 
 * Tutorials
   * [DevPartner 2018 Workshop](ConferenceWorkshop2018)
