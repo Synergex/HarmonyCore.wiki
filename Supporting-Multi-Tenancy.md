@@ -56,7 +56,7 @@ endmethod
 
 This could be enhanced to look at some property of the request url, a cookie, or something stored inside the users authentication information. whatever the source of this information, if it is returned from GetTenantId it will be stored and made available to all running code associated with this async context. Effectively this means anywhere in the request processing pipeline for this request.
 
-Now that we have the tenant-id available to the rest of our code, we need to make sure the EF provider ends up choosing the right data file. This is accomplished by replacing the HarmonyCore default implementation of `IFileChannelManager` with your own. There are base classes designed to make this easy. If you also need to support IOHooks you will inherit from HookableFileChannelManager, otherwise you will inherit from FileChannelManager. For brevity we're only going to show examples from FileChannelManager here, but the methods being overridden will be identical between them.
+Now that we have the tenant-id available to the rest of our code, we need to make sure the EF provider ends up choosing the right data file. This is accomplished by replacing the HarmonyCore default implementation of `IFileChannelManager` with your own. There are base classes designed to make this easy. If you also need to support IOHooks you will inherit from `HookableFileChannelManager`, otherwise you will inherit from `FileChannelManager`. For brevity we're only going to show examples from `FileChannelManager` here, but the methods being overridden will be identical between them.
 
 ```
 import Harmony.Core.FileIO
@@ -79,8 +79,8 @@ endnamespace
 
 In the preceding Snippet we're intercepting the filename before it gets passed to open. If the file is one we care about, it will have its logical reset to instead be the tenant-id that was set earlier in the request pipeline. You will almost certainly need to change this to handle your specific environment.
 
-Now that we have a custom implementation for IFileChannelManager we need to register it for dependency injection. This is done inside the `ConfigureServicesCustom` method we created earlier inside StartupCustom.dbl. All that needs to be added is the following line.
+Now that we have a custom implementation for `IFileChannelManager` we need to register it for dependency injection. This is done inside the `ConfigureServicesCustom` method we created earlier inside StartupCustom.dbl. All that needs to be added is the following line.
 ```
 services.AddSingleton<IFileChannelManager, CustomFileSpecResolver>()
 ```
-This will replace the default FileChannelManager with CustomFileSpecResolver and now you can support multiple sites or customers within the same web service. If there are security concerns you should either disallow users from directly specifying their tenant-id or validate it using their authentication/authorization data contained in the HttpContext.
+This will replace the default `FileChannelManager` with `CustomFileSpecResolver` and now you can support multiple sites or customers within the same web service. If there are security concerns you should either disallow users from directly specifying their tenant-id or validate it using their authentication/authorization data contained in the HttpContext.
