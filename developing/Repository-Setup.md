@@ -6,9 +6,7 @@
 
 ---
 
-Before code can be generated for a Harmony Core web service, you must have a Synergy repository that describes record layouts and files for your data. CodeGen uses information in the repository to generate web service code. 
-
-Your repository must contain the following:
+Before code can be generated for a Harmony Core web service, you must have a Synergy repository that describes record layouts and files for your data. CodeGen uses information in the repository to generate web service code. The repository must contain the following:
 * **STRUCTURE definitions** (record layouts) associated with the data files that your API will expose. See [Defining Structures](#defining-structures) below for more information, and make sure the following are defined for each structure
     * Field definitions. See [Defining Fields](#defining-fields) below.
     * Key definitions (ISAM files only). See [Defining Keys](#defining-keys) below.
@@ -29,7 +27,7 @@ Each ISAM structure must have a primary key. Relative structures will automatica
 
 For information on defining structures, see [Defining a new structure](https://www.synergex.com/docs/index.htm#rps/rpsChap2Defininganewstructure.htm) in the Synergy/DE documentation.
 
-###Structure-Specific Endpoint Control
+### Structure-Specific Endpoint Control
 
 By default, enabled operation endpoints are available for all structures exposed via Harmony Core. (Operation endpoints are enabled/disabled by setting options in regent.bat; see [Code Generation Batch File (regen.bat)](Code-Generation#code-generation-batch-file-regenbat).) For example, if the Post operation is enabled (via `ENABLE_POST` in regen.bat), all exposed structures will have a POST endpoint.
 
@@ -91,7 +89,7 @@ If you intend to enable user authentication or authorization for your API, you c
 
 See [Field Level Security](Field-Level-Security) for information on how Harmony Core supports this.
 
-###Example Field Data for Swagger
+### Example Field Data for Swagger
 
 You can add example data for Swagger doc produced for your Harmony Core API. To do this, add the following to the field's long description.
 
@@ -136,7 +134,7 @@ When tags are used (to identify different records in files with multiple record 
 
 Once you’ve created the foreign key, create relations for each direction.
 
-####For Example...
+#### For Example...
 
 Imagine an ORDER file where the primary key is the literal value "O" followed by a D8 order number. Items for the order are stored in an ORDER_LINE file where the primary key is the literal value "L" followed by a D8 order number and a D3 line item number. Additionally, assume the following:
 
