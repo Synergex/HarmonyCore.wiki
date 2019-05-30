@@ -15,7 +15,7 @@ Before code can be generated for a Harmony Core web service, you must have a Syn
 
 * **FILE definitions** for all data files to be exposed via your API. See [Defining Files](#defining-files) below, and note that each file definition must include a file specification (open filename), which generally includes a logical to determine the location of the file.
 
-If your repository is set up for xfODBC access, it may be nearly ready for Harmony Core. See [Setting up a repository](https://www.synergex.com/docs/index.htm#odbc/odbcChap3Settinguparepository.htm) in the Synergy/DE documentation for basic setup information, and see the remaining sections in this topic for details on repository requirements for Harmony Core.
+If your repository is set up for xfODBC access, it may be nearly ready for Harmony Core. See [Setting up a repository](https://www.synergex.com/docs/index.htm#odbc/odbcChap3Settinguparepository.htm) in the Synergy/DE documentation for basic setup information.
 
 ---
 
@@ -29,7 +29,7 @@ For information on defining structures, see [Defining a new structure](https://w
 
 ### Structure-Specific Endpoint Control
 
-By default, enabled operation endpoints are available for all structures exposed via Harmony Core. (Operation endpoints are enabled/disabled by setting options in regent.bat; see [Code Generation Batch File (regen.bat)](Code-Generation#code-generation-batch-file-regenbat).) For example, if the Post operation is enabled (via `ENABLE_POST` in regen.bat), all exposed structures will have a POST endpoint.
+By default, enabled operation endpoints are available for all structures exposed via Harmony Core. (Operation endpoints are enabled/disabled by setting options in regent.bat; see [Code Generation Batch File (regen.bat)](Code-Generation#code-generation-batch-file-regenbat).) For example, if the POST operation is enabled (via `ENABLE_POST` in regen.bat), all exposed structures will have a POST endpoint.
 
 You can override this behavior for a specific structure by adding one or more of the following tokens to the structure’s user-defined text string or long description: 
 
@@ -50,21 +50,21 @@ This causes the specified type of endpoint to be excluded from the controller th
 
 ## Defining Fields
 
-Repository supports a large amount of field metadata, but most of that data is used only by UI Toolkit applications. For Harmony Core, you need to define only the following field attributes:
+S/DE Repository supports a large amount of field metadata, but most of it applies only to UI Toolkit applications. For Harmony Core, you need to define only the following field attributes:
 
 * Field name and description
-* Data type and size, and precision for implied decimal fields
+* Data type and size, as well as precision for implied decimal fields
 * Array dimensions for array fields
 * Required flag if you want the field to be required for POST and PUSH operations—i.e., if you want the corresponding property to be attributed with `{Required}` (see Microsoft’s documentation for the RequiredAttribute class for System.ComponentModel.dataannotations)
 * Read-only flag (optional), which causes the set method for the corresponding property to throw an exception if used
 
-See [Working with fields](https://www.synergex.com/docs/index.htm#rps/3_Fields.htm) in the Synergy/DE documentation for more information.
+See [Working with fields](https://www.synergex.com/docs/index.htm#rps/3_Fields.htm) in the Synergy/DE documentation for more information on specifying these field attributes.
 
 ### Overlay Fields
 
 By default, CodeGen excludes overlay fields when processing structures. So by default only non-overlay fields are exposed as data model class properties, and only real fields are usable as key segments.
 
-If a structure includes overlay fields that must be exposed as model class properties, or if overlay fields are used to define key segments, remove the rem comment from the `ENABLE_OVERLAYS` option in regen.bat to include overlay fields in generated model and metadata classes. See [Code Generation Batch File (regen.bat)](Code-Generation#code-generation-batch-file-regenbat) for more information.
+If a structure includes overlay fields that must be exposed as model class properties, or if overlay fields are used to define key segments, remove the comment (rem) from the `ENABLE_OVERLAYS` option in regen.bat to include overlay fields in generated model and metadata classes. See [Code Generation Batch File (regen.bat)](Code-Generation#code-generation-batch-file-regenbat) for more information.
 
 **NOTE:** Use the `ENABLE_OVERLAYS` option only when necessary. Exposing overlays exposes parts of the underlying record in more than one property, which is not a good practice. Before enabling overlays, consider reorganizing structures so that overlays are not necessary.
 
@@ -84,10 +84,10 @@ If you intend to enable user authentication or authorization for your API, you c
 
 1. Enable the `ENABLE_AUTHENTICATION` and `ENABLE_FIELD_SECURITY` code generation options regen.bat. (See [Code Generation Batch File (regen.bat)](Code-Generation#code-generation-batch-file-regenbat).) Field visibility restrictions are effective only if both `ENABLE_AUTHENTICATION` and `ENABLE_FIELD_SECURITY` are enabled.
 2. Do one of the following:
-* To restrict the visibility of a field to only authenticated users, add the text `HARMONY_AUTHENTICATE` to the field's long description.
-* To restrict the visibility of a field to only authenticated users who are members of one or more roles, add the text `HARMONY_ROLES=role1,role2;` to the field's long description.
+    * To restrict the visibility of a field to only authenticated users, add the text `HARMONY_AUTHENTICATE` to the field's long description.
+    * To restrict the visibility of a field to only authenticated users who are members of one or more roles, add the text `HARMONY_ROLES=role1,role2;` to the field's long description.
 
-See [Field Level Security](Field-Level-Security) for information on how Harmony Core supports this.
+See [Field Level Security](Field-Level-Security) for details on Harmony Core's support for this.
 
 ### Example Field Data for Swagger
 
@@ -105,7 +105,7 @@ When you first create a project from the HarmonyCore template, the example repos
 SAMPLE_DATA=Abe’s Nursery;
 ```
 
-When you run the service and look at Swagger documentation, sample data will be displayed for the field
+When you run the service and look at Swagger documentation, sample data will be displayed for the field.
 
 ---
 
@@ -132,21 +132,21 @@ When tags are used (to identify different records in files with multiple record 
 
 * Name the foreign key "FK_" followed by any arbitrary name. Then enter the name of the associated access key in the description field for the foreign key.
 
-Once you’ve created the foreign key, create relations for each direction.
+Once you’ve created the foreign key, create relations for each direction. (See [Defining Relations](#defining-relations) below.)
 
 #### For Example...
 
 Imagine an ORDER file where the primary key is the literal value "O" followed by a D8 order number. Items for the order are stored in an ORDER_LINE file where the primary key is the literal value "L" followed by a D8 order number and a D3 line item number. Additionally, assume the following:
 
-* In the repository, the primary key on the ORDER structure is named ORDER_NUMBER and has two segments: an A1 field representing the tag value "O" for each record, and a D8 field representing the order number.
-* The primary key in the ORDER_LINE structure is named ORDER_LINE and is similarly defined, this time with three segments: an A1 field containing the tag value "L" for each record, a D8 field representing the order number, and a D3 field representing the line item number.
+* The primary key on the ORDER structure is named ORDER_NUMBER and has two segments: an A1 field representing the tag value "O" for each record, and a D8 field representing the order number.
+* The primary key in the ORDER_LINE structure is named ORDER_LINE and is similarly defined, but with three segments: an A1 field containing the tag value "L" for each record, a D8 field representing the order number, and a D3 field representing the line item number.
 
 Despite the fact that keys are present in both structures in this example, the tag prefix fields prevents these keys from being used for both relations between the structures (from ORDER to ORDER_LINE and from ORDER_LINE to ORDER).
 
-To resolve this for Harmony Core, we must define two foreign keys, one in each structure:
+To resolve this for Harmony Core, we would define two foreign keys, one in each structure:
 
-* We could name the foreign key in the ORDER structure FK_ORDER_NUMBER (because the access key is named ORDER_NUMBER). It would contain two segments: a literal value "L" and a D8 field representing the order number. This key provides for a one-to-many partial key match in the ORDER_LINE file that identifies all ORDER_LINE records for a single ORDER record.
-* We could name the foreign key in the ORDER_LINE structure FK_ORDER_LINE (because the access key is named ORDER_LINE). It would contain two segments: a literal value "O" and a D8 field representing the order number. This key provides for a one-to-one key match in the ORDER file that identifies the ORDER record associated with each ORDER_LINE record.
+* We could name the foreign key in the ORDER structure FK_ORDER_NUMBER because the access key is named ORDER_NUMBER. It would contain two segments: a literal value "L" and a D8 field representing the order number. This key would provide for a one-to-many partial key match in the ORDER_LINE file that identifies all ORDER_LINE records for a single ORDER record.
+* We could name the foreign key in the ORDER_LINE structure FK_ORDER_LINE (because the access key is named ORDER_LINE). It would contain two segments: a literal value "O" and a D8 field representing the order number. This key would provide for a one-to-one key match in the ORDER file that identifies the ORDER record associated with each ORDER_LINE record.
 
 We would then use these foreign keys to define relations between the two structures.
 
@@ -164,13 +164,13 @@ Note the following:
 
 * For information on defining relations, see [Defining relations between structures](https://www.synergex.com/docs/index.htm#rps/rpsChap4Definingrelationsbetweenstructures.htm) in the Synergy/DE documentation.
 * If you define foreign keys, make sure they are defined after any real (access) keys are defined.
-* When defining relations, keep in mind which structures are included in your Harmony Core code generation environment. For a relation to be usable, the structure that the relation targets must also be included in the code generation environment, and the code must be generated at the same time (in the same run of CodeGen). If you split code generation into multiple CodeGen tasks, make sure all structures with relationships are processed at the same time. The templates are configured so that a relation will be ignored if code is not currently being generated for the structure it targets.
+* When defining relations, keep in mind which structures are used for code generation. For a relation to be usable, the structure that the relation targets must also be used for code generation, and the code must be generated at the same time (in the same run of CodeGen). If you split code generation into multiple CodeGen tasks, make sure all structures with relationships are processed at the same time. The CodeGen templates for Harmony Core are configured so that a relation will be ignored if code is not currently being generated for the structure it targets.
 * You can customize relation names, types, and backlinks by specifying them in the HarmonyCoreCustomization.json file. Settings in this file override repository settings. See [Harmony Core Customization File](Customization-File).
 * For information on creating relations for structures with tags, see Defining Keys When Tags Are Present above.
 
 ## Harmony Core Relation Types
 
-With Harmony Core, there are five types of relationships between data structures. In comments generated model files (.dbl), these types are represented by letters. For example, the letter A is used for “many to one to many” relationships.
+With Harmony Core, there are five types of relationships between data structures. In comments in generated model files (.dbl), these types are represented by letters. For example, the letter A is used for “many to one to many” relationships.
 
 #### Many to One to Many (Type A)
 
@@ -209,6 +209,7 @@ For more information, see [Defining tags](https://www.synergex.com/docs/index.ht
 ## Defining Files
 
 As with fields, only minimal information is needed for file definitions for Harmony Core. You must provide a name, a description, and the "open filename", which is the file specification of the Synergy data file to be opened. See Defining files in the Synergy/DE documentation for more information.
+
 It is important that “open filename” contain a full file specification. This generally includes a logical name that defines the location of the file. For example:
 
 ```
