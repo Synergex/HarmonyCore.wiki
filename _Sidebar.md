@@ -1,5 +1,5 @@
 * [Home](Home)
-  * [Requirements & Usage Notes](Requirements-and-Usage-Notes)
+  * [Required Tools](Required-Tools)
 
 * Technology
   * [Data Objects](DataObject)
@@ -14,7 +14,6 @@
   * [Adapters](Adapters)
 
 * Developing with Harmony Core
-  * [Required Tools](Required-Tools)
   * [Environment Setup](Environment-Setup)
   * [Repository Setup](Repository-Setup)
   * [Creating a Development Solution](Development-Solution)
