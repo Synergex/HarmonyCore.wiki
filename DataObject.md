@@ -22,7 +22,7 @@ Validation will occur during the `DBContext.SaveChanges` operation prior to lock
 ## Out-of-band object loading
 For calculated fields or complex multi-part records that don't fit the EF Core relation model, you can override `LoadOwnedObjectInternal`. This method takes an `IServiceProvider` that can be used to retrieve an `IFileChannelManager` or `IDataObjectProvider`. Using these services you can efficiently load whatever data you might need from ISAM files. It's also possible to register additional services during `DBContext.OnConfiguring` if you need something else to be available to your code.
 
-`LoadOwnedObjectInternal` is called during the materialization phase of the ef core provider just prior to registering the object with the EF Core state tracker.
+`LoadOwnedObjectInternal` is called during the materialization phase of the EF Core provider just prior to registering the object with the EF Core state tracker.
 
 ## Data Object Metadata
 
