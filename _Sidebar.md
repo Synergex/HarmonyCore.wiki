@@ -12,6 +12,8 @@
   * [File Specs at Runtime](Runtime-File-Specs)
   * [Field Level Security](Field-Level-Security)
   * [Adapters](Adapters)
+  * [Synergy Logicals](Synergy-Logicals)
+  * [Generated Files](Generated-Files)
 
 * Developing with Harmony Core
   * [Environment Setup](Environment-Setup)
