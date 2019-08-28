@@ -5,7 +5,6 @@ Harmony Core is a software development framework that helps Synergy developers c
 Harmony Core is built on best-of-breed industry standard tools, APIs, and environments, including
 
 * [ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/?view=aspnetcore-2.1)
-* [ASP.NET Core Web API](https://www.asp.net/web-api)
 * [ASP.NET Core Entity Framework](https://docs.microsoft.com/en-us/ef/#pivot=efcore)
 * [ASP.NET Core OData](https://docs.microsoft.com/en-us/aspnet/web-api/overview/odata-support-in-aspnet-web-api/)
 * [ASP.NET Core Identity](https://docs.microsoft.com/en-us/aspnet/core/security/authentication/identity?view=aspnetcore-2.1&tabs=visual-studio)
