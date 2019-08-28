@@ -14,6 +14,7 @@
   * [Adapters](Adapters)
   * [Synergy Logicals](Synergy-Logicals)
   * [Generated Files](Generated-Files)
+  * [Repeatable Unit Tests](Repeatable-Unit-Tests)
 
 * Developing with Harmony Core
   * [Environment Setup](Environment-Setup)
