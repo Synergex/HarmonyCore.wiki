@@ -14,3 +14,5 @@ For an introduction to the technologies behind Harmony Core, see the [GitHub hom
 Harmony Core is an open source project. Source code is available on GitHub. Binary builds are available via [NuGet](https://www.nuget.org/packages?q=Harmony.Core).
 
 A roadmap for the Harmony Core documentation can be found [here](Harmony-Core-Documentation-Roadmap).
+
+Here is an [Example Harmony Core Site](https://harmonycoreapp.azurewebsites.net/) to play with.
