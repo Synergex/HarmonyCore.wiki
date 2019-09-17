@@ -1,8 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-[<Previous Topic](Custom-Endpoints) | [Next Topic>](Stored-Procedure-Routing)
-
-# Traditional Synergy Endpoints
+# Traditional Bridge
 
 ---
 
