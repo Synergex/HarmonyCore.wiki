@@ -45,14 +45,8 @@ And if your application does not have a default HTML home page, try one of these
 https://localhost/odata
 https://localhost/odata/v1
 ```
-
-
-
 ## Configure Environment Variables
 
-## Configure the IIS Application Pool
-
-## Start and Test the IIS Application
 
 ## Example Publish Batch File
 
