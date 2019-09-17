@@ -8,14 +8,12 @@
   * [Optimistic Concurrency](Optimistic-Concurrency)
   * [Primary Key Generation](Primary-Key-Generation)
   * [Logging](Logging)
-  * [Dynamic Call Protocol](Dynamic-Call-Protocol)
   * [File Specs at Runtime](Runtime-File-Specs)
   * [Field Level Security](Field-Level-Security)
   * [Adapters](Adapters)
   * [Synergy Logicals](Synergy-Logicals)
   * [Generated Files](Generated-Files)
   * [Repeatable Unit Tests](Repeatable-Unit-Tests)
-  * [STDOUT logging in IIS](STDOUT-Logging-in-IIS)
 
 * Developing with Harmony Core
   * [Environment Setup](Environment-Setup)
@@ -34,7 +32,6 @@
   * [Expanding Relations](Expanding-Relations)
   * [Create, Update and Delete](Create-Update-Delete)
   * [Custom Endpoints](Custom-Endpoints)
-  * [Traditional Synergy Endpoints](Traditional-Synergy-Endpoints)
   * [Stored Procedure Routing](Stored-Procedure-Routing)
   * [Isolating Code](Isolating-Code)
   * [User Authentication](Authentication)
@@ -44,3 +41,11 @@
   * [Custom Properties](Custom-Properties)
   * [Customization File](Customization-File)
   * [Multi-Tenancy](Supporting-Multi-Tenancy)
+
+* Traditional Bridge
+  * [Traditional Synergy Endpoints](Traditional-Synergy-Endpoints)
+  * [Dynamic Call Protocol](Dynamic-Call-Protocol)
+
+* Hosting in IIS
+  * [STDOUT logging in IIS](STDOUT-Logging-in-IIS)
+
