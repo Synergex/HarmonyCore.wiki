@@ -63,9 +63,7 @@ Here's an example JSON-RPC message that invokes the AddTwoNumbers function descr
     "id": 2
 }
 ```
-As you can see, the values 1 and 2 are passed via the first two parameters.
-
-The response message from the Traditional Bridge call night look something like this:
+As you can see, the values to be added (1 and 2 in this case) are passed via the first two parameters. The response message from the Traditional Bridge call night look something like this:
 ```
 {
     "jsonrpc": "2.0",
