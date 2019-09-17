@@ -6,7 +6,7 @@ Traditional Bridge is a mechanism that allows Traditional Synergy code (external
 ## The Big Picture
 At a very high level, this is how a Harmony Core Traditional Bridge environment works:
 * A Traditional Synergy subroutine or function that implements some useful piece of functionality either already exists, or is created.
-* An endpoint is added to a RESTful web service. For example if a function is used to add two numbers and return the result, the endpoint URL might look something like this:
+* An endpoint is added to a RESTful web service. For example, imagine a subroutine that is implemented to add two numbers. It might have two in parameters to allow two numeric values to be provided, and a third out parameter to allow the sum of the two numbers to be returned. An endpoint URL for this subroutine might look something like this:
   ```
   https://my.server.com/functions/AddTwoNumbers/1/2
   ```
@@ -34,3 +34,54 @@ This is exactly the same mechanism as you use when you use a terminal emulator t
 
 ## The Messaging Protocol
 Messages sent to and received from the Traditional Synergy process are formatted using a special syntax that is defined by a protocol called [JSON-RPC 2.0](https://www.jsonrpc.org/specification) and you can find more information about that on the [Dynamic Call Protocol](Dynamic-Call-Protocol) page.
+
+Here's an example JSON-RPC message that invokes the AddTwoNumbers function described above:
+
+```
+{
+    "jsonrpc": "2.0",
+    "method": "AddTwoNumbers",
+    "params": [
+    {
+        "PassedValue": "1",
+        "DataType": 4,
+        "ElementSize": 56,
+        "DecimalPrecision": 28
+    },
+    {
+        "PassedValue": "2",
+        "DataType": 4,
+        "ElementSize": 56,
+        "DecimalPrecision": 28
+    },
+    {
+        "PassedValue": "0",
+        "DataType": 4,
+        "ElementSize": 56,
+        "DecimalPrecision": 28
+    }],
+    "id": 2
+}
+```
+As you can see, the values 1 and 2 are passed via the first two parameters.
+
+The response message from the Traditional Bridge call night look something like this:
+```
+{
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": [
+    {
+        "Position": 3,
+        "Value":
+        {
+            "DataType": 4,
+            "ElementSize": 56,
+            "DecimalPrecision": 28,
+            "PassedValue": 3.0
+        }
+    }
+  ]
+}
+```
+By the way, when you're writing your Traditional Bridge code you won't be dealing with JSON data at a low level like this. Harmony Core Traditional Bridge provides a library of routines that take care of the actual sending and receiving of messages, and serialization and deserialization to and from JSON.
