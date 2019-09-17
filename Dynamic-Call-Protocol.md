@@ -2,7 +2,7 @@
 
 # Dynamic Call Protocol
 
-Traditional bridge uses the JSON-RPC 2.0 Protocol with an added Content-Length and optional Content-Type header. The addition of Content-Length and Content-Type are compatible with the additions documented [here](https://microsoft.github.io/language-server-protocol/specification) in the base protocol section.
+Traditional bridge uses the [JSON-RPC 2.0 Protocol](https://www.jsonrpc.org/specification) with an added Content-Length and optional Content-Type header. The addition of Content-Length and Content-Type are compatible with the additions documented [here](https://microsoft.github.io/language-server-protocol/specification) in the base protocol section.
 
 ## Initial Handshake
 In order to signal that the server process is ready and has opened the standard in/out channel, the server process writes `READY` followed by CRLF on all platforms.
