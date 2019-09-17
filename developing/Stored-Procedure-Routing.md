@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-[<Previous Topic](Traditional-Synergy-Endpoints) | [Next Topic>](Isolating-Code)
+[<Previous Topic](Custom-Endpoints) | [Next Topic>](Isolating-Code)
 
 # Stored Procedure Routing
 
@@ -100,6 +100,6 @@ Notice that the HTTP response code is `200 OK` which indicates a successful comp
 
 ---
 
-[<Previous Topic](Traditional-Synergy-Endpoints) | [Next Topic>](Isolating-Code)
+[<Previous Topic](Custom-Endpoints) | [Next Topic>](Isolating-Code)
 
 ---
