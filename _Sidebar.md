@@ -47,5 +47,6 @@
   * [Dynamic Call Protocol](Dynamic-Call-Protocol)
 
 * Hosting in IIS
+  * [Publishing to IIS](Publishing-your-Project-to-IIS)
   * [STDOUT logging in IIS](STDOUT-Logging-in-IIS)
 
