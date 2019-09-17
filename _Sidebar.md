@@ -15,6 +15,7 @@
   * [Synergy Logicals](Synergy-Logicals)
   * [Generated Files](Generated-Files)
   * [Repeatable Unit Tests](Repeatable-Unit-Tests)
+  * [STDOUT logging in IIS](Enabling-STDOUT-Logging-in-IIS)
 
 * Developing with Harmony Core
   * [Environment Setup](Environment-Setup)
