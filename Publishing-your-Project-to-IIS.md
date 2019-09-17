@@ -1,3 +1,5 @@
+![Harmony Core Logo](images/logo.png)
+
 ## Create a Deployment Folder
 First create a folder where you would like a runtime copy of your application to be placed. This could be the folder where IIS will actually run the application from, or it could be an intermediate staging folder from where you will copy the files to your IIS directory.
 
