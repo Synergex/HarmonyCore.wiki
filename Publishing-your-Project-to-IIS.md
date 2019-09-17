@@ -15,8 +15,12 @@ The command will generate lots of output, and it is normal to see various warnin
 If the publish completes successfully you should find lots of files in the `%DeployDir%` folder.
 
 ## Add Traditional Bridge Files
+If your project includes services that are backed by a Traditional Bridge environment then you will need to ensure that the files required to operate that environment are deployed when you deploy your Harmony Core service. What you will need to do will depend on how your Traditional Bridge environment operates.
+
+### Local Traditional Bridge
 If your project contains any Synergy Traditional Bridge files that are executed IN PROCESS in the Windows environment then you will need to include those files in the deployment. Exactly what you will need to do depends on how you configured your Traditional Bridge environment. In our standard demo environment we create a DBR program that executes the traditional Synergy code, and a batch file that is actually launched by the Harmony Core service when it needs to create an instance of the Traditional Bridge host. In this scenario we copy the DBR and BAT files into the root directory of the deployment folder along with all the files that the `dotnet publish` command provided.
 
+### Remote Traditional Bridge
 If your service uses Traditional Bridge but via the SSH mechanism to connect to and run code on on a different server then you will obviously need to implement a process to deploy updated code to and configure that environment as necessary.
 
 ## Configure Environment Variables
