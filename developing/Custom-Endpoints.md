@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-[<Previous Topic](Create-Update-Delete) | [Next Topic>](Traditional-Synergy-Endpoints)
+[<Previous Topic](Create-Update-Delete) | [Next Topic>](Stored-Procedure-Routing)
 
 # Custom Endpoints
 
