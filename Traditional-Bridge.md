@@ -21,4 +21,4 @@ Regardless of whether a Traditional Bridge process is started locally or remotel
 This is exactly the same mechanism as you use when you use a terminal emulator to log in to a remote system. You type commands to the process (stdin), and the response is displayed on the screen (stdout).
 
 ## The Messaging Protocol
-Messages sent to and received from the Traditional Synergy process are formatted using a special syntax that is defined by a protocol called JSON-RPC 2.0 and you can find more information about that on the [Dynamic Call Protocol](Dynamic-Call-Protocol) page.
+Messages sent to and received from the Traditional Synergy process are formatted using a special syntax that is defined by a protocol called [JSON-RPC 2.0](https://www.jsonrpc.org/specification) and you can find more information about that on the [Dynamic Call Protocol](Dynamic-Call-Protocol) page.
