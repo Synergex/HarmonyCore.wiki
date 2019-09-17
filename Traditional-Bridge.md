@@ -5,6 +5,7 @@ Traditional Bridge is a mechanism that allows Traditional Synergy code (external
 
 ## The Big Picture
 At a very high level, this is how a Harmony Core Traditional Bridge environment works:
+* A Traditional Synergy subroutine or function that implements some useful piece of functionality either already exists, or is created.
 * An endpoint is added to a RESTful web service. For example if a function is used to add two numbers and return the result, the endpoint URL might look something like this:
   ```
   https://my.server.com/functions/AddTwoNumbers/1/2
