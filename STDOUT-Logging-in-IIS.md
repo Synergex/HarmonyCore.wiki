@@ -1,3 +1,5 @@
+![Harmony Core Logo](images/logo.png)
+
 Follow these steps to enable the logging of STDOUT messages when running under IIS:
 
 1. Go to the folder where your application is deployed to and create a **logs** folder inside that folder.
