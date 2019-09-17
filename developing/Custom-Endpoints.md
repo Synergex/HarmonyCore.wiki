@@ -14,6 +14,6 @@ Coming soon. For now please refer to the [DevPartner Conference Workshop instruc
 
 ---
 
-[<Previous Topic](Create-Update-Delete) | [Next Topic>](Traditional-Synergy-Endpoints)
+[<Previous Topic](Create-Update-Delete) | [Next Topic>](Stored-Procedure-Routing)
 
 ---
