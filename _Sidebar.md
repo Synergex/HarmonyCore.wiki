@@ -43,7 +43,7 @@
   * [Multi-Tenancy](Supporting-Multi-Tenancy)
 
 * Traditional Bridge
-  * [Traditional Synergy Endpoints](Traditional-Synergy-Endpoints)
+  * [Traditional Bridge](Traditional-Bridge)
   * [Dynamic Call Protocol](Dynamic-Call-Protocol)
 
 * Hosting in IIS
