@@ -1,39 +1,48 @@
 ![Harmony Core Logo](images/logo.png)
 
 # Traditional Bridge
-Traditional Bridge is a mechanism that allows Traditional Synergy code (external subroutines and functions) to be incorporated into and exposed as part of a Harmony Core RESTful Web Service. That Traditional Synergy code can execute either on the same system as the Harmony Core service, or on some other (networked) system.
+
+Traditional Bridge is a mechanism that allows traditional Synergy code (external subroutines and functions) to be incorporated into and exposed as part of a Harmony Core RESTful Web Service. That Traditional Synergy code can execute either on the same system as the Harmony Core service, or on some other (networked) system.
 
 ## The Big Picture
+
 At a very high level, this is how a Harmony Core Traditional Bridge environment works:
-* A Traditional Synergy subroutine or function that implements some useful piece of functionality either already exists, or is created.
+
+* A traditional Synergy subroutine or function that implements some useful piece of functionality either already exists, or is created.
+
 * An endpoint is added to a RESTful web service. For example, imagine a subroutine that is implemented to add two numbers. It might have two in parameters to allow two numeric values to be provided, and a third out parameter to allow the sum of the two numbers to be returned. An endpoint URL for this subroutine might look something like this:
   ```
   https://my.server.com/functions/AddTwoNumbers/1/2
   ```
-* When the endpoint is accessed by a client application, code runs in the web service.
-* That code utilizes functionality provided by Harmony Core to:
-  * Generate a message that identifies the function to be called and includes the data provided (1 and 2).
-  * Instantiate a copy of a Traditional Synergy program that knows how to call the underlying function.
-  * Send the message to the Traditional Synergy program and wait for a response.
-  * Extract data from the response message (or deal with exceptions).
-* Code in the web service endpoint then returns the response data to the client application.
+* When the endpoint is accessed by a client application, code runs in the web service that utilizes functionality provided by Harmony Core to:
+  * Generate a request message that identifies the function to be called and includes the data provided (1 and 2 in this case).
+  * Instantiate a copy of a traditional Synergy program that is able to call the underlying function.
+  * Send the message to the program and wait for a response message.
+  * Extract data (if any) from the response message, or deal with exceptions.
+
+* Code in the web service endpoint then returns an appropriate response to the client application.
 
 ## Local and Remote Traditional Bridge
-Traditional bridge can be implemented in two ways, depending on where you wish to execute the Traditional Synergy code.
+
+Traditional Bridge can be implemented in two ways, depending on where you wish to execute the traditional Synergy code.
 
 **Local Traditional Bridge**
-A local Traditional Bridge implementation occurs when the Traditional Synergy code is built to run on Windows, and further on the same Windows server that hosts the Harmony Core web services. The Harmony Core service launches the Traditional Bridge host program in a local process.
+
+When implemented locally the traditional Synergy code is built to run on Windows, on the same Windows server that hosts the Harmony Core web services. The Harmony Core service launches the Traditional Bridge host program in a local process.
 
 **Remote Traditional Bridge**
-A remote Traditional Bridge implementation occurs when the Traditional Synergy code is executed on a remote system. That system can be any system with Traditional Synergy support, including Windows, Unix, Linux and OpenVMS. The Harmony Core service makes an SSH connection to the remote system, logs in to that system (the same way a user would) and launches the Traditional Bridge host program in a process on that remote system.
+
+A remote implementation occurs when the traditional Synergy code is executed on a remote system. That system can be any system with traditional Synergy support, including Windows, Unix, Linux and OpenVMS. The Harmony Core service makes an SSH connection to the remote system and logs in the same way a user in a terminal emulator would, then sends a command to launch the Traditional Bridge host program in a process on that remote system.
 
 ## Communicating with the Traditional Synergy Process
-Regardless of whether a Traditional Bridge process is started locally or remotely, communication with the process occurs the same way. Messages, each of which is an instruction to execute a subroutine or function, are sent to the Traditional Synergy process via its standard input channel (stdin), and the process responds by sending appropriately formatted messages via its standard output channel (stdout).
+
+Regardless of whether a Traditional Bridge process is started locally or remotely, communication with the process occurs the same way. Messages (instructions to execute a subroutine or function) are sent to the traditional Synergy process via its standard input channel (stdin) and the process responds by sending appropriately formatted messages via its standard output channel (stdout).
 
 This is exactly the same mechanism as you use when you use a terminal emulator to log in to a remote system. You type commands to the process (stdin), and the response is displayed on the screen (stdout).
 
 ## The Messaging Protocol
-Messages sent to and received from the Traditional Synergy process are formatted using a special syntax that is defined by a protocol called [JSON-RPC 2.0](https://www.jsonrpc.org/specification) and you can find more information about that on the [Dynamic Call Protocol](Dynamic-Call-Protocol) page.
+
+The format of the messages sent to and received from the traditional Synergy process defined by a protocol called [JSON-RPC 2.0](https://www.jsonrpc.org/specification). You don't need to know this protocol (we provide code to deal with it) but if you are interested you can find more information on the [Dynamic Call Protocol](Dynamic-Call-Protocol) page.
 
 Here's an example JSON-RPC message that invokes the AddTwoNumbers function described above:
 
@@ -82,4 +91,4 @@ As you can see, the values to be added (1 and 2 in this case) are passed via the
   ]
 }
 ```
-By the way, when you're writing your Traditional Bridge code you won't be dealing with JSON data at a low level like this. Harmony Core Traditional Bridge provides a library of routines that take care of the actual sending and receiving of messages, and serialization and deserialization to and from JSON.
+As already mentioned, when you're implementing a Traditional Bridge environment you won't be dealing with JSON data at a low level like this. Harmony Core Traditional Bridge provides a library of routines that take care of the actual sending and receiving of messages, and serialization and deserialization of data and parameters to and from JSON.
