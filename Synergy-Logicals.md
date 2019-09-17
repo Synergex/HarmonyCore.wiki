@@ -16,6 +16,10 @@ Harmony Core, like many .NET Core applications, uses configuration settings in a
   "AppSettings": {
     "EnvironmentVariables": [
       {
+        "Name": "HARMONY_TOKEN_DURATION",
+        "Value": "1"
+      },
+      {
         "Name": "HARMONY_LOG_LEVEL",
         "Value": "2"
       }
@@ -23,8 +27,6 @@ Harmony Core, like many .NET Core applications, uses configuration settings in a
   }
 }
 ```
-
-
 If a setting in appsettings.json is changed while your web service is running, the corresponding environment setting is automatically updated via the ASP.NET Core configuration system without requiring the web service to be restarted. 
 One of the primary advantages to using appsettings.json is that you can have more than one of these files. For example, if you have an appsettings.json file, its settings will be superseded by an appsettings.Mydevelopment.json file if your application is run in a “Mydevelopment” environment. For information on environments, see [Microsoft’s documentation on environments in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/environments), and for more information on appsettings.json files, see [Microsoft Documentation on ASP.NET configuration](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/).
 
