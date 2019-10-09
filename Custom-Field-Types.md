@@ -22,7 +22,7 @@ HARMONYCORE_CUSTOM_FIELD_TYPE=YnBoolean;
 This token declares that the field is a custom field of the type **YnBoolean**. The beginning part of the token MUST be specified in uppercase and the semi-colon following the name of the custom type is required.
 
 ## Custom Field Data Types
-Some types of custom field do not require the data type of the related property to change, but in some cases it is necessary to artificially change the data type of the associated property in the resulting data model class. This can also be achieved via a second custom token:
+Some types of custom field may also require a change to the data type of the associated property in the resulting data model class. This can also be achieved via a second custom token:
 ```
 HARMONYCORE_CUSTOM_FIELD_DATATYPE=boolean;
 ```
