@@ -51,6 +51,7 @@ namespace Harmony.Core.Converters
     public static class YnBooleanConverter
 
         ;;; <summary>
+        ;;; Convert from the STORAGE format to the EXPOSED format.
         ;;; Convert from a Y/N value to a Boolean value.
         ;;; </summary>
         ;;; <param name="ynValue">Y/N value to convert.</param>
@@ -62,6 +63,7 @@ namespace Harmony.Core.Converters
         endmethod
 
         ;;; <summary>
+        ;;; Convert from the EXPOSED format to the STORAGE format.
         ;;; Convert from a Boolean value to a Y/N value.
         ;;; </summary>
         ;;; <param name="booleanValue">Boolean value to convert.</param>
