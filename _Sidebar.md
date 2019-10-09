@@ -14,6 +14,7 @@
   * [Synergy Logicals](Synergy-Logicals)
   * [Generated Files](Generated-Files)
   * [Repeatable Unit Tests](Repeatable-Unit-Tests)
+  * [Custom Field Types](Custom-Field-Types)
 
 * Developing with Harmony Core
   * [Environment Setup](Environment-Setup)
