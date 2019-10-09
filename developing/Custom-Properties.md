@@ -1,3 +1,5 @@
+![Harmony Core Logo](images/logo.png)
+
 # Adding Custom Properties to a Model
 
 Harmony Core allows developers to extend code generated data models by adding custom properties. One common use case for this capability is to add "calculated" properties, or other properties that might be useful to a consumer of the data.

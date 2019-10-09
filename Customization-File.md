@@ -1,3 +1,5 @@
+![Harmony Core Logo](images/logo.png)
+
 # Harmony Core Customization File
 
 Various aspects of a Harmony Core environment can be customized by crating a Customization File, which is a JSON file named HarmonyCoreCustomization.json that must be placed in the same folder as the CodeGen templates that you are using.

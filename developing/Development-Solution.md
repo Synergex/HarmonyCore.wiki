@@ -1,7 +1,5 @@
 ![Harmony Core Logo](images/logo.png)
 
-[<Previous Topic](Repository-Setup) | [Next Topic>](Code-Generation)
-
 # Creating a Development Solution
 
 ---
@@ -474,9 +472,3 @@ Use Solution Explorer to remove and delete the following files:
     Services.Models\BooksModels.dbl
     
 ```
-
----
-
-[<Previous Topic](Repository-Setup) | [Next Topic>](Code-Generation)
-
----

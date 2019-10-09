@@ -1,7 +1,5 @@
 ![Harmony Core Logo](images/logo.png)
 
-[<Previous Topic](Custom-Endpoints) | [Next Topic>](Isolating-Code)
-
 # Stored Procedure Routing
 
 ---
@@ -97,9 +95,3 @@ Notice that the HTTP response code is `200 OK` which indicates a successful comp
 ![Create New Order Confirmation](images/CreateNewOrderConfirmation.png)
 
 131. Close the self-host program.
-
----
-
-[<Previous Topic](Custom-Endpoints) | [Next Topic>](Isolating-Code)
-
----

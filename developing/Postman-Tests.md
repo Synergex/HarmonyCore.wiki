@@ -1,7 +1,5 @@
 ![Harmony Core Logo](images/logo.png)
 
-[<Previous Topic](Api-Documentation) | [Next Topic>](Alternate-Key-Endpoints)
-
 # Generating Postman Tests
 
 ---
@@ -38,9 +36,3 @@ Having imported the test file you should see a new `Collection` named `Harmony C
 The first time you start Postman you will need to allow communication with web sites that are using self-signed TLS certificates.
 
 You can do this by selecting From the Postman menu select `File > Settings` from the Postman menu. You should then see a `SETTINGS` dialog containing an option `SSL Certificate Verification`. Ensure that the switch control to the right of that option is turned `OFF`.
-
----
-
-[<Previous Topic](Api-Documentation) | [Next Topic>](Alternate-Key-Endpoints)
-
----

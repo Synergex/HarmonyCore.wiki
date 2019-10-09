@@ -1,7 +1,5 @@
 ![Harmony Core Logo](images/logo.png)
 
-[<Previous Topic](Alternate-Key-Endpoints) | [Next Topic>](Individual-Property-Endpoints)
-
 # Enabling Result Set Counts
 
 ---
@@ -27,9 +25,3 @@ The `ENABLE_COUNT` option doen't cause any additional files to be generated, but
 If you build the new code and then run the self host program, you should be able to interact with the additional endpoints.
 
 > **NOTE:** At the time of writing (mid October 2018) there is a known issue with $count functionality that is currently causing it to only work with the main collection endpoint of each entiry. This is documented in [Issue #38](https://github.com/Synergex/HarmonyCore/issues/38).
-
----
-
-[<Previous Topic](Alternate-Key-Endpoints) | [Next Topic>](Individual-Property-Endpoints)
-
----

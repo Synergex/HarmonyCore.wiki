@@ -1,7 +1,5 @@
 ![Harmony Core Logo](images/logo.png)
 
-[<Previous Topic](Postman-Tests) | [Next Topic>](Result-Set-Counts)
-
 # Alternate Key Endpoints
 
 ---
@@ -44,9 +42,3 @@ Here is an example of an alternate key endpoint method:
 ```
 
 If you build the new code and then run the self host program, you should be able to interact with the additional endpoints.
-
----
-
-[<Previous Topic](Postman-Tests) | [Next Topic>](Result-Set-Counts)
-
----

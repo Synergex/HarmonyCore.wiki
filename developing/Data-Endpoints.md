@@ -1,7 +1,5 @@
 ![Harmony Core Logo](images/logo.png)
 
-[<Previous Topic](Basic-Environment) | [Next Topic>](Self-Hosting)
-
 # Read Only Data Endpoints
 
 ---
@@ -100,10 +98,3 @@ Application started. Press Ctrl+C to shut down.
 ```
 
 > TODO: BUT WE DON'T HAVE ANY DATA YET!!!!
-
-
----
-
-[<Previous Topic](Basic-Environment) | [Next Topic>](Self-Hosting)
-
----

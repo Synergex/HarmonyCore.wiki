@@ -1,7 +1,5 @@
 ![Harmony Core Logo](images/logo.png)
 
-[<Previous Topic](Isolating-Code) | [Next Topic>](Endpoint-Authorization)
-
 # Authentication and Authorization
 
 ---
@@ -55,9 +53,3 @@ Endpoints now have Authorize attributes too.
 * Get JWT for Manny and update the AccessToken variable
 * Try delete again. Should work now
 * Stop server
-
----
-
-[<Previous Topic](Isolating-Code) | [Next Topic>](Endpoint-Authorization)
-
----

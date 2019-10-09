@@ -1,7 +1,5 @@
 ![Harmony Core Logo](images/logo.png)
 
-<Previous Topic | [Next Topic>](Environment-Setup)
-
 # Required Tools
 
 ---
@@ -21,9 +19,3 @@ The following are recommended:
 
 * [Postman](https://www.getpostman.com), a popular tool for interacting with (e.g., testing) HTTP-based services 
 * [JSON Viewer](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh), a Chrome extension that formats and color-codes JSON data viewed in Chrome
-
----
-
-<Previous Topic | [Next Topic>](Environment-Setup)
-
----

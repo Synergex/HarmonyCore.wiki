@@ -1,3 +1,6 @@
+![Harmony Core Logo](images/logo.png)
+
+# Synergy Logical Names
 
 Web applications created from the [harmonycore template](Development-Solution) use Synergy logicals (environment variables) in the following ways:
 

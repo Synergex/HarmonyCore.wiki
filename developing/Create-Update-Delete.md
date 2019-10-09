@@ -1,7 +1,5 @@
 ![Harmony Core Logo](images/logo.png)
 
-[<Previous Topic](Expanding-Relations) | [Next Topic>](Custom-Endpoints)
-
 # Create, Update and Delete
 
 ---
@@ -51,9 +49,3 @@ Use PATCH to update an entity .
 ## The DELETE Method
 
 Use DELETE to delete an entity.
-
----
-
-[<Previous Topic](Expanding-Relations) | [Next Topic>](Custom-Endpoints)
-
----

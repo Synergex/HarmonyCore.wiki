@@ -1,7 +1,5 @@
 ![Harmony Core Logo](images/logo.png)
 
-[<Previous Topic](Required-Tools) | [Next Topic>](Repository-Setup)
-
 # Environment Setup
 
 ---
@@ -149,9 +147,3 @@ A convenient way to test the GET operations of a REST API is simply to use a web
 If you use the popular [Google Chrome](https://www.google.com/chrome/index.html) browser then there are several [JSON Chrome Extensions](https://chrome.google.com/webstore/search/JSON) that improve how JSON data is rendered within the browser. This can make testing of GET operations in the browser a much more pleasant experience.
 
 In particular, one such extension that we have used and can reccomend is [JSON Viewer](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh).
-
----
-
-[<Previous Topic](Required-Tools) | [Next Topic>](Repository-Setup)
-
----

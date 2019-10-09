@@ -1,7 +1,5 @@
 ![Harmony Core Logo](images/logo.png)
 
-[<Previous Topic](Code-Generation) | [Next Topic>](Data-Endpoints)
-
 # Basic Environment
 
 ---
@@ -212,9 +210,3 @@ You should see an OData listing of the entities that you have exposed, for examp
 ```
 
 Thst's pretty much all you can do with your web service at this point, because we havent yet exposed any actual endpoints yet; all we have done so far is to setup a basic operating environment.
-
----
-
-[<Previous Topic](Code Generation) | [Next Topic>](Data-Endpoints)
-
----

@@ -1,7 +1,5 @@
 ![Harmony Core Logo](images/logo.png)
 
-[<Previous Topic](Development-Solution) | [Next Topic>](Basic-Environment)
-
 # Code Generation
 
 ---
@@ -175,9 +173,3 @@ If you prefer you can add a custom tool to the Visual Studio tools menu to make 
 * Click the `OK` button to create the custom tool.
 
 Having taken these steps you can now use the menu option `Tools > Generate Code` each time you need to execute the regen.bat script, and you will see the output from the code generator in the Output window.
-
----
-
-[<Previous Topic](Development-Solution) | [Next Topic>](Basic-Environment)
-
----

@@ -1,7 +1,13 @@
+![Harmony Core Logo](images/logo.png)
+
+# Repeatable Unit Tests
+
 Successful repeatable unit tests require data that is the same with each run, as well as test constants (key values) that are used with every run. Solutions created from the [harmonycore template](Development-Solution) include functionality that makes this easy. To set up data and constants for testing:
 
-* Restore test-ready data by using the ENABLE_CREATE_TEST_FILES option or by copying data with each build. See [Using ENABLE_CREATE_TEST_FILES](#using-enable_create_test_files) and [Restoring Valid Data](#restoring-valid-data) below.
-* Set up test constants. See [Establishing Test Constants](#establishing-test-constants) below.
+- [Repeatable Unit Tests](#repeatable-unit-tests)
+    - [Using ENABLE_CREATE_TEST_FILES](#using-enablecreatetestfiles)
+    - [Restoring Valid Data](#restoring-valid-data)
+    - [Establishing Test Constants](#establishing-test-constants)
 
 ### Using ENABLE_CREATE_TEST_FILES
 With a solution created from the harmonycore template, the easiest way to ensure that unit tests are repeatable is to instruct Harmony Core to rebuild the data prior to each unit test run. You can do this by uncommenting the following CodeGen setting in [regen.bat](Code-Generation): 

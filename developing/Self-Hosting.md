@@ -1,7 +1,5 @@
 ![Harmony Core Logo](images/logo.png)
 
-[<Previous Topic](Data-Environment) | [Next Topic>](Api-Documentation)
-
 # Self Hosting
 
 ---
@@ -127,9 +125,3 @@ You should now see the data for the single customer that you selected. You shoul
 72.	Switch focus back to the self-host program and type `Ctrl + C` (you may need to do it twice) to close the program.
 
 You will notice that the program has been logging the activity that resulted from our calls.
-
----
-
-[<Previous Topic](Data-Environment) | [Next Topic>](Api-Documentation)
-
----

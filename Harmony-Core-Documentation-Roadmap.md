@@ -1,3 +1,5 @@
+![Harmony Core Logo](images/logo.png)
+
 ##  Missing Technology Topics
 We plan to add wiki pages on the following topics:
 * Dependency injection - We need an overview of dependency injection along with a list of services that Harmony Core commonly offers and consumes when using dependency injection.
