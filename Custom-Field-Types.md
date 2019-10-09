@@ -15,7 +15,7 @@ Custom fields are special fields that typically require some kind of processing 
 For example, some applications store Boolean values in an A1 field with a value of Y representing true and a value of N representing false. When this type of field is exposed through a modern REST API it is desirable to expose the value as an actual Boolean value, and also to allow API consumers to specify a Boolean value when performing operations like CREATE or UPDATE, and have the value translated to the appropriate Y or N values.
 
 ## Declaring Custom Fields
-Custom fields are declared in the repository by adding special tokens that CodeGen are detected and processed by the Harmony Core customizations to CodeGen. To declare a field as a custom field you must add special token in the fields user defined text or long description fields, like this:
+Custom fields are declared in the repository by adding special tokens that are detected and processed by the Harmony Core extensions to CodeGen. To declare a field as a custom field you must add special token in the fields user defined text or long description fields, like this:
 ```
 HARMONYCORE_CUSTOM_FIELD_TYPE=YnBoolean;
 ```
