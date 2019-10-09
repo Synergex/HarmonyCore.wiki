@@ -10,7 +10,7 @@ If you wish to make use of stored procedure routing witin your API then the firs
 
 * Edit `regen.bat` then locate and un-comment the `ENABLE_SPROC` option.
 
-* Type `Ctrl + S` to save changes and then **execute the batch file**.
+* Save your changes to regen.bat and then execute the batch file to regenerate the code.
 
 Enabling this option caused one additional line of code to be inserted into the Startup class:
 
