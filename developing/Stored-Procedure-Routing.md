@@ -2,23 +2,17 @@
 
 # Stored Procedure Routing
 
-Thus far all of the endpooints and functionality that we have exposed from our service has been based on simple data-related endpoints. We have build a fairly powerful REST service, but it is entirely based on pre-defined rules and conventions, and on automatically generated code.
+Code generating data-centric models and controllers allows you to quickly and easily expose a lot of basic CRUD functionality, and OData makes it possible to perform advanced querying of those generated endpoints that can satisfy a wide range of client application use-cases, but in most cases code generation of CRUD endpoints, even with the power of OData queries, will not satisfy 100% of the use cases for an API. There is also a requirement for developers to be able to design and implement custom endpoints which when called execute custom business logic in order to implement some piece of functionality. Harmony Core supports several mechanisms by which custom API endpoints can be implemented, one of whihc is called **Stored Procedure Routing** (sometimes referred to as **SPROC Routing**).
 
-While the functionality of our service is impressive, and may completely satisfy the requirements of some applications, it is likely that it will be necessary to expose hand-crafted custom functionality.
+SPROC routine enables arbitrary code in the form of public methods of an arbitrary class to be exposed as web service operations. To enable this functionality classes containing such methods are decorated with a `{Controller}` attribute.
 
-There are several ways of adding custom coded functionality in a Harmony Core environment, one of which is the "Stored Procedure" or "SPROC" mechanism, and that is what we'll use here.
-
-The "SPROC" mechanism enables arbitrary code in the public methods of a class to be exposed as web service operations. In order to enable this functionality classes containing such functionality are decorated with a `{Controller}` attribute.
-
-First off we need to make a change to our Startup class to enable the use of SPROC support:
+If you wish to make use of stored procedure routing witin your API then the first thing you will needt to do is make a change to our Startup class to enable the use of SPROC support. This involves enabling an optional setting in the _regen.bat_ file.
 
 * Edit `regen.bat` then locate and un-comment the `ENABLE_SPROC` option.
 
-* Type `Ctrl + S` to save changes.
-     
-* From the Visual Studio menu select `Tools > Generate Code`.
+* Type `Ctrl + S` to save changes and then **execute the batch file**.
 
-  Enabling this option caused one additional line of code to be inserted into the Startup class:
+Enabling this option caused one additional line of code to be inserted into the Startup class:
 
 ![Custom Code Routing](images/CustomCodeRouting.png)
 
