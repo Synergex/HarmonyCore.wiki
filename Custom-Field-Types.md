@@ -28,7 +28,7 @@ HARMONYCORE_CUSTOM_FIELD_DATATYPE=boolean;
 ```
 Note that the data type specified should be the Synergy .NET data type of the public property that is exposed to consumers, so typical values might be things like _string_, _int_, _long_, _boolean_, _DateTime_, etc.
 
-It should be noted that when you change the data type of an exposed property in this way then some of the data validation attributes that might previously have been included automatically (attributes like {StringLength} and {Range}) will no longer be added.
+It should be noted that when you change the data type of an exposed property in this way, some of the data validation attributes that might previously have been included (attributes like {StringLength} and {Range}) will no longer be present.
 
 ## Custom Field Converters
 In order to actually add support for a custom field type to Harmony Core you must provide a _converter_ class for that custom type, and the name of the converter class must follow a specific convention ```<CustomType>Converter```. For example, the converter for a custom field type of **YnBoolean** must be named ```YnBooleanConverter```.
