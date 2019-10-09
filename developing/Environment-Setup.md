@@ -2,7 +2,7 @@
 
 # Environment Setup
 
----
+This document describes the various things that you need to have in place in order to perform basic development with the Harmony Core framework.
 
 ## Verifying your .NET Core SDK Version
 
