@@ -2,12 +2,6 @@
 
 # OData Query Support
 
----
-
-> Before implementing this feature you must have [created a development solution](Development-Solution) and generated a [basic environment](Basic-Environment).
-
----
-
 One of the most powerful features of OData services is the ability for consumers to supply query expressions in the URL and for the OData, and in the case of Harmony Core the underlying Entity Framework provider, to respond to and leverage those queries when accessing the underlying data.
 
 OData queries allow the consumers of the REST API to:

@@ -2,12 +2,6 @@
 
 # Enabling Result Set Counts
 
----
-
-> Before implementing this feature you must have [created a development solution](Development-Solution) and generated a [basic environment](Basic-Environment).
-
----
-
 OData services have an optional feature that allows operations that return a collection of entities to instead only return the number of entities in a particular result set. This is concepually similar to the SQL `SELECT COUNT` operation.
 
 Remember though that underlying data is still held within ISAM or relative files; it's still necessary to run the full query in order to determine the result count, but at least all of that work happens in the back end environment and does not propagate all the way through the web service. Because of this it can still be a useful feature.

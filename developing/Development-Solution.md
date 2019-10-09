@@ -2,10 +2,6 @@
 
 # Creating a Development Solution
 
----
-
-[Back to top](#devpartner-2018-workshop)
-
 This document will walk you through the process of using the `harmonycore` project template to create a new Harmony Core development environment that consists of a new Visual Studio solution and several projects.
 
 Open a `Windows command prompt` and move to a location where you would like the new developemnt solution to be created. A new sub-folder will be created below that location and all new files will be created in or below that sub-folder.

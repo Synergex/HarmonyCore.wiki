@@ -2,8 +2,6 @@
 
 # Basic Environment
 
----
-
 The first step in building any Harmony Core REST API is to generate a base set of files that provide the environment in which your API will operate, and the Entity Framework data access code that will be used to interact with your data.
 
 ## Specify Structures to Process

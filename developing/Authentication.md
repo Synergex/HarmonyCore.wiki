@@ -2,12 +2,6 @@
 
 # Authentication and Authorization
 
----
-
-> Before implementing this feature you must have [created a development solution](Development-Solution) and generated a [basic environment](Basic-Environment).
-
----
-
 Harmony Core supports the following authentication and authorization mechanisms:
 
 * User authentication

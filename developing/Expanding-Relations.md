@@ -2,12 +2,6 @@
 
 # Expanding Relations
 
----
-
-> Before implementing this feature you must have [created a development solution](Development-Solution) and generated a [basic environment](Basic-Environment).
-
----
-
 An extremely powerful feature of OData services, if your repository metadata supports it by including information about relations between structures, is the ability to expose and follow relations between entities when querying.
 
 For example, in the sample data set that is used wiht the Harmony Core tutorial we have customers. Each of those customers may have associated orders, and each order has one or more order line items. Each of those line items in turn refers to an inventory item, and each inventory item is sourced from a specific vendor.

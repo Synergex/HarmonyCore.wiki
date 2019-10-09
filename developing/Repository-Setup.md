@@ -2,8 +2,6 @@
 
 # Repository Setup
 
----
-
 Before code can be generated for a Harmony Core web service, you must have a Synergy repository that describes record layouts and files for your data. CodeGen uses information in the repository to generate web service code. The repository must contain the following:
 * **STRUCTURE definitions** (record layouts) associated with the data files that your API will expose. See [Defining Structures](#defining-structures) below for more information, and make sure the following are defined for each structure
     * Field definitions. See [Defining Fields](#defining-fields) below.
@@ -14,8 +12,6 @@ Before code can be generated for a Harmony Core web service, you must have a Syn
 * **FILE definitions** for all data files to be exposed via your API. See [Defining Files](#defining-files) below, and note that each file definition must include a file specification (open filename), which generally includes a logical to determine the location of the file.
 
 If your repository is set up for xfODBC access, it may be nearly ready for Harmony Core. See [Setting up a repository](https://www.synergex.com/docs/index.htm#odbc/odbcChap3Settinguparepository.htm) in the Synergy/DE documentation for basic setup information.
-
----
 
 ## Defining Structures
 
@@ -43,8 +39,6 @@ You can override this behavior for a specific structure by adding one or more of
 ```
 
 This causes the specified type of endpoint to be excluded from the controller that is generated for the structure.
-
----
 
 ## Defining Fields
 
@@ -105,8 +99,6 @@ SAMPLE_DATA=Abe’s Nursery;
 
 When you run the service and look at Swagger documentation, sample data will be displayed for the field.
 
----
-
 ## Defining Keys
 
 Key definitions in repository structures must be defined in the correct sequence. See [Defining keys](https://www.synergex.com/docs/index.htm#rps/rpsChap4Definingkeys.htm) in the Synergy/DE documentation, and note the following:
@@ -150,8 +142,6 @@ We would then use these foreign keys to define relations between the two structu
 
 For Harmony Core, this becomes a “one to many to one” relationship, which is a type D relationship (see [Harmony Core Relation Types](#harmony-core-relation-types) below). One ORDER can have multiple ORDER_LINE records, each of which has one associated ORDER record. 
 
----
-
 ## Defining Relations
 
 Defining relations is not mandatory for Harmony Core, but much of the power of OData queries depends on the ability to "drill down" into related data, and this feature is available only if relationships are defined in the repository. For example, with the sample data included in the HarmonyCore project template, relations are required to retrieve a list of customers and their orders.
@@ -190,8 +180,6 @@ Each record in the "from” file is associated with one or more records in the "
 
 Each record in the "from" file is associated with one or more records in the "to" file, but there is no reverse relationship.
 
----
-
 ## Defining Tags
 
 Tags distinguish structures in files with multiple record types. If you have a file with multiple record types, you must define a separate structure for each record type, and each structure must include a tag expression. In most cases, there is a field that is common to all the structures, and that field's value identifies the record type. The following is a typical tag expression:
@@ -201,8 +189,6 @@ RECORD_TYPE .EQ. "A"
 ``` 
 
 For more information, see [Defining tags](https://www.synergex.com/docs/index.htm#rps/rpsChap2Definingtags.htm) in the Synergy/DE documentation.
-
----
 
 ## Defining Files
 

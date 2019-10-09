@@ -2,12 +2,6 @@
 
 # Read Only Data Endpoints
 
----
-
-> Before implementing this feature you must have [created a development solution](Development-Solution) and generated a [basic environment](Basic-Environment).
-
----
-
 Most developers get started with building their REST API by exposing data-centric endpoints that consumers can use to query for information.
 
 Two endpoints are typically used to expose basic information for each data entity.

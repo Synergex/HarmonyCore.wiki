@@ -2,12 +2,6 @@
 
 # Generating Postman Tests
 
----
-
-> Before implementing this feature you must have [created a development solution](Development-Solution) and generated a [basic environment](Basic-Environment).
-
----
-
 [Postman](https://www.getpostman.com) is a tool that is frequently used by web service developers; it allows them to fully interact with HTTP-based services, using all of the required HTTP methods, without writing code.
 
 In a Harmony Core environment, if you have chosen to generate and expose OData endpoints, then you also have the option of generating Postman tests that allow you to exercise those endpoints and operations. This provides you with a quick and easy way to validating whether your REST API is behaving as expected.

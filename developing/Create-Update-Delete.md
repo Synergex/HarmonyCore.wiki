@@ -2,12 +2,6 @@
 
 # Create, Update and Delete
 
----
-
-> Before implementing this feature you must have [created a development solution](Development-Solution) and generated a [basic environment](Basic-Environment).
-
----
-
 Everything that has been discussed so far has been related to endpoints that allow data to be queryied in a variety of ways by issuing HTTP GET requests. But many web services also allow data to be created, updated and deleted. This topic explores how to extend our generated web service to support those operations.
 
 Once again we’ll be generating additional operation methods into our web service controller classes, and once again we can control which operations are added by enabling various options within our regen script.

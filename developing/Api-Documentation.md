@@ -2,12 +2,6 @@
 
 # Generating API Documentation
 
----
-
-> Before implementing this feature you must have [created a development solution](Development-Solution) and generated a [basic environment](Basic-Environment).
-
----
-
 Every good web API includes documentation to assist developers in understanding how to interact with the service, and in many cases the documentation is interactive, allowing a developers to actually exercise the service in real time to experience how it service works.
 
 A set of open source tools named [Swagger](https://swagger.io/) has emerged as a popular way of designing, modelling, building and documenting REST APIs.

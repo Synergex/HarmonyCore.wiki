@@ -2,12 +2,6 @@
 
 # Self Hosting
 
----
-
-> Before implementing this feature you must have [created a development solution](Development-Solution) and generated a [basic environment](Basic-Environment).
-
----
-
 Having [generated a basic environment](Basic-Environment) and generated some [data endpoints](Data-Endpoints) the next thing you will need to do is provide additional code into your `Services.Host` project; adding code that knows about and exposes the API's that are now presented by your `Services.Models` and `Services.Controllers` projects.
 
 Again, the code that you will need to do this can be generated using CodeGen.
