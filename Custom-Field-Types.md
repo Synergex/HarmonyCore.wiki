@@ -31,4 +31,59 @@ Note that the data type specified should be the Synergy .NET data type of the pu
 It should be noted that when you change the data type of an exposed property in this way then some of the data validation attributes that might previously have been included automatically (attributes like {StringLength} and {Range}) will no longer be added.
 
 ## Custom Field Converters
+In order to actually add support for a custom field type to Harmony Core you must provide a _converter_ class for that custom type, and the name of the converter class must follow a specific convention ```<CustomType>Converter```. For example, the converter for a custom field type of **YnBoolean** must be named ```YnBooleanConverter```.
 
+Furthermore the converter must be a member of the **Harmony.Core.Converters** namespace.
+
+Here is an example of the actual code for YnBooleanConverter:
+
+```
+import System
+import Harmony.Core.Converters
+
+namespace Harmony.Core.Converters
+
+    ;;; <summary>
+    ;;; Convert between an A1 Y/N field and a boolean.
+    ;;; </summary>
+    public static class YnBooleanConverter
+
+        ;;; <summary>
+        ;;; Convert from a Y/N value to a boolean.
+        ;;; </summary>
+        ;;; <param name="ynValue">Y/N value to convert.</param>
+        ;;; <returns>Returns the boolean equivalent of the Y/N value passed in.</returns>
+        public static method Convert, boolean
+            ynValue, a
+        proc
+            mreturn Convert.ToString(ynValue).ToUpper() == "Y"
+        endmethod
+
+        ;;; <summary>
+        ;;; Convert from boolean to a Y/N value.
+        ;;; </summary>
+        ;;; <param name="booleanValue">Boolean value to convert.</param>
+        ;;; <returns>Returns the Y/N value of the boolean passed in.</returns>
+        public static method ConvertBack, a
+            booleanValue, boolean
+        proc
+            mreturn booleanValue ? "Y" : "N"
+        endmethod
+
+        ;;; <summary>
+        ;;; 
+        ;;; </summary>
+        public class LiteralFormatter implements ILiteralFormatter
+
+            public virtual method FormatLiteral, string
+                inputLiteral, string 
+            proc
+                mreturn YnBooleanConverter.ConvertBack(inputLiteral.ToLower()=="true")
+            endmethod
+
+        endclass
+
+    endclass
+
+endnamespace
+```
