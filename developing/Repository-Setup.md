@@ -142,6 +142,14 @@ We would then use these foreign keys to define relations between the two structu
 
 For Harmony Core, this becomes a “one to many to one” relationship, which is a type D relationship (see [Harmony Core Relation Types](#harmony-core-relation-types) below). One ORDER can have multiple ORDER_LINE records, each of which has one associated ORDER record. 
 
+### Multi-Record Format Files with Different Key Segments
+
+By default, when attempting to assign multiple structures to a single file definition repository compares individual key segments and looks for an exact match in the number and size of key segments, as well as a match in the overall length of the key.
+
+In some cases developers define structures with the same overall key length, but with different structures. By default repository will not allow such differing structures to be assigned to a single file definition.
+
+In **Synergy 11** a work-around to this situation was implemented in Repository. By setting the undocumented (until now) environment variable ```RPS_DONT_COMPARE_SEGS``` to any value, repository will then only consider the overall length of keys.
+
 ## Defining Relations
 
 Defining relations is not mandatory for Harmony Core, but much of the power of OData queries depends on the ability to "drill down" into related data, and this feature is available only if relationships are defined in the repository. For example, with the sample data included in the HarmonyCore project template, relations are required to retrieve a list of customers and their orders.
