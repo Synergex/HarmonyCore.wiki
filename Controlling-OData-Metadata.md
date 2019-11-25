@@ -60,8 +60,7 @@ We see a response that looks like this:
   "FavoriteItem": 13,
   "PaymentTermsCode": "01",
   "TaxId": 559244251,
-  "CreditLimit": 2000.00,
-  "GlobalRFA": "ACAAAAAA4xlSqQ=="
+  "CreditLimit": 2000.00
 }
 ```
 In this case there are two pieces of OData metadata being returned along with the actual result. These are the odata.context that describes WHAT the result contains, and the odata.etag which is used to implement optimistic concurrency should we attempt to update the data (it's a representation of the records GRFA).
@@ -95,8 +94,7 @@ You will now see raw output like this:
     "FavoriteItem": 13,
     "PaymentTermsCode": "01",
     "TaxId": 559244251,
-    "CreditLimit": 2000.00,
-    "GlobalRFA": "ACAAAAAA4xlSqQ=="
+    "CreditLimit": 2000.00
 }
 ```
 
@@ -130,8 +128,6 @@ You will now see raw output like this:
     "TaxId": 559244251,
     "CreditLimit@odata.type": "#Decimal",
     "CreditLimit": 2000.00,
-    "GlobalRFA@odata.type": "#Binary",
-    "GlobalRFA": "ACAAAAAA4xlSqQ==",
     "REL_Orders@odata.associationLink": "https://localhost/odata/v1/Customers(1)/REL_Orders/$ref",
     "REL_Orders@odata.navigationLink": "https://localhost/odata/v1/Customers(1)/REL_Orders",
     "REL_Item@odata.associationLink": "https://localhost/odata/v1/Customers(1)/REL_Item/$ref",
