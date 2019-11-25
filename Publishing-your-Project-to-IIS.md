@@ -1,5 +1,11 @@
 ![Harmony Core Logo](images/logo.png)
 
+## Prerequisites
+The following prerequisites must be installed on the target system in order to run even when publishing a self contained application.
+
+* [C++ Runtime libraries](https://support.microsoft.com/en-gb/help/2977003/the-latest-supported-visual-c-downloads)
+* [ASP.Net Core Hosting Module](https://www.microsoft.com/net/permalink/dotnetcore-current-windows-runtime-bundle-installer)
+
 ## Create a Deployment Folder
 First create a folder where you would like a runtime copy of your application to be placed. This could be the folder where IIS will actually run the application from, or it could be an intermediate staging folder from where you will copy the files to your IIS directory.
 
