@@ -38,6 +38,7 @@
   * [Customization File](Customization-File)
   * [Multi-Tenancy](Supporting-Multi-Tenancy)
   * [Creating Unit Tests](Creating-Unit-Tests)
+  * [Controlling OData Metadata](Controlling-OData-Metadata)
 
 * Traditional Bridge
   * [Traditional Bridge](Traditional-Bridge)
