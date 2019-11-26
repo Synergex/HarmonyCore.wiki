@@ -1,70 +1,83 @@
 ![Harmony Core Logo](images/logo.png)
 
+# Publishing to IIS
+
+This topic discusses the basic steps you'll need to follow to publish a Harmony Core web service to an IIS server: 
+
+1. [Make sure the target system has required libraries (prerequisites)](#prerequisites).
+2. [Create a deployment folder](#create-a-deployment-folder). 
+3. [Publish your application](#publish-your-application).
+4. [Add Traditional Bridge files if necessary](#add-traditional-bridge-files).
+5. [Set environment variables](#configure-environment-variables).
+6. [Create an IIS application](#create-an-iis-application).
+
+For an example that shows how a batch file can be used to prepare a new deployment of a Harmony Core application, see [Example Publish Batch File](#example-publish-batch-file) below.
+
 ## Prerequisites
-The following prerequisites must be installed on the target system in order to run even when publishing a self contained application.
+The following must be installed on the target system:
 
 * [C++ Runtime libraries](https://support.microsoft.com/en-gb/help/2977003/the-latest-supported-visual-c-downloads)
-* [ASP.Net Core Hosting Module](https://www.microsoft.com/net/permalink/dotnetcore-current-windows-runtime-bundle-installer)
+* [ASP.Net Core Hosting Module](https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/index?view=aspnetcore-3.0#install-the-net-core-hosting-bundle)
+
+These are required even when publishing a self-contained application.
 
 ## Create a Deployment Folder
-First create a folder where you would like a runtime copy of your application to be placed. This could be the folder where IIS will actually run the application from, or it could be an intermediate staging folder from where you will copy the files to your IIS directory.
+The first step is to create a folder where you'll deploy a runtime copy of your application on the target system. This could be the folder IIS runs the application from or an intermediate staging folder you'll copy from when you copy the files to your IIS directory.
 
-## Publish your Applicaiton
-Having created a target folder the next step is to actually publish the application to that folder. This is achieved by opening a Windows command prompt and issuing a `dotnet publish` command, like this:
+## Publish Your Application
+Once you have created a deployment folder on the target system, the next step is to publish the application to that folder. To do this, use the `dotnet publish` command at a Windows command prompt. Execute this command from the folder that contains the self-hosting program for your application. (If you used the [harmonycore project template](Development-Solution) to create your solution, this will be the `Services.Host` project folder.) For example:
 ```
 dotnet publish -c Debug -r win7-x64 -o %DeployDir%
 ```
-Note that this example command relies on the environment variable `%DeployDir%` to specify the actual location that the deployed files will be copied to.
+Note that this example relies on the environment variable `%DeployDir%` to specify the location that deployed files will be copied to.
 
-This command should be executed from the folder that contains the projects self-hosting program. If you used the Harmony Core project templates this will be the `Services.Host` project folder.
+The `publish` command generates a lot of output, and it is normal to see various warning messages displayed in yellow. However, if you get errors (messages in red), you'll need to resolve the issues that caused them.
 
-The command will generate lots of output, and it is normal to see various warning messages displayed in yellow, but you don't want to see any error messages displayed in red. If you do then you'll need to investigate and figure out what the problem is.
-
-If the publish completes successfully you should find lots of files in the `%DeployDir%` folder.
+If the publish completes successfully, you should find a number of files in the specified folder (the `%DeployDir%` folder for the example above).
 
 ## Add Traditional Bridge Files
-If your project includes services that are backed by a Traditional Bridge environment then you will need to ensure that the files required to operate that environment are deployed when you deploy your Harmony Core service. What you will need to do will depend on how your Traditional Bridge environment operates.
+If your project includes services that use Traditional Bridge, you must deploy the files required for this with your Harmony Core service:
 
-### Local Traditional Bridge
-If your project contains any Synergy Traditional Bridge files that are executed IN PROCESS in the Windows environment then you will need to include those files in the deployment. Exactly what you will need to do depends on how you configured your Traditional Bridge environment. In our standard demo environment we create a DBR program that executes the traditional Synergy code, and a batch file that is actually launched by the Harmony Core service when it needs to create an instance of the Traditional Bridge host. In this scenario we copy the DBR and BAT files into the root directory of the deployment folder along with all the files that the `dotnet publish` command provided.
+* Local Traditional Bridge - If your Harmony Core application includes Traditional Bridge files that are executed *in process* in the Windows environment, those files must be included in the deployment. How you do this depends on how you configured your Traditional Bridge environment. If you used the [harmonycore project template](Development-Solution) as the basis for your development solution, your solution will include a DBR program that executes the traditional Synergy code, and it will include a batch file that is launched by the Harmony Core service when the service needs to create an instance of the Traditional Bridge host. In this scenario, the DBR and the batch file must be copied to the root directory of the deployment folder, along with all the files from the `dotnet publish` command.
 
-### Remote Traditional Bridge
-If your service uses Traditional Bridge but via the SSH mechanism to connect to and run code on on a different server then you will obviously need to implement a process to deploy updated code to and configure that environment as necessary.
+* Remote Traditional Bridge - If your service uses Traditional Bridge via the SSH mechanism to connect to and run code on a different server, you must implement a process to deploy updated code and configure the environment as necessary.
 
-## Configure Environment Variables
-If your application relies on runtime environment variables and does not set those variables in your own code then you will need to cause those environment variables to be set by some other means. One way do do this is via the Harmony Core AppSettings.json file. You can find information about setting environment variables this way on the [Synergy Logicals](Synergy-Logicals) page.
+## Set Environment Variables
+If your application relies on runtime environment variables and does not set these variables in your own code, they will need to be set for the deployment by some other means. One way to do this is via the Harmony Core AppSettings.json file. See [Synergy Logicals](Synergy-Logicals) for more information.
 
 ## Create an IIS Application
-Having successfully deployed your application for the first time the next step is to create and configure an IIS web site to host the application. The basic steps are as follows:
+After successfully deploying your application for the first time, you'll need to create and configure an IIS web site to host the application. The basic steps are as follows:
 
-1. Open the Internet Information Server Manager Application.
-2. Right-click on the **Sites** folder and select **Add Website...**.
-3. Provide a name for the site in the **Site name** field. Note that a new **Application pool** will also be created with the same name.
-4. Enter or browse to the folder containing the deployed copy of your application in the **Physical path** field.
-5. In the **Binding** box, set the **Type** to *https* and in the **Port** field enter the port number that you want IIS to listen for HTTPS traffic on. This would normally be port 443, unless that port is already used for another HTTPS service.
-6. In the **SSL Certificate** list select the certificate to be used. If you are configuring a service under IIS for testing on your development system then you should be able to select and use the **IIS Express Development Certificate**. Otherwise you will need to obtain, install and select the SSL certificate for the service.
-7. Change the **Start website immediately** checkbox to be **NOT** checked.
-8. Press the OK button to create the new site.
-9. Look under **Application Pools" and locate the new application pool that was just created for your service.
-10. Double click on the Application Pool to open its configuration dialog.
-11. Change the value of **.NET CLR version** to **No Managed Code** then click the **OK** button.
-12. Back under the Sites folder, right-click on your new web site and select **Manage Website > Start**.
-13. Open a web browser and attempt to navigate to the new IIS site. If your application has a default HTML home page and you are using IIS on your local machine and with the default HTTPS port then you would navigate to:
+1. Open the Internet Information Services (IIS) Manager application.
+2. In the **Connections** pane, right-click the **Sites** folder and select **Add Website** from the context menu.
+3. In the **Add Website window**, enter a name for the site in the **Site name** field. Note that a new **Application pool** will be created with the same name.
+4. In the **Physical path** field, enter or browse to the folder containing the deployed copy of your application.
+5. In the **Binding** area, set the **Type** to **https**. And in the **Port** field, enter the number for the port you want IIS to listen on for HTTPS traffic. This is usually set to 443, but you can set it to another number if that port is already in use.
+6. In the **SSL Certificate** list, select a certificate for the service. If you are configuring a service for testing on your development system, you should be able to use the **IIS Express Development Certificate**. Otherwise you will need to obtain, install, and select the SSL certificate for the service.
+7. Clear the **Start website immediately** checkbox. 
+8. Click OK. The new site will be created.
+9. In the **Connections** pane, select **Application Pools**.
+10. In the **Application Pools** pane, double-click the application pool that was just created for your service. 
+11. In the **Edit Configuration Pool** dialog, change the value of **.NET CLR version** to **No Managed Code**. Then click **OK**.
+12. Under the **Sites** folder in the **Connection** pane, right-click the entry for your new website and select **Manage Website > Start** from the context menu.
+13. Open a web browser and attempt to navigate to the new IIS site. 
+
+If your application has a default HTML home page and you are using IIS on your local machine with the default HTTPS port, navigate to
 ```
 https://localhost
 ```
-If you're not using the default HTTPS port then you could try something like this:
+If you are not using the default HTTPS port, try something like this:
 ```
 https://localhost:456
 ```
-And if your application does not have a default HTML home page, try one of these:
+If your application does not have a default HTML home page, try one of these:
 ```
 https://localhost/odata
 https://localhost/odata/v1
 ```
 ## Example Publish Batch File
 
-Here is an example of a batch file that could be used to automate the process of preparing a new deployment of your application:
+The following shows how a batch file could be used to automate the process of preparing a new deployment of your application:
 ```
 @echo off
 setlocal
@@ -89,4 +102,6 @@ popd
 endlocal
 pause
 ```
-As you can see the batch file uses two environment variables, SolutionDir which points to the root folder of the development project and DeployDir which points to the folder where a runtime copy of the application should be created.
+As you can see, the batch file uses two environment variables: 
+* SolutionDir, which points to the root folder of the development project
+* DeployDir, which points to the folder where a runtime copy of the application should be created
