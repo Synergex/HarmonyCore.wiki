@@ -8,7 +8,7 @@ This topic discusses the basic steps you'll need to follow to publish a Harmony 
 2. [Create a deployment folder](#create-a-deployment-folder). 
 3. [Publish your application](#publish-your-application).
 4. [Add Traditional Bridge files if necessary](#add-traditional-bridge-files).
-5. [Set environment variables](#configure-environment-variables).
+5. [Set environment variables](#set-environment-variables).
 6. [Create an IIS application](#create-an-iis-application).
 
 For an example that shows how a batch file can be used to prepare a new deployment of a Harmony Core application, see [Example Publish Batch File](#example-publish-batch-file) below.
