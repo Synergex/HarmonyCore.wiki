@@ -18,17 +18,17 @@ The following are recommended:
 * [Postman](https://www.getpostman.com), a popular tool for interacting with (e.g., testing) HTTP-based services 
 * [JSON Viewer](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh), a Chrome extension that formats and color-codes JSON data viewed in Chrome
 
-### Upgrading to SDI 11
-If you upgrade to SDI version 11, you must update the following NuGet packages for all Harmony Core projects that use them:
+### Updating the Build and synrnt NuGet Packages
+If you update one of the following NuGet packages for a project in a Harmony Core solution, you must update the package for all projects in the solution:
 
 * Synergex.SynergyDE.Build
 * Synergex.SynergyDE.synrnt
 
-Additionally, if a Harmony Core solution has a repository project that is referenced by a traditional Synergy project (e.g., a Traditional Bridge project), you must edit the .synproj file for the repository project.  You must manually change all Synergex.SynergyDE.Build specifications in the file to the latest version of the package. Otherwise you will get errors when you build the solution. For example, if a Repository.synproj file has Buidl package specifications with  
+Additionally, if the Harmony Core solution has a repository project that is referenced by a traditional Synergy project (e.g., a Traditional Bridge project), you must edit the .synproj file for the repository project, manually changing all Synergex.SynergyDE.Build specifications in the file to the updated version of the package. Otherwise, you will get errors when you build the solution. For example, if a repository project's .synproj file has Build specifications with  
 ``` 
 ...\.nuget\packages\synergex.synergyde.build\11.0.1001.2568\build\rps...
 ```
-change the version number in these specifications to the latest version of the package. E.g., if the latest version is 11.1.1000.2667, change these specifications to
+change the version number in these specifications to the updated version of the package. E.g., if the updated version is 11.1.1000.2667, change these specifications to
 ```
 ...\.nuget\packages\synergex.synergyde.build\11.1.1000.2667\build\rps...
 ```
