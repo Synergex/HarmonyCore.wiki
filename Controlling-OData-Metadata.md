@@ -35,19 +35,18 @@ By default OData services serve up some amount of metadata; information about th
 
 Notice that towards the top there is a line that defines the odata.context which is a link to the full and complete OData metadata for the service. This information is in an XML format.
 
-When you request information from a service by issuing a GET request, you will typically also see an amount of metadata. For example, if we query for a single customer by issuing a request like this:
+When you request information from a service by issuing a GET request, you will typically also see an amount of metadata. For example, if you query for a single customer by issuing a request like this:
 
 ```
 https://localhost:8086/odata/v1/Customers(1)
 ```
 
-We see a response that looks like this:
+You will see a response that looks something like this:
 
 ```
 {
   "@odata.context": "https://localhost/odata/v1/$metadata#Customers/$entity",
   "@odata.etag": "W/\"YmluYXJ5J0FDQUFBQUFBNHhsU3FRPT0n\"",
-  "MyProperty": 0,
   "CustomerNumber": 1,
   "Name": "San Pablo Nursery",
   "Street": "1324 San Pablo Dam Road",
@@ -65,7 +64,9 @@ We see a response that looks like this:
 ```
 In this case there are two pieces of OData metadata being returned along with the actual result. These are the odata.context that describes WHAT the result contains, and the odata.etag which is used to implement optimistic concurrency should we attempt to update the data (it's a representation of the records GRFA).
 
-If you prefer you can suppress the output of the OData metadata by modifying the value of the HTTP Accept header that you send to the service. By default your HTTP Accept header likely looks like this:
+If you prefer you can suppress the output of the OData metadata by modifying the value of the HTTP Accept header that you send to the service, although you can't do that in a web browser you you'll need to use an HTTP client tool like Postman or Fiddler to allow you to do that.
+
+By default your HTTP Accept header likely looks like this:
 
 ```
 Accept: application/json
@@ -77,11 +78,10 @@ If you want to suppress the OData metadata you can do so like this:
 Accept: application/json; odata.metadata=none
 ```
 
-You will now see raw output like this:
+When you execute the request with this new Accept header value the metadata will not be sent and you should see output like this:
 
 ```
 {
-    "MyProperty": 0,
     "CustomerNumber": 1,
     "Name": "San Pablo Nursery",
     "Street": "1324 San Pablo Dam Road",
@@ -113,7 +113,6 @@ You will now see raw output like this:
     "@odata.id": "https://localhost/odata/v1/Customers(1)",
     "@odata.etag": "W/\"YmluYXJ5J0FDQUFBQUFBNHhsU3FRPT0n\"",
     "@odata.editLink": "https://localhost/odata/v1/Customers(1)",
-    "MyProperty": 0,
     "CustomerNumber": 1,
     "Name": "San Pablo Nursery",
     "Street": "1324 San Pablo Dam Road",
