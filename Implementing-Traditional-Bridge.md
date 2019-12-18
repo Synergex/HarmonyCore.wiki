@@ -3,9 +3,10 @@ Traditional bridge is made up of library code that is provided as part of Harmon
 
 ## Without Codegen
 
-
 ### Codegen structure arguments
-{{TODO}}
+{{TODO: GUI screenshot for selecting Traditional bridge only structure generation}}
+{{TODO: GUI screenshot for selecting OData or TB structure generation}}
+
 ### Implement a dispatcher
 Start by adding a basic dispatcher class with the following contents
 ```
@@ -193,7 +194,11 @@ endclass
 the above snippet is intended to go in a non generated source file, but because of its use of partial methods, it ends up getting called by generated code from Startup.dbl. 
 
 ## Migrating from xfServerPlus using Codegen
-{{TODO}}
+The steps for performing a migration from xfServerPlus are very simple. All you need is an smc xml export along with your repository. This file can be manually maintained or produced by the compiler using xfMethod attributes.
+
+{{TODO: screenshot from GUI}}
+
+Codegen will produce all of the server side traditional synergy code required for calling your methods, along with callable wrappers and optionally WebAPI controllers, OData controllers and a signalR hub. All that needs to be manually configured is to register the produced DynamicCallProvider as demonstrated above.
 
 ## Updating library code and templates
 {{TODO}}
