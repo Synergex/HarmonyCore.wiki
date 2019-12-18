@@ -51,10 +51,87 @@ In RoutineDispatcher.dbl we need to register our newly created dispatcher. This 
 ```
 mDispatchStubs.Add("MyRoutine", new MyDispatcher())
 ```
-### Create a client callable wrapper
+### DynamicCallProvider
+
+### Create a client callable wrapper for primitive data types
+
+### Client callable wrappers for collections
+
+### Client callable wrappers for structures
+In order to support structure arguments in traditional bridge, you will need to have matching `DataObjects` on both the Server (Traditional Synergy) and Client (.Net Code). For the client side we use the same `DataObject` templates used else where in .net code. `ODataMetadata.tpl` and `ODataModel.tpl`. 
+
+{{TODO insert screenshot from GUI tool}}
+
+Once you have your `DataObjects` generated, you can make use of them inside your `DynamicCallProvider` implementation, the same way you would pass a primitive argument type.
+
+```
+public class ExternalCallContext extends DynamicCallProvider
+	public method ExternalCallContext
+		connection, @IDynamicCallConnection
+	endparams
+		parent(connection)
+	proc
+        endmethod
+
+	public async method ProcessCustomerStructure, @Task<Customer>
+		customer, @Customer
+	proc
+		;;CallMethod takes the method name to call along with the parameters and a dummy value
+		;;used to determine the expected return type if there is a return value
+		data resultTpl = await CallMethod("ProcessCustomerStructure", customer)
+		;;resultTpl contains the result of the remote procedure call
+		;;Item1 is the return value if one exists
+		;;Item2 is an array of the returned parameter values for inout and out parameters
+		mreturn (@Customer)resultTpl.Item2[1]
+	endmethod
+endclass
+```
+
+
+### Client callable wrappers for optional parameters
+When migrating from xfNetLink COM, you might find that you've made use of optional parameters. Traditional bridge offers support for optional parameters at approximately the same level of type support that is offered by xfNetLink COM. That means primitive arguments (a,d,i,n). 
+
+```
+public class ExternalCallContext extends DynamicCallProvider
+	public method ExternalCallContext
+		connection, @IDynamicCallConnection
+	endparams
+		parent(connection)
+	proc
+        endmethod
+
+	public async method Arbitrario_Optional, @Task<ArbitrarioOptionalReturnType>
+        parm, @ArbitrarioOptionalParameter
+    proc
+        ;;calls to ArgumentHelper.MaybeOptional translate null's into not passed data types under the hood
+        data resultTpl = await CallMethod("arbitrario_optional", parm.p1, ArgumentHelper.MaybeOptional(parm.p2), ArgumentHelper.MaybeOptional(parm.p3), ArgumentHelper.MaybeOptional(parm.p4))
+        data resultArray = resultTpl.Item2.ToList()
+        data returnValue = new ArbitrarioOptionalReturnType()
+        returnValue.p3 = ^as(resultArray[2], @string)
+        ;;If a value type is optional, like the int below, you will need to define it as nullable to allow an un-passed value
+        returnValue.p4 = ^as(resultArray[3], Nullable<int>)
+        mreturn returnValue
+    endmethod
+
+    public class ArbitrarioOptionalParameter
+        public readwrite property p1, int
+        public readwrite property p2, @string
+        public readwrite property p3, @string
+        public readwrite property p4, int?
+    endclass
+
+    public class ArbitrarioOptionalReturnType
+        public readwrite property p3, @string
+        public readwrite property p4, int?
+    endclass
+endclass
+```
+
 
 ## Migrating from xfServerPlus using Codegen
 {{TODO}}
+
+
 
 ## Updating library code and templates
 {{TODO}}
