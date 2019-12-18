@@ -44,18 +44,65 @@ namespace TraditionalBridge.Test.Dispatcher
     endclass
 ```
 
-
 ### Register a dispatcher to be callable
 In RoutineDispatcher.dbl we need to register our newly created dispatcher. This is done by adding to the mDispatchStubs collection inside the constructor.
 
 ```
 mDispatchStubs.Add("MyRoutine", new MyDispatcher())
 ```
-### DynamicCallProvider
 
 ### Create a client callable wrapper for primitive data types
+Integer, float, double, string and decimal data types are translated into underlying synergy data types on the server side. This means client callable wrappers are very simple.
+
+```
+public class ExternalCallContext extends DynamicCallProvider
+	public method ExternalCallContext
+		connection, @IDynamicCallConnection
+	endparams
+		parent(connection)
+	proc
+        endmethod
+
+	public async method PassParameters, @Task<string>
+		intParam, int
+		stringParam, @string
+		decParam, decimal
+	proc
+		;;CallMethod takes the method name to call along with the parameters and a dummy value
+		;;used to determine the expected return type if there is a return value
+		data resultTpl = await CallMethod("PassParameters", intParam, stringParam, decParam, String.Empty)
+		;;resultTpl contains the result of the remote procedure call
+		;;Item1 is the return value if one exists
+		;;Item2 is an array of the returned parameter values for inout and out parameters
+		mreturn (@string)resultTpl.Item1
+	endmethod
+endclass
+```
 
 ### Client callable wrappers for collections
+Collection support on the server is currently limited to ArrayList, memory handles, dynamic arrays, and pseudo arrays. This support allows for element types of a collection to be primitives, synergy structures or `DataObjects`. 
+
+```
+public class ExternalCallContext extends DynamicCallProvider
+	public method ExternalCallContext
+		connection, @IDynamicCallConnection
+	endparams
+		parent(connection)
+	proc
+        endmethod
+
+	public async method GetAllCustomers, @Task<List<Customer>>
+	proc
+		;;CallMethod takes the method name to call along with the parameters and a dummy value
+		;;used to determine the expected return type if there is a return value
+		data resultTpl = await CallMethod("GetAllCustomers", new List<Customer>())
+		;;resultTpl contains the result of the remote procedure call
+		;;Item1 is the return value if one exists
+		;;Item2 is an array of the returned parameter values for inout and out parameters
+		mreturn ((@IEnumerable<Customer>)resultTpl.Item2[1]).ToList()
+	endmethod
+endclass
+```
 
 ### Client callable wrappers for structures
 In order to support structure arguments in traditional bridge, you will need to have matching `DataObjects` on both the Server (Traditional Synergy) and Client (.Net Code). For the client side we use the same `DataObject` templates used else where in .net code. `ODataMetadata.tpl` and `ODataModel.tpl`. 
@@ -127,11 +174,26 @@ public class ExternalCallContext extends DynamicCallProvider
 endclass
 ```
 
+### DynamicCallProvider
+`DynamicCallProvider` is used as a helper for you to subclass your callable wrappers from. The way you actually make use of it is by registering it during startup.
+
+```
+public partial class Startup
+
+        partial method ConfigureServicesCustom, void
+            services, @IServiceCollection 
+        proc
+                data contextPool,@ExternalContextPool<ExternalCallContext>, new ExternalContextPool<ExternalCallContext>(Environment.GetEnvironmentVariable("SYNERGYDE64") + "dbl\bin\dbs.exe", 'TraditionalBridge.Test.dbr', Path.GetFullPath(Path.Combine(solutionDir ?? (currentDirectory + "..\..\..\..\..\"), "TestDir")), ^null, 4, true) 
+
+                services.AddSingleton<IContextFactory<ExternalCallContext>>(contextPool)
+                services.AddContextPool<ExternalCallContext>()
+        endmethod
+endclass
+``` 
+the above snippet is intended to go in a non generated source file, but because of its use of partial methods, it ends up getting called by generated code from Startup.dbl. 
 
 ## Migrating from xfServerPlus using Codegen
 {{TODO}}
-
-
 
 ## Updating library code and templates
 {{TODO}}
