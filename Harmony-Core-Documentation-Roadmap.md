@@ -3,7 +3,6 @@
 ##  Missing Technology Topics
 We plan to add wiki pages on the following topics:
 * Dependency injection - We need an overview of dependency injection along with a list of services that Harmony Core commonly offers and consumes when using dependency injection.
-* Converters - We have some interesting converters available for formatting data. We need to document the impact and interactions these have with EF Core and (by extension) OData filter queries. 
 ## Missing Quick Start Tutorials
 We plan to add tutorials that walk through the following processes:
 * Calling a Harmony Core (OData) web service from Synergy code using HttpClient or the Synergy HTTP API 
