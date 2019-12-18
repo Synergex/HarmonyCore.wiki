@@ -38,3 +38,6 @@ To customize relation names you must add a property named **CustomRelationNames*
 }
 ```
 You can add any number of objects to the array to customize any number of relationships. Structure and key names must be specified exactly as defined in the repository, and must be in upper case.
+
+## Customizing validation
+If a relation should be excluded from validation you can do so by adding `"RequiresMatch": false` to the json relation object. This will let the codegen template know that It shouldn't attempt to validate the existence of objects on the other side of that relation during Put/Post/Patch operations.
