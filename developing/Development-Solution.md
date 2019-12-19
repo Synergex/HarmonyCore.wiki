@@ -4,33 +4,21 @@ The harmonycore project template is the starting point for Harmony Core developm
 
 In this topic, we use the harmonycore template to create, build, run, and explore the basic Harmony Core solution and the web service it creates. We also discuss how you can replace the sample code and data with your own code and data. This topic includes the following:
 
-[Creating a Solution](#creating-a-solution) 
+- [Creating a Solution](#creating-a-solution) 
+- [Using .NET Core CLI Tools to Build and Run a Simple Web Service](#using-net-core-cli-tools-to-build-and-run-a-simple-web-service) 
+- [Opening the Solution in Visual Studio and Setting the Startup Project](#opening-the-solution-in-visual-studio-and-setting-the-startup-project)
+- [Generating Code](#generating-code)
+- [Building and Running the Web Service from Visual Studio](#building-and-running-the-web-service-from-visual-studio)
+- [Exploring the Sample Code and Data](#exploring-the-sample-code-and-data)
+- [Understanding the Sample Data and Repository](#understanding-the-sample-data-and-repository)
+    - [Examining a Model Class](#examining-a-model-class)
+    - [Examining Code that Creates the EDM](#examining-code-that-creates-the-edm)
+    - [Examining the DbContext Class](#examining-the-dbcontext-class)
+    - [Examining a Controller Class](#examining-a-controller-class)
+    - [Examining Startup.dbl](#examining-startupdbl)
+- [Replacing the Sample Code and Data](#replacing-the-sample-code-and-data)
 
-[Using .NET Core CLI Tools to Build and Run a Simple Web Service](#using-net-core-cli-tools-to-build-and-run-a-simple-web-service) 
-
-[Opening the Solution in Visual Studio and Setting the Startup Project](#opening-the-solution-in-visual-studio-and-setting-the-startup-project)
-
-[Generating Code](#generating-code)
-
-[Building and Running the Web Service from Visual Studio](#building-and-running-the-web-service-from-visual-studio)
-
-[Exploring the Sample Code and Data](#exploring-the-sample-code-and-data)
-
-&nbsp;&nbsp;&nbsp;&nbsp;[Understanding the Sample Data and Repository](#understanding-the-sample-data-and-repository)
-
-&nbsp;&nbsp;&nbsp;&nbsp;[Examining a Model Class](#examining-a-model-class)
-
-&nbsp;&nbsp;&nbsp;&nbsp;[Examining Code that Creates the EDM](#examining-code-that-creates-the-edm)
-
-&nbsp;&nbsp;&nbsp;&nbsp;[Examining the DbContext Class](#examining-the-dbcontext-class)
-
-&nbsp;&nbsp;&nbsp;&nbsp;[Examining a Controller Class](#examining-a-controller-class)
-
-&nbsp;&nbsp;&nbsp;&nbsp;[Examining Startup.dbl](#examining-startupdbl)
-
-[Replacing the Sample Code and Data](#replacing-the-sample-code-and-data)
-
-#Creating a Solution
+## Creating a Solution
 
 In the following steps, we’ll create a solution from the harmonycore project template. The harmonycore template is distributed in the [Harmony.Core.ProjectTemplates](https://www.nuget.org/packages/Harmony.Core.ProjectTemplates/) NuGet package. This template contains everything you need (projects, references, and sample code) to get a simple Harmony Core web service up and running in a few easy steps, which are explained in this topic. 
 
@@ -72,7 +60,7 @@ If you instead see the following, the harmonycore project template is not instal
 No templates matched the input template name: harmonycore.
 ```
 
-#Using .NET Core CLI Tools to Build and Run a Simple Web Service
+## Using .NET Core CLI Tools to Build and Run a Simple Web Service
 
 Once you’ve created a solution from the harmonycore template, you can use .NET Core CLI tools (included in the [.NET Core SDK](Required-Tools)) to build the solution and run the resulting Harmony Core web service. The web service will be a very simple OData web service that includes a simple static home page and is based on code, data, and a repository that are included in every solution created from the harmonycore template. (The code, data, and repository are discussed in [Exploring the Sample Code and Data](#exploring-the-sample-code-and-data) below.)
 
@@ -141,7 +129,7 @@ https://localhost:8086.
 6. Close the browser window and stop the server application by switching focus to the command prompt and pressing CTRL + C.
 
 
-#Opening the Solution in Visual Studio and Setting the Startup Project
+## Opening the Solution in Visual Studio and Setting the Startup Project
 
 In the previous section, you built and ran a sample web service from a Windows command prompt. You can continue using the .NET Core CLI tools to build, test, and run the web service, and you can use a text editor to edit solution files. However, it is generally more productive to work in Visual Studio.
 
@@ -154,7 +142,7 @@ In the previous section, you built and ran a sample web service from a Windows c
 3. Right-click the Services.Host project node in Solution Explorer and select **Set as StartUp Project** from the context menu. This ensures that the correct project will start when you run or debug your solution from Visual Studio.
 
 
-#Generating Code
+## Generating Code
 
 One of the advantages to using the harmonycore template as the starting point for Harmony Core development is that code generation is built in. Code generation uses repository definitions to create the OData and Entity Framework classes needed for your data. 
 
@@ -187,7 +175,7 @@ Additionally, for each structure that you list,
 
 For more information, See [Code Generation](Code-Generation).
 
-#Building and Running the Web Service from Visual Studio
+## Building and Running the Web Service from Visual Studio
 
 Once you have added the newly-generated files to the projects, you should be able to build the solution.
 
@@ -238,7 +226,7 @@ Once you have added the newly-generated files to the projects, you should be abl
    ```
 
 
-#Exploring the Sample Code and Data
+## Exploring the Sample Code and Data
 
 [Building and Running a Simple Web Service from the Sample Code](Building-and-running-a-simple-web-service-from-the-sample-code) (above) demonstrates how a solution created from the harmonycore project template exposes a very simple RESTful API via a self-hosted web service. The following sections describe how this API is implemented and the data behind the API.
 
@@ -259,7 +247,7 @@ You can explore these structures and relations by opening the repository in the 
 This repository and sample data is basically an extended version of the repository and sample data for [ReportWriter](https://www.synergex.com/docs/versions/v111/index.htm#rw/Title_rw.htm) and [xfODBC](https://www.synergex.com/docs/versions/v111/index.htm#odbc/Title_odbc.htm). For Harmony Core, we removed the tags (each structure is in its own file), added thousands of orders, and increased the number of items to twenty thousand. There are a few customers and vendors, but every customer has multiple orders. Additionally, we added SYSPARAMS, which is a sample implementation for primary key generation. This is required for POST operations, which create new items. See [Primary Key Generation](Primary-Key-Generation) for more information.
 
 
-##Examining a Model Class
+### Examining a Model Class
 
 Model classes define the attributes of data objects (i.e., records) that are exposed by a Harmony Core web service. Each data object is defined by a model class, and the individual attributes of the object (the fields) are exposed by public properties in the class. To see this, open the source file Services.Models\Customer.dbl in the Visual Studio editor. Customer.dbl has one class:
 
@@ -269,7 +257,7 @@ Notice that this class has a property for each field in the structure (e.g., the
 See [Data Objects](Data-Objects) for more information.
 
 
-##Examining a MetaData Class
+### Examining a MetaData Class
 
 Look in the Services.Models project and select and open one of the metadata classes. A metadata class is generated for each structure specified for code generation. Each metadata class has the same name as the structure it represents, suffixed with "MetaData".
 
@@ -278,7 +266,7 @@ As the suffix suggests, metadata classes expose additional metadata related to t
 You will notice that code in the class declares information about the fields and keys in the structure, and provides information related to underlying Synergy data type, length of field, position in the overall record, decimal precision, and so on. The code also declares any and all fields that are involved with the structure’s keys. And there is other utility code—for example, code to assist in preparing literal key values for the various keys in the structure.
 
 
-##Examining Code that Creates the EDM
+### Examining Code that Creates the EDM
 
 While the model classes define the individual data objects that the web service exposes, the entity data model (EDM) defines the structure of data objects for the Entity Framework. With Harmony Core web services, the Entity Framework directly accesses Synergy data via the [Harmony Core EF provider](https://github.com/Synergex/HarmonyCore#why-entity-framework-core). In more complex environments, the EDM can also describe relationship between entities—i.e., the hierarchy of the data. 
 
@@ -308,7 +296,7 @@ tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmPropert
 ```
 
 
-##Examining the DbContext class
+### Examining the DbContext class
 
 The Entity Framework `DbContext` class represents the overall database being used. It exposes members through which the underlying data can be accessed and manipulated.
 
@@ -328,7 +316,7 @@ As you enable additional code generation options for your own development, you w
 An instance of the `DbContext` class provides the mechanism by which your code interacts with the back-end data, via the Harmony Core Entity Framework provider.
 
 
-##Examining a Controller Class
+### Examining a Controller Class
 
 OData controller classes define the operations that comprise the internal interface of the REST API. To see an example of this for the sample code, open the source file Services.Controllers\CustomersController.dbl in the Visual Studio editor. This class defines a simple but typical set of operations. This is the declaration:
 ```
@@ -355,7 +343,7 @@ When the hosting application creates an instance of `CustomersController` (as th
 The remaining code in the controller class is comprised of public methods for DELETE, GET, PATCH, POST, and PUT operations.
 
 
-###Method to Get All Customers
+#### Method to Get All Customers
 
 The first method after the constructor looks like this:
 ```
@@ -374,7 +362,7 @@ The name of the method includes Get, which identifies that this method will be c
 Note that for routing purposes it is important that the method name starts with the name of the HTTP verb used to access the method. The method could just as well be named `GetAllCustomers`, but it could not be named `AllCustomers`.
 
 
-###Method to Get a Single Customer by Primary Key
+#### Method to Get a Single Customer by Primary Key
 
 The next method in the controller looks like this:
 ```
@@ -399,7 +387,7 @@ As with the previous example, the EF provider (the `DbContext`) is used to obtai
 Notice how this and some of the other methods are decorated with the `EnableQuery` attribute, which enables consumers to use [OData query syntax](OData-Query-Support) in the URL in order to shape the data being returned in specific ways.
 
 
-##Examining Startup.dbl
+### Examining Startup.dbl
 
 The final source file we’ll review in this topic is the startup class, a central and crucial part of any Web API and OData REST service. To see this class, open the source file Services\Startup.dbl in the Visual Studio editor.
 
@@ -416,7 +404,7 @@ The runtime environment is set up in the `Configure` method. This method does th
 Services are configured in the `ConfigureServices` method. This method is used to make services available to the application, typically via dependency injection in controller classes. It is used to register implementations of types for services that are needed by the application, and it is used to configure options related to those services. 
 
 
-#Replacing the Sample Code and Data
+## Replacing the Sample Code and Data
 
 The sample code and data are provided to give you an understanding of the basics of how an ASP.NET Web API and OData service works, and how Entity Framework can be used to define, represent, and access underlying data. When you’re ready to start developing your own web service and API, you’ll need to replace the sample code and data with your own code and data.
 
