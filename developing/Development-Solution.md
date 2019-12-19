@@ -14,6 +14,7 @@ In this topic, we use the harmonycore template to create, build, run, and explor
 - [Exploring the Sample Code and Data](#exploring-the-sample-code-and-data)
     - [Understanding the Sample Data and Repository](#understanding-the-sample-data-and-repository)
     - [Examining a Model Class](#examining-a-model-class)
+    - [Examining a MetaData Class](#examining-a-metadata-class)
     - [Examining Code that Creates the EDM](#examining-code-that-creates-the-edm)
     - [Examining the DbContext Class](#examining-the-dbcontext-class)
     - [Examining a Controller Class](#examining-a-controller-class)
@@ -230,7 +231,7 @@ Once you have added the newly-generated files to the projects, you should be abl
 
 ## Exploring the Sample Code and Data
 
-[Building and Running a Simple Web Service from the Sample Code](Building-and-running-a-simple-web-service-from-the-sample-code) (above) demonstrates how a solution created from the harmonycore project template exposes a very simple RESTful API via a self-hosted web service. The following sections describe how this API is implemented and the data behind the API.
+[Building and Running a Simple Web Service from the Sample Code](#building-and-running-a-simple-web-service-from-the-sample-code) (above) demonstrates how a solution created from the harmonycore project template exposes a very simple RESTful API via a self-hosted web service. The following sections describe how this API is implemented and the data behind the API.
 
 ### Understanding the Sample Data and Repository
 
@@ -380,11 +381,11 @@ proc
 ```
 This method has a single parameter that accepts an integer value (a customer number), and it returns a single customer. In this case (as the `ODataRoute` attribute specifies), the parameter value will be provided by consumers as part of the URL used to access the operation, like this:
 ```
-    /Customers(1)
+/Customers(1)
 ```
 As with the previous example, the EF provider (the `DbContext`) is used to obtain and return the data:
 ```
-    _DbContext.Customers.AsNoTracking().FindQuery<Customer>(_DbContext, aCustomerNumber)
+_DbContext.Customers.AsNoTracking().FindQuery<Customer>(_DbContext, aCustomerNumber)
 ```
 Notice how this and some of the other methods are decorated with the `EnableQuery` attribute, which enables consumers to use [OData query syntax](OData-Query-Support) in the URL in order to shape the data being returned in specific ways.
 
