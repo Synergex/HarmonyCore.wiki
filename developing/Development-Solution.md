@@ -5,17 +5,29 @@ The harmonycore project template is the starting point for Harmony Core developm
 In this topic, we use the harmonycore template to create, build, run, and explore the basic Harmony Core solution and the web service it creates. We also discuss how you can replace the sample code and data with your own code and data. This topic includes the following:
 
 [Creating a Solution](#creating-a-solution) 
+
 [Using .NET Core CLI Tools to Build and Run a Simple Web Service](#using-net-core-cli-tools-to-build-and-run-a-simple-web-service) 
+
 [Opening the Solution in Visual Studio and Setting the Startup Project](#opening-the-solution-in-visual-studio-and-setting-the-startup-project)
+
 [Generating Code](#generating-code)
+
 [Building and Running the Web Service from Visual Studio](#building-and-running-the-web-service-from-visual-studio)
+
 [Exploring the Sample Code and Data](#exploring-the-sample-code-and-data)
+
 &nbsp;&nbsp;&nbsp;&nbsp;[Understanding the Sample Data and Repository](#understanding-the-sample-data-and-repository)
+
 &nbsp;&nbsp;&nbsp;&nbsp;[Examining a Model Class](#examining-a-model-class)
+
 &nbsp;&nbsp;&nbsp;&nbsp;[Examining Code that Creates the EDM](#examining-code-that-creates-the-edm)
+
 &nbsp;&nbsp;&nbsp;&nbsp;[Examining the DbContext Class](#examining-the-dbcontext-class)
+
 &nbsp;&nbsp;&nbsp;&nbsp;[Examining a Controller Class](#examining-a-controller-class)
+
 &nbsp;&nbsp;&nbsp;&nbsp;[Examining Startup.dbl](#examining-startupdbl)
+
 [Replacing the Sample Code and Data](#replacing-the-sample-code-and-data)
 
 #Creating a Solution
