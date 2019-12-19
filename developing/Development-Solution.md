@@ -1,470 +1,427 @@
-![Harmony Core Logo](images/logo.png)
+# Creating and Building a Harmony Core Solution
 
-# Creating a Development Solution
+The harmonycore project template is the starting point for Harmony Core development. You can use a solution created from this template to understand how a Harmony Core solution and its constituent elements work, and you can use it as the starting point for your own Harmony Core development. 
 
-This document will walk you through the process of using the `harmonycore` project template to create a new Harmony Core development environment that consists of a new Visual Studio solution and several projects.
+In this topic, we use the harmonycore template to create, build, run, and explore the basic Harmony Core solution and the web service it creates. We also discuss how you can replace the sample code and data with your own code and data. This topic includes the following:
 
-Open a `Windows command prompt` and move to a location where you would like the new developemnt solution to be created. A new sub-folder will be created below that location and all new files will be created in or below that sub-folder.
+[Creating a Solution](#creating-a-solution) 
+[Using .NET Core CLI Tools to Build and Run a Simple Web Service](#using-net-core-cli-tools-to-build-and-run-a-simple-web-service) 
+[Opening the Solution in Visual Studio and Setting the Startup Project](#opening-the-solution-in-visual-studio-and-setting-the-startup-project)
+[Generating Code](#generating-code)
+[Building and Running the Web Service from Visual Studio](#building-and-running-the-web-service-from-visual-studio)
+[Exploring the Sample Code and Data](#exploring-the-sample-code-and-data)
+&nbsp;&nbsp;&nbsp;&nbsp;[Understanding the Sample Data and Repository](#understanding-the-sample-data-and-repository)
+&nbsp;&nbsp;&nbsp;&nbsp;[Examining a Model Class](#examining-a-model-class)
+&nbsp;&nbsp;&nbsp;&nbsp;[Examining Code that Creates the EDM](#examining-code-that-creates-the-edm)
+&nbsp;&nbsp;&nbsp;&nbsp;[Examining the DbContext Class](#examining-the-dbcontext-class)
+&nbsp;&nbsp;&nbsp;&nbsp;[Examining a Controller Class](#examining-a-controller-class)
+&nbsp;&nbsp;&nbsp;&nbsp;[Examining Startup.dbl](#examining-startupdbl)
+[Replacing the Sample Code and Data](#replacing-the-sample-code-and-data)
 
-Next, choose a name for your new development solution, then type the following command to create the new solution, replacing solutionName with the name of the solution that you wish to create, and replacing folderName with the name of the folder that you wish to create the soluition in:
+#Creating a Solution
 
-```
-    dotnet new harmonycore -n solutionName -o folderName
-```
-You should see various messages scroll by as the new solution is created, but if you see a message like this:
+In the following steps, we’ll create a solution from the harmonycore project template. The harmonycore template is distributed in the [Harmony.Core.ProjectTemplates](https://www.nuget.org/packages/Harmony.Core.ProjectTemplates/) NuGet package. This template contains everything you need (projects, references, and sample code) to get a simple Harmony Core web service up and running in a few easy steps, which are explained in this topic. 
 
-```
-    No templates matched the input template name: harmonycore.
-```
+To create a solution from the harmonycore project template,
 
-Then you may not have the Harmony Core project template installed, and you should refer to the [Environment Setup](Environment-Setup) notes.
+1. Make sure the harmonycore project template is installed on your machine. For information on checking for this template and installing it, see [Environment Setup](Environment-Setup).
 
-If all is well then you will see output like this:
+2. Open a Windows command prompt and move to the location where you would like the solution to be created. In the next step, a subfolder will be created in this location, and files and folders for the solution will be added to the subfolder.
+
+3. Enter the following at the command prompt to create the new solution. Replace `solutionName` with the name for your solution, and replace `folderName` with the name of the subfolder for the solution. 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;```dotnet new harmonycore -n solutionName -o folderName```
+
+You should see various messages scroll by as the solution is created. The output should start with something like this:
 
 ```
 The template "Harmony Core Starter Solution" was created successfully.
 
 Processing post-creation actions...
-Running 'dotnet restore' on MyWebServices\MyWebServices.sln...
-D:\MyWebServices\Repository\Repository.synproj : warning NU1503: Skipping restore for project 'D:\MyWebServices\Repository\Repository.synproj'. The project file may be invalid or missing targets required for restore. [D:\MyWebServices\MyWebServices.sln]
-  Restoring packages for D:\MyWebServices\Services.Isolated\Services.Isolated.synproj...
-  Restoring packages for D:\MyWebServices\Services.Host\Services.Host.synproj...
-  Restoring packages for D:\MyWebServices\Services.Models\Services.Models.synproj...
-  Restoring packages for D:\MyWebServices\Services\Services.synproj...
-  Restoring packages for D:\MyWebServices\Services.Controllers\Services.Controllers.synproj...
-  Generating MSBuild file D:\MyWebServices\Services.Models\obj\Services.Models.synproj.nuget.g.props.
-  Generating MSBuild file D:\MyWebServices\Services.Models\obj\Services.Models.synproj.nuget.g.targets.
-  Restore completed in 574.54 ms for D:\MyWebServices\Services.Models\Services.Models.synproj.
-  Generating MSBuild file D:\MyWebServices\Services.Controllers\obj\Services.Controllers.synproj.nuget.g.props.
-  Generating MSBuild file D:\MyWebServices\Services.Controllers\obj\Services.Controllers.synproj.nuget.g.targets.
-  Generating MSBuild file D:\MyWebServices\Services.Isolated\obj\Services.Isolated.synproj.nuget.g.props.
-  Generating MSBuild file D:\MyWebServices\Services.Isolated\obj\Services.Isolated.synproj.nuget.g.targets.
-  Restore completed in 648.6 ms for D:\MyWebServices\Services.Controllers\Services.Controllers.synproj.
-  Restore completed in 652.61 ms for D:\MyWebServices\Services.Isolated\Services.Isolated.synproj.
-  Generating MSBuild file D:\MyWebServices\Services\obj\Services.synproj.nuget.g.props.
-  Generating MSBuild file D:\MyWebServices\Services\obj\Services.synproj.nuget.g.targets.
-  Restore completed in 684.31 ms for D:\MyWebServices\Services\Services.synproj.
-  Generating MSBuild file D:\MyWebServices\Services.Host\obj\Services.Host.synproj.nuget.g.props.
-  Generating MSBuild file D:\MyWebServices\Services.Host\obj\Services.Host.synproj.nuget.g.targets.
-  Restore completed in 710.01 ms for D:\MyWebServices\Services.Host\Services.Host.synproj.
-
-Restore succeeded.
-Running 'dotnet restore' on MyWebServices\Repository/Repository.synproj...
-
-Restore succeeded.
-Running 'dotnet restore' on MyWebServices\Services/Services.synproj...
-  Restore completed in 37.01 ms for D:\MyWebServices\Services.Models\Services.Models.synproj.
-  Restore completed in 41.62 ms for D:\MyWebServices\Services.Isolated\Services.Isolated.synproj.
-  Restore completed in 41.61 ms for D:\MyWebServices\Services.Controllers\Services.Controllers.synproj.
-  Restore completed in 42.09 ms for D:\MyWebServices\Services\Services.synproj.
-
-Restore succeeded.
-Running 'dotnet restore' on MyWebServices\Services.Controllers/Services.Controllers.synproj...
-  Restore completed in 31.89 ms for D:\MyWebServices\Services.Models\Services.Models.synproj.
-  Restore completed in 34.37 ms for D:\MyWebServices\Services.Controllers\Services.Controllers.synproj.
-
-Restore succeeded.
-Running 'dotnet restore' on MyWebServices\Services.Host/Services.Host.synproj...
-  Restore completed in 37.2 ms for D:\MyWebServices\Services.Models\Services.Models.synproj.
-  Restore completed in 48.18 ms for D:\MyWebServices\Services.Controllers\Services.Controllers.synproj.
-  Restore completed in 48.18 ms for D:\MyWebServices\Services.Isolated\Services.Isolated.synproj.
-  Restore completed in 48.53 ms for D:\MyWebServices\Services\Services.synproj.
-  Restore completed in 48.57 ms for D:\MyWebServices\Services.Host\Services.Host.synproj.
-
-Restore succeeded.
-Running 'dotnet restore' on MyWebServices\Services.Isolated/Services.Isolated.synproj...
-  Restore completed in 35.56 ms for D:\MyWebServices\Services.Models\Services.Models.synproj.
-  Restore completed in 37.9 ms for D:\MyWebServices\Services.Isolated\Services.Isolated.synproj.
-  Restore completed in 37.9 ms for D:\MyWebServices\Services.Controllers\Services.Controllers.synproj.
-
-Restore succeeded.
-Running 'dotnet restore' on MyWebServices\Services.Models/Services.Models.synproj...
-  Restore completed in 29.93 ms for D:\MyWebServices\Services.Models\Services.Models.synproj.
-
-Restore succeeded.
-
-
-D:\>
 ```
 
-You may notice that a warning is being displayed early in the creation of the new solution:
+And it should end with this:
 
 ```
-D:\MyWebServices\Repository\Repository.synproj : warning NU1503: Skipping restore for project 'D:\MyWebServices\Repository\Repository.synproj'. The project file may be invalid or missing targets required for restore. [D:\MyWebServices\MyWebServices.sln]
+Restore succeeded.
 ```
 
-Don't worry about this warning, it occurs because one of the projects created by the project template (specifically the Repository project) is not a .NET Core project. This message is normal and will not prevent cause problems.
-
-You should now be able to build and even run the new environment. To do so, first change directory into the location of the self hosting program:
+You may notice that one of the first messages is a NU1503 warning:
 
 ```
-    cd folderName\Services.Host
+C:\MyWebServices\TraditionalBridge\TraditionalBridge.synproj : warning NU1503: Skipping restore for project 'C:\MyWebServices\TraditionalBridge\TraditionalBridge.synproj'. The project file may be invalid or missing targets required for restore. [C:\MyWebServices\MyWebServices.sln]
 ```
 
-Then build the project:
+Ignore this warning and the NU1605 warnings that follow it. The NU1503 warning shown above occurs because the TraditionalBridge project created in this process is not a .NET Core project. The NU1605 warnings record NuGet package version issues that the project creation process had to work around.
+
+If you instead see the following, the harmonycore project template is not installed on your system, and you’ll need to follow the steps in [Environment Setup](Environment-Setup) to install it.
 
 ```
+No templates matched the input template name: harmonycore.
+```
+
+#Using .NET Core CLI Tools to Build and Run a Simple Web Service
+
+Once you’ve created a solution from the harmonycore template, you can use .NET Core CLI tools (included in the [.NET Core SDK](Required-Tools)) to build the solution and run the resulting Harmony Core web service. The web service will be a very simple OData web service that includes a simple static home page and is based on code, data, and a repository that are included in every solution created from the harmonycore template. (The code, data, and repository are discussed in [Exploring the Sample Code and Data](#exploring-the-sample-code-and-data) below.)
+
+To build and run the simple web service,
+
+1. At a command prompt, move to the Services.Host directory for the solution you created in the previous section. This is the location of the self-hosting program.
+    ```
+    cd myfolder\Services.Host
+    ```
+2. Use the following command to build the project:
+    ```
     dotnet build
-```
+    ```
+    As the project builds, you will see messages that start with something like this:
+    ```
+    Microsoft (R) Build Engine version 15.8.169+g1ccb72aefa for .NET Core
+    Copyright (C) Microsoft Corporation. All rights reserved.
+    Restore completed in 40.11 ms for D:\MyWebServices\Services.Models\Services.Models.synproj.
+    Restore completed in 53 ms for D:\MyWebServices\Services.Controllers\Services.Controllers.synproj.
+    ```
+    If you see a “Build succeeded” message at some point in the output, your Harmony Core application is ready to run.
 
-You will see messages displayed as the project builds:
-
-```
-Microsoft (R) Build Engine version 15.8.169+g1ccb72aefa for .NET Core
-Copyright (C) Microsoft Corporation. All rights reserved.
-
-  Restore completed in 40.11 ms for D:\MyWebServices\Services.Models\Services.Models.synproj.
-  Restore completed in 53 ms for D:\MyWebServices\Services.Controllers\Services.Controllers.synproj.
-  Restore completed in 52.91 ms for D:\MyWebServices\Services.Isolated\Services.Isolated.synproj.
-  Restore completed in 53.37 ms for D:\MyWebServices\Services\Services.synproj.
-  Restore completed in 53.39 ms for D:\MyWebServices\Services.Host\Services.Host.synproj.
-  Restore completed in 36.17 ms for D:\MyWebServices\Services.Models\Services.Models.synproj.
-  Restore completed in 47.74 ms for D:\MyWebServices\Services.Isolated\Services.Isolated.synproj.
-  Restore completed in 46.64 ms for D:\MyWebServices\Services.Controllers\Services.Controllers.synproj.
-  Restore completed in 46.92 ms for D:\MyWebServices\Services\Services.synproj.
-  Restore completed in 45.19 ms for D:\MyWebServices\Services.Host\Services.Host.synproj.
-  Restore completed in 7.85 ms for D:\MyWebServices\Services.Models\Services.Models.synproj.
-  Restore completed in 13.65 ms for D:\MyWebServices\Services.Models\Services.Models.synproj.
-  Restore completed in 8.41 ms for D:\MyWebServices\Services.Isolated\Services.Isolated.synproj.
-  Restore completed in 18.58 ms for D:\MyWebServices\Services.Controllers\Services.Controllers.synproj.
-  Restore completed in 11.81 ms for D:\MyWebServices\Services.Controllers\Services.Controllers.synproj.
-  Restore completed in 33.26 ms for D:\MyWebServices\Services.Models\Services.Models.synproj.
-  Restore completed in 42.52 ms for D:\MyWebServices\Services.Models\Services.Models.synproj.
-  Restore completed in 44.56 ms for D:\MyWebServices\Services\Services.synproj.
-  Restore completed in 44.15 ms for D:\MyWebServices\Services.Isolated\Services.Isolated.synproj.
-  Restore completed in 44.16 ms for D:\MyWebServices\Services.Controllers\Services.Controllers.synproj.
-  Services.Models -> D:\MyWebServices\Services.Models\bin\Debug\netstandard2.0\Services.Models.dll
-  Services.Controllers -> D:\MyWebServices\Services.Controllers\bin\Debug\netstandard2.0\Services.Controllers.dll
-  Services.Isolated -> D:\MyWebServices\Services.Isolated\bin\Debug\netstandard2.0\Services.Isolated.dll
-  Services -> D:\MyWebServices\Services\bin\Debug\netcoreapp2.1\Services.dll
-  Services.Host -> D:\MyWebServices\Services.Host\bin\Debug\netcoreapp2.1\Services.Host.dll
-
-Build succeeded.
-    0 Warning(s)
-    0 Error(s)
-
-Time Elapsed 00:00:11.00
-```
-
-You should see a `Build succeeded` message towards the end of the output; if you do then your Harmony Core application is ready to run. 
-
-Start the self hosting program by typing:
-
-```
+3. Start the self-hosting program by entering the following command:
+    ```
     dotnet run
-```
+    ```
+    A console application should start and display output that ends with something like this:
+    ```
+    API documentation is available at https://localhost:8086/api-docs
+    Hosting environment: Development
+    Content root path: D:\MyWebServices\Services.Host\bin\Debug\netcoreapp2.1\
+    Now listening on: http://localhost:8085
+    Now listening on: https://localhost:8086
+    Application started. Press Ctrl+C to shut down.
+    ```
 
-You should see a console application start and it should display output like this:
+4. To view the home page for the web service, use a browser to navigate to
+https://localhost:8086.
 
-```
-Using launch settings from D:\MyWebServices\Services.Host\Properties\launchSettings.json...
-info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[0]
-      User profile is available. Using 'C:\Users\YourUserName\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
-Hosting environment: Development
-Content root path: D:\MyWebServices\Services.Host\bin\Debug\netcoreapp2.1\wwwroot
-Now listening on: http://localhost:8085
-Now listening on: https://localhost:8086
-Application started. Press Ctrl+C to shut down.
-```
+5. Try the various links on the page. For example, if you click on the “Single customer” link under the “Primary key access” heading, you should see a response with the following. Note that this is formatted because it was accessed via Chrome with the [JSON Viewer plugin](Required-Tools).
+    ```
+    // 20191212142744
+    // https://localhost:8086/odata/v1/Customers(1)
 
-The environment provided by the project template implements a very simple OData web service known as the Books service and includes a simple static home page.
-
-To view the home page, use a browser to navigate to:
-
-    https://localhost:8086
-
-You should the home page, which looks like this:
-
-![Books Data](images/HomePage.png)
-
-Try clicking on the various links offered by the page, which expose:
-
-* A link to the [list of entities](https://localhost:8086/odata) being exposed by the OData environment.
-* A link to the [OData service metadata](https://localhost:8086/odata/$metadata).
-* Links to various endpoints and OData queries.
-
-If you click on the first of the three sample data links you should see that the REST API responds with a collection of two books, like this:
-
-![Books Data](images/BooksData.png)
-
-This confirms that the base environment is configured and working correctly.
-
-Close the browser window, then stop the server application by switching focus to the console application and typing `Ctrl + C`.
-
-.NET Core is a platform independent environment and does not depend on any particular IDE such as Visual Studio. You could continue to develop using a text editor and the .NET Core CLI tools to build, test and run your application. But there is a more productive way to work!
-
-## Open the Solution in Visual Studio
-
-Continuing to work at the command prompt would not be very productive, so let’s jump into something a little more advanced, like Visual Studio:
-
-In the command prompt window, change directory back up to the solution folder, then open the development environment in Visual Studio, like this (replacing solutionName with the name of the solution that you picked earlier):
-
-```
-    cd ..
-    solutionName.sln
-```
-
-Visual Studio 2017 should start and should open your development solution.
-
-If Solution Explorer is not visible then open it by typing `Ctrl + Alt + L`, then click the `Collapse All` button in the Solution Explorer toolbar.
-
-Next, right-click on the `Services.Host` project and then `Set as StartUp Project`. This will ensure that the correct project will start when you tell Visual Studio to `run` or `debug` your code.
- 
-## Explore the Books Sample
-
-As you have already seen, the environment provided by the `harmonycore` project template includes code that exposes a very simple REST API. If you would like to understand how that API is defined then continue with this section, otherwise skip forward to the next section where the sample API will be removed from the solution.
-
-### Review BooksModels.dbl
-
-Edit and review the source file `Services.Models\BooksModels.dbl`
-
-Model classes define the attributes of the data entities that are exposed by the web service. Each entity (record) is defined by a class, and the individual attributes of the entity (fields) are exposed by public properties within the class.
-
-As you can see there are several classes defined in the source file, the main two being `Book` and `Press`.
-
-If you look closely you will notice that the Book class has two properties that are defined by other classes. These are `Address` and `Press`.
-
-The Address property is defined as an instance of the `Location` class, which in turn has two properties, `City` and `Street`. But notice that the `Location` class is decorated with an `{Owned}` attribute. This is importantm as it tells OData that the attributes of the `Location` object are "owned by" the parent class, in other words, to the outside world, they are part of the containing entity. This is essentially very similar to the way a `GROUP` works in a Synergy `RECORD`.
-
-When the an instance of Book is serialized, the resulting JSON will look like this:
-
-```
     {
-      "Id": 1,
-      "ISBN": "978-0-321-87758-1",
-      "Title": "Essential C# 5.0",
-      "Author": "Mark Michaelis",
-      "Price": 59.99,
-      "Address": {
-        "City": "Redmond",
-        "Street": "156th Avenue NE"
-      }
+      "@odata.context": "https://localhost:8086/odata/v1/$metadata#Customers/$entity",
+      "@odata.etag": "W/\"YmluYXJ5J0FDQUFBQUFBNHhsU3FRPT0n\"",
+      "CustomerNumber": 1,
+      "Name": "San Pablo Nursery",
+      "Street": "1324 San Pablo Dam Road",
+      "City": "San Pablo",
+      "State": "CA",
+      "ZipCode": 94806,
+      "Contact": "Karen Graham",
+      "Phone": "(555) 912-2341",
+      "Fax": "(555) 912-2342",
+      "FavoriteItem": 13,
+      "PaymentTermsCode": "01",
+      "TaxId": 559244251,
+      "CreditLimit": 2000.00,
+      "GlobalRFA": "ACAAAAAA4xlSqQ=="
     }
+    ```
+    This confirms that the basic web service is working correctly.
+
+6. Close the browser window and stop the server application by switching focus to the command prompt and pressing CTRL + C.
+
+
+#Opening the Solution in Visual Studio and Setting the Startup Project
+
+In the previous section, you built and ran a sample web service from a Windows command prompt. You can continue using the .NET Core CLI tools to build, test, and run the web service, and you can use a text editor to edit solution files. However, it is generally more productive to work in Visual Studio.
+
+1. Open the solution in Visual Studio. You can do this from a Windows command prompt by moving to the solution folder and then entering the following command, where `solutionName` is the name of your Harmony Core solution:
+    ```
+    solutionName.sln`
+    ```
+2. Once the solution is open in Visual Studio, click the **Collapse All** button in the Solution Explorer toolbar. If Solution Explorer is not visible in Visual Studio, open it by pressing CTRL + ALT + L.
+
+3. Right-click the Services.Host project node in Solution Explorer and select **Set as StartUp Project** from the context menu. This ensures that the correct project will start when you run or debug your solution from Visual Studio.
+
+
+#Generating Code
+
+One of the advantages to using the harmonycore template as the starting point for Harmony Core development is that code generation is built in. Code generation uses repository definitions to create the OData and Entity Framework classes needed for your data. 
+
+1. Open regen.bat in the Visual Studio editor.
+
+2. Find the DATA_STRUCTURES setting in regen.bat. Notice that it lists all the repository structures for the sample data (see [Understanding the Sample Data and Repository](#understanding-the-sample-data-and-repository) below for information on the sample data). 
+Before you can generate code, repository structures for the data you want exposed must be specified with the DATA_STRUCTURES setting in regen.bat. For the sample data and repository, this is already configured, so don’t change this setting.
+
+3. Close regen.bat without saving. 
+
+4. With the solution open in Visual Studio, select Tools > Command Prompt from the Visual Studio menu.
+
+5. Enter the following at the command prompt:
+    ```
+    regen.bat
+    ````
+    You should see messages as the code generation process completes, and if all is well the final message should say "DONE".
+
+6. The next step is to add the source files into the corresponding Visual Studio projects. Right-click on each of the projects that you need to add code to (refer to the list of files generated below) and use the **Add Existing Item** option on the context menu to add files listed the following.
+
+The following files are generated:
+- An entity framework `DbContext` class is generated in the Services.Models folder.
+- An entity framework `EdmBuilder` class is generated in the Services folder.
+- a Startup class is generated in the Services folder.
+
+Additionally, for each structure that you list,
+- a model class is generated in the Services.Models folder.
+- a metadata class is generated in the Services.Models folder.
+- a controller class is generated in the Services.Controllers folder.
+
+For more information, See [Code Generation](Code-Generation).
+
+#Building and Running the Web Service from Visual Studio
+
+Once you have added the newly-generated files to the projects, you should be able to build the solution.
+
+1. Build the solution by typing Ctrl + Shift + B.
+
+2. Check the output window, you should see something like this:
+   ```
+   ------ Build started: Project: Services.Models, Configuration: Debug Any CPU ------
+   ------ Build started: Project: Repository, Configuration: Debug Any CPU ------
+   ------ Build started: Project: Services.Controllers, Configuration: Debug Any CPU ------
+   ------ Build started: Project: Services.Isolated, Configuration: Debug Any CPU ------
+   ------ Build started: Project: Services, Configuration: Debug Any CPU ------
+   ------ Build started: Project: Services.Host, Configuration: Debug Any CPU ------
+   ========== Build: 6 succeeded, 0 failed, 0 skipped ==========
+   ```
+3. If the build succeeds, press F5 to run the self-hosting program. The application should start, and a console window should open with the following:
+   ```
+   Hosting environment: Development
+   Content root path: D:\fred\Services.Host\bin\Debug\netcoreapp2.1\wwwroot
+   Now listening on: http://localhost:8085
+   Now listening on: https://localhost:8086
+   Application started. Press Ctrl+C to shut down.
+   ```
+4. To verify that the service is operating, open a web browser and navigate to the following URL: https://localhost:8086/odata. You should see an OData listing of the entities that you have exposed (CUSTOMERS ITEMS and VENDORS): 
+   ```
+   // 20181019164736
+   // https://localhost:8086/odata
+   {
+     "@odata.context": "https://localhost:8086/odata/$metadata",
+     "value": [
+       {
+         "name": "Customers",
+         "kind": "EntitySet",
+         "url": "Customers"
+       },
+       {
+         "name": "Items",
+         "kind": "EntitySet",
+         "url": "Items"
+       },
+       {
+         "name": "Vendors",
+         "kind": "EntitySet",
+         "url": "Vendors"
+       }
+     ]
+   }
+   ```
+
+
+#Exploring the Sample Code and Data
+
+[Building and Running a Simple Web Service from the Sample Code](Building-and-running-a-simple-web-service-from-the-sample-code) (above) demonstrates how a solution created from the harmonycore project template exposes a very simple RESTful API via a self-hosted web service. The following sections describe how this API is implemented and the data behind the API.
+
+##Understanding the Sample Data and Repository
+
+When you use the harmonycore project template to create a solution, the solution will include a repository project (named Repository), and the solution folder will contain a SampleData directory. The SampleData directory contains the sample data for the solution, and the Repository project is for the repository that describes the sample data. 
+
+The sample data contains five ISAM files, each with one structure: customers, orders, order items, inventory items, and vendors. In the repository, these structures have relations that reflect the following: 
+
+- Customers have orders
+- Orders have order items
+- Order items correspond to inventory items
+- Inventory items are provided by vendors
+- A customer can have a favorite item 
+
+You can explore these structures and relations by opening the repository in the [Repository program](https://www.synergex.com/docs/versions/v111/index.htm#rps/Title_rps.htm).
+
+This repository and sample data is basically an extended version of the repository and sample data for [ReportWriter](https://www.synergex.com/docs/versions/v111/index.htm#rw/Title_rw.htm) and [xfODBC](https://www.synergex.com/docs/versions/v111/index.htm#odbc/Title_odbc.htm). For Harmony Core, we removed the tags (each structure is in its own file), added thousands of orders, and increased the number of items to twenty thousand. There are a few customers and vendors, but every customer has multiple orders. Additionally, we added SYSPARAMS, which is a sample implementation for primary key generation. This is required for POST operations, which create new items. See [Primary Key Generation](Primary-Key-Generation) for more information.
+
+
+##Examining a Model Class
+
+Model classes define the attributes of data objects (i.e., records) that are exposed by a Harmony Core web service. Each data object is defined by a model class, and the individual attributes of the object (the fields) are exposed by public properties in the class. To see this, open the source file Services.Models\Customer.dbl in the Visual Studio editor. Customer.dbl has one class:
+
+`public partial class Customer extends DataObjectBase`
+
+Notice that this class has a property for each field in the structure (e.g., the `CustomerNumber` property for the CUSTOMER_NUMBER field). And it has `mSynergyData` and `mOriginalSynergyData` properties to store the current version of the record (with any changes made since the data object was created), as well as a copy of the record as it was when the data object was created. 
+See [Data Objects](Data-Objects) for more information.
+
+
+##Examining a MetaData Class
+
+Look in the Services.Models project and select and open one of the metadata classes. A metadata class is generated for each structure specified for code generation. Each metadata class has the same name as the structure it represents, suffixed with "MetaData".
+
+As the suffix suggests, metadata classes expose additional metadata related to the structure being represented. This metadata is used internally for Harmony Core code.
+
+You will notice that code in the class declares information about the fields and keys in the structure, and provides information related to underlying Synergy data type, length of field, position in the overall record, decimal precision, and so on. The code also declares any and all fields that are involved with the structure’s keys. And there is other utility code—for example, code to assist in preparing literal key values for the various keys in the structure.
+
+
+##Examining Code that Creates the EDM
+
+While the model classes define the individual data objects that the web service exposes, the entity data model (EDM) defines the structure of data objects for the Entity Framework. With Harmony Core web services, the Entity Framework directly accesses Synergy data via the [Harmony Core EF provider](https://github.com/Synergex/HarmonyCore#why-entity-framework-core). In more complex environments, the EDM can also describe relationship between entities—i.e., the hierarchy of the data. 
+
+To see the code that creates the EDM, open the source file Services\EdmBuilder.dbl in the Visual Studio editor. You will see that the code declares all the entity types declared in your environment. In the Harmony Core sample data set, the code that declares the entities looks like this:
+```
+;;Declare entities
+builder.EntitySet<Customer>("Customers")
+builder.EntitySet<Item>("Items")
+builder.EntitySet<Order>("Orders")
+builder.EntitySet<OrderItem>("OrderItems")
+builder.EntitySet<Vendor>("Vendors")
+```
+If your environment includes any structures that have segmented primary keys, you will also see a section of code that declares the individual properties that are involved with declaring these segmented keys:
+```
+builder.EntityType<OrderItem>().HasKey<OrderItem,int>("OrderNumber")
+builder.EntityType<OrderItem>().HasKey<OrderItem,int>("ItemNumber")
+```
+You won't see any specific information relating to the properties associated with single-segment primary keys; those are declared elsewhere using a different mechanism.
+
+You may also notice code that declares alternate keys in entity types. For example:
+```
+data itemType = (@EdmEntityType)tempModel.FindDeclaredType("Services.Models.Item")
+tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmProperty>() {{"VendorNumber",itemType.FindProperty("VendorNumber")}})
+tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmProperty>() {{"FlowerColor",itemType.FindProperty("FlowerColor")}})
+tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmProperty>() {{"Size",itemType.FindProperty("Size")}})
+tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmProperty>() {{"CommonName",itemType.FindProperty("CommonName")}})
 ```
 
-In contrast, the `Press` property is defined as being of type `@Press`, but the Press class is not decorated with an `{Owned}` attribute. This causes a different behavior in OData; the `Press` property is known as a `navigation property` and defines a relationship to another entity or collection of entities.
 
-In this case the code is defining that the `Book` class has a relationship to the `Press` class, defining that each book has a relationship to one press, the press that printed the book.
+##Examining the DbContext class
 
-In Harmony Core data models are produced in one of two ways:
+The Entity Framework `DbContext` class represents the overall database being used. It exposes members through which the underlying data can be accessed and manipulated.
 
-* Code generated from metadata defined in a repository structure.
-* Hand crafted for use with custom code and endpoints.
+To see this class, open the source file Services.Models\DbContext.dbl in the Visual Studio editor. Notice that the `DbContext` class exposes public readwrite properties for each exposed record in the sample data: Customers, Orders, Items, OrderItems, and Vendors.
 
-### Review BooksData.dbl
-
-Edit and review the source file `Services\BooksData.dbl`
-
-Having defined the individial data entities that are to be exosed by the web service, the next step is to define code that produces an Entity Framework "Entity Data Model" that defines all of the entities that are available in the environment, and in more complex scenarios than this one, can also describe the relationships between those entities; the heirarchy of the data. In this case the relationship between Book and Press is simple, and is defined by the navigation property that was described earlier.
-
-### Review BooksDbContext.dbl
-
-Edit and review the source file `Services.Models\BooksDbContext.dbl`
-
-The code in this file defines an Entity Framework "DB Context" class named BooksDbContext, instances of which can be used to actually access and interact with the underlying data.
-
-In the Harmony Core environment, application scaffolding makes instances of DbContext class available to web service controller code via dependency injection. More on that later.
-
-In this code you will see that the BooksDbContext class exposes two public methods named `Books` and `Presses`. The underlying data is accessed via these properties.
-
-Further down in the source file you will see the code for a class named `BooksDataSource`. This class is simply used to provide a small amount of hard-coded data into the environment; you will see how it is used when you review the next source file.
-
-### Review BooksController.dbl
-
-Edit and review the source file `Services.Controllers\BooksController.dbl`
-
-The code in this file defines an OData controller class that defines a simple but typical set of operations that, together with similar code in other controllers, comprise the external interface of the REST API.
-
+This class’s primary purpose is to expose properties that represent all the various data types that are being exposed in the environment. For example, you will see a public property named Customers that looks like this:
 ```
-    public class BooksController extends ODataController
+;;; <summary>
+;;; Exposes Customer data.
+;;; </summary>
+public readwrite property Customers, @DbSet<Customer>
 ```
+As you enable additional code generation options for your own development, you will notice that additional code is often generated into the `DbContext` class.
 
-There are two important things to note about the statement that declares the class.
+`DbContext` is declared as a “service” in the ASP.NET Web API environment, and instances of it are provided (via dependency injection) to the controller classes that make comprise the RESTful Web Services environment. This is all configured in the startup class (See [Examining a Controller Class](#examining-a-controller-class) below).
 
-* The name of the class is `BooksController`. By convention this means that the operations exposed by the controller will be accessed via the URL path /Books.
+An instance of the `DbContext` class provides the mechanism by which your code interacts with the back-end data, via the Harmony Core Entity Framework provider.
 
-* The class inherits functionality from a parent class named ODataController. Thhis means that the class IS an OData controller, and has lots of capabilities because of that.
 
-By the way, the ODataController class in turn inherits from an ASP.NET Web API class called `ApiController`, so in addition to having all of the attributes and behaviors of an ODataController, our class also has all of the attributes and behaviors of `ApiController`.
+##Examining a Controller Class
 
-Notice the constructor method named `BooksController`, and specifically its context parameter that accepts an instance of a BooksDbContext class and stores a reference to it in the private field called db. This is the typical dependency injection pattern.
-
+OData controller classes define the operations that comprise the internal interface of the REST API. To see an example of this for the sample code, open the source file Services.Controllers\CustomersController.dbl in the Visual Studio editor. This class defines a simple but typical set of operations. This is the declaration:
 ```
-    private db, @BooksDbContext
-
-    public method BooksController
-        required in context, @BooksDbContext
-    proc
-        db = context
-        if (db.Books.Count()==0)
-        begin
-            data b, @Book
-            foreach b in BooksDataSource.GetBooks()
-            begin
-                db.Books.Add(b)
-                db.Presses.Add(b.Press)
-            end
-        db.SaveChanges()
-        end
-    endmethod
+    public partial class CustomersController extends ODataController
 ```
+There are two important things to note about this:
+- The name of the class is `CustomersController`. By convention this means that the operations exposed by the controller should be accessed via the URL path /Customers. 
+- The class inherits functionality from a parent class named `ODataController`. This means that the class is an OData controller and has the capabilities of the `ODataController` class. (See [OData documentation](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnet.odata.odatacontroller).) The `ODataController` class in turn inherits from the ASP.NET Web API class `ControllerBase`, so it also has all the attributes and behaviors of `ControllerBase` as well. (See [ASP.NET documentation](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase) for more information.)
 
-When the hosting application creates an instance of BooksController (as the result of an incoming request from a consumer), it passes an instance of BooksDbContext into the controller so that code in the controller has an easy way to access the underlying data.
-
-The remaining code in the constructor method simply populates some hard-coded data for testing purposes.
-
-The remaining code in the controller is comprised of two public methods. Notice that they are both named `Get`, but have different signatures.
-
-#### Get All Books
-
-The first public method in the controller looks like this:
-
+Notice the constructor method named `CustomersController`, and notice that its `aDbContext` parameter accepts an instance of the `DbContext` class and stores a reference to it in the private field called `_DbContext`. This is the typical dependency injection pattern.
 ```
-    {EnableQuery}
-    public method Get, @IActionResult
-
-    proc
-        mreturn Ok(db.Books)
-    endmethod
+public method CustomersController
+    aDbContext, @Services.Models.DBContext
+    aServiceProvider, @IServiceProvider
+    aAppSettings, @IOptions<AppSettings>
+proc
+    this._DbContext = aDbContext
+    this._ServiceProvider = aServiceProvider
+    this._AppSettings = aAppSettings
+endmethod
 ```
+When the hosting application creates an instance of `CustomersController` (as the result of an incoming request from a consumer), it passes an instance of `_DbContext` into the controller so that code in the controller has an easy way to access the underlying data.
 
-This method defines an endpoint of the REST API. Notice how the code returns `OK(db.Books)`. `OK` is an extension method that generates an HTTP 200 "OK" response back to the consumer. By referencing db.Books the code references the collection of data that represents all books, and by passing that value to the OK method, the data for all books is embedded within the HTTP response body that is returned to the consumer.
+The remaining code in the controller class is comprised of public methods for DELETE, GET, PATCH, POST, and PUT operations.
 
-The name of the method is `Get` which identifies that this method will be called in response to an HTTP GET operation. There is nothing here that defines any `route` information, so the URL that is used to access the method is the base URL of the controller, which as noted earlier is `/Books`.
 
-So if a consumer issues a GET request to the URL /Books, it will receive JSON data for all books.
+###Method to Get All Customers
 
-By the way, for routing purposes the important thing is that the name of the method STARTS with the name of the HTTP verb that is to be used to access the method. So the method could just as well be named GetAllBooks.
-
-#### Get a Single Book
-
-The second public method in the controller looks like this:
-
+The first method after the constructor looks like this:
 ```
-    {EnableQuery}
-    public method Get, @SingleResult<Book>
-        required in key, int
-    proc
-        mreturn new SingleResult<Book>(db.Books.FindQuery(key))
-    endmethod
+{ODataRoute("Customers")}
+{EnableQuery(MaxExpansionDepth=4)}
+ 
+public method GetCustomers, @IActionResult
+proc
+    mreturn Ok(_DbContext.Customers.AsNoTracking())
+endmethod
 ```
+This method defines an endpoint for the REST API. Notice how the code returns `Ok(_DbContext.Customers.AsNoTracking())`. `Ok` is an extension method that generates an HTTP 200 "OK" response back to the consumer. By referencing `_DbContext.Customers`, the code references the collection of data that represents all customers, and by passing that value to the `Ok` method, the data for all customers is embedded within the HTTP response body that is returned to the consumer.
 
-As you can see this method has a single parameter that accepts an integer value (a book Id). So where as the previous method returned a collection of all books, the intent of this method is to return a single book.
+The name of the method includes Get, which identifies that this method will be called in response to an HTTP GET operation. Also note the `ODataRoute` attribute, which defines routing information. This attribute isn’t required in this case (without it, the URL used to access the method would be the base URL of the controller, which is /Customers), but it does make the routing explicit. If a consumer issues a GET request to the URL that ends with /Customers, the consumer will receive JSON data for all customers in the sample database.
 
-In this case, following default OData routing conventions, the parameter value will be provided by consumers as part of the URL used to access the operation, like this:
+Note that for routing purposes it is important that the method name starts with the name of the HTTP verb used to access the method. The method could just as well be named `GetAllCustomers`, but it could not be named `AllCustomers`.
 
+
+###Method to Get a Single Customer by Primary Key
+
+The next method in the controller looks like this:
 ```
-    /Books(1)
+{ODataRoute("Customers(CustomerNumber={aCustomerNumber})")}
+{EnableQuery(MaxExpansionDepth=4)}
+ 
+public method GetCustomer, @SingleResult<Customer>
+    {FromODataUri}
+    required in aCustomerNumber, int
+proc
+    mreturn new SingleResult<Customer>(_DbContext.Customers.AsNoTracking().FindQuery<Customer>(_DbContext, aCustomerNumber))
+        endmethod
 ```
-
-Again the EF provider (the DB context) is used to actually obtain and return the data:
-
+This method has a single parameter that accepts an integer value (a customer number), and it returns a single customer. In this case (as the `ODataRoute` attribute specifies), the parameter value will be provided by consumers as part of the URL used to access the operation, like this:
 ```
-    db.Books.FindQuery(key)
+    /Customers(1)
 ```
-
-Notice how both methods are decorated with the `{EnableQuery}` attribute, which means that consumers are able to use [OData query syntax](OData-Query-Support.md) in the URL in order to shape the data being returned in specific ways.
-
-### Review Startup.dbl
-
-Edit and review the source file `Services\Startup.dbl`
-
-The final source code to review is the startup class, which is a central and cruicial part of all Web API and OData REST services.
-
-The startup class has two main roles:
-
-* To instantiate and configure the `services` that will be made available throughout the environment via dependency injection.
-
-* To configure the Web API and OData runtime environments in which the hosted REST APIs operate.
-
-#### Configuring Services
-
-Services are configured in the `ConfigureServices` method, which in the initial sample environment looks like this:
-
+As with the previous example, the EF provider (the `DbContext`) is used to obtain and return the data:
 ```
-    public method ConfigureServices, void
-        required in services, @IServiceCollection 
-    proc
-        lambda dbContextOptions(contextOptions)
-        begin
-            contextOptions.UseInMemoryDatabase()
-        end
-        services.AddDbContext<BooksDbContext>(dbContextOptions)
-
-        services.AddOdata()
-
-        services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_1)
-
-    endmethod
+    _DbContext.Customers.AsNoTracking().FindQuery<Customer>(_DbContext, aCustomerNumber)
 ```
+Notice how this and some of the other methods are decorated with the `EnableQuery` attribute, which enables consumers to use [OData query syntax](OData-Query-Support) in the URL in order to shape the data being returned in specific ways.
 
-Three services are loaded in this simple sample environment:
 
-* An instance of the BooksDbContext class.
-* The OData service
-* The ASP.NET Web API service.
+##Examining Startup.dbl
 
-#### Configuring the Runtime Environment
+The final source file we’ll review in this topic is the startup class, a central and crucial part of any Web API and OData REST service. To see this class, open the source file Services\Startup.dbl in the Visual Studio editor.
 
-The runtime environment is configured in the `Configure` method, which in the initial sample environment looks like this:
+The startup class has two main roles: 
+- To configure the Web API and OData runtime environment for the hosted REST APIs
+- To instantiate and configure the services that will be made available throughout the environment via dependency injection
 
-```
-    public method Configure, void
-        required in app, @IApplicationBuilder 
-        required in env, @IHostingEnvironment
-    proc
-        ;;If we're in development mode, show detailed error messages
-        if (env.IsDevelopment())
-            app.UseDeveloperExceptionPage()
+The runtime environment is set up in the `Configure` method. This method does three things:
 
-        ;;Specify OData options
-        lambda odataOptions(options)
-        begin
-            data model = BooksEdmBuilder.GetEdmModel()
-            ;;Enable $select expressions to select properties returned
-            options.Select()
-            ;;Enable $filter expressions to filter rows returned
-            options.Filter()
-            ;;Enable $orderby expressions to custom sort results
-            options.OrderBy()
-            ;;Enable /$count endpoints
-            options.Count()
-            ;;Enable $expand expressions to expand relations
-            options.Expand()
-            ;;Specify the maximum rows that may be returned by $top expressions
-            options.MaxTop(100)
-            ;;Configure the OData route
-            options.MapODataServiceRoute("odata","odata",model)
-        end
+- It enables the ASP.NET MVC on which ASP.NET Web API and OData build. It also enables the various OData query options in the environment.
+- It enables the serving up of static files and enables the processing of default files. For example, it serves up index.html if no specific file is requested.
+- If the service is running in development mode, it enables an option for serving up detailed error pages to the browser when errors occur in the service.
 
-        ;;Enable MVC
-        app.UseMvc(odataOptions)
+Services are configured in the `ConfigureServices` method. This method is used to make services available to the application, typically via dependency injection in controller classes. It is used to register implementations of types for services that are needed by the application, and it is used to configure options related to those services. 
 
-        ;;Allow the server to serve static files
-        app.UseDefaultFiles()
-        app.UseStaticFiles()
 
-    endmethod
-```
+#Replacing the Sample Code and Data
 
-The code in thsi initial environment does three things:
+The sample code and data are provided to give you an understanding of the basics of how an ASP.NET Web API and OData service works, and how Entity Framework can be used to define, represent, and access underlying data. When you’re ready to start developing your own web service and API, you’ll need to replace the sample code and data with your own code and data.
 
-* If the service is running in development mode then an option is enabled to serve up detailed error pages to the browser if an error occurs in the service.
+1. Remove the files from the SampleData folder in the solution directory, and add your own data files.
 
-* Enables the ASP.NET MVC on which ASP.NET Web API and OData build, and further, enables the various OData query options in the environment.
+2. In the Repository project, replace the content of the schema file (repository.scm) with your own repository schema.
 
-* Enables the serving up of static files and enables the processing of default files, for example to serve up index.html if no other specific file spec is requested.
+3. In the Services.Controllers project, delete the source files related to the sample data: CustomersController.dbl, ItemsController.dbl, OrderItemsController.dbl, OrdersController.dbl, and VendorsController.dbl.
 
-## Remove the Books Sample Code
+4. In the Services.Models project, delete the source files related to the sample data: Customer.dbl, CustomerMetaData.dbl, Item.dbl, ItemMetaData.dbl, Order.dbl, OrderItem.dbl, OrderItemMetaData.dbl, OrderMetaData.dbl, Vendor.dbl and VendorMetaData.dbl.
 
-Hopefully the sample books code gave you an understyanding of the basics of how an ASP.NET Web API and OData service works, and how Entity Framework can be used to define, represent and access underlying data. You won’t need to use any of the books data going forward, so now is a good time to remove it.
+5. Edit the regen.bat file:
+    - Change the content of the DATA_STRUCTURES environment variable so that it lists the structures you wish to expose.
+    - Remove the value SYSPARAMS from the value of the environment variable PARAMSTR.
+    - Review which of the ENABLE_ options are commented out to define the options that you wish to use.
+    - Execute the regen.bat file to generate code for your environment.
+    - Add the newly generated source files into the Services.Controllers and Services.Models projects as necessary.
+    - If you wish to maintain the use of a static home page (this page), edit the content of index.html which you will find in the wwwroot folder of the Services project.
 
-Use Solution Explorer to remove and delete the following files:
-
-```
-    Services\BooksData.dbl
-    Services.Controllers\BooksController.dbl
-    Services.Models\BooksDbContext.dbl
-    Services.Models\BooksModels.dbl
-    
-```
+To enable consumers to add records, you’ll also need to replace the sample method of creating primary key values (SYSPARAMS). See [Primary Key Generation](Primary-Key-Generation).
