@@ -1,3 +1,5 @@
+![Harmony Core Logo](images/logo.png)
+
 # Creating and Building a Harmony Core Solution
 
 The harmonycore project template is the starting point for Harmony Core development. You can use a solution created from this template to understand how a Harmony Core solution and its constituent elements work, and you can use it as the starting point for your own Harmony Core development. 
@@ -10,7 +12,7 @@ In this topic, we use the harmonycore template to create, build, run, and explor
 - [Generating Code](#generating-code)
 - [Building and Running the Web Service from Visual Studio](#building-and-running-the-web-service-from-visual-studio)
 - [Exploring the Sample Code and Data](#exploring-the-sample-code-and-data)
-- [Understanding the Sample Data and Repository](#understanding-the-sample-data-and-repository)
+    - [Understanding the Sample Data and Repository](#understanding-the-sample-data-and-repository)
     - [Examining a Model Class](#examining-a-model-class)
     - [Examining Code that Creates the EDM](#examining-code-that-creates-the-edm)
     - [Examining the DbContext Class](#examining-the-dbcontext-class)
@@ -230,7 +232,7 @@ Once you have added the newly-generated files to the projects, you should be abl
 
 [Building and Running a Simple Web Service from the Sample Code](Building-and-running-a-simple-web-service-from-the-sample-code) (above) demonstrates how a solution created from the harmonycore project template exposes a very simple RESTful API via a self-hosted web service. The following sections describe how this API is implemented and the data behind the API.
 
-##Understanding the Sample Data and Repository
+### Understanding the Sample Data and Repository
 
 When you use the harmonycore project template to create a solution, the solution will include a repository project (named Repository), and the solution folder will contain a SampleData directory. The SampleData directory contains the sample data for the solution, and the Repository project is for the repository that describes the sample data. 
 
