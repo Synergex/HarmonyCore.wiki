@@ -231,7 +231,7 @@ Once you have added the newly-generated files to the projects, you should be abl
 
 ## Exploring the Sample Code and Data
 
-[Building and Running a Simple Web Service from the Sample Code](#building-and-running-a-simple-web-service-from-the-sample-code) (above) demonstrates how a solution created from the harmonycore project template exposes a very simple RESTful API via a self-hosted web service. The following sections describe how this API is implemented and the data behind the API.
+The preceding sections demonstrate how a solution created from the harmonycore project template exposes a very simple RESTful API via a self-hosted web service. The following sections describe how this API is implemented and the data behind the API.
 
 ### Understanding the Sample Data and Repository
 
@@ -257,7 +257,7 @@ Model classes define the attributes of data objects (i.e., records) that are exp
 `public partial class Customer extends DataObjectBase`
 
 Notice that this class has a property for each field in the structure (e.g., the `CustomerNumber` property for the CUSTOMER_NUMBER field). And it has `mSynergyData` and `mOriginalSynergyData` properties to store the current version of the record (with any changes made since the data object was created), as well as a copy of the record as it was when the data object was created. 
-See [Data Objects](Data-Objects) for more information.
+See [Data Objects](DataObject) for more information.
 
 
 ### Examining a MetaData Class
