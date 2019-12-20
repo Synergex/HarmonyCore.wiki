@@ -174,7 +174,7 @@ Additionally, for each structure specified in the DATA_STRUCTURES setting,
 - a file with a metadata class is generated to the Services.Models folder (e.g., CustomerMetaData.dbl).
 - a file with a controller class is generated to the Services.Controllers folder (e.g., CustomersController.dbl).
 
-For more information, see [Code Generation](Code-Generation), and note that the first time you generate files for your own data, you'll need to add the generated files into the Visual Studio projects (e.g., by right-clicking on each project you need to add files to and selecting the **Add Existing Item** option on the context menu).
+For more information, see [Code Generation](Code-Generation). And note that the first time you generate files for your own data, you'll need to add the generated files into the Visual Studio projects (e.g., by right-clicking on each project you need to add files to and selecting the **Add Existing Item** option on the context menu).
 
 
 ## Building and Running the Web Service from Visual Studio
@@ -193,46 +193,57 @@ Once you have added the newly-generated files to the projects, you should be abl
    ```
 2. If the build succeeds, press F5 to run the self-hosting program. The application should start, and a console window should open with the following:
    ```
+   API documentation is available at https://localhost:80806/api-docs
    Hosting environment: Development
    Content root path: D:\fred\Services.Host\bin\Debug\netcoreapp2.1\wwwroot
    Now listening on: http://localhost:8085
    Now listening on: https://localhost:8086
    Application started. Press Ctrl+C to shut down.
    ```
-3. To verify that the service is operating, open a web browser and navigate to the following URL: https://localhost:8086/odata. You should see an OData listing of the entities that you have exposed (CUSTOMERS ITEMS and VENDORS): 
+3. To verify that the service is operating, open a web browser and navigate to the following URL: https://localhost:8086/odata/v1. You should see an OData listing of the entities that have been exposed (customers, items, orders, order items, and vendors):  
    ```
-   // 20181019164736
-   // https://localhost:8086/odata
-   {
-     "@odata.context": "https://localhost:8086/odata/$metadata",
-     "value": [
-       {
-         "name": "Customers",
-         "kind": "EntitySet",
-         "url": "Customers"
-       },
-       {
-         "name": "Items",
-         "kind": "EntitySet",
-         "url": "Items"
-       },
-       {
-         "name": "Vendors",
-         "kind": "EntitySet",
-         "url": "Vendors"
-       }
-     ]
-   }
+    // 20191219143455
+    // https://localhost:8086/odata/v1
+    {
+      "@odata.context": "https://localhost:8086/odata/v1/$metadata",
+      "value": [
+        {
+          "name": "Customers",
+          "kind": "EntitySet",
+          "url": "Customers"
+        },
+        {
+          "name": "Items",
+          "kind": "EntitySet",
+          "url": "Items"
+        },
+        {
+          "name": "Orders",
+          "kind": "EntitySet",
+          "url": "Orders"
+        },
+        {
+          "name": "OrderItems",
+          "kind": "EntitySet",
+          "url": "OrderItems"
+        },
+        {
+          "name": "Vendors",
+          "kind": "EntitySet",
+          "url": "Vendors"
+        }
+      ]
+    }
    ```
-
+   This output is formatted because it was accessed via Chrome with the [JSON Viewer plugin](Required-Tools).
 
 ## Exploring the Sample Code and Data
 
-The preceding sections demonstrate how a solution created from the harmonycore project template exposes a very simple RESTful API via a self-hosted web service. The following sections describe how this API is implemented and the data behind the API.
+The preceding sections demonstrate how a solution created from the harmonycore project template exposes a very simple RESTful API via a self-hosted web service. The following sections describe how this API is implemented and the data and repository for the API.
 
 ### Understanding the Sample Data and Repository
 
-When you use the harmonycore project template to create a solution, the solution will include a repository project (named Repository), and the solution folder will contain a SampleData directory. The SampleData directory contains the sample data for the solution, and the Repository project is for the repository that describes the sample data. 
+When you use the harmonycore project template to create a solution, the solution will include a repository project (named Repository), and the solution folder will contain a SampleData directory. The SampleData directory contains the sample data for the solution, and the Repository project is for the repository that describes that data. 
 
 The sample data contains five ISAM files, each with one structure: customers, orders, order items, inventory items, and vendors. In the repository, these structures have relations that reflect the following: 
 
@@ -242,9 +253,9 @@ The sample data contains five ISAM files, each with one structure: customers, or
 - Inventory items are provided by vendors
 - A customer can have a favorite item 
 
-You can explore these structures and relations by opening the repository in the [Repository program](https://www.synergex.com/docs/versions/v111/index.htm#rps/Title_rps.htm).
+You can explore these structures and relations by opening the repository in the Repository program. (Select **Tools > Synergy/DE Repository** from the Visual Studio menu, and then when the Repository program opens, use the **Utilities > Set Current Repository** option to open the repository for the sample data. See the [Repository User's Guide](https://www.synergex.com/docs/versions/v111/index.htm#rps/Title_rps.htm) in the Synergy/DE documentation for more information.)
 
-This repository and sample data is basically an extended version of the repository and sample data for [ReportWriter](https://www.synergex.com/docs/versions/v111/index.htm#rw/Title_rw.htm) and [xfODBC](https://www.synergex.com/docs/versions/v111/index.htm#odbc/Title_odbc.htm). For Harmony Core, we removed the tags (each structure is in its own file), added thousands of orders, and increased the number of items to twenty thousand. There are a few customers and vendors, but every customer has multiple orders. Additionally, we added SYSPARAMS, which is a sample implementation for primary key generation. This is required for POST operations, which create new items. See [Primary Key Generation](Primary-Key-Generation) for more information.
+This repository and sample data is basically an extended version of the repository and sample data for ReportWriter and xfODBC. For Harmony Core, we removed the tags (each structure is in its own file), added thousands of orders, and increased the number of items to twenty thousand. There are a few customers and vendors, but every customer has multiple orders. Additionally, we added SYSPARAMS, which is a sample implementation for primary key generation, a requirement for POST operations, which create new items. See [Primary Key Generation](Primary-Key-Generation) for more information.
 
 
 ### Examining a Model Class
