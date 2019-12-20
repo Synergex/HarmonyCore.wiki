@@ -11,7 +11,7 @@ For Harmony Core development, you must have the following on a Windows developme
 * [CodeGen](https://github.com/Synergex/CodeGen/releases). Always use the latest version of CodeGen. See the [CodeGen documentation](http://codegen.synergex.com/help/) for information on installing and updating CodeGen. To determine which version of CodeGen is on your machine, enter the following at a Windows command prompt: `codegen -checkversion`
 * Internet access (required to download Harmony Core NuGet Packages)
 
-See [Environment Setup](Environment-Setup) for information on installing and trusting an SSL developer certificate and installing the Harmony Core project templates. 
+See [Environment Setup](Environment-Setup) for information on installing and trusting an SSL developer certificate and installing the Harmony Core project template. 
 
 The following are recommended:
 
@@ -19,9 +19,9 @@ The following are recommended:
 * [JSON Viewer](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh), a Chrome extension that formats and color-codes JSON data viewed in Chrome
 
 ### Updating the Build NuGet Package for SDI 11
-If your development machine has SDI 11.1.1 or higher, projects in Harmony Core solutions that reference the Synergex.SynergyDE.Build NuGet package must reference version 11.0.1001.2651 or higher of that package. Note that if you update this NuGet package for a project in a Harmony Core solution, you must update the package for all projects in the solution.
+If your development machine has SDI 11.1.1 or higher, projects in Harmony Core solutions that reference the Synergex.SynergyDE.Build NuGet package must reference version 11.0.1001.2651 or higher of that package. If you update this package, be sure to update it for all projects that reference it.
 
-Additionally, if the Harmony Core solution has a repository project that is referenced by a traditional Synergy project (e.g., a Traditional Bridge project) and you get a "'GetPrototypes' does not exist" error when you attempt to build the traditional Synergy project, you may need to edit the .synproj file for the repository project, manually changing all Synergex.SynergyDE.Build specifications in the file to the updated version of the package. For example, if a repository project's .synproj file has Build specifications with  
+If your Harmony Core solution has a repository project that is referenced by a traditional Synergy project (e.g., a Traditional Bridge project) and you get a "'GetPrototypes' does not exist" error when you attempt to build the traditional Synergy project, check the Build package version. If the Build package meets the minimum version requirement specified above, you may need to edit the .synproj file for the repository project, manually changing all Synergex.SynergyDE.Build specifications in the file to the updated version of the package. For example, if a repository project's .synproj file has Build specifications with
 ``` 
 ...\.nuget\packages\synergex.synergyde.build\11.0.1001.2586\build\rps...
 ```
