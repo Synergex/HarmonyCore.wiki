@@ -270,16 +270,16 @@ See [Data Objects](DataObject) for more information.
 
 ### Examining a MetaData Class
 
-Look in the Services.Models project and select and open one of the metadata classes. A metadata class is generated for each structure specified for code generation. Each metadata class has the same name as the structure it represents, suffixed with "MetaData".
+Look in the Services.Models project and select and open one of the metadata classes. A metadata class is generated for each structure specified for code generation. Each metadata class has the same name as the structure it represents, suffixed with "MetaData"&#8239;—&#8239;e.g., CustomerMetaData. 
 
 As the suffix suggests, metadata classes expose additional metadata related to the structure being represented. This metadata is used internally for Harmony Core code.
 
-You will notice that code in the class declares information about the fields and keys in the structure, and provides information related to underlying Synergy data type, length of field, position in the overall record, decimal precision, and so on. The code also declares any and all fields that are involved with the structure’s keys. And there is other utility code—for example, code to assist in preparing literal key values for the various keys in the structure.
+You will notice that code in the metadata class declares information about the fields and keys in the structure, as well as information related to underlying Synergy data type, length of field, position in the record, decimal precision, and so on. The code also declares fields that are involved with the structure’s keys. There is also some utility code&#8239;—&#8239;for example, code to assist in preparing literal key values for the various keys in the structure.
 
 
 ### Examining Code that Creates the EDM
 
-While the model classes define the individual data objects that the web service exposes, the entity data model (EDM) defines the structure of data objects for the Entity Framework. With Harmony Core web services, the Entity Framework directly accesses Synergy data via the [Harmony Core EF provider](https://github.com/Synergex/HarmonyCore#why-entity-framework-core). In more complex environments, the EDM can also describe relationship between entities—i.e., the hierarchy of the data. 
+While the model classes define the individual data objects that the web service exposes, the entity data model (EDM) defines the structure of data objects for the Entity Framework. With Harmony Core web services, the Entity Framework directly accesses Synergy data via the [Harmony Core EF provider](https://github.com/Synergex/HarmonyCore#why-entity-framework-core). In more complex environments, the EDM can also describe relationship between entities&#8239;—&#8239;i.e., the hierarchy of the data. 
 
 To see the code that creates the EDM, open the source file Services\EdmBuilder.dbl in the Visual Studio editor. You will see that the code declares all the entity types declared in your environment. In the Harmony Core sample data set, the code that declares the entities looks like this:
 ```
@@ -290,12 +290,12 @@ builder.EntitySet<Order>("Orders")
 builder.EntitySet<OrderItem>("OrderItems")
 builder.EntitySet<Vendor>("Vendors")
 ```
-If your environment includes any structures that have segmented primary keys, you will also see a section of code that declares the individual properties that are involved with declaring these segmented keys:
+For structures that have segmented primary keys, you will also see a section of code that declares the individual properties needed to declare these segmented keys:
 ```
 builder.EntityType<OrderItem>().HasKey<OrderItem,int>("OrderNumber")
 builder.EntityType<OrderItem>().HasKey<OrderItem,int>("ItemNumber")
 ```
-You won't see any specific information relating to the properties associated with single-segment primary keys; those are declared elsewhere using a different mechanism.
+You won't see any specific information relating to the properties associated with single-segment primary keys. Those are declared elsewhere using a different mechanism.
 
 You may also notice code that declares alternate keys in entity types. For example:
 ```
@@ -311,7 +311,7 @@ tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmPropert
 
 The Entity Framework `DbContext` class represents the overall database being used. It exposes members through which the underlying data can be accessed and manipulated.
 
-To see this class, open the source file Services.Models\DbContext.dbl in the Visual Studio editor. Notice that the `DbContext` class exposes public readwrite properties for each exposed record in the sample data: Customers, Orders, Items, OrderItems, and Vendors.
+To see this class, open the source file Services.Models\DbContext.dbl in the Visual Studio editor. Notice that the `DbContext` class exposes public readwrite properties for each exposed record in the sample data: Customers, Items, Orders, OrderItems, and Vendors.
 
 This class’s primary purpose is to expose properties that represent all the various data types that are being exposed in the environment. For example, you will see a public property named Customers that looks like this:
 ```
@@ -322,22 +322,22 @@ public readwrite property Customers, @DbSet<Customer>
 ```
 As you enable additional code generation options for your own development, you will notice that additional code is often generated into the `DbContext` class.
 
-`DbContext` is declared as a “service” in the ASP.NET Web API environment, and instances of it are provided (via dependency injection) to the controller classes that make comprise the RESTful Web Services environment. This is all configured in the startup class (See [Examining a Controller Class](#examining-a-controller-class) below).
+`DbContext` is declared as a “service” in the ASP.NET Web API environment, and instances of it are provided (via dependency injection) to the controller classes that comprise the RESTful Web Services environment. This is all configured in the `Startup` class (see [Examining a Controller Class](#examining-a-controller-class) below).
 
 An instance of the `DbContext` class provides the mechanism by which your code interacts with the back-end data, via the Harmony Core Entity Framework provider.
 
 
 ### Examining a Controller Class
 
-OData controller classes define the operations that comprise the internal interface of the REST API. To see an example of this for the sample code, open the source file Services.Controllers\CustomersController.dbl in the Visual Studio editor. This class defines a simple but typical set of operations. This is the declaration:
+OData controller classes define the operations that comprise the internal interface of the REST API. To see an example of this for the sample code, open the source file Services.Controllers\CustomersController.dbl in the Visual Studio editor. The class in this file defines a simple but typical set of operations. This is the declaration:
 ```
     public partial class CustomersController extends ODataController
 ```
 There are two important things to note about this:
 - The name of the class is `CustomersController`. By convention this means that the operations exposed by the controller should be accessed via the URL path /Customers. 
-- The class inherits functionality from a parent class named `ODataController`. This means that the class is an OData controller and has the capabilities of the `ODataController` class. (See [OData documentation](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnet.odata.odatacontroller).) The `ODataController` class in turn inherits from the ASP.NET Web API class `ControllerBase`, so it also has all the attributes and behaviors of `ControllerBase` as well. (See [ASP.NET documentation](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase) for more information.)
+- The class inherits functionality from a parent class named `ODataController`. This means that the class is an OData controller and has the capabilities of the `ODataController` class (see [OData documentation](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnet.odata.odatacontroller)). The `ODataController` class in turn inherits from the ASP.NET Web API class `ControllerBase`, so it also has all the attributes and behaviors of `ControllerBase` as well (see [ASP.NET documentation](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase) for more information).
 
-Notice the constructor method named `CustomersController`, and notice that its `aDbContext` parameter accepts an instance of the `DbContext` class and stores a reference to it in the private field called `_DbContext`. This is the typical dependency injection pattern.
+Notice the constructor method (`CustomersController`), and notice that its `aDbContext` parameter accepts an instance of the `DbContext` class and stores a reference to it in the private field called `_DbContext`. This is the typical dependency injection pattern.
 ```
 public method CustomersController
     aDbContext, @Services.Models.DBContext
@@ -351,7 +351,7 @@ endmethod
 ```
 When the hosting application creates an instance of `CustomersController` (as the result of an incoming request from a consumer), it passes an instance of `_DbContext` into the controller so that code in the controller has an easy way to access the underlying data.
 
-The remaining code in the controller class is comprised of public methods for DELETE, GET, PATCH, POST, and PUT operations.
+The remaining code in the controller class consists of public methods for DELETE, GET, PATCH, POST, and PUT operations.
 
 
 #### Method to Get All Customers
@@ -368,9 +368,9 @@ endmethod
 ```
 This method defines an endpoint for the REST API. Notice how the code returns `Ok(_DbContext.Customers.AsNoTracking())`. `Ok` is an extension method that generates an HTTP 200 "OK" response back to the consumer. By referencing `_DbContext.Customers`, the code references the collection of data that represents all customers, and by passing that value to the `Ok` method, the data for all customers is embedded within the HTTP response body that is returned to the consumer.
 
-The name of the method includes Get, which identifies that this method will be called in response to an HTTP GET operation. Also note the `ODataRoute` attribute, which defines routing information. This attribute isn’t required in this case (without it, the URL used to access the method would be the base URL of the controller, which is /Customers), but it does make the routing explicit. If a consumer issues a GET request to the URL that ends with /Customers, the consumer will receive JSON data for all customers in the sample database.
+The name of the method includes "Get", which indicates that this method will be called in response to an HTTP GET operation. Also note the `ODataRoute` attribute, which defines routing information. This attribute isn’t required in this case (without it, the URL used to access the method would be the base URL of the controller, which is /Customers), but it does make the routing explicit. If a consumer issues a GET request to the URL that ends with /Customers, the consumer will receive JSON data for all customers in the sample database.
 
-Note that for routing purposes it is important that the method name starts with the name of the HTTP verb used to access the method. The method could just as well be named `GetAllCustomers`, but it could not be named `AllCustomers`.
+Note that for routing purposes it is important that the method name starts with the name of the HTTP verb used to access the method. The method could just as well be named `GetAllCustomers`, but not `AllCustomers`.
 
 
 #### Method to Get a Single Customer by Primary Key
@@ -391,7 +391,7 @@ This method has a single parameter that accepts an integer value (a customer num
 ```
 /Customers(1)
 ```
-As with the previous example, the EF provider (the `DbContext`) is used to obtain and return the data:
+As with the previous example, the EF provider (`DbContext`) is used to obtain and return the data:
 ```
 _DbContext.Customers.AsNoTracking().FindQuery<Customer>(_DbContext, aCustomerNumber)
 ```
@@ -400,9 +400,9 @@ Notice how this and some of the other methods are decorated with the `EnableQuer
 
 ### Examining Startup.dbl
 
-The final source file we’ll review in this topic is the startup class, a central and crucial part of any Web API and OData REST service. To see this class, open the source file Services\Startup.dbl in the Visual Studio editor.
+The final source file we’ll review in this topic is the `Startup` class, a central and crucial part of any Web API and OData REST service. To see this class, open the source file Services\Startup.dbl in the Visual Studio editor.
 
-The startup class has two main roles: 
+The `Startup` class has two main roles: 
 - To configure the Web API and OData runtime environment for the hosted REST APIs
 - To instantiate and configure the services that will be made available throughout the environment via dependency injection
 
@@ -430,7 +430,7 @@ The sample code and data are provided to give you an understanding of the basics
 5. Edit the regen.bat file:
     - Change the content of the DATA_STRUCTURES environment variable so that it lists the structures you wish to expose.
     - Remove the value SYSPARAMS from the value of the environment variable PARAMSTR.
-    - Review which of the ENABLE_ options are commented out to define the options that you wish to use.
+    - Review the ENABLE_ options and make sure the options you want to use are not commented out. Those you don't want to use should be commented out.
     - Execute the regen.bat file to generate code for your environment.
     - Add the newly generated source files into the Services.Controllers and Services.Models projects as necessary.
     - If you wish to maintain the use of a static home page (this page), edit the content of index.html which you will find in the wwwroot folder of the Services project.
