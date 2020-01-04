@@ -25,7 +25,7 @@ If you don’t get a response, or if you see a version number lower than 2.1 the
 
 ## Creating an HTTPS Developer Certificate
 
-Harmony Core defaults to requiring HTTPS comminication between consumers and the Harmony Core service, and to be able to use HTTP on a local development system it is necessary to obtain, install and trust an HTTPS certificate. Most development systems use a "self signed" certificate for this purpose, and fortunately the .NET Core SDK now has tooling to make the creation, installation and trusting of such a certificate very easy.
+Harmony Core defaults to requiring HTTPS communication between consumers and the Harmony Core service, and to be able to use HTTP on a local development system it is necessary to obtain, install and trust an HTTPS certificate. Most development systems use a "self signed" certificate for this purpose, and fortunately the .NET Core SDK now has tooling to make the creation, installation and trusting of such a certificate very easy.
 
 In a command prompt window, execute the following command to generate and install a self-signed HTTPS certificate on your local system:
 ```
@@ -130,11 +130,11 @@ The `harmonycore` template allows you to create a Visual Studio solution contain
 
 All of these projects have the necessary project and NuGet package references in place and are ready for use.
 
-The `harmonycore` template is designed to get you up and running with a suggested configuration for your development environment, but it is only a time saver. You could alse setup the environment manually in Visual Studio by creating and configuring individual projects to meet your exact needs.
+The `harmonycore` template is designed to get you up and running with a suggested configuration for your development environment, but it is only a time saver. You could also setup the environment manually in Visual Studio by creating and configuring individual projects to meet your exact needs.
 
 ### Removing the Harmony Core Project Template
 
-Should you ever qish to remove the Harmony Core project template from your system, you can do so by typing the following command:
+Should you ever wish to remove the Harmony Core project template from your system, you can do so by typing the following command:
 
 ```
     dotnet new -u Harmony.Core.ProjectTemplates
@@ -146,4 +146,4 @@ A convenient way to test the GET operations of a REST API is simply to use a web
 
 If you use the popular [Google Chrome](https://www.google.com/chrome/index.html) browser then there are several [JSON Chrome Extensions](https://chrome.google.com/webstore/search/JSON) that improve how JSON data is rendered within the browser. This can make testing of GET operations in the browser a much more pleasant experience.
 
-In particular, one such extension that we have used and can reccomend is [JSON Viewer](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh).
+In particular, one such extension that we have used and can recommend is [JSON Viewer](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh).
