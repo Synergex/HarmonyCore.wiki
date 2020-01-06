@@ -19,7 +19,7 @@ To customize relation names you must add a property named **CustomRelationNames*
 
 ```
 {
-  "CustomRelationNames": [
+  "CustomRelations": [
     {
       "FromStructure": "CUSTOMERS",
       "FromKey": "CUSTOMER_NUMBER",
