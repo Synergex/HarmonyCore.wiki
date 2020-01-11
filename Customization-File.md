@@ -27,7 +27,7 @@ To customize relation names you must add a property named **CustomRelations** to
       "ToKey": "CUSTOMER_NUMBER",
       "RelationName": "REL_CustomerOrders",
       "RequiresMatch": false,
-      "RelationType": ""
+      "RelationType": "D"
     },
     {
       "FromStructure": "CUSTOMERS",
@@ -36,7 +36,7 @@ To customize relation names you must add a property named **CustomRelations** to
       "ToKey": "ITEM_NUMBER",
       "RelationName": "REL_CustomerFavoriteItem",
       "RequiresMatch": true,
-      "RelationType": ""
+      "RelationType": "C"
     }
   ]
 }
