@@ -25,14 +25,18 @@ To customize relation names you must add a property named **CustomRelations** to
       "FromKey": "CUSTOMER_NUMBER",
       "ToStructure": "ORDERS",
       "ToKey": "CUSTOMER_NUMBER",
-      "RelationName": "REL_CustomerOrders"
+      "RelationName": "REL_CustomerOrders",
+      "RequiresMatch": false,
+      "RelationType": ""
     },
     {
       "FromStructure": "CUSTOMERS",
       "FromKey": "FAVORITE_ITEM",
       "ToStructure": "ITEMS",
       "ToKey": "ITEM_NUMBER",
-      "RelationName": "REL_CustomerFavoriteItem"
+      "RelationName": "REL_CustomerFavoriteItem",
+      "RequiresMatch": true,
+      "RelationType": ""
     }
   ]
 }
