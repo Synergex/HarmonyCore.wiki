@@ -1,10 +1,10 @@
 ![Harmony Core Logo](images/logo.png)
 
-We have many improvements planned for the [Harmony Core documentation wiki](https://github.com/Synergex/HarmonyCore/wiki), and we will continue to provide information about Harmony Core in other formats and forums. We plan to update existing wiki content, fill in gaps in the information presented in the wiki, add documentation for new features, publish case studies, and continue authoring blog posts (synergex.github.io/HarmonyCore/). The following sections in this document go into greater detail about these changes:
+We have many improvements planned for the [Harmony Core documentation wiki](https://github.com/Synergex/HarmonyCore/wiki), and we will continue to provide information about Harmony Core in other formats and forums. We plan to update existing wiki content, fill in gaps in the information presented in the wiki, add documentation for new features, publish case studies, and continue authoring [blog posts](https://synergex.github.io/HarmonyCore/). The following sections in this document go into greater detail about these changes:
 
 * [General Wiki Update](#general-wiki-update)
 * [New Wiki Content](#new-wiki-content)
-* [Wiki Updates for GitHub Issues](#wiki-updates-for-github-issues)
+* [Updates for Issues on GitHub](#Updates-for-issues-on-gitHub)
 * [Harmony Core Blog Posts and Case Studies](#harmony-core-blog-posts-and-use-case-studies)
 
 ## General Wiki Update
@@ -12,7 +12,7 @@ Much of the content in the documentation wiki was taken from the 2018 SDP confer
 
 ## New Wiki Content
 
-We plan to add the following topics to fill in gaps in the information provided by the Harmony Core documentation wiki. Some other topics we plan to add are listed in [Wiki Updates for GitHub Issues](#wiki-updates-for-github-issues) below.
+We plan to add the following topics to fill in gaps in the information provided by the Harmony Core documentation wiki. Some other topics we plan to add are listed in [Updates for Issues on GitHub](#Updates-for-issues-on-github) below.
 
 Tutorial topics:
 * Calling a Harmony Core (OData) web service from Synergy code using `HttpClient` or the Synergy HTTP API
@@ -41,7 +41,7 @@ Reference and procedure topics:
 
 We also plan to add Harmony Core class and interface documentation. 
 
-## Wiki Updates for GitHub Issues
+## Updates for Issues on GitHub
 
 We plan to update the documentation wiki for the following GitHub Issues:
 * [Issue #139](https://github.com/Synergex/HarmonyCore/issues/139) – Add information on integrating Synergy DBL code formerly used with *xf*ServerPlus.
