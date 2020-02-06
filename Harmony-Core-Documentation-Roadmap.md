@@ -5,7 +5,7 @@ We have many improvements planned for the [Harmony Core documentation wiki](http
 * [General Wiki Update](#general-wiki-update)
 * [New Wiki Content](#new-wiki-content)
 * [Updates for Issues on GitHub](#Updates-for-issues-on-gitHub)
-* [Harmony Core Blog Posts and Case Studies](#harmony-core-blog-posts-and-use-case-studies)
+* [Harmony Core Blog Posts and Case Studies](#harmony-core-blog-posts-and-case-studies)
 
 ## General Wiki Update
 Much of the content in the documentation wiki was taken from the 2018 SDP conference. Many features and new approaches have been introduced since then, so we plan to revise existing content to reflect these changes.
