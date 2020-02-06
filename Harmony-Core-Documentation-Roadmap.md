@@ -2,10 +2,10 @@
 
 We have many improvements planned for the [Harmony Core documentation wiki](https://github.com/Synergex/HarmonyCore/wiki), and we will continue to provide information about Harmony Core in other formats and forums. We plan to update existing wiki content, fill in gaps in the information presented in the wiki, add documentation for new features, publish case studies, and continue authoring blog posts (synergex.github.io/HarmonyCore/). The following sections in this document go into greater detail about these changes:
 
-[General Wiki Update](#general-wiki-update)
-[New Wiki Content](#new-wiki-content)
-[Wiki Updates for GitHub Issues](#wiki-updates-for-github-issues)
-[Harmony Core Blog Posts and Case Studies](#harmony-core-blog-posts-and-use-case-studies)
+* [General Wiki Update](#general-wiki-update)
+* [New Wiki Content](#new-wiki-content)
+* [Wiki Updates for GitHub Issues](#wiki-updates-for-github-issues)
+* [Harmony Core Blog Posts and Case Studies](#harmony-core-blog-posts-and-use-case-studies)
 
 ## General Wiki Update
 Much of the content in the documentation wiki was taken from the 2018 SDP conference. Many features and new approaches have been introduced since then, so we plan to revise existing content to reflect these changes.
