@@ -1,5 +1,3 @@
-![Harmony Core Logo](images/logo.png)
-
 We have many improvements planned for the [Harmony Core documentation wiki](https://github.com/Synergex/HarmonyCore/wiki), and we will continue to provide information about Harmony Core in other formats and forums. We plan to update existing wiki content, fill in gaps in the information presented in the wiki, add documentation for new features, publish case studies, and continue authoring [blog posts](https://synergex.github.io/HarmonyCore/). The following sections in this document go into greater detail about these changes:
 
 * [General Wiki Update](#general-wiki-update)
