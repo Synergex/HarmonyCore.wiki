@@ -9,7 +9,7 @@ Harmony Core is built on best-of-breed industry standard tools, APIs, and enviro
 * [ASP.NET Core OData](https://docs.microsoft.com/en-us/aspnet/web-api/overview/odata-support-in-aspnet-web-api/)
 * [ASP.NET Core Identity](https://docs.microsoft.com/en-us/aspnet/core/security/authentication/identity?view=aspnetcore-2.1&tabs=visual-studio)
 
-For an introduction to the technologies behind Harmony Core, see the [GitHub home page for HarmonyCore](https://github.com/Synergex/HarmonyCore#why-rest).
+For an introduction to the technologies behind Harmony Core, see the [GitHub home page for Harmony Core](https://github.com/Synergex/HarmonyCore#why-rest).
 
 Harmony Core is an open source project. Source code is available on GitHub. Binary builds are available via [NuGet](https://www.nuget.org/packages?q=Harmony.Core).
 
