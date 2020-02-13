@@ -34,13 +34,13 @@ Multi-threading is an important part of achieving reasonable scalability in ASP<
 
 In the full .NET Framework, we can use an [AppDomain](https://msdn.microsoft.com/en-us/library/system.appdomain) to isolate running code from almost all side effects that might be caused by other running `AppDomains`. However, this will not isolate environment variable changes made within a process. In order to make `AppDomain` isolation simple and performant, you can use [AppDomainContextPool](Reference/AppDomainContextPool.md) to manage your context class that extends `AppDomainContextBase`.
 
-Taking  this approach allows you to call your existing non-thread-safe codefrom  within your context class, as though it were the only code running in the process. Consumers of your context class will get an instance from the `AppDomainContextPool` and interact with it as though the underlying code were actually thread-safe.
+Taking  this approach allows you to call your existing non-thread-safe code from  within your context class, as though it were the only code running in the process. Consumers of your context class will get an instance from the `AppDomainContextPool` and interact with it as though the underlying code were actually thread safe.
 
-An `AppDomain` can be created or unloaded on demand. Using an `AppDomain` within a non UI-application will result in taking an additional Synergy Runtime license.
+An `AppDomain` can be created or unloaded on demand. Using an `AppDomain` within a non-UI application will result in taking an additional Synergy Runtime license.
 
 .NET Core adds some additional complexity to isolation. `AppDomain` exists in .NET Core, but for the purpose of code isolation, is non-functional. The recommended path is to use [AssemblyLoadContext](https://github.com/dotnet/coreclr/blob/master/Documentation/design-docs/assemblyloadcontext.md) instead. Unfortunately, as of version 4.7.2, `AssemblyLoadContext` doesn't exist in the full .NET Framework. This means that this solution is platform specific to .NET Core.
 
-There is currently one additional limitation; it is not possible to unload an `AssemblyLoadContext`, making it a requirement to pool and reuse them. There are also some upsides to `AssemblyLoadContext`; it is significantly more lightweight and poses no performance cost when making calls from code running in one context to another. There is no marshaling of arguments and much less memory is taken up by a running `AssemblyLoadContext`. 
+There is currently one additional limitation; it is not possible to unload an `AssemblyLoadContext`, making it a requirement to pool and reuse them. There are also some upsides to `AssemblyLoadContext`: It is significantly more lightweight and poses no performance cost when making calls from code running in one context to another. There is no marshaling of arguments and much less memory is taken up by a running `AssemblyLoadContext`. 
 
 ## Traditional Synergy
 
@@ -53,15 +53,15 @@ If you have logic written in traditional Synergy but one of the following condit
 
 As with most of the other concepts in this library, we can pool these using either `RemoteExternalContextPool` or `ProcessExternalContextPool`, depending on if we are communicating over SSH to a remote machine or creating a process locally. Because this scenario potentially involves multiple machines and at least separate processes, things can get more difficult to follow. 
 
-For a local process the flow is relatively straightforward. The TraditionalBridge project offers all of the generic support functionality that is needed. This includes logging, JSON parsing, JSON writing, and basic routine dispatching. The code you want to run can be exposed one of two ways:
+For a local process the flow is relatively straightforward. The TraditionalBridge project offers all the generic support functionality that is needed. This includes logging, JSON parsing, JSON writing, and basic routine dispatching. The code you want to run can be exposed in one of two ways:
 
-* If your code was designed for use with xfServerPlus, and has [xfMethod and xfParameter attributes](http://docs.synergyde.com/index.htm#xfnl/xfnlChap2Usingattributestodefinesynergymethods.htm), or if your routines are described in a [method catalog](http://docs.synergyde.com/index.htm#xfnl/xfnlChap2Smcoverview.htm), then you can use CodeGen to generate strongly-typed dispatch stubs for the code you wish to call. This is the most performant, feature rich, and ultimately reliable method of dispatching routines.
+* If your code was designed for use with xfServerPlus and has [xfMethod and xfParameter attributes](http://docs.synergyde.com/index.htm#xfnl/xfnlChap2Usingattributestodefinesynergymethods.htm), or if your routines are described in a [method catalog](http://docs.synergyde.com/index.htm#xfnl/xfnlChap2Smcoverview.htm), then you can use CodeGen to generate strongly-typed dispatch stubs for the code you wish to call. This is the most performant, feature rich, and ultimately reliable method of dispatching routines.
 
 * If you want to expose non-xfServerPlus code, then the generic routine dispatcher will do its best to map the arguments you pass to a function, subroutine or method with the following caveats:
   * Structures and class arguments must be wrapped by or derived from [DataObjectBase](DataObject.md).
   * Arrays can only be passed as an [ArrayList](http://docs.synergyde.com/index.htm#lrm/lrmChap10SYSTEMCOLLECTIONSARRAYLIST.htm) that can contain only classes derived from `DataObjectBase` or primitives like string, a, d, and i. 
 
-You'll need to compile your code into a DBR, and add a reference to the TraditionalBridge library. The mainline of your DBR needs to look something like the following, where `MyDispatcher` is a class that you've code generated from a combination of repository structures and potentially xfServerPlus method catalog data:
+You'll need to compile your code into a DBR and add a reference to the TraditionalBridge library. The mainline of your DBR needs to look something like the following, where `MyDispatcher` is a class that you've code-generated from a combination of repository structures and potentially xfServerPlus method catalog data:
 
 ```
 main
@@ -80,7 +80,7 @@ proc
 endmain
 ```
 
-`ProcessExternalContextPool` will take care of creating, initializing, recycling, and destroying the spawned DBRs that will execute your code. Spawned processes will each use a Synergy Runtime license, and will be executed as the same user as the running web server.
+`ProcessExternalContextPool` will take care of creating, initializing, recycling, and destroying the spawned DBRs that will execute your code. Spawned processes will each use a Synergy Runtime license and will be executed using the same user as the running web server.
 
 For remote processes the flow is identical once the remote process is started. But first we must make a connection and do any authentication. There are several possible security flows:
 
