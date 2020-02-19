@@ -1,4 +1,10 @@
-By default OData services serve up some amount of metadata; information about the service and about the data entities exposed by the service. For starters, if you navigate to the base address of an OData service you will usually see a list of the entities that are being exposed. For a default Harmony Core service this information is usually available at the URL ```https://localhost:8086/odata/v1``` and it generally looks like this:
+![Harmony Core Logo](images/logo.png)
+
+# Controlling OData Metadata
+
+OData services typically serve up some amount of metadata; information about the service and about the data entities exposed by the service. For starters, if you navigate to the base address of an OData service you will usually see a list of the entities that are being exposed.
+
+For a default Harmony Core service running in the self hosting process on your local development machine this information is usually available at the URL ```https://localhost:8086/odata/v1``` and it generally looks like this:
 
 ```
 {

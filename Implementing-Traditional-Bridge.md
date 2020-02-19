@@ -33,7 +33,7 @@ namespace TraditionalBridge.Test.Dispatcher
             required in serializer, @DispatchSerializer
             required in dispatcher, @RoutineDispatcher
             record
-                arguments,			JSON_ELEMENT
+                arguments,          JSON_ELEMENT
             endrecord
         proc
             ;;------------------------------------------------------------
@@ -57,26 +57,28 @@ Integer, float, double, string and decimal data types are translated into underl
 
 ```
 public class ExternalCallContext extends DynamicCallProvider
-	public method ExternalCallContext
-		connection, @IDynamicCallConnection
-	endparams
-		parent(connection)
-	proc
-        endmethod
 
-	public async method PassParameters, @Task<string>
-		intParam, int
-		stringParam, @string
-		decParam, decimal
-	proc
-		;;CallMethod takes the method name to call along with the parameters and a dummy value
-		;;used to determine the expected return type if there is a return value
-		data resultTpl = await CallMethod("PassParameters", intParam, stringParam, decParam, String.Empty)
-		;;resultTpl contains the result of the remote procedure call
-		;;Item1 is the return value if one exists
-		;;Item2 is an array of the returned parameter values for inout and out parameters
-		mreturn (@string)resultTpl.Item1
-	endmethod
+    public method ExternalCallContext
+        connection, @IDynamicCallConnection
+        endparams
+        parent(connection)
+    proc
+    endmethod
+
+    public async method PassParameters, @Task<string>
+        intParam, int
+        stringParam, @string
+        decParam, decimal
+    proc
+        ;;CallMethod takes the method name to call along with the parameters and a dummy value
+        ;;used to determine the expected return type if there is a return value
+        data resultTpl = await CallMethod("PassParameters", intParam, stringParam, decParam, String.Empty)
+        ;;resultTpl contains the result of the remote procedure call
+        ;;Item1 is the return value if one exists
+        ;;Item2 is an array of the returned parameter values for inout and out parameters
+        mreturn (@string)resultTpl.Item1
+    endmethod
+
 endclass
 ```
 
@@ -85,23 +87,25 @@ Collection support on the server is currently limited to ArrayList, memory handl
 
 ```
 public class ExternalCallContext extends DynamicCallProvider
-	public method ExternalCallContext
-		connection, @IDynamicCallConnection
-	endparams
-		parent(connection)
-	proc
-        endmethod
 
-	public async method GetAllCustomers, @Task<List<Customer>>
-	proc
-		;;CallMethod takes the method name to call along with the parameters and a dummy value
-		;;used to determine the expected return type if there is a return value
-		data resultTpl = await CallMethod("GetAllCustomers", new List<Customer>())
-		;;resultTpl contains the result of the remote procedure call
-		;;Item1 is the return value if one exists
-		;;Item2 is an array of the returned parameter values for inout and out parameters
-		mreturn ((@IEnumerable<Customer>)resultTpl.Item2[1]).ToList()
-	endmethod
+    public method ExternalCallContext
+        connection, @IDynamicCallConnection
+        endparams
+        parent(connection)
+    proc
+    endmethod
+
+    public async method GetAllCustomers, @Task<List<Customer>>
+    proc
+        ;;CallMethod takes the method name to call along with the parameters and a dummy value
+        ;;used to determine the expected return type if there is a return value
+        data resultTpl = await CallMethod("GetAllCustomers", new List<Customer>())
+        ;;resultTpl contains the result of the remote procedure call
+        ;;Item1 is the return value if one exists
+        ;;Item2 is an array of the returned parameter values for inout and out parameters
+        mreturn ((@IEnumerable<Customer>)resultTpl.Item2[1]).ToList()
+    endmethod
+
 endclass
 ```
 
@@ -114,41 +118,41 @@ Once you have your `DataObjects` generated, you can make use of them inside your
 
 ```
 public class ExternalCallContext extends DynamicCallProvider
-	public method ExternalCallContext
-		connection, @IDynamicCallConnection
-	endparams
-		parent(connection)
-	proc
-        endmethod
+    public method ExternalCallContext
+        connection, @IDynamicCallConnection
+        endparams
+        parent(connection)
+    proc
+    endmethod
 
-	public async method ProcessCustomerStructure, @Task<Customer>
-		customer, @Customer
-	proc
-		;;CallMethod takes the method name to call along with the parameters and a dummy value
-		;;used to determine the expected return type if there is a return value
-		data resultTpl = await CallMethod("ProcessCustomerStructure", customer)
-		;;resultTpl contains the result of the remote procedure call
-		;;Item1 is the return value if one exists
-		;;Item2 is an array of the returned parameter values for inout and out parameters
-		mreturn (@Customer)resultTpl.Item2[1]
-	endmethod
+    public async method ProcessCustomerStructure, @Task<Customer>
+        customer, @Customer
+    proc
+        ;;CallMethod takes the method name to call along with the parameters and a dummy value
+        ;;used to determine the expected return type if there is a return value
+        data resultTpl = await CallMethod("ProcessCustomerStructure", customer)
+        ;;resultTpl contains the result of the remote procedure call
+        ;;Item1 is the return value if one exists
+        ;;Item2 is an array of the returned parameter values for inout and out parameters
+        mreturn (@Customer)resultTpl.Item2[1]
+    endmethod
 endclass
 ```
-
 
 ### Client callable wrappers for optional parameters
 When migrating from xfNetLink COM, you might find that you've made use of optional parameters. Traditional bridge offers support for optional parameters at approximately the same level of type support that is offered by xfNetLink COM. That means primitive arguments (a,d,i,n). 
 
 ```
 public class ExternalCallContext extends DynamicCallProvider
-	public method ExternalCallContext
-		connection, @IDynamicCallConnection
-	endparams
-		parent(connection)
-	proc
-        endmethod
 
-	public async method Arbitrario_Optional, @Task<ArbitrarioOptionalReturnType>
+    public method ExternalCallContext
+        connection, @IDynamicCallConnection
+        endparams
+        parent(connection)
+    proc
+    endmethod
+
+    public async method Arbitrario_Optional, @Task<ArbitrarioOptionalReturnType>
         parm, @ArbitrarioOptionalParameter
     proc
         ;;calls to ArgumentHelper.MaybeOptional translate null's into not passed data types under the hood
@@ -172,6 +176,7 @@ public class ExternalCallContext extends DynamicCallProvider
         public readwrite property p3, @string
         public readwrite property p4, int?
     endclass
+
 endclass
 ```
 
@@ -181,14 +186,15 @@ endclass
 ```
 public partial class Startup
 
-        partial method ConfigureServicesCustom, void
-            services, @IServiceCollection 
-        proc
-                data contextPool,@ExternalContextPool<ExternalCallContext>, new ExternalContextPool<ExternalCallContext>(Environment.GetEnvironmentVariable("SYNERGYDE64") + "dbl\bin\dbs.exe", 'TraditionalBridge.Test.dbr', Path.GetFullPath(Path.Combine(solutionDir ?? (currentDirectory + "..\..\..\..\..\"), "TestDir")), ^null, 4, true) 
+    partial method ConfigureServicesCustom, void
+        services, @IServiceCollection 
+    proc
+        data contextPool,@ExternalContextPool<ExternalCallContext>, new ExternalContextPool<ExternalCallContext>(Environment.GetEnvironmentVariable("SYNERGYDE64") + "dbl\bin\dbs.exe", 'TraditionalBridge.Test.dbr', Path.GetFullPath(Path.Combine(solutionDir ?? (currentDirectory + "..\..\..\..\..\"), "TestDir")), ^null, 4, true) 
 
-                services.AddSingleton<IContextFactory<ExternalCallContext>>(contextPool)
-                services.AddContextPool<ExternalCallContext>()
-        endmethod
+        services.AddSingleton<IContextFactory<ExternalCallContext>>(contextPool)
+        services.AddContextPool<ExternalCallContext>()
+    endmethod
+
 endclass
 ``` 
 the above snippet is intended to go in a non generated source file, but because of its use of partial methods, it ends up getting called by generated code from Startup.dbl. 
