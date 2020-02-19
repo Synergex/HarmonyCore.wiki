@@ -29,6 +29,7 @@ Reference and procedure topics:
 * Optimistic concurrency
 * API versions
 * Dependency injection (an overview of dependency injection along with a list of services that Harmony Core commonly offers and consumes when using dependency injection)
+* Adding controllers (i.e., creating new resources)
 
 "Deep dives" (topics that go beyond basic Harmony Core development tasks):
 * Flow of translation from Entity Framework Core to `PreparedQuery`
