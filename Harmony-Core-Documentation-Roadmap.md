@@ -2,7 +2,7 @@
 
 # Harmony Core Documentation Roadmap
 
-We have many improvements planned for the [Harmony Core documentation wiki](https://github.com/Synergex/HarmonyCore/wiki), and we will continue to provide information about Harmony Core in other formats and forums. We plan to update existing wiki content, fill in gaps in the information presented in the wiki, add documentation for new features, publish case studies, and continue authoring [blog posts](https://synergex.github.io/HarmonyCore/). The following sections in this document go into greater detail about these changes:
+We have many improvements planned for the [Harmony Core documentation wiki](https://github.com/Synergex/HarmonyCore/wiki), and we will continue to provide information about Harmony Core in other formats and forums. We plan to update existing wiki content, fill in gaps in the information presented in the wiki, add documentation for new features, publish case studies, and continue authoring [blog posts](https://www.synergex.com/blog/category/harmony-core/). The following sections in this document go into greater detail about these changes:
 
 - [Harmony Core Documentation Roadmap](#harmony-core-documentation-roadmap)
   - [General Wiki Update](#general-wiki-update)
@@ -12,7 +12,7 @@ We have many improvements planned for the [Harmony Core documentation wiki](http
 
 ## General Wiki Update
 
-Much of the content in the documentation wiki was taken from the 2018 SDP conference. Many features and new approaches have been introduced since then, so we plan to revise existing content to reflect these changes.
+Much of the content in the documentation wiki was taken from the 2018 DevPartner Conference. Many features and new approaches have been introduced since then, so we plan to revise existing content to reflect these changes.
 
 ## New Wiki Content
 
@@ -54,8 +54,8 @@ We plan to update the documentation wiki for the following GitHub Issues:
 * [Issue #62](https://github.com/Synergex/HarmonyCore/issues/62) – Provide guidance for setting up relations for data with tag fields.
 * [Issue #18](https://github.com/Synergex/HarmonyCore/issues/18) – Provide documentation and a sample project for a web service secured with WS-Federation. 
 * [Issue #9](https://github.com/Synergex/HarmonyCore/issues/9) – Add a “quick start” topic for replacing underlying file I/O routines with custom routines. 
-* [Issue #6](https://github.com/Synergex/HarmonyCore/issues/9) – Provide an example of a client generated with Swagger.
+* [Issue #6](https://github.com/Synergex/HarmonyCore/issues/6) – Provide an example of a client generated with Swagger.
 
 ## Harmony Core Blog Posts and Case Studies
 
-We will continue adding blog posts (which include posts with Office Hours videos) to our [Harmony Core Development Blog](https://synergex.github.io/HarmonyCore/), and we plan to publish two case studies in the first quarter of 2020.
+We will continue adding blog posts (which include posts with Office Hours videos) to our [Harmony Core Blog](https://www.synergex.com/blog/category/harmony-core), and we plan to publish two case studies in the first quarter of 2020.
