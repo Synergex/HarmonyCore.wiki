@@ -6,12 +6,12 @@ We built our framework using best-of-breed industry standard tools, APIs, and en
 
 * [ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core)
 * [ASP.NET Core Web API](https://docs.microsoft.com/en-us/aspnet/core/web-api)
-* [ASP.NET Core OData](https://docs.microsoft.com/en-us/aspnet/web-api/overview/odata-support-in-aspnet-web-api/)
+* [ASP.NET Core OData](https://docs.microsoft.com/en-us/aspnet/web-api/overview/odata-support-in-aspnet-web-api)
 * [ASP.NET Core Identity](https://docs.microsoft.com/en-us/aspnet/core/security/authentication/identity)
-* [Entity Framework Core](https://docs.microsoft.com/en-us/ef/core/)
+* [Entity Framework Core](https://docs.microsoft.com/en-us/ef/core)
 * [Swagger / OpenAPI](https://docs.microsoft.com/en-us/aspnet/core/tutorials/web-api-help-pages-using-swagger)
 
-Harmony Core consists of libraries, [CodeGen templates](https://github.com/SteveIves/CodeGen), and recommended coding practices and conventions. Here is an [example Harmony Core service](https://harmonycoreapp.azurewebsites.net/) that includes a home page with sample example OData queries against the sample web service.
+Harmony Core consists of libraries, [CodeGen templates](https://github.com/Synergex/CodeGen/wiki), and recommended coding practices and conventions. Here is an [example Harmony Core service](https://harmonycoreapp.azurewebsites.net) that includes a home page with sample example OData queries against the sample web service.
 
 * Our [source code](https://github.com/Synergex/HarmonyCore) is hosted on GitHub.
 * Our [binary releases](https://www.nuget.org/packages?q=Harmony.Core) are available on NuGet.
