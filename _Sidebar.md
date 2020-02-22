@@ -43,6 +43,7 @@
 * Traditional Bridge
   * [Traditional Bridge](Traditional-Bridge)
   * [Dynamic Call Protocol](Dynamic-Call-Protocol)
+  * [Implementing Traditional Bridge](Implementing-Traditional-Bridge)
 
 * Hosting in IIS
   * [Publishing to IIS](Publishing-your-Project-to-IIS)
