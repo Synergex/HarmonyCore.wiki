@@ -16,9 +16,12 @@
   * [Repeatable Unit Tests](Repeatable-Unit-Tests)
   * [Synergy Logicals](Synergy-Logicals)
 
-* Developing with Harmony Core
+* Preparing  Your Environment
   * [Environment Setup](Environment-Setup)
   * [Repository Setup](Repository-Setup)
+  * [Customization File](Customization-File)
+
+* Creating a Basic OData Service
   * [Creating a Development Solution](Development-Solution)
   * [Code Generation](Code-Generation)
   * [Basic Environment](Basic-Environment)
@@ -32,13 +35,16 @@
   * [OData Query Support](OData-Query-Support)
   * [Expanding Relations](Expanding-Relations)
   * [Create, Update and Delete](Create-Update-Delete)
-  * [Stored Procedure Routing](Stored-Procedure-Routing)
-  * [User Authentication](Authentication)
-  * [Custom Properties](Custom-Properties)
-  * [Customization File](Customization-File)
-  * [Multi-Tenancy](Supporting-Multi-Tenancy)
+
+* Unit Testing
   * [Creating Unit Tests](Creating-Unit-Tests)
+
+* Adding Functionality
+  * [Authentication](Authentication)
   * [Controlling OData Metadata](Controlling-OData-Metadata)
+  * [Custom Properties](Custom-Properties)
+  * [Multi-Tenancy](Supporting-Multi-Tenancy)
+  * [Stored Procedure Routing](Stored-Procedure-Routing)
 
 * Traditional Bridge
   * [Traditional Bridge](Traditional-Bridge)
