@@ -15,7 +15,7 @@ Harmony Core consists of libraries, [CodeGen templates](https://github.com/Syner
 
 * Our [source code](https://github.com/Synergex/HarmonyCore) is hosted on GitHub.
 * Our [binary releases](https://www.nuget.org/packages?q=Harmony.Core) are available on NuGet.
-* Our [development builds](http://harmonybuild.westus.cloudapp.azure.com:8624) are available from a private nuget repository at http://harmonybuild.westus.cloudapp.azure.com:8624/.
+* Our [development builds](http://harmonybuild.westus.cloudapp.azure.com:8624) are available from a private nuget repository.
 
 # Why REST?
 
