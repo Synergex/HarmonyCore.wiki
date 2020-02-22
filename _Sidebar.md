@@ -2,19 +2,19 @@
   * [Required Tools](Required-Tools)
 
 * Concepts & Technology
-  * [Data Objects](DataObjects)
-  * [File I/O](FileIO)
+  * [Adapters](Adapters)
   * [Contexts](Contexts)
+  * [Custom Field Types](Custom-Field-Types)
+  * [Data Objects](DataObjects)
+  * [Field Level Security](Field-Level-Security)
+  * [File I/O](FileIO)
+  * [File Specs at Runtime](Runtime-File-Specs)
+  * [Generated Files](Generated-Files)
+  * [Logging](Logging)
   * [Optimistic Concurrency](Optimistic-Concurrency)
   * [Primary Key Generation](Primary-Key-Generation)
-  * [Logging](Logging)
-  * [File Specs at Runtime](Runtime-File-Specs)
-  * [Field Level Security](Field-Level-Security)
-  * [Adapters](Adapters)
-  * [Synergy Logicals](Synergy-Logicals)
-  * [Generated Files](Generated-Files)
   * [Repeatable Unit Tests](Repeatable-Unit-Tests)
-  * [Custom Field Types](Custom-Field-Types)
+  * [Synergy Logicals](Synergy-Logicals)
 
 * Developing with Harmony Core
   * [Environment Setup](Environment-Setup)
