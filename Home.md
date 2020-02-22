@@ -25,13 +25,13 @@ We think [REST](https://en.wikipedia.org/wiki/Representational_state_transfer) i
 
 [Open Data Protocol](http://www.odata.org) (OData) is an open protocol which allows the creation and consumption of queryable and interoperable RESTful APIs in a simple and standard way. When using OData for web services, we emit plain [JSON](https://json.org) data, which is easily consumable by nearly any client you can imagine. OData lets you expose the entities as operations your code supports, but it frees you from explicitly having to make every operation variant. For example, instead of writing code that exposes all customers, and then writing separate code that exposes all customer that meet a certain criteria, for example all customers in the state of California, with OData you just expose the customers and let Entity Framework Core (an ASP<span></span>.NET Core component) and OData handle the filtering. For example:
 ```
-GET https://api.somecompany.com/customers?$filter=State eq 'CA'
+GET https://api.acme.com/customers?$filter=State eq 'CA'
 ```
 
 But OData provides so much more than simple filtering. For example, if your Synergy repository includes information about the relationships between various data structures, then you can use OData to follow those relationships when querying the data. This is done using the OData `$expand` keyword, like this:
 
 ```
-GET https://api.somecompany.com/customers(1234)?$expand=REL_CustomerOrders($select=OrderNumber,DateOrdered)
+GET https://api.acme.com/customers(1234)?$expand=REL_Orders($select=OrderNumber,DateOrdered)
 ```
 
 This example retrieves a single customer entity via a primary key read on the customer number, and the response will also include the order number abd order date for all orders placed by the customer. The actual data access is performed by our EF Core Provider, which translates OData queries into Synergy Select class operations.
