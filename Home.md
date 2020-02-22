@@ -28,13 +28,15 @@ We think [REST](https://en.wikipedia.org/wiki/Representational_state_transfer) i
 GET https://api.somecompany.com/customers?$filter=State eq 'CA'
 ```
 
-But it's more than just filtering. When you've defined relationships in your Synergy repository, OData queries can actually expand those relations using the $expand keyword:
+But OData provides so much more than simple filtering. For example, if your Synergy repository includes information about the relationships between various data structures, then you can use OData to follow those relationships when querying the data. This is done using the OData `$expand` keyword, like this:
 
 ```
-GET https://api.somecompany.com/customers(1234)?$expand=CustomerOrders
+GET https://api.somecompany.com/customers(1234)?$expand=REL_CustomerOrders($select=OrderNumber,DateOrdered)
 ```
 
-This example uses the primary key 1234 to retrieve a single customer, and the response will include all of the orders that this customer has placed. This is done using our EF Core Provider, which translates OData queries into Synergy Select class operations. There are several built-in functions and predicates supported by OData, and you can learn more about them by following the [OData basic tutorial](http://www.odata.org/getting-started/basic-tutorial/). These functions dramatically reduce the amount of work you need to put into exposing Synergy logic and data via a web service.
+This example retrieves a single customer entity via a primary key read on the customer number, and the response will also include the order number abd order date for all orders placed by the customer. The actual data access is performed by our EF Core Provider, which translates OData queries into Synergy Select class operations.
+
+There are many other built-in functions and predicates supported by OData, and you can learn more about them by following the [OData basic tutorial](http://www.odata.org/getting-started/basic-tutorial/). These functions dramatically reduce the amount of work you need to put into exposing Synergy logic and data via a web service.
 
 You might be starting to wonder, what about security? Maybe you don't want to allow all of the built-in functions and predicates because certain users shouldn't have access to certain types of data. OData supports [query validation](https://github.com/OData/WebApi/tree/master/src/Microsoft.AspNet.OData.Shared/Query/Validators), so you can implement a query validator to ensure that your extensive query functionality can only be used in the ways you deem appropriate.
 
