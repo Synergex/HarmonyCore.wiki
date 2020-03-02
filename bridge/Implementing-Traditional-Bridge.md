@@ -1,20 +1,66 @@
-## General Overview
-Traditional bridge is made up of library code that is provided as part of Harmony Core and additionally Codegen templates that are used when at least partially used in both a xfServerPlus migration and a from scratch implementation. At its simplest, a traditional bridge implementation results in a runnable DBR, that listens on standard in/out using the JSON RPC 2.0 protocol. In either case the new project template for Harmony Core already includes all of the necessary stubs and library code.
+Traditional Bridge enables you to expose traditional Synergy routines (external functions and subroutines) via OData enpoints as part of a Harmony Core web service.
 
-## Without Codegen
+When you [create a solution from the harmonycore template](../Development-Solution), the solution will contain a sample TraditionalBridge project. This topic describes how to use that project to expose your own traditional Synergy routines as part of your Harmony Code web service. To follow the steps in this topic, you must have a solution created from the harmonycore template.
 
-### Codegen structure arguments
-{{TODO: GUI screenshot for selecting Traditional bridge only structure generation}}
-{{TODO: GUI screenshot for selecting OData or TB structure generation}}
+Traditional Bridge is made up of library code (in the TraditionalBridge project) and CodeGen templates (ODataMetaData.tpl, ODataModel.tpl, TraditionalMetaData.tpl, and TraditionalModel.tpl). To use Traditional Bridge to expose your traditional Synergy routines, follow the steps documented in the following sections of this topic:
 
-### Implement a dispatcher
-Start by adding a basic dispatcher class with the following contents
+* [Add or Reference Traditional Synergy Routines](#Add-or-reference-traditional-synergy-routines)
+* [Add OData Resources (Controllers)](#Add-odata-resources-controllers) 
+* [Implement Dispatchers](#Implement-dispatchers)
+* [Register Dispatchers](#Register-dispatchers)
+* [Create Client-Callable Wrappers](#Create-client-callable-wrappers)
+* [Register DynamicCallProvider](#Register-dynamiccallprovider)
+* [Updating Library Code and Templates](#Updating-library-code-and-templates)
+
+A Traditional Bridge implementation results in a simple configuration: a runnable DBR (TraditionalBridgeHost.dbr) that listens on standard in/out using the [JSON RPC 2.0 protocol](https://www.jsonrpc.org/specification). 
+
+To use the sample traditional Synergy routines with Traditional Bridge, remove "rem " from the following line in regen.bat, run regen.bat, and build the project. See [Code Generation](../Code-Generation) for information on using regen.bat.
+
 ```
-import TraditionalBridge.Test.Methods
-import System.Collections
+rem set ENABLE_BRIDGE_SAMPLE_DISPATCHERS=-define ENABLE_BRIDGE_SAMPLE_DISPATCHERS
+```
+
+## Add or Reference Traditional Synergy Routines
+
+Do one or both of the following:
+
+* Add external subroutines and functions to files in the Methods folder of the TraditionalBridge project. Projects created from the harmonycore project template will initially have three examples: AddTwoNumbers.dbl, GetEnvironment.dbl, and GetLogicalName.dbl
+* In the TraditionalBridge project, add references to ELBs or OLBs whose routines you want to expose via Harmony Core. You can add references to ELB and OLB projects and to compiled ELBs. See [Referencing ELBs and OLBs](https://www.synergex.com/docs/versions/v111/index.htm#vs/gsChap10Referencingelbolb.htm) in the Synergy/DE documentation for more information. 
+
+## Add OData Resources (Controllers)
+
+Add an OData controller for each traditional Synergy routine to the TraditionalBridgeController.dbl file in the Services.Controllers project. This exposes your traditional Synergy routines as OData resources. For example, the GetAddTwoNumbers, GetEnvironment, and GetLogicalName methods in TraditionalBridgeController.dbl are for the sample routines distributed with the harmonycore template. See [Controllers](../Controllers) for more information.
+
+## Implement Dispatchers
+
+For each traditional Synergy routine, you must add a dispatcher, which is a class that serializes and deserializes parameters. Dispatchers extend the `RoutineStub clas`s, which has helper routines for serializing and deserializing, exception handling, and logging (see [RoutineDispatcher.dbl](https://github.com/Synergex/HarmonyCore/blob/da120b82f639c13c984281ba9927ac33c86a6111/TraditionalBridge/RoutineDispatcher.dbl) for more information). Put each dispatcher class in a separate file in the Dispatchers folder in the TraditionalBridge project.
+
+A dispatcher file must have the following, as illustrated in the example dispatcher code that follows this list:
+
+* The imports and compiler directives shown in the example dispatcher below.
+* A namespace that is used consistently for all dispatchers. For example, you could use `TraditionalBridge.Dispatchers` as shown in the example below.
+* A dispatcher class—i.e., a public class that extends `RoutineStub`.
+* A dispatcher class method with the signature shown in the example below and the following record/fields and calls: 
+    * A record with a field for each each parameter for the traditional Synergy routine and a JSON_ELEMENT field for inbound arguments. (JSON_ELEMENT is defined as either a `System.Text.JsonElement` or `System.Json.JsonValue`; see compiler directives in the example below.) The record in the example below has four fields: three for the parameters for the `AddTwoNumbers` routine and one JSON_ELEMENT field.
+    * A `callFrame.GetProperty(“params”)` call to get inbound arguments from JSON-RPC 2.0 calls and assign them to the JSON_ELEMENT field in the record you defined for this method.
+    * A call to the traditional Synergy routine using the fields you created for inbound arguments.
+    * A `serializer.ArgumentData()` call for returned arguments. This method is in [Serializer.v11.dbl](https://github.com/Synergex/HarmonyCore/blob/07a822b63ca0b00f2736e2b493dc015115dbd5bf/TraditionalBridge/Serializer.V11.dbl) (for Synergy/DE 11) or [Serializer.dbl](https://github.com/Synergex/HarmonyCore/blob/07a822b63ca0b00f2736e2b493dc015115dbd5bf/TraditionalBridge/Serializer.dbl) for Synergy/DE 10.
+
+When you first create a solution from the harmonycore template, the sample TraditionalBridge project has three sample dispatchers (one for each of the sample traditional Synergy routines): AddTwoNumbers.dbl, GetEnvironment.dbl, and GetLogicalName.dbl. The following is for the `AddTwoNumbers` method:
+
+```
+;;*****************************************************************************
+;;
+;; Title:       AddTwoNumbersDispatcher.dbl
+;;
+;; Description: Dispatcher class for calls to AddTwoNumbers
+;;
+;;*****************************************************************************
+
 import Harmony.TraditionalBridge
 import Json
-import TraditionalBridge.Test.Models
+import System
+import System.Collections
 
 .ifdef DBLV11
 import System.Text.Json
@@ -23,136 +69,189 @@ import System.Text.Json
 .define JSON_ELEMENT @JsonValue
 .endc
 
-namespace TraditionalBridge.Test.Dispatcher
+namespace TraditionalBridge.Dispatchers
 
-    public class MyDispatcher extends RoutineStub
+    ;;; <summary>
+    ;;; Dispatcher for AddTwoNumbers
+    ;;; </summary>
+    public class AddTwoNumbersDispatcher extends RoutineStub
 
+        ;;; <summary>
+        ;;; Dispatch to AddTwoNumbers
+        ;;; </summary>
+        ;;; <param name="name"></param>
+        ;;; <param name="callFrame"></param>
+        ;;; <param name="serializer">Outbound data serializer</param>
+        ;;; <param name="dispatcher"></param>
         protected override method DispatchInternal, void
             required in name,       string
             required in callFrame,  JSON_ELEMENT
             required in serializer, @DispatchSerializer
             required in dispatcher, @RoutineDispatcher
+
+            ;;Declare data for any parameters and/or return value
             record
                 arguments,          JSON_ELEMENT
+                arg1,               decimal
+                arg2,               decimal
+                arg3,               decimal
             endrecord
         proc
             ;;------------------------------------------------------------
             ;;Process inbound arguments
 
             arguments = callFrame.GetProperty("params")
+
+            ;;Arguiments 1 and 2 are passed
+            arg1 = dispatcher.GetImplied(arguments[1])
+            arg2 = dispatcher.GetImplied(arguments[2])
+
+            ;;------------------------------------------------------------
+            ;; Call the underlying routine
+
+            xcall AddTwoNumbers(arg1,arg2,arg3)
+
+            ;;------------------------------------------------------------
+            ;;Process outbound return value and parameters
+
+            ;;Argument 3 is the returned
+            serializer.ArgumentData(3,arg3,FieldDataType.ImpliedDecimal,28,10,false)
+
         endmethod
 
     endclass
+
+endnamespace
 ```
 
-### Register a dispatcher to be callable
-In RoutineDispatcher.dbl we need to register our newly created dispatcher. This is done by adding to the mDispatchStubs collection inside the constructor.
+## Register Dispatchers
+
+Once you have created a dispatcher, you must register it in MethodDispatcher.dbl, which is in the Dispatchers folder in the TraditionalBridge project. This enables the dispatcher to be called. To register a dispatcher, add an mDispatchStubs.Add() call in the MethodDispatcher constructor. For example:
 
 ```
 mDispatchStubs.Add("MyRoutine", new MyDispatcher())
 ```
 
-### Create a client callable wrapper for primitive data types
-Integer, float, double, string and decimal data types are translated into underlying synergy data types on the server side. This means client callable wrappers are very simple.
+When you first create a solution from the harmonycore template, the MethodDispatcher.dbl file has three examples of this:
+
+```
+mDispatchStubs.Add("AddTwoNumbers",  new AddTwoNumbersDispatcher())
+mDispatchStubs.Add("GetEnvironment", new GetEnvironmentDispatcher())
+mDispatchStubs.Add("GetLogicalName", new GetLogicalNameDispatcher())
+```
+
+## Create Client-Callable Wrappers
+
+For each traditional Synergy routine that you expose through Traditional Bridge, you will need to write a client-callable wrapper in TraditionalBridgeService.dbl, which is in the Services.Controllers project. A client-callable wrapper is a public async method in the ExternalCallContext class. Client-callable wrappers return an @Task<T> value, call the traditional Synergy routine, and translate argument types (from the types used in the OData calls to the Synergy types used in the traditional Synergy routine). If a traditional Synergy routine has more than one argument type, the client-callable wrapper must translate each one. The following sections describe these translations:
+
+* Wrapper Code for Primitive Types
+* Wrapper Code for Structures
+* Wrapper Code for Collections
+* Wrapper Code for Optional Parameters
+
+## Wrapper Code for Primitive Data Types
+
+Integer, float, double, string, and decimal data types are translated into underlying Synergy data types on the server side. This means that client-callable wrapper code for these types is very simple. For example:
 
 ```
 public class ExternalCallContext extends DynamicCallProvider
+	public method ExternalCallContext
+		connection, @IDynamicCallConnection
+	endparams
+		parent(connection)
+	proc
+        endmethod
 
-    public method ExternalCallContext
-        connection, @IDynamicCallConnection
-        endparams
-        parent(connection)
-    proc
-    endmethod
+	public async method PassParameters, @Task<string>
+		intParam, int
+		stringParam, @string
+		decParam, decimal
+	proc
+		;;CallMethod takes the method name to call along with the parameters and a dummy value
+		;;used to determine the expected return type if there is a return value
+		data resultTpl = await CallMethod("PassParameters", intParam, stringParam, decParam, String.Empty)
+		;;resultTpl contains the result of the remote procedure call
+		;;Item1 is the return value if one exists
+		;;Item2 is an array of the returned parameter values for inout and out parameters
+		mreturn (@string)resultTpl.Item1
+	endmethod
+endclass
+```
+Wrapper Code for Structures
+To support structure arguments in Traditional Bridge, you must have matching [data object](../DataObjects) classes (classes that extend `DataObjectBase`) on the server (traditional Synergy code) and the client (Synergy .NET code). Start by generating the client-side data object classes:
 
-    public async method PassParameters, @Task<string>
-        intParam, int
-        stringParam, @string
-        decParam, decimal
-    proc
-        ;;CallMethod takes the method name to call along with the parameters and a dummy value
-        ;;used to determine the expected return type if there is a return value
-        data resultTpl = await CallMethod("PassParameters", intParam, stringParam, decParam, String.Empty)
-        ;;resultTpl contains the result of the remote procedure call
-        ;;Item1 is the return value if one exists
-        ;;Item2 is an array of the returned parameter values for inout and out parameters
-        mreturn (@string)resultTpl.Item1
-    endmethod
+1. Add the structure names to the “set BRIDGE_SRUCTURE=” line in regen.bat and optionally specify aliases for the structures (see comments in regen.bat for details). For the client side, CodeGen uses the same data object templates used elsewhere in .NET code: ODataMetadata.tpl and ODataModel.tpl.
+2. Remove “rem” from the following line in regen.bat: rem set ENABLE_TRADITIONAL_BRIDGE_GENERATION=YES
+3. If your traditional Synergy routines have optional parameters (see Translations for Optional Parameters below), remove “rem” from the following line in regen.bat: rem set ENABLE_BRIDGE_OPTIONAL_PARAMETERS=YES 
+4. Run regen.bat to generate the code. 
 
+See [Code Generation](../Code-Generation) for more information on generating code. 
+
+Once client-side data object classes are generated, use these classes in ExternalCallContext, in the same way you would pass a primitive argument type. For example, the following passes the Customer data object.
+
+```
+public class ExternalCallContext extends DynamicCallProvider
+	public method ExternalCallContext
+		connection, @IDynamicCallConnection
+	endparams
+		parent(connection)
+	proc
+        endmethod
+
+	public async method ProcessCustomerStructure, @Task<Customer>
+		customer, @Customer
+	proc
+		;;CallMethod takes the method name to call along with the parameters and a dummy value
+		;;used to determine the expected return type if there is a return value
+		data resultTpl = await CallMethod("ProcessCustomerStructure", customer)
+		;;resultTpl contains the result of the remote procedure call
+		;;Item1 is the return value if one exists
+		;;Item2 is an array of the returned parameter values for inout and out parameters
+		mreturn (@Customer)resultTpl.Item2[1]
+	endmethod
 endclass
 ```
 
-### Client callable wrappers for collections
-Collection support on the server is currently limited to ArrayList, memory handles, dynamic arrays, and pseudo arrays. This support allows for element types of a collection to be primitives, synergy structures or `DataObjects`. 
+## Wrapper Code for Collections
+
+Collection support on the server is currently limited to ArrayList, memory handles, dynamic arrays, and pseudo arrays. This support allows for element types of a collection to be primitives, Synergy structures, or data objects. For example: 
 
 ```
 public class ExternalCallContext extends DynamicCallProvider
+	public method ExternalCallContext
+		connection, @IDynamicCallConnection
+	endparams
+		parent(connection)
+	proc
+        endmethod
 
-    public method ExternalCallContext
-        connection, @IDynamicCallConnection
-        endparams
-        parent(connection)
-    proc
-    endmethod
-
-    public async method GetAllCustomers, @Task<List<Customer>>
-    proc
-        ;;CallMethod takes the method name to call along with the parameters and a dummy value
-        ;;used to determine the expected return type if there is a return value
-        data resultTpl = await CallMethod("GetAllCustomers", new List<Customer>())
-        ;;resultTpl contains the result of the remote procedure call
-        ;;Item1 is the return value if one exists
-        ;;Item2 is an array of the returned parameter values for inout and out parameters
-        mreturn ((@IEnumerable<Customer>)resultTpl.Item2[1]).ToList()
-    endmethod
-
+	public async method GetAllCustomers, @Task<List<Customer>>
+	proc
+		;;CallMethod takes the method name to call along with the parameters and a dummy value
+		;;used to determine the expected return type if there is a return value
+		data resultTpl = await CallMethod("GetAllCustomers", new List<Customer>())
+		;;resultTpl contains the result of the remote procedure call
+		;;Item1 is the return value if one exists
+		;;Item2 is an array of the returned parameter values for inout and out parameters
+		mreturn ((@IEnumerable<Customer>)resultTpl.Item2[1]).ToList()
+	endmethod
 endclass
 ```
 
-### Client callable wrappers for structures
-In order to support structure arguments in traditional bridge, you will need to have matching `DataObjects` on both the Server (Traditional Synergy) and Client (.Net Code). For the client side we use the same `DataObject` templates used else where in .net code. `ODataMetadata.tpl` and `ODataModel.tpl`. 
+## Wrapper Code for Optional Parameters
 
-{{TODO insert screenshot from GUI tool}}
-
-Once you have your `DataObjects` generated, you can make use of them inside your `DynamicCallProvider` implementation, the same way you would pass a primitive argument type.
+For optional parameters, Traditional Bridge supports the primitive arguments a, d, i, and n. This approximates the type support for xfNetLink COM. Traditional Synergy code written for xfNetLink COM access frequently uses optional parameters, so if your code was originally written for xfNetLink COM, you may need to add code for optional parameters. The following example shows how this is done:
 
 ```
 public class ExternalCallContext extends DynamicCallProvider
-    public method ExternalCallContext
-        connection, @IDynamicCallConnection
-        endparams
-        parent(connection)
-    proc
-    endmethod
+	public method ExternalCallContext
+		connection, @IDynamicCallConnection
+	endparams
+		parent(connection)
+	proc
+        endmethod
 
-    public async method ProcessCustomerStructure, @Task<Customer>
-        customer, @Customer
-    proc
-        ;;CallMethod takes the method name to call along with the parameters and a dummy value
-        ;;used to determine the expected return type if there is a return value
-        data resultTpl = await CallMethod("ProcessCustomerStructure", customer)
-        ;;resultTpl contains the result of the remote procedure call
-        ;;Item1 is the return value if one exists
-        ;;Item2 is an array of the returned parameter values for inout and out parameters
-        mreturn (@Customer)resultTpl.Item2[1]
-    endmethod
-endclass
-```
-
-### Client callable wrappers for optional parameters
-When migrating from xfNetLink COM, you might find that you've made use of optional parameters. Traditional bridge offers support for optional parameters at approximately the same level of type support that is offered by xfNetLink COM. That means primitive arguments (a,d,i,n). 
-
-```
-public class ExternalCallContext extends DynamicCallProvider
-
-    public method ExternalCallContext
-        connection, @IDynamicCallConnection
-        endparams
-        parent(connection)
-    proc
-    endmethod
-
-    public async method Arbitrario_Optional, @Task<ArbitrarioOptionalReturnType>
+	public async method Arbitrario_Optional, @Task<ArbitrarioOptionalReturnType>
         parm, @ArbitrarioOptionalParameter
     proc
         ;;calls to ArgumentHelper.MaybeOptional translate null's into not passed data types under the hood
@@ -176,35 +275,29 @@ public class ExternalCallContext extends DynamicCallProvider
         public readwrite property p3, @string
         public readwrite property p4, int?
     endclass
-
 endclass
 ```
 
-### DynamicCallProvider
-`DynamicCallProvider` is used as a helper for you to subclass your callable wrappers from. The way you actually make use of it is by registering it during startup.
+## Register DynamicCallProvider
 
-```
+DynamicCallProvider is used as a helper for you to subclass your callable wrappers from. The way you make use of it is by registering it during startup—i.e., by adding ***** to the StartupCustom.dbl file. For example:
+
+``` 
 public partial class Startup
 
-    partial method ConfigureServicesCustom, void
-        services, @IServiceCollection 
-    proc
-        data contextPool,@ExternalContextPool<ExternalCallContext>, new ExternalContextPool<ExternalCallContext>(Environment.GetEnvironmentVariable("SYNERGYDE64") + "dbl\bin\dbs.exe", 'TraditionalBridge.Test.dbr', Path.GetFullPath(Path.Combine(solutionDir ?? (currentDirectory + "..\..\..\..\..\"), "TestDir")), ^null, 4, true) 
+        partial method ConfigureServicesCustom, void
+            services, @IServiceCollection 
+        proc
+                data contextPool,@ExternalContextPool<ExternalCallContext>, new ExternalContextPool<ExternalCallContext>(Environment.GetEnvironmentVariable("SYNERGYDE64") + "dbl\bin\dbs.exe", 'TraditionalBridge.Test.dbr', Path.GetFullPath(Path.Combine(solutionDir ?? (currentDirectory + "..\..\..\..\..\"), "TestDir")), ^null, 4, true) 
 
-        services.AddSingleton<IContextFactory<ExternalCallContext>>(contextPool)
-        services.AddContextPool<ExternalCallContext>()
-    endmethod
-
+                services.AddSingleton<IContextFactory<ExternalCallContext>>(contextPool)
+                services.AddContextPool<ExternalCallContext>()
+        endmethod
 endclass
-``` 
-the above snippet is intended to go in a non generated source file, but because of its use of partial methods, it ends up getting called by generated code from Startup.dbl. 
+```
 
-## Migrating from xfServerPlus using Codegen
-The steps for performing a migration from xfServerPlus are very simple. All you need is an smc xml export along with your repository. This file can be manually maintained or produced by the compiler using xfMethod attributes.
+This snippet is intended to go in a non-generated source file, but because of its use of partial methods, it ends up getting called by generated code from Startup.dbl.
 
-{{TODO: screenshot from GUI}}
-
-Codegen will produce all of the server side traditional synergy code required for calling your methods, along with callable wrappers and optionally WebAPI controllers, OData controllers and a signalR hub. All that needs to be manually configured is to register the produced DynamicCallProvider as demonstrated above.
 
 ## Updating library code and templates
 {{TODO}}
