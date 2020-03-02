@@ -9,7 +9,7 @@ Traditional Bridge is made up of library code (in the TraditionalBridge project)
 * [Implement Dispatchers](#Implement-dispatchers)
 * [Register Dispatchers](#Register-dispatchers)
 * [Create Client-Callable Wrappers](#Create-client-callable-wrappers)
-* [Register DynamicCallProvider](#Register-dynamiccallprovider)
+* [Register Client-Callable Wrappers](#Register-client-callable-wrappers)
 * [Updating Library Code and Templates](#Updating-library-code-and-templates)
 
 A Traditional Bridge implementation results in a simple configuration: a runnable DBR (TraditionalBridgeHost.dbr) that listens on standard in/out using the [JSON RPC 2.0 protocol](https://www.jsonrpc.org/specification). 
@@ -41,7 +41,7 @@ A dispatcher file must have the following, as illustrated in the example dispatc
 * A namespace that is used consistently for all dispatchers. For example, you could use `TraditionalBridge.Dispatchers` as shown in the example below.
 * A dispatcher class—i.e., a public class that extends `RoutineStub`.
 * A dispatcher class method with the signature shown in the example below and the following record/fields and calls: 
-    * A record with a field for each each parameter for the traditional Synergy routine and a JSON_ELEMENT field for inbound arguments. (JSON_ELEMENT is defined as either a `System.Text.JsonElement` or `System.Json.JsonValue`; see compiler directives in the example below.) The record in the example below has four fields: three for the parameters for the `AddTwoNumbers` routine and one JSON_ELEMENT field.
+    * A record with a field for each parameter for the traditional Synergy routine and a JSON_ELEMENT field for inbound arguments. (JSON_ELEMENT is defined as either a `System.Text.JsonElement` or `System.Json.JsonValue`; see compiler directives in the example below.) The record in the example below has four fields: three for the parameters for the `AddTwoNumbers` routine and one JSON_ELEMENT field.
     * A `callFrame.GetProperty(“params”)` call to get inbound arguments from JSON-RPC 2.0 calls and assign them to the JSON_ELEMENT field in the record you defined for this method.
     * A call to the traditional Synergy routine using the fields you created for inbound arguments.
     * A `serializer.ArgumentData()` call for returned arguments. This method is in [Serializer.v11.dbl](https://github.com/Synergex/HarmonyCore/blob/07a822b63ca0b00f2736e2b493dc015115dbd5bf/TraditionalBridge/Serializer.V11.dbl) (for Synergy/DE 11) or [Serializer.dbl](https://github.com/Synergex/HarmonyCore/blob/07a822b63ca0b00f2736e2b493dc015115dbd5bf/TraditionalBridge/Serializer.dbl) for Synergy/DE 10.
@@ -278,9 +278,9 @@ public class ExternalCallContext extends DynamicCallProvider
 endclass
 ```
 
-## Register DynamicCallProvider
+## Register Client-Callable Wrappers
 
-DynamicCallProvider is used as a helper for you to subclass your callable wrappers from. The way you make use of it is by registering it during startup—i.e., by adding ***** to the StartupCustom.dbl file. For example:
+DynamicCallProvider is used as a helper for you to subclass your callable wrappers from. The way you make use of it is by registering it during startup—i.e., by adding code like the following to the StartupCustom.dbl file. In this example, ExternalCallContext is registered because that is the name used for the client-callable wrapper examples in this topic. Replace it with the name of your client-callable wrappers.
 
 ``` 
 public partial class Startup
@@ -296,7 +296,7 @@ public partial class Startup
 endclass
 ```
 
-This snippet is intended to go in a non-generated source file, but because of its use of partial methods, it ends up getting called by generated code from Startup.dbl.
+Due to partial methods, this code is called by generated code from Startup.dbl.
 
 
 ## Updating library code and templates
