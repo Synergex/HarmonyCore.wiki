@@ -1,4 +1,4 @@
-Traditional Bridge enables you to expose traditional Synergy routines (external functions and subroutines) via OData enpoints as part of a Harmony Core web service.
+Traditional Bridge enables you to expose traditional Synergy routines (external functions and subroutines) via OData endpoints as part of a Harmony Core web service.
 
 When you [create a solution from the harmonycore template](../Development-Solution), the solution will contain a sample TraditionalBridge project. This topic describes how to use that project to expose your own traditional Synergy routines as part of your Harmony Code web service. To follow the steps in this topic, you must have a solution created from the harmonycore template.
 
