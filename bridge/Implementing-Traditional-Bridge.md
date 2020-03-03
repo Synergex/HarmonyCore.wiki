@@ -28,11 +28,11 @@ Do one or both of the following:
 
 ## Add OData Resources (Controllers)
 
-Add an OData controller for each traditional Synergy routine to the TraditionalBridgeController.dbl file in the Services.Controllers project. This exposes your traditional Synergy routines as OData resources. For example, the `GetAddTwoNumbers`, `GetEnvironment`, and `GetLogicalName` methods in TraditionalBridgeController.dbl are for the sample routines distributed with the harmonycore template. See [Controllers](../Controllers) for more information.
+For each traditional Synergy routine, add an OData controller to the TraditionalBridgeController.dbl file in the Services.Controllers project. This exposes the traditional Synergy routines as OData resources. For example, `GetAddTwoNumbers`, `GetEnvironment`, and `GetLogicalName` in TraditionalBridgeController.dbl are the methods for the sample routines distributed with the harmonycore template. See [Controllers](../Controllers) for more information.
 
 ## Implement Dispatchers
 
-For each traditional Synergy routine, you must add a dispatcher, which is a class that serializes and deserializes parameters. Dispatchers extend the `RoutineStub clas`s, which has helper routines for serializing and deserializing, exception handling, and logging (see [RoutineDispatcher.dbl](https://github.com/Synergex/HarmonyCore/blob/da120b82f639c13c984281ba9927ac33c86a6111/TraditionalBridge/RoutineDispatcher.dbl) for more information). Put each dispatcher class in a separate file in the Dispatchers folder in the TraditionalBridge project.
+For each traditional Synergy routine, you must add a dispatcher, which is a class that serializes and deserializes parameters. Dispatchers extend the `RoutineStub` class, which has helper routines for serializing and deserializing, exception handling, and logging (see [RoutineDispatcher.dbl](https://github.com/Synergex/HarmonyCore/blob/da120b82f639c13c984281ba9927ac33c86a6111/TraditionalBridge/RoutineDispatcher.dbl) for more information). Put each dispatcher class in a separate file in the Dispatchers folder in the TraditionalBridge project.
 
 A dispatcher file must have the following, as illustrated in the example dispatcher code that follows this list:
 
@@ -182,10 +182,10 @@ To support structure arguments in Traditional Bridge, you must have matching [da
 
 1. Add the structure names to the `set BRIDGE_SRUCTURE=` line in regen.bat, and optionally specify aliases for the structures (see comments in regen.bat for details). For the client side, CodeGen uses the same data object templates used elsewhere in .NET code: ODataMetadata.tpl and ODataModel.tpl.
 2. Remove `rem` from the following line in regen.bat: `rem set ENABLE_TRADITIONAL_BRIDGE_GENERATION=YES`
-3. If your traditional Synergy routines have optional parameters (see [Wrapper Code for Optional Parameters](#Wrapper-code-for-optional-parameters) below), and remove `rem` from the following line in regen.bat: `rem set ENABLE_BRIDGE_OPTIONAL_PARAMETERS=YES` 
+3. If your traditional Synergy routines have optional parameters (see [Wrapper Code for Optional Parameters](#Wrapper-code-for-optional-parameters) below), remove `rem` from the following line in regen.bat: `rem set ENABLE_BRIDGE_OPTIONAL_PARAMETERS=YES` 
 4. Run regen.bat to generate the code. 
 
-See [Code Generation](../Code-Generation) for more information on generating code. 
+See [Code Generation](../Code-Generation) for more information. 
 
 Once client-side data object classes are generated, use these classes in the client-side wrapper (`ExternalCallContext` in the example below), in the same way you would pass a primitive argument type. For example, the following passes the Customer data object:
 
