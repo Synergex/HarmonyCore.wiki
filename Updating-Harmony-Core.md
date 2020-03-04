@@ -38,9 +38,10 @@ The update process involves multiple steps:
     * System.Linq.Dynamic.Core (>= 1.0.19 && < 2.0.0)
 
 * Update your Harmony Core project templates.
-  * Harmony.Core.ProjectTemplates 1.1.97
-
-  Each Harmony Core release also includes updated project templates that go along with that release. 
+  Each Harmony Core release also includes updated project templates that go along with that release. You can download and install the latest version of the project templates by executing the following command:
+  ```
+  dotnet new -i Harmony.Core.ProjectTemplates
+  ```
 
 * Update the Synergy/DE Build package version in the repository project.
 
