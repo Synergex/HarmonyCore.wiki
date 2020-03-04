@@ -1,6 +1,6 @@
 # Updating to Harmony Core
 
-* [Normal Project Update Steps](#Normal Project Update Steps)
+* [Normal Project Update Steps](#normal-project-update-steps)
 * [Updating Projects to .NET Core 3.1](Updating Projects to .NET Core 3.1)
 
 ## Normal Project Update Steps
