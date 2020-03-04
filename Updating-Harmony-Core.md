@@ -4,9 +4,9 @@
 
 ## Updating to Harmony Core 1.1.97 (.NET Core 3.1)
 
-The process for updating an existing Harmony Core development solution to the latest version of Harmony Core generally involves five steps:
+The update process involves six steps:
 
-1. Update your NuGet Package References
+1. Update your NuGet package references
    * Harmony Core packages
    * Synergy packages
    * Other packages
@@ -17,4 +17,12 @@ The process for updating an existing Harmony Core development solution to the la
 
 4. Download ann install the [latest version of CodeGen](https://github.com/Synergex/CodeGen/releases)
 
+   It's always a good idea to keep CodeGen up to date, but new Harmony Core versions frequently require the latest version of CodeGen that is available at the time of release.
+
 5. Re-generate your code.
+
+   The final step of the process is to re-generate your code.
+
+6. Update your Harmony Core project templates.
+
+   Each Harmony Core release also includes updated project templates that go along with that release. 
