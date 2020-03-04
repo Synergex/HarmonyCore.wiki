@@ -1,5 +1,6 @@
 * [Home](Home)
   * [Required Tools](Required-Tools)
+  * [Updating Harmony Core](Updating-Harmony-Core)
 
 * Concepts & Technology
   * [Adapters](Adapters)
