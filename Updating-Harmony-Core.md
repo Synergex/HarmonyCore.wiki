@@ -1,6 +1,6 @@
 # Updating to Harmony Core
 
-* [Updating to Harmony Core 1.1.97](#normal-project-update-steps) (.NET Core 3.1)
+* [Updating to Harmony Core 1.1.97](#updating-to-harmony-core-1197-net-core-31) (.NET Core 3.1)
 
 ## Updating to Harmony Core 1.1.97 (.NET Core 3.1)
 
