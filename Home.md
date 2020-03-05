@@ -7,11 +7,11 @@ Harmony Core is an open source framework designed to help Synergy developers bui
 We built our framework using best-of-breed industry standard tools, APIs, and environments, including:
 
 * [ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core)
-* [ASP.NET Core Web API](https://docs.microsoft.com/en-us/aspnet/core/web-api)
+* [ASP.NET Core MVC](https://docs.microsoft.com/en-us/aspnet/core/web-api)
 * [ASP.NET Core OData](https://docs.microsoft.com/en-us/aspnet/web-api/overview/odata-support-in-aspnet-web-api)
 * [ASP.NET Core Identity](https://docs.microsoft.com/en-us/aspnet/core/security/authentication/identity)
 * [Entity Framework Core](https://docs.microsoft.com/en-us/ef/core)
-* [Swagger / OpenAPI](https://docs.microsoft.com/en-us/aspnet/core/tutorials/web-api-help-pages-using-swagger)
+* [Swagger/OpenAPI](https://docs.microsoft.com/en-us/aspnet/core/tutorials/web-api-help-pages-using-swagger)
 
 Harmony Core consists of libraries, [CodeGen templates](https://github.com/Synergex/CodeGen/wiki), and recommended coding practices and conventions. Here is an [example Harmony Core service](https://harmonycoreapp.azurewebsites.net) that includes a home page with sample example OData queries against the sample web service.
 
