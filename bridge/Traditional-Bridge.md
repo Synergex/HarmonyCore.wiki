@@ -30,13 +30,13 @@ Traditional Bridge can be implemented in two ways, depending on where you wish t
 
 When implemented locally the traditional Synergy code is built to run on Windows, on the same Windows server that hosts the Harmony Core web services. The Harmony Core service launches the Traditional Bridge host program in a local process.
 
-![Local Traditional Bridge](images/LocalTraditionalBridge.png)
+![Local Traditional Bridge](images/TraditionalBridgeLocal.png)
 
 **Remote Traditional Bridge**
 
 A remote implementation occurs when the traditional Synergy code is executed on a remote system. That system can be any system with traditional Synergy support, including Windows, Unix, Linux and OpenVMS. The Harmony Core service makes an SSH connection to the remote system and logs in the same way a user in a terminal emulator would, then sends a command to launch the Traditional Bridge host program in a process on that remote system.
 
-![Remote Traditional Bridge](images/RemoteTraditionalBridge.png)
+![Remote Traditional Bridge](images/TraditionalBridgeRemote.png)
 
 ## Communicating with the Traditional Synergy Process
 
