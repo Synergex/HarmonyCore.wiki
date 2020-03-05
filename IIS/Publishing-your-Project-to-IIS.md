@@ -5,12 +5,13 @@
 This topic discusses the basic steps you'll need to follow to publish a Harmony Core web service to an IIS server: 
 
 1. [Make sure the target system has required libraries (prerequisites)](#prerequisites).
-2. [Create a deployment folder](#create-a-deployment-folder). 
-3. [Publish your application](#publish-your-application).
-4. [Add Traditional Bridge files if necessary](#add-traditional-bridge-files).
-5. [Set environment variables](#set-environment-variables).
-6. [Create an IIS application](#create-an-iis-application).
-7. [Example publish batch file](#example-publish-batch-file)
+2. [Mixing .NET Core SDK 2.x with IIS Hosting Package 3.x](#mixing-net-core-sdk-2x-with-iis-hosting-package-3x). 
+3. [Create a deployment folder](#create-a-deployment-folder). 
+4. [Publish your application](#publish-your-application).
+5. [Add Traditional Bridge files if necessary](#add-traditional-bridge-files).
+6. [Set environment variables](#set-environment-variables).
+7. [Create an IIS application](#create-an-iis-application).
+8. [Example publish batch file](#example-publish-batch-file)
 
 For an example that shows how a batch file can be used to prepare a new deployment of a Harmony Core application, see [Example Publish Batch File](#example-publish-batch-file) below.
 
@@ -25,6 +26,29 @@ These are required even when publishing a self-contained application.
 ## Create a Deployment Folder
 The first step is to create a folder where you'll deploy a runtime copy of your application on the target system. This could be the folder IIS runs the application from or an intermediate staging folder you'll copy from when you copy the files to your IIS directory.
 
+## Mixing .NET Core SDK 2.x with IIS Hosting Package 3.x
+If you are still developing using a version of the .NET Core SDK earlier than 3.0, but using a 3.0 or later version of the IIS Hosting Package, which would be recommended, there is one additional step that is required. You must manually edit the `Services.Host.synproj` file and add two lines to the first `<ItemGroup>` in the file. The lines to add are these:
+```
+    <AspNetCoreModuleName>AspNetCoreModuleV2</AspNetCoreModuleName>
+    <AspNetCoreHostingModel>OutOfProcess</AspNetCoreHostingModel>
+```
+After editing the file the first `ItemGroup` should look something like this (but don't edit any of the other code):
+
+```
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>netcoreapp2.2</TargetFramework>
+    <DefaultLanguageSourceExtension>.dbl</DefaultLanguageSourceExtension>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <Name>Services.Host</Name>
+    <EnableCommonProperties>True</EnableCommonProperties>
+    <ProjectGuid>{D382AB62-71F4-439D-9EE4-ECFCFFD29D9B}</ProjectGuid>
+    <Prefer32Bit>False</Prefer32Bit>
+    <AspNetCoreModuleName>AspNetCoreModuleV2</AspNetCoreModuleName>
+    <AspNetCoreHostingModel>OutOfProcess</AspNetCoreHostingModel>
+  </PropertyGroup>
+```
+
 ## Publish Your Application
 Once you have created a deployment folder on the target system, the next step is to publish the application to that folder. To do this, use the `dotnet publish` command at a Windows command prompt. Execute this command from the folder that contains the self-hosting program for your application. (If you used the [harmonycore project template](Development-Solution) to create your solution, this will be the `Services.Host` project folder.) For example:
 ```
@@ -35,6 +59,28 @@ Note that this example relies on the environment variable `%DeployDir%` to speci
 The `publish` command generates a lot of output, and it is normal to see various warning messages displayed in yellow. However, if you get errors (messages in red), you'll need to resolve the issues that caused them.
 
 If the publish completes successfully, you should find a number of files in the specified folder (the `%DeployDir%` folder for the example above).
+
+### Mixed Environment Check
+Once again, if you are still developing using a version of the .NET Core SDK earlier than 3.0, but using a 3.0 or later version of the IIS Hosting Package, you should check that the changes that were made to the `Services.Host.synproj` file earlier caused the correct changes. Look in the folder that you just published your application to, and edit the generated `Web.config` file which should look something like this:
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <location path="." inheritInChildApplications="false">
+    <system.webServer>
+      <handlers>
+        <add name="aspNetCore" path="*" verb="*" modules="AspNetCoreModuleV2" resourceType="Unspecified" />
+      </handlers>
+      <aspNetCore processPath=".\Services.Host.exe" stdoutLogEnabled="false" stdoutLogFile=".\logs\stdout" hostingModel="OutOfProcess" />
+    </system.webServer>
+  </location>
+</configuration>
+<!--ProjectGuid: D382AB62-71F4-439D-9EE4-ECFCFFD29D9B-->
+```
+Verify these two things:
+
+1. The `<add>` node inside `<handlers>` should include an attribute `modules="AspNetCoreModuleV2"`.
+2. The '<aspNetCore>' node should include an attribute `hostingModel="OutOfProcess"`.
 
 ## Add Traditional Bridge Files
 If your project includes services that use Traditional Bridge, you must deploy the files required for this with your Harmony Core service:
@@ -76,30 +122,6 @@ If your application does not have a default HTML home page, try one of these:
 https://localhost/odata
 https://localhost/odata/v1
 ```
-## Mixing .NET Core SDK 2.x with IIS Hosting Package 3.x
-
-If you are still developing using a version of the .NET Core SDK earlier than 3.0, but using a 3.0 or later version of the IIS Hosting Package, which would be recommended, there is one additional step that is required. You must manually edit the `Services.Host.synproj` file and add two lines to the first `<ItemGroup>` in the file. The lines to add are these:
-```
-    <AspNetCoreModuleName>AspNetCoreModuleV2</AspNetCoreModuleName>
-    <AspNetCoreHostingModel>OutOfProcess</AspNetCoreHostingModel>
-```
-After editing the file the first `ItemGroup` should look something like this (but don't edit any of the other code):
-
-```
-  <PropertyGroup>
-    <OutputType>Exe</OutputType>
-    <TargetFramework>netcoreapp2.2</TargetFramework>
-    <DefaultLanguageSourceExtension>.dbl</DefaultLanguageSourceExtension>
-    <EnableDefaultItems>false</EnableDefaultItems>
-    <Name>Services.Host</Name>
-    <EnableCommonProperties>True</EnableCommonProperties>
-    <ProjectGuid>{D382AB62-71F4-439D-9EE4-ECFCFFD29D9B}</ProjectGuid>
-    <Prefer32Bit>False</Prefer32Bit>
-    <AspNetCoreModuleName>AspNetCoreModuleV2</AspNetCoreModuleName>
-    <AspNetCoreHostingModel>OutOfProcess</AspNetCoreHostingModel>
-  </PropertyGroup>
-```
-
 ## Example Publish Batch File
 
 The following shows how a batch file could be used to automate the process of preparing a new deployment of your application:
