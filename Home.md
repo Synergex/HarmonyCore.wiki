@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-Harmony Core is an open source framework designed to help Synergy developers build RESTful web services that expose Synergy data and business logic using [OData](http://www.odata.org) and [ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/) with minimal effort.
+Harmony Core is an open-source framework designed to help Synergy developers build RESTful web services that expose Synergy data and business logic using [OData](http://www.odata.org) and [ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/) with minimal effort.
 
 ![Harmony Core Block Diagram](images/HarmonyCoreBlockDiagram.png)
 
@@ -25,7 +25,7 @@ We think [REST](https://en.wikipedia.org/wiki/Representational_state_transfer) i
 
 # Why OData?
 
-[Open Data Protocol](http://www.odata.org) (OData) is an open protocol which allows the creation and consumption of queryable and interoperable RESTful APIs in a simple and standard way. When using OData for web services, we emit plain [JSON](https://json.org) data, which is easily consumable by nearly any client you can imagine. OData lets you expose the entities as operations your code supports, but it frees you from explicitly having to make every operation variant. For example, instead of writing code that exposes all customers, and then writing separate code that exposes all customer that meet a certain criteria, for example all customers in the state of California, with OData you just expose the customers and let Entity Framework Core (an ASP<span></span>.NET Core component) and OData handle the filtering. For example:
+[Open Data Protocol](http://www.odata.org) (OData) is an open protocol that allows the creation and consumption of queryable and interoperable RESTful APIs in a simple and standard way. When using OData for web services, we emit plain [JSON](https://json.org) data, which is easily consumable by nearly any client you can imagine. OData lets you expose the entities as operations your code supports, but it frees you from explicitly having to make every operation variant. Instead of writing code that exposes all customers, then writing other code that exposes all customer meeting certain criteria (like all customers in the state of California), with OData you simply expose the customers and let Entity Framework Core (an ASP<span></span>.NET Core component) and OData handle the filtering. For example:
 ```
 GET https://api.acme.com/customers?$filter=State eq 'CA'
 ```
