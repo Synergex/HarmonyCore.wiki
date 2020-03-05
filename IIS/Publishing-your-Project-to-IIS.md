@@ -17,7 +17,7 @@ For an example that shows how a batch file can be used to prepare a new deployme
 The following must be installed on the target system:
 
 * [C++ Runtime libraries](https://support.microsoft.com/en-gb/help/2977003/the-latest-supported-visual-c-downloads)
-* [ASP.Net Core Hosting Module](https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/index?view=aspnetcore-3.0#install-the-net-core-hosting-bundle)
+* [ASP.Net Core Hosting Module](https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/index)
 
 These are required even when publishing a self-contained application.
 
