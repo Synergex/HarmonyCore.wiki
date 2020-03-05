@@ -10,6 +10,7 @@ This topic discusses the basic steps you'll need to follow to publish a Harmony 
 4. [Add Traditional Bridge files if necessary](#add-traditional-bridge-files).
 5. [Set environment variables](#set-environment-variables).
 6. [Create an IIS application](#create-an-iis-application).
+7. [Example publish batch file](#example-publish-batch-file)
 
 For an example that shows how a batch file can be used to prepare a new deployment of a Harmony Core application, see [Example Publish Batch File](#example-publish-batch-file) below.
 
@@ -75,6 +76,30 @@ If your application does not have a default HTML home page, try one of these:
 https://localhost/odata
 https://localhost/odata/v1
 ```
+## Mixing .NET Core SDK 2.x with IIS Hosting Package 3.x
+
+If you are still developing using a version of the .NET Core SDK earlier than 3.0, but using a 3.0 or later version of the IIS Hosting Package, which would be recommended, there is one additional step that is required. You must manually edit the `Services.Host.synproj` file and add two lines to the first `<ItemGroup>` in the file. The lines to add are these:
+```
+    <AspNetCoreModuleName>AspNetCoreModuleV2</AspNetCoreModuleName>
+    <AspNetCoreHostingModel>OutOfProcess</AspNetCoreHostingModel>
+```
+After editing the file the first `ItemGroup` should look something like this (but don't edit any of the other code):
+
+```
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>netcoreapp2.2</TargetFramework>
+    <DefaultLanguageSourceExtension>.dbl</DefaultLanguageSourceExtension>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <Name>Services.Host</Name>
+    <EnableCommonProperties>True</EnableCommonProperties>
+    <ProjectGuid>{D382AB62-71F4-439D-9EE4-ECFCFFD29D9B}</ProjectGuid>
+    <Prefer32Bit>False</Prefer32Bit>
+    <AspNetCoreModuleName>AspNetCoreModuleV2</AspNetCoreModuleName>
+    <AspNetCoreHostingModel>OutOfProcess</AspNetCoreHostingModel>
+  </PropertyGroup>
+```
+
 ## Example Publish Batch File
 
 The following shows how a batch file could be used to automate the process of preparing a new deployment of your application:
