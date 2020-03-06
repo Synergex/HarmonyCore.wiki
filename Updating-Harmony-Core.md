@@ -14,7 +14,7 @@ The update process involves multiple steps:
     * Harmony.Core.OData 1.1.97
 
   * Synergy packages
-    * Synergex.SynergyDE.Build 11.1.1030.2704
+    * Synergex.SynergyDE.Build 11.1.1030.2702
     * Synergex.SynergyDE.synrnt 11.1.1030
 
   * Other packages
@@ -47,17 +47,15 @@ The update process involves multiple steps:
 
   Each time you update the Harmony Core version it may also be necessary to manually edit the repository project file (Repository.synproj) to review, and if necessary change the version of the Synergy build package being used.
   ```
-  <Import Project="$(USERPROFILE)\.nuget\packages\synergex.synergyde.build\11.1.1030.2704-beta1\build\rps\Synergex.SynergyDE.Build.targets" Condition="Exists('$(USERPROFILE)\.nuget\packages\synergex.synergyde.build\11.1.1030.2704-beta1\build\rps\Synergex.SynergyDE.Build.targets')" />
+  <Import Project="$(USERPROFILE)\.nuget\packages\synergex.synergyde.build\11.1.1030.2702-beta1\build\rps\Synergex.SynergyDE.Build.targets" Condition="Exists('$(USERPROFILE)\.nuget\packages\synergex.synergyde.build\11.1.1030.2702-beta1\build\rps\Synergex.SynergyDE.Build.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
     </PropertyGroup>
-    <Error Condition="!Exists('$(USERPROFILE)\.nuget\packages\synergex.synergyde.build\11.1.1030.2704-beta1\build\rps\Synergex.SynergyDE.Build.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(USERPROFILE)\.nuget\packages\synergex.synergyde.build\11.1.1030.2704-beta1\build\rps\Synergex.SynergyDE.Build.targets'))" />
-    <Error Condition="!Exists('..\packages\Synergex.SynergyDE.Build.11.1.1030.2704\build\rps\Synergex.SynergyDE.Build.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Synergex.SynergyDE.Build.11.1.1030.2704\build\rps\Synergex.SynergyDE.Build.targets'))" />
+    <Error Condition="!Exists('$(USERPROFILE)\.nuget\packages\synergex.synergyde.build\11.1.1030.2702-beta1\build\rps\Synergex.SynergyDE.Build.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(USERPROFILE)\.nuget\packages\synergex.synergyde.build\11.1.1030.2702-beta1\build\rps\Synergex.SynergyDE.Build.targets'))" />
   </Target>
-  <Import Project="..\packages\Synergex.SynergyDE.Build.11.1.1030.2704\build\rps\Synergex.SynergyDE.Build.targets" Condition="Exists('..\packages\Synergex.SynergyDE.Build.11.1.1030.2704\build\rps\Synergex.SynergyDE.Build.targets')" />
   ```
-  In the example above the build package version is `11.1.1030.2704` and it is specified in EIGHT places.
+  In the example above the build package version is `11.1.1030.2702` and it is specified in FOUR places.
 
 * Extract and install the latest CodeGen templates.
 
