@@ -8,13 +8,26 @@ Traditional Bridge is a mechanism that allows traditional Synergy code (external
 
 At a very high level, this is how a Harmony Core Traditional Bridge environment works:
 
-* A traditional Synergy subroutine or function that implements some useful piece of functionality either already exists, or is created.
+* A traditional Synergy subroutine or function that implements some useful piece of functionality either already exists, or is created. For example, here is a simple routine that adds two numbers together. As you can see the routine has two input parameters to allow two numeric values to be provided, and a third output parameter to allow the sum of the two numbers to be returned.
 
-* An endpoint is added to a RESTful web service. For example, imagine a subroutine that is implemented to add two numbers. It might have two in parameters to allow two numeric values to be provided, and a third out parameter to allow the sum of the two numbers to be returned. An endpoint URL for this subroutine might look something like this:
+    ```
+    subroutine AddTwoNumbers
+        required in  number1, n
+        required in  number2, n
+        required out result,  n
+    proc
+        result = number1 + number2
+        xreturn
+    endsubroutine
+    ```
+
+* To expose the routine you start by adding a custom endpoint to some controller class in your RESTful web service. For the routine we just looked at you might add an endpoint that is accessed via a URL something like this:
+
   ```
   https://my.server.com/functions/AddTwoNumbers/1/2
   ```
-* When the endpoint is accessed by a client application, code runs in the web service that utilizes functionality provided by Harmony Core to:
+
+* When a client accesses the endpoint, code runs in the web service that utilizes functionality provided by Harmony Core to:
   * Generate a request message that identifies the function to be called and includes the data provided (1 and 2 in this case).
   * Instantiate a copy of a traditional Synergy program that is able to call the underlying function.
   * Send the message to the program and wait for a response message.
