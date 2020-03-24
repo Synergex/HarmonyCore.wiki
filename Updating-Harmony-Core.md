@@ -51,7 +51,7 @@ If the version upgrade happens to include any NEW CodeGen templates then those t
 
 ## Install the Latest Version of CodeGen
 
-In some cases, the CodeGen templates that are distributed with the Harmony Core release may require an updated version of CodeGen to be installed on your system. Download and install the latest version of CodeGen.
+In some cases, the CodeGen templates that are distributed with the Harmony Core release may require an updated version of CodeGen to be installed on your system. Download and install the [latest version of CodeGen](https://github.com/synergex/codegen/releases).
 
 ## Install the Latest Version of the Harmony Core Project Templates
 
