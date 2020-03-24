@@ -16,6 +16,15 @@ Here's what the upgrade tool does:
 * Adds any new Traditional Bridge source files to the project hosting the Traditional Bridge code.
 * Removes project references to any Traditional Bridge source files that are no longer used.
 
+# Pre-Upgrade Steps
+
+Before upgrading your Harmony Core environment we recommend verifying that you are running the latest released version of the .NET Core SDK. You can check your current version with the following command:
+
+  ```
+  dotnet --version
+  ``` 
+You should compare this version to the [latest released version](https://dotnet.microsoft.com/download) of the .NET Core SDK from Microsoft. At the time of writing (late March 2020) the latest version is 3.1.201.
+
 # Obtaining the Upgrade Tool
 
 The upgrade tool is available from NuGet and can be downloaded and installed by using a `DOTNET` command, like this:
@@ -62,8 +71,12 @@ Each Harmony Core release also includes updated project templates that go along 
 
 ## Re-generate your code.
 
- 
+Most Harmony Core releases are likely to include changes to one or more CodeGen templates, so you should always re-generate all of your generated code before attempting to build the updates solution.
 
 ## Re-Build and Test Your Environment
 
-The final step of the upgrade process is to re-build all of your code and verify that it still operates correctly. Bear in mind that the versions of various NuGet packages will have changed, so the build will need to download those packages from nuget.org. As a result, you will need to be on-line for this first build of the new version, and the first build will take a little longer than normal.
+You should now be able to re-build all of your code. Bear in mind that the versions of various NuGet packages will have changed, so the initial build will need to perform a nugget package restore to download the new versions of packages from nuget.org. As a result, you will need to be on-line for this first build, which will take a little longer than usual.
+
+## Test Your Environment
+
+As with any upgrade to your Harmony Core services, you should fully test your services before publishing the new version to your production systems.
