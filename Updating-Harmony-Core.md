@@ -11,6 +11,8 @@ Currently Harmony.Core.CliTool only has one command, `upgrade-latest`. There’s
 
 Running `dotnet tool install -g Harmony.Core.CliTool` will install the tool
 
+If you already have Harmony.Core.CliTool installed you can run `dotnet tool update -g Harmony.Core.CliTool` to get the latest version.
+
 Running `harmonycore upgrade-latest` from the root folder of your solution will perform the upgrade after confirming that you want to make changes.
 
 ## (deprecated) Manual steps for updating to Harmony Core 1.1.97 (.NET Core 3.1)
