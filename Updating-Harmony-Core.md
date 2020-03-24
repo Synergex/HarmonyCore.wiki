@@ -14,7 +14,7 @@ Here's what the upgrade tool does:
 * Adds any new Traditional Bridge source files to the project hosting the Traditional Bridge code.
 * Removes project references to any Traditional Bridge source files that are no longer used.
 
-# Pre-Upgrade Steps
+# Verify your .NET Core SDK Version
 
 Before upgrading your Harmony Core environment we recommend verifying that you are running the latest released version of the .NET Core SDK. You can check your current version with the following command:
 
