@@ -25,13 +25,13 @@ You should compare this version to the [latest released version](https://dotnet.
 
 # Obtaining the Upgrade Tool
 
-The upgrade tool is available from NuGet and can be downloaded and installed by using a `DOTNET` command, like this:
+The upgrade tool is distributed via a special NuGet package and can be downloaded and installed using the following command:
   ```
   dotnet tool install -g Harmony.Core.CliTool 
   ```
 # Upgrading the Upgrade Tool
 
-Once you have the upgrade tool installed, you can check for and download any new version that may be available by using a `DOTNET` command, like this:
+Once you have the upgrade tool installed, you can check for and download any new version that may be available by using this command:
 
   ```
   dotnet tool update -g Harmony.Core.CliTool
