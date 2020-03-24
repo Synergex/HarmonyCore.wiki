@@ -1,8 +1,19 @@
-# Updating to Harmony Core
+# Updating Harmony Core
 
-* [Updating to Harmony Core 1.1.97](#updating-to-harmony-core-1197-net-core-31) (.NET Core 3.1)
+## Updating to latest
+Harmony.Core.CliTool is a [special type of nuget package](https://docs.microsoft.com/en-us/dotnet/core/tools/global-tools) that when installed turns into the command line utility `harmonycore`. 
 
-## Updating to Harmony Core 1.1.97 (.NET Core 3.1)
+Currently Harmony.Core.CliTool only has one command, `upgrade-latest`. There’s three main functions of running upgrade-latest
+* downloading and replacing the contents of templates and traditional bridge library code.
+* Updating known nuget packages to know working, consistent values along with framework targets
+* Fixing old buggy patterns in project files (repository targets/build package includes/missing packages)
+
+
+Running `dotnet tool install -g Harmony.Core.CliTool` will install the tool
+
+Running `harmonycore upgrade-latest` from the root folder of your solution will perform the upgrade after confirming that you want to make changes.
+
+## (deprecated) Manual steps for updating to Harmony Core 1.1.97 (.NET Core 3.1)
 
 The update process involves multiple steps:
 
