@@ -56,7 +56,7 @@ In addition to the automated upgrade of your development environment, you will n
 
 ## Add new CodeGen templates to the Visual Studio Solution folders
 
-If the version upgrade happens to include any NEW CodeGen templates then those templates will not be automatically added to the solution folders in Visual Studio. Doing so is simply a convenience as it allows you to easily ver the template files, but is not required for code generation. If you want to keep the solution folders up to date then look for any new files in the Templates folder hierarchy and manually add them to the Visual Studio solution folders.
+If the version upgrade includes additional CodeGen templates, those templates will not be automatically added to the solution folders in Visual Studio. Doing so is not required for development, it is simply a convenience that allows you to easily view the templates. If you want to keep the solution folders up to date then look for any new files in the Templates folder hierarchy and manually add them to the Visual Studio solution folders.
 
 ## Install the Latest Version of CodeGen
 
