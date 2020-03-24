@@ -38,7 +38,7 @@ Once you have the upgrade tool installed, you can check for and download any new
   ```
 We recommend checking for a new version of the upgrade tool each time you need to upgrade a development solution.
 
-# Upgrading an Existing Solution
+# Upgrading a Harmony Core Solution
 
 Before running the project upgrade tool we strongly recommend ensuring that the current state of your entire development environment has been checked in to your source control repository so that in the event of an unexpected failure you are easily able to restore the current state of the environment.
 
@@ -47,6 +47,8 @@ Once you are confident that you have secured a copy of your current environment 
   harmonycore upgrade-latest
   ```
 If you prefer you can upgrade a project without having to be in the solution folder, by setting the environment variable `SolutionDir` to point to the main solution directory. If you do this, make sure that the path that you specify ends with a trailing `\` character. 
+
+The upgrade tool always upgrades the solution to the latest available version of Harmony Core.
 
 # Additional Steps
 
