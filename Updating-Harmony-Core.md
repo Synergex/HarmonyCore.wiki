@@ -1,5 +1,3 @@
-# ---- EXPERIMENTAL ----
-
 # Updating a Harmony Core Development Solution
 
 We have created a command-line tool that allows you to upgrade an existing Harmony Core development solution to the latest version of Harmony Core. This tool should only be used on development solutions that were originally created from the Harmony Core Project Templates, as it expects to find the project heirarchy defined by those templates.
