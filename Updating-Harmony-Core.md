@@ -42,6 +42,16 @@ You should compare this version to the [latest released version](https://dotnet.
 
 Before running the project upgrade tool we strongly recommend ensuring that the current state of your entire development environment has been checked in to your source control repository so that in the event of an unexpected failure you are easily able to restore the current state of the environment.
 
+### If You Have Customized Templates
+
+Generally we recommend that you avoid customizing the Harmony Core CodeGen templates; we have specific extensibility points throughout the code generated environment that are intended to allow you to customize the environment, and if these are not enough then you should contact us to add more.
+
+However, if you did customize the templates then, with each release, you will need to diff and merge any changes that we may have made to the standard templates into your own custom templates.
+
+By default the upgrade tool will download and overwrite the CodeGen templates (and Traditional Bridge library code). Ideally you will have your code in version control and will be able to easily visualize and reconcile any changes that we make, but if not then you will need to use whatever tools you have at your disposal to ensure that both our changes and your customizations make it into your new code base.
+
+If absolutely necessary then you can suppress the overwriting of updated CodeGen templates and Traditional Bridge code by adding a `-p` option to the command line when updating your solution. If you do so you should then go to GitHub to download the templates that are distributed with the latest version and propagate any changes forward.
+
 ## Upgrading a Solution
 
 Once you are confident that you have secured a copy of your current environment you can execute the project upgrade tool. To do so, open a Windows Command Prompt and navigate to the main solution folder, then type the following command:
