@@ -5,7 +5,7 @@ We have created a command-line tool that allows you to upgrade an existing solut
 Here's what the upgrade tool does:
 
 * Updates NuGet package references to:
-  * The latest version of Harmony Core.
+  * The latest version of the Harmony Core packages.
   * The latest version of the Synergy/DE runtime and build packages.
   * The recommended versions of dependent packages.
 * Removes references to NuGet packages that are no longer required.
