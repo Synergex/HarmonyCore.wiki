@@ -23,6 +23,7 @@ Once you have the upgrade tool installed, you can check for and download any new
   ```
   dotnet tool update -g Harmony.Core.CliTool
   ```
+
 We recommend checking for a new version of the upgrade tool each time you need to upgrade a development solution.
 
 ## Pre-Upgrade Steps
@@ -39,6 +40,8 @@ You should compare this version to the [latest released version](https://dotnet.
 ### Backup Your Code
 
 Before running the project upgrade tool we strongly recommend ensuring that the current state of your entire development environment has been checked in to your source control repository so that in the event of an unexpected failure you are easily able to restore the current state of the environment.
+
+If you don't use a formal version control product then use some other method to preserve the current state of your development environment.
 
 ### If You Have Customized Templates
 
