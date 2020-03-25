@@ -69,9 +69,13 @@ In addition to the automated upgrade of your development environment, you will n
 
 If the version upgrade includes additional CodeGen templates, those templates will not be automatically added to the solution folders in Visual Studio. Doing so is not required for development, it is simply a convenience that allows you to easily view the templates. If you want to keep the solution folders up to date then look for any new files in the Templates folder hierarchy and manually add them to the Visual Studio solution folders.
 
+If new CodeGen templates were provided, make sure you check the new files into your version control environment.
+
 ### Check for Traditional Bridge Code File Changes
 
 If you are using Traditional Bridge then you should check to see if any new traditional bridge source files were provided that were not previously present. If so then you will need to add these new files into your TraditionalBridge project in Visual Studio or, if you perform your Traditional Bridge code on a different system, you will need to move the new code to that system and update your build environment accordingly.
+
+If new Traditional Bridge code was provided, make sure you check the new files into your version control environment.
 
 ### Install the Latest Version of CodeGen
 
