@@ -11,8 +11,6 @@ Here's what the upgrade tool does:
   * Removes references to packages that are no longer required.
 * Provides the latest versions of the Harmony Core CodeGen templates.
 * Provides the latest versions of the Traditional Bridge library code, if present.
-* Adds any new Traditional Bridge source files to the project hosting the Traditional Bridge code.
-* Removes project references to any Traditional Bridge source files that are no longer used.
 
 ## Obtaining the Upgrade Tool
 
