@@ -90,7 +90,7 @@ Each Harmony Core release also includes updated project templates that go along 
 
 Most Harmony Core releases are likely to include changes to one or more CodeGen templates, so you should always re-generate all of your generated code before attempting to build the updates solution.
 
-### Re-Build and Test Your Environment
+### Re-Build Your Environment
 
 You should now be able to re-build all of your code. Bear in mind that the versions of various NuGet packages will have changed, so the initial build will need to perform a nugget package restore to download the new versions of packages from nuget.org. As a result, you will need to be on-line for this first build, which will take a little longer than usual.
 
