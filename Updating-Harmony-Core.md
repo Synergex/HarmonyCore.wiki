@@ -14,7 +14,22 @@ Here's what the upgrade tool does:
 * Adds any new Traditional Bridge source files to the project hosting the Traditional Bridge code.
 * Removes project references to any Traditional Bridge source files that are no longer used.
 
-## Verify your .NET Core SDK Version
+## Installing and Updating the Upgrade Tool
+
+The upgrade tool is distributed via a special NuGet package and can be downloaded and installed using the following command:
+  ```
+  dotnet tool install -g Harmony.Core.CliTool 
+  ```
+Once you have the upgrade tool installed, you can check for and download any new version that may be available by using this command:
+
+  ```
+  dotnet tool update -g Harmony.Core.CliTool
+  ```
+We recommend checking for a new version of the upgrade tool each time you need to upgrade a development solution.
+
+## Pre-Upgrade Steps
+
+### Verify your .NET Core SDK Version
 
 Before upgrading your Harmony Core environment we recommend verifying that you are running the latest released version of the .NET Core SDK. You can check your current version with the following command:
 
@@ -23,24 +38,11 @@ Before upgrading your Harmony Core environment we recommend verifying that you a
   ``` 
 You should compare this version to the [latest released version](https://dotnet.microsoft.com/download) of the .NET Core SDK from Microsoft. At the time of writing (late March 2020) the latest version is 3.1.201.
 
-## Obtaining the Upgrade Tool
-
-The upgrade tool is distributed via a special NuGet package and can be downloaded and installed using the following command:
-  ```
-  dotnet tool install -g Harmony.Core.CliTool 
-  ```
-## Upgrading the Upgrade Tool
-
-Once you have the upgrade tool installed, you can check for and download any new version that may be available by using this command:
-
-  ```
-  dotnet tool update -g Harmony.Core.CliTool
-  ```
-We recommend checking for a new version of the upgrade tool each time you need to upgrade a development solution.
-
-## Upgrading a Harmony Core Solution
+### Backup Your Code
 
 Before running the project upgrade tool we strongly recommend ensuring that the current state of your entire development environment has been checked in to your source control repository so that in the event of an unexpected failure you are easily able to restore the current state of the environment.
+
+## Upgrading a Solution
 
 Once you are confident that you have secured a copy of your current environment you can execute the project upgrade tool. To do so, open a Windows Command Prompt and navigate to the main solution folder, then type the following command:
   ```
