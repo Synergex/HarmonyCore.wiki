@@ -57,13 +57,13 @@ Once you are confident that you have secured a copy of your current environment 
   ```
   harmonycore upgrade-latest
   ```
-If you prefer you can upgrade a project without having to be in the solution folder, by setting the environment variable `SolutionDir` to point to the main solution directory. If you do this, make sure that the path that you specify ends with a trailing `\` character. 
+You can also upgrade a project without being in the solution folder. To do this you must set the environment variable `SolutionDir` to point to the main solution directory, ensuring that the path specified ends with a trailing `\`. 
 
 The upgrade tool always upgrades the solution to the latest available version of Harmony Core.
 
 ## Post-Upgrade Tasks
 
-In addition to the automated upgrade of your development environment, you will need to complete the following manual steps:
+In addition to the automated upgrade of your development environment, you will need to complete the following manual steps after upgrading your solution:
 
 ### Add new CodeGen templates to the Visual Studio Solution folders
 
