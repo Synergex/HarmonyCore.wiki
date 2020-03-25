@@ -57,6 +57,20 @@ Once you are confident that you have secured a copy of your current environment 
   ```
   harmonycore upgrade-latest
   ```
+Here is an example of upgrading a solution"
+
+  ```
+  D:\DEV\HarmonyCoreDemoIIS>harmonycore update-latest
+  Scanning 'D:\DEV\HarmonyCoreDemoIIS' for HarmonyCore project files
+  Updating template files in D:\DEV\HarmonyCoreDemoIIS\Templates
+  Found template files in D:\DEV\HarmonyCoreDemoIIS\Templates\SignalR
+  Found template files in D:\DEV\HarmonyCoreDemoIIS\Templates\xfServerPlus
+  Found template files in D:\DEV\HarmonyCoreDemoIIS\Templates\TraditionalBridge
+  Updating traditional bridge files in D:\DEV\HarmonyCoreDemoIIS\TraditionalBridge\Bridge
+
+  D:\HarmonyCoreDemoIIS>
+  ```
+
 You can also upgrade a project without being in the solution folder. To do this you must set the environment variable `SolutionDir` to point to the main solution directory, ensuring that the path specified ends with a trailing `\`. 
 
 The upgrade tool always upgrades the solution to the latest available version of Harmony Core.
