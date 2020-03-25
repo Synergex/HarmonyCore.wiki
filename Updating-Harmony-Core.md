@@ -14,7 +14,7 @@ Here's what the upgrade tool does:
 * Adds any new Traditional Bridge source files to the project hosting the Traditional Bridge code.
 * Removes project references to any Traditional Bridge source files that are no longer used.
 
-## Installing and Updating the Upgrade Tool
+## Obtaining the Upgrade Tool
 
 The upgrade tool is distributed via a special NuGet package and can be downloaded and installed using the following command:
   ```
