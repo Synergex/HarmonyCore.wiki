@@ -1,32 +1,30 @@
 # Updating a Harmony Core Development Solution
 
-We have created a command-line tool that allows you to upgrade an existing Harmony Core development solution to the latest version of Harmony Core. This tool should only be used on development solutions that were originally created from the Harmony Core Project Templates, as it expects to find the project heirarchy defined by those templates.
+We have created a command-line tool that allows you to upgrade an existing solution to the latest version of Harmony Core. The tool should only be used on solutions originally created from the Harmony Core project templates, as it expects to find the project heirarchy provided by those templates.
 
 Here's what the upgrade tool does:
 
-* Updates NuGet package references:
-  * To the latest version of the four Harmony Core packages.
-  * To the latest version of the Synergy/DE runtime and build packages.
-  * To the currently recommended versions of other dependent packages.
-  * Removes references to packages that are no longer required.
+* Updates NuGet package references to:
+  * The latest version of Harmony Core.
+  * The latest version of the Synergy/DE runtime and build packages.
+  * The recommended versions of dependent packages.
+* Removes references to NuGet packages that are no longer required.
 * Provides the latest versions of the Harmony Core CodeGen templates.
-* Provides the latest versions of the Traditional Bridge library code, if present.
+* Provides the latest versions of the Traditional Bridge library source code, if Traditional Bridge is present in the solution.
 
 ## Obtaining the Upgrade Tool
 
-The upgrade tool is distributed via a special NuGet package and can be downloaded and installed using the following command:
+The upgrade tool is distributed as a special NuGet package and can be downloaded and installed using the following command:
   ```
   dotnet tool install -g Harmony.Core.CliTool 
   ```
-Once you have the upgrade tool installed, you can check for and download any new version that may be available by using this command:
-
+Once you have the upgrade tool installed, you can check for and download a new version of the tool using this command:
   ```
   dotnet tool update -g Harmony.Core.CliTool
   ```
+We recommend checking for a new version of the upgrade tool each time you need to upgrade a solution.
 
-We recommend checking for a new version of the upgrade tool each time you need to upgrade a development solution.
-
-## Pre-Upgrade Steps
+## Pre-Upgrade Tasks
 
 ### Verify your .NET Core SDK Version
 
@@ -63,7 +61,7 @@ If you prefer you can upgrade a project without having to be in the solution fol
 
 The upgrade tool always upgrades the solution to the latest available version of Harmony Core.
 
-## Post-Upgrade Steps
+## Post-Upgrade Tasks
 
 In addition to the automated upgrade of your development environment, you will need to complete the following manual steps:
 
