@@ -1,6 +1,4 @@
 * [Home](Home)
-  * [Required Tools](Required-Tools)
-  * [Updating Harmony Core](Updating-Harmony-Core)
 
 * Concepts & Technology
   * [Adapters](Adapters)
@@ -18,9 +16,11 @@
   * [Synergy Logicals](Synergy-Logicals)
 
 * Preparing  Your Environment
+  * [Required Tools](Required-Tools)
   * [Environment Setup](Environment-Setup)
   * [Repository Setup](Repository-Setup)
   * [Customization File](Customization-File)
+  * [Updating a Harmony Core Solution](Updating-Harmony-Core)
 
 * Creating a Basic OData Service
   * [Creating a Development Solution](Development-Solution)
