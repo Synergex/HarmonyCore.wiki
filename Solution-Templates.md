@@ -26,15 +26,6 @@ Synergy EF Provider Solution     efprovider     Synergy     Solution
 Harmony Core Starter Solution    harmonycore    Synergy     Solution
 Harmony Core Demo Solution       harmonydemo    Synergy     Solution
 ```
-
-## Removing the Templates
-
-The Harmony Core solution templates can be removed from your system with the following command:
-
-```
-dotnet new -u Harmony.Core.ProjectTemplates
-```
-
 ## The "harmonycore" Template
 
 This is the main solution template that most developers will use when first starting out to develop a new Harmony Core service. It provides a pre-configured set of projects, with all of the required NuGet package references in place for, but does not contain any pre-generated source code.
@@ -71,8 +62,25 @@ The environment that is created does include a repository schema that defined th
 
 ## The "efprovider" Template
 
+## Creating a New Solution
 
+To Create a new development solution, first decide which template you wish to use, then use a command like this:
 
+```
+dotnet new <templateName> -o <folderName> -n <solutionName>
+```
+For example to create a new solution named `MyWebServicesAPI` using the `harmonycore` template you might use a command like this:
+```
+dotnet new harmonycore -o MyWebServicesAPI -n MyWebServicesAPI
+```
+If you do not use the `-o <folderName>` option to specify the name of a new folder to be created then the solution will be created in the current folder.
 
+If you do not use the `-n <solutionName>` option to specify a name for the new solution then the solution will default to the name of the containing folder.
 
+## Removing the Templates
 
+The Harmony Core solution templates can be removed from your system with the following command:
+
+```
+dotnet new -u Harmony.Core.ProjectTemplates
+```
