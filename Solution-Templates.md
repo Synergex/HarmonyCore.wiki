@@ -4,7 +4,7 @@
 
 To make it easy to get started with Harmony Core development we provide several solution templates, each of which can be used to create a pre-configured development environment, each of which contains a Visual Studio solution and several projects.
 
-## Installing the Harmony Core Solution Templates
+## Installing the Templates
 
 The templates are distributed via a special type of NuGet package called [Harmony.Core.ProjectTemplates](https://www.nuget.org/packages/Harmony.Core.ProjectTemplates). You can download and install the templates by executing the following command:
 
@@ -27,7 +27,7 @@ Harmony Core Starter Solution    harmonycore    Synergy     Solution
 Harmony Core Demo Solution       harmonydemo    Synergy     Solution
 ```
 
-## Removing the Harmony Core Solution Templates
+## Removing the Templates
 
 The Harmony Core solution templates can be removed from your system with the following command:
 
@@ -35,7 +35,7 @@ The Harmony Core solution templates can be removed from your system with the fol
 dotnet new -u Harmony.Core.ProjectTemplates
 ```
 
-## The "harmonycore" Solution Template
+## The "harmonycore" Template
 
 This is the main solution template that most developers will use when first starting out to develop a new Harmony Core service. It provides a pre-configured set of projects, with all of the required NuGet package references in place for, but does not contain any pre-generated source code.
 
