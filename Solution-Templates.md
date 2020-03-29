@@ -1,20 +1,45 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Project Templates
+# Solution Templates
 
-To make it easy to get started with Harmony Core development we provide several project temp
+To make it easy to get started with Harmony Core development we provide several solution templates, each of which can be used to create a pre-configured development environment, each of which contains a Visual Studio solution and several projects.
 
-## The "harmonycore" Project Template
+## Installing the Harmony Core Solution Templates
 
-## The "harmonydemo" Project Template
+The templates are distributed via a special type of NuGet package called [Harmony.Core.ProjectTemplates](https://www.nuget.org/packages/Harmony.Core.ProjectTemplates). You can download and install the templates by executing the following command:
 
-## The "efprovider" Project Template
+```
+dotnet new -i Harmony.Core.ProjectTemplates
+```
 
+You can verify that the templates have been installed by typing:
 
+```
+dotnet new --list
+```
+This command displays a list of all of the templates that are installed in your environment, and you should see at least three Synergy templates listed:
 
+```
+Templates                        Short Name     Language    Tags
+---------------------------------------------------------------------
+Synergy EF Provider Solution     efprovider     Synergy     Solution
+Harmony Core Starter Solution    harmonycore    Synergy     Solution
+Harmony Core Demo Solution       harmonydemo    Synergy     Solution
+```
 
+## Removing the Harmony Core Solution Templates
 
-The `harmonycore` template allows you to create a Visual Studio solution containing various projects that are recommended for getting started with Harmony Core development. Specifically the template provides:
+The Harmony Core solution templates can be removed from your system with the following command:
+
+```
+dotnet new -u Harmony.Core.ProjectTemplates
+```
+
+## The "harmonycore" Solution Template
+
+This is the main solution template that most developers will use when first starting out to develop a new Harmony Core service. It provides a pre-configured set of projects, with all of the required NuGet package references in place for, but does not contain any pre-generated source code.
+
+Specifically, the `harmonycore` template provides:
 
 * A solution folder named `Solution Items` containing a CodeGen user-defined templates file and a batch file containing the typical CodeGen commands that can be used to generate code to define, configure host, test and document Harmony Core services.
 
@@ -38,4 +63,16 @@ The `harmonycore` template allows you to create a Visual Studio solution contain
 All of these projects have the necessary project and NuGet package references in place and are ready for use.
 
 The `harmonycore` template is designed to get you up and running with a suggested configuration for your development environment, but it is only a time saver. You could also setup the environment manually in Visual Studio by creating and configuring individual projects to meet your exact needs.
+
+The environment that is created does include a repository schema that defined the data structured used in the Harmony Core sample environment, and also contains sequential data and XDL files (in the SampleData folder) so that you can start to build up a service using the sample environment if required.
+
+## The "harmonydemo" Template
+
+
+## The "efprovider" Template
+
+
+
+
+
 
