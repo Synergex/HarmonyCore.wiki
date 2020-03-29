@@ -1,19 +1,11 @@
 * [Home](Home)
 
 * Basic Concepts & Technologies
-  * [Adapters](Adapters)
-  * [Contexts](Contexts)
-  * [Custom Field Types](Custom-Field-Types)
-  * [Data Objects](DataObjects)
-  * [Field Level Security](Field-Level-Security)
-  * [File I/O](FileIO)
-  * [File Specs at Runtime](Runtime-File-Specs)
   * [Generated Files](Generated-Files)
+  * [Data Objects](DataObjects)
+  * [Contexts](Contexts)
+  * [Adapters](Adapters)
   * [Logging](Logging)
-  * [Optimistic Concurrency](Optimistic-Concurrency)
-  * [Primary Key Generation](Primary-Key-Generation)
-  * [Repeatable Unit Tests](Repeatable-Unit-Tests)
-  * [Synergy Logicals](Synergy-Logicals)
 
 * Preparing  Your Environment
   * [Required Tools](Required-Tools)
@@ -22,7 +14,7 @@
   * [Customization File](Customization-File)
   * [Updating a Harmony Core Solution](Updating-Harmony-Core)
 
-* Creating a Basic OData Service
+* Creating an OData Service
   * [Creating a Development Solution](Development-Solution)
   * [Code Generation](Code-Generation)
   * [Basic Environment](Basic-Environment)
@@ -37,15 +29,23 @@
   * [Expanding Relations](Expanding-Relations)
   * [Create, Update and Delete](Create-Update-Delete)
 
-* Unit Testing
-  * [Creating Unit Tests](Creating-Unit-Tests)
-
-* Adding Functionality
+* Extending the Environment
+  * [Custom Field Types](Custom-Field-Types)
+  * [Field Level Security](Field-Level-Security)
+  * [File I/O](FileIO)
+  * [File Specs at Runtime](Runtime-File-Specs)
+  * [Optimistic Concurrency](Optimistic-Concurrency)
+  * [Primary Key Generation](Primary-Key-Generation)
+  * [Repeatable Unit Tests](Repeatable-Unit-Tests)
+  * [Synergy Logicals](Synergy-Logicals)
   * [Authentication](Authentication)
   * [Controlling OData Metadata](Controlling-OData-Metadata)
   * [Custom Properties](Custom-Properties)
   * [Multi-Tenancy](Supporting-Multi-Tenancy)
   * [Stored Procedure Routing](Stored-Procedure-Routing)
+
+* Unit Testing
+  * [Creating Unit Tests](Creating-Unit-Tests)
 
 * Traditional Bridge
   * [Traditional Bridge](Traditional-Bridge)
