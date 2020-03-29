@@ -3,7 +3,7 @@
 * The Basics
   * [Required Tools](Required-Tools)
   * [Environment Setup](Environment-Setup)
-  * [Project Templates](Project-Templates)
+  * [Solution Templates](Solution-Templates)
   * [Generated Files](Generated-Files)
   * [Data Objects](DataObjects)
   * [Contexts](Contexts)
