@@ -1,6 +1,9 @@
 * [Home](Home)
 
 * Basic Concepts & Technologies
+  * [Required Tools](Required-Tools)
+  * [Environment Setup](Environment-Setup)
+  * [Project Templates](Project-Templates)
   * [Generated Files](Generated-Files)
   * [Data Objects](DataObjects)
   * [Contexts](Contexts)
@@ -8,8 +11,6 @@
   * [Logging](Logging)
 
 * Preparing  Your Environment
-  * [Required Tools](Required-Tools)
-  * [Environment Setup](Environment-Setup)
   * [Repository Setup](Repository-Setup)
   * [Customization File](Customization-File)
   * [Updating a Harmony Core Solution](Updating-Harmony-Core)
