@@ -1,6 +1,6 @@
 * [Home](Home)
 
-* Basic Concepts & Technologies
+* The Basics
   * [Required Tools](Required-Tools)
   * [Environment Setup](Environment-Setup)
   * [Project Templates](Project-Templates)
