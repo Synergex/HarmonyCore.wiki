@@ -1,4 +1,16 @@
-Harmony Core Project Templates
+![Harmony Core Logo](images/logo.png)
+
+# Project Templates
+
+To make it easy to get started with Harmony Core development we provide several project temp
+
+## The "harmonycore" Project Template
+
+## The "harmonydemo" Project Template
+
+## The "efprovider" Project Template
+
+
 
 
 
