@@ -61,19 +61,19 @@ If at any time you wish to remove the self-signed HTTPS certificate from your sy
     dotnet dev-certs --clean
 ```
 
-## Installing the Harmony Core Project Templates
+## Installing the Harmony Core Solution Templates
 
-The easiest way to get started with Harmony Core development is to download and install a project template that can be used to create pre-configured Harmony Core development environments.
+The easiest way to get started with Harmony Core development is to download and install the solution templates that can be used to create pre-configured Harmony Core development environments.
 
-The template is provided via a NuGet package [Harmony.Core.ProjectTemplates](https://www.nuget.org/packages/Harmony.Core.ProjectTemplates). 
+These templates are provided via a NuGet package [Harmony.Core.ProjectTemplates](https://www.nuget.org/packages/Harmony.Core.ProjectTemplates). 
 
-Type the following command to download and install the template:
+Use the following command to download and install the templates:
 
 ```
     dotnet new -i Harmony.Core.ProjectTemplates
 ```
 
-You can verify that the template has been installed by typing:
+You can verify that the templates have been installed by typing:
 
 ```
     dotnet new --list
@@ -81,15 +81,15 @@ You can verify that the template has been installed by typing:
 You will see a list of installed project templates, and you should see at least three Synergy templates listed:
 
 ```
-Synergy EF Provider Solution                      efprovider               Synergy           Solution
-Harmony Core Starter Solution                     harmonycore              Synergy           Solution
-Harmony Core Demo Solution                        harmonydemo              Synergy           Solution
+Synergy EF Provider Solution   efprovider   Synergy   Solution
+Harmony Core Starter Solution  harmonycore  Synergy   Solution
+Harmony Core Demo Solution     harmonydemo  Synergy   Solution
 ```
-If you want to know more about these, refer to [Project Templates](Project-Templates)
+For additional information refer to [Solution Templates](Solution-Templates)
 
-### Removing the Harmony Core Project Template
+### Removing the Harmony Core Solution Templates
 
-Should you ever wish to remove the Harmony Core project template from your system, you can do so by typing the following command:
+You can remove the Harmony Core solution templates from your system with the following command:
 
 ```
     dotnet new -u Harmony.Core.ProjectTemplates
