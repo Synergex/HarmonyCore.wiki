@@ -17,15 +17,3 @@ The following are recommended:
 
 * [Postman](https://www.getpostman.com), a popular tool for interacting with (e.g., testing) HTTP-based services 
 * [JSON Viewer](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh), a Chrome extension that formats and color-codes JSON data viewed in Chrome
-
-### Updating the Build NuGet Package for SDI 11
-If your development machine has SDI 11.1.1 or higher, projects in Harmony Core solutions that reference the Synergex.SynergyDE.Build NuGet package must reference version 11.0.1001.2651 or higher of that package. If you update this package, be sure to update it for all projects that reference it.
-
-If your Harmony Core solution has a repository project that is referenced by a traditional Synergy project (e.g., a Traditional Bridge project) and you get a "'GetPrototypes' does not exist" error when you attempt to build the traditional Synergy project, check the Build package version. If the Build package meets the minimum version requirement specified above, you may need to edit the .synproj file for the repository project, manually changing all Synergex.SynergyDE.Build specifications in the file to the updated version of the package. For example, if a repository project's .synproj file has Build specifications with
-``` 
-...\.nuget\packages\synergex.synergyde.build\11.0.1001.2586\build\rps...
-```
-change the version number in these specifications to the updated version of the package. For example, if the updated version is 11.1.1020.2685, change these specifications to
-```
-...\.nuget\packages\synergex.synergyde.build\11.1.1020.2685\build\rps...
-```
