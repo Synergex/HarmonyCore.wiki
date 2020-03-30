@@ -36,9 +36,7 @@ To add custom code to override the setting of environment variables, we suggest 
           partial static method SetLogicalsCustom, void
               required in logicals, @List<string>
           proc
-
               ;Add your custom code here
-
           endmethod
 
       endclass
