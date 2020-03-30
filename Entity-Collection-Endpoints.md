@@ -4,9 +4,15 @@
 
 Entity collection endpoints allow you to expose collections of all entities, for example "all customers", "all orders", etc. Your first thought might be "wait, why would I want to do that, I don't have a use case for exposing everything at once", but remember that you're building an OData service, and with OData, the developers that write applications to interact with your service will use OData query URL's to specify the data that they need. So exposing collections of all entities is completely normal, and in fact, is the most common thing that all OData services do. 
 
-## Editing regen.bat
+Here is an example of an entity collection endpoint URL:
 
-To create an endpoint that exposes all instances of each entity you must activate the `ENABLE_GET_ALL` option in the regen.bat batch file by removing the rem comment from the beginning of the line, like this:
+```
+  https://api.acme.com/odata/v1/Customers
+```
+
+## Enabling the Feature
+
+The generation of entity collection endpoints is controlled via the `ENABLE_GET_ALL` option in regen.bat. Enable the feature by removing the `rem` comment from the beginning of the line, like this:
 
 ```
   ENABLE_GET_ALL=-define ENABLE_GET_ALL
@@ -15,16 +21,16 @@ To create an endpoint that exposes all instances of each entity you must activat
 Enabling this option causes an additional method to be generated in each of your controller classes. For example:
 
 ```
-    {ODataRoute("Customers")}
-    {EnableQuery(MaxExpansionDepth=4)}
-    ;;; <summary>
-    ;;; Get all Customers
-    ;;; </summary>
-    ;;; <returns>Returns an IActionResult indicating the status of the operation and containing any data that was returned.</returns>
-    public method GetCustomers, @IActionResult
-    proc
-        mreturn Ok(DBContext.Customers)
-    endmethod
+  {ODataRoute("Customers")}
+  {EnableQuery(MaxExpansionDepth=4)}
+  ;;; <summary>
+  ;;; Get all Customers
+  ;;; </summary>
+  ;;; <returns>Returns an IActionResult indicating the status of the operation and containing any data that was returned.</returns>
+  public method GetCustomers, @IActionResult
+  proc
+      mreturn Ok(DBContext.Customers)
+  endmethod
 ```
 
 ## Exposing a "Single Entity" Endpoint
