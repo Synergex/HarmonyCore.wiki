@@ -17,7 +17,7 @@
 
 * Creating a Basic Service
   * [Creating a Demo Solution](Demo-Solution)
-  * [Basic Environment](Basic-Environment)
+  * [Development Environment Tour](Development-Environment-Tour)
   * [Data Endpoints](Data-Endpoints)
   * [Self Hosting](Self-Hosting)
   * [API Documentation](Api-Documentation)
