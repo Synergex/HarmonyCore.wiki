@@ -15,7 +15,7 @@ Here is an example of a single entity endpoint URL:
 To generate endpoints that expose a single entity, by primary key, you must enable the ENABLE_GET_ONE option in the regen batch file by removing the `rem` comment from the beginning of the line, like this:
 
 ```
-  ENABLE_GET_ONE=-define ENABLE_GET_ONE
+  set ENABLE_GET_ONE=-define ENABLE_GET_ONE
 ```
 
 Enabling this option causes an additional GET method to be generated in each of your controller classes. Here is an example method that returns a single customer:
