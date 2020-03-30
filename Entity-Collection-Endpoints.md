@@ -17,7 +17,7 @@ Your first reaction might be "wait, why would I want to do that, I don't have a 
 To generate endpoints that expose a collection of all entities you must enable the ENABLE_GET_ALL option in the regen batch file by removing the `rem` comment from the beginning of the line, like this:
 
 ```
-  ENABLE_GET_ALL=-define ENABLE_GET_ALL
+  set ENABLE_GET_ALL=-define ENABLE_GET_ALL
 ```
 
 Enabling this option causes an additional GET method to be generated in each of your controller classes. Here is an example method that returns all customers:
