@@ -3,6 +3,7 @@
 * Basics
   * [Required Tools](Required-Tools)
   * [Solution Templates](Solution-Templates)
+  * [Code Generation](Code-Generation)
   * [Generated Files](Generated-Files)
   * [Data Objects](DataObjects)
   * [Contexts](Contexts)
@@ -17,7 +18,6 @@
 
 * Creating a Basic Service
   * [Creating a Demo Solution](Demo-Solution)
-  * [Code Generation](Code-Generation)
   * [Basic Environment](Basic-Environment)
   * [Data Endpoints](Data-Endpoints)
   * [Self Hosting](Self-Hosting)
