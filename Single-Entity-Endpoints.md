@@ -10,7 +10,7 @@ An example of a single entity endpoint is:
   https://api.acme.com/odata/v1/Customers(253934)
 ```
 
-## Editing regen.bat
+## Enabling the Feature
 
 To create an endpoint that exposes a single instances of each entity by primary key you must activate the `ENABLE_GET_ONE` option in the regen.bat batch file by removing the rem comment from the beginning of the line, like this:
 
