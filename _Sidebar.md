@@ -19,6 +19,7 @@
   * [Creating a Demo Solution](Creating-a-Demo-Solution)
   * [Development Environment Tour](Development-Environment-Tour)
   * [Entity Collection Endpoints](Entity-Collection-Endpoints)
+  * [Single Entity Endpoints](Single-Entity-Endpoints)
   * [Self Hosting](Self-Hosting)
   * [API Documentation](Api-Documentation)
   * [Postman Tests](Postman-Tests)
