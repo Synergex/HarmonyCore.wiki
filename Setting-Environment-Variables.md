@@ -3,11 +3,11 @@
 # Setting Environment Variables
 Synergy applications frequently use environment variables (which we sometimes refer to as logical names) for various purposes, not least of which is to locate the application data files. These environment variables can be set in a variety of ways:
 
-* Via code in the SelfHostEnvironment class
-* Via the appsettings.json file
-* Via SFWINIPATH and the synergy.ini file (on Windows)
+* [SelfHostEnvironment](#using-selfhostenvironment)
+* [appsettings.json]()
+* [synergy.ini]() file (on Windows)
 
-## Environment Variables via SelfHostEnvironment
+## Using SelfHostEnvironment
 When you generate a self-hosting environment, one of the source files that gets created is SelfHostEnvironment.dbl. This file contains a class that has code to prepare the hosting environment for your web services application.
 
 The class defines two main public methods named `Initialize` and `Cleanup`. Code in `Initialize` is used to initialize the environment during service startup, and code in `Cleanup` called during service shutdown.
