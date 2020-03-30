@@ -1,8 +1,8 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Synergy Logical Names
+# Setting Environment Variables
 
-Web applications created from the [harmonycore template](Development-Solution) use Synergy logicals (environment variables) in the following ways:
+Web applications created from the [harmonycore template](Development-Solution) use environment variables in the following ways:
 
 * If SFWINIPATH is set, synergy.ini settings are automatically applied when the Synergy Runtime Library is loaded for your web service. See [SFWINIPATH](#sfwinipath) below.
 * Environment variable settings in an appsettings.json file are used at runtime. See [appsettings.json](#appsettingsjson-files) below.
