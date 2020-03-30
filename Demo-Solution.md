@@ -23,9 +23,9 @@ In this topic, we use the `harmonydemo` template to create, build, run, and expl
 
 ## Creating a New Solution
 
-In the following steps, we’ll create a solution from the harmonydemo template, which provides everything you need (projects, references, sample code and data, etc.) to get a simple Harmony Core web service up and running in a few easy steps. 
+In the following steps, we’ll create a solution from the `harmonydemo` template, which provides everything you need (projects, references, sample code and data, etc.) to get a simple Harmony Core web service up and running in a few easy steps. 
 
-To create a solution from the harmonycore project template,
+To create a solution from the `harmonydemo` project template:
 
 1. Make sure the template is installed on your machine. For information on checking for this template on your machine and installing it, see [Environment Setup](Environment-Setup).
 
