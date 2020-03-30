@@ -43,7 +43,7 @@ To add custom code to override the setting of environment variables, we suggest 
 
   endnamespace
 ``` 
-As you can see, when we call your partial class we pass to you a collection of all of the environment variable names that are required for data file location. You can then add whatever code you need to determine the required values for each of those logical names, and use XCALL SETLOG to set those values.
+As you can see, when we call your partial method we pass to you a collection of the names of all of the environment variables that are required for data file location. You can then add whatever code you need to determine the required values for each of those logical names, and use XCALL SETLOG to set those values.
 
 The partial `SetLogicalsCustom` method is called before the standard `setLogicals` method, so if you set values for the environment variables, we will detect that a value has already been set and will not overwrite your value.
 
