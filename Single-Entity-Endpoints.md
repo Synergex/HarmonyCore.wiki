@@ -12,9 +12,10 @@ Here is an example of a single entity endpoint URL:
 
 ## Enabling the Feature
 
-To generate endpoints that expose a single entity, by primary key, you must enable the ENABLE_GET_ONE option in the regen batch file by removing the `rem` comment from the beginning of the line, like this:
+To generate endpoints that expose a single entity, by primary key, you must enable the `ENABLE_ODATA_ENVIRONMENT` and `ENABLE_GET_ONE` options in the regen batch file by removing the `rem` comments from the beginning of the lines, like this:
 
 ```
+  set ENABLE_ODATA_ENVIRONMENT=YES
   set ENABLE_GET_ONE=-define ENABLE_GET_ONE
 ```
 
