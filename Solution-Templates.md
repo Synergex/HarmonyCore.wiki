@@ -76,21 +76,6 @@ This template creates a solution that provides an example of how to use the Syne
 
 Additional documentation will be provided soon.
 
-## Creating a New Solution
-
-To Create a new development solution, first decide which template you wish to use, then use a command like this:
-
-```
-dotnet new <templateName> -o <folderName> -n <solutionName>
-```
-For example to create a new solution named `MyWebServicesAPI` using the `harmonycore` template you might use a command like this:
-```
-dotnet new harmonycore -o MyWebServicesAPI -n MyWebServicesAPI
-```
-If you do not use the `-o <folderName>` option to specify the name of a new folder to be created then the solution will be created in the current folder.
-
-If you do not use the `-n <solutionName>` option to specify a name for the new solution then the solution will default to the name of the containing folder.
-
 ## Removing the Templates
 
 The Harmony Core solution templates can be removed from your system with the following command:
