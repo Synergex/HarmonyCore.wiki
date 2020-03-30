@@ -6,7 +6,7 @@ Using the [harmonydemo template](Solution-Templates#the-harmonydemo-template) is
 
 In this topic, we use the `harmonydemo` template to create, build, run, and explore a basic Harmony Core solution and the web services that it creates. We also discuss how you can replace the sample code and data with your own code and data. This topic includes the following:
 
-- [Creating a Solution](#creating-a-new-solution) 
+- [Creating a New Solution](#creating-a-new-solution) 
 - [Using .NET Core CLI Tools to Build and Run a Simple Web Service](#using-net-core-cli-tools-to-build-and-run-a-simple-web-service) 
 - [Opening the Solution in Visual Studio and Setting the Startup Project](#opening-the-solution-in-visual-studio-and-setting-the-startup-project)
 - [Generating Code](#generating-code)
