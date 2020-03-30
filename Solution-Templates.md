@@ -34,7 +34,7 @@ Specifically, the `harmonycore` template provides:
 
 * A Visual Studio solution file.
 
-* A solution folder named `Solution Items` containing a CodeGen user-defined templates file and a batch file containing the typical CodeGen commands that can be used to generate code to define, configure host, test, and document Harmony Core services.
+* A solution folder named `Solution Items` containing a CodeGen user-defined templates file and a batch file (regen.bat) containing the typical CodeGen commands that can be used to generate code to define, configure host, test, and document Harmony Core services.
 
 * A solution folder named `Templates` containing the Harmony Core CodeGen templates that can be used to generate the code for services based on your repository.
 
@@ -56,8 +56,25 @@ In addition to the sample repository schema mentioned earlier, we also provide a
 
 ## The "harmonydemo" Template
 
+This template creates an environment that is similar to that created by the `harmonycore` template, but includes the following additional components.
 
-## The "efprovider" Template
+* The `regen.bat` file is pre-configured to generate various web services based on the Harmony Core sample data, and the batch file has been executed to generate code for the environment.
+
+* The `Services` project already contains various source files that are used to configure the sample services. Also the HTML page in the `wwwroot` folder has additional content, including various links to example operations for the sample services.
+
+* The `Services.Controllers` project contains the code generated web service controllers for the various web services that are included in the environment.
+
+* The `Services.Host` project contains various code that has been generated to self-host the sample web services that are defined in the other projects.
+
+The `Services.Models` project contains various code generated data model and metadata classes, as well as other code used to operate the services.
+
+* An additional project named 'TraditionalBridge' that contains an example of how to implement a Harmony Core Traditional Bridge environment, essentially providing a way to expose Traditional Synergy subroutines and functions via a RESTful web services API. There is also additional code in the `Services.Models` and `Services.Controllers` projects related to this, as well as additional custom startup code in the `Services` project related to configuring the Traditional Bridge environment.
+
+## The "efprovider" Template (EXPERIMENTAL)
+
+This template creates a solution that provides an example of how to use the Synergy EF Provider outside of a Harmony Core environment.
+
+Additional documentation will be provided soon.
 
 ## Creating a New Solution
 
