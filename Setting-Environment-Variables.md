@@ -4,7 +4,7 @@
 Synergy applications frequently use environment variables (which we sometimes refer to as logical names) for various purposes, not least of which is to locate the application data files. These environment variables can be set in a variety of ways:
 
 * [SelfHostEnvironment](#using-selfhostenvironment)
-* [appsettings.json]()
+* [appsettings.json](#using-appsettingsjson)
 * [synergy.ini]() file (on Windows)
 
 ## Using SelfHostEnvironment
