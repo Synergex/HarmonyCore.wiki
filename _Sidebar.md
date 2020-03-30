@@ -18,7 +18,7 @@
 * Creating a Basic Service
   * [Creating a Demo Solution](Creating-a-Demo-Solution)
   * [Development Environment Tour](Development-Environment-Tour)
-  * [Data Endpoints](Data-Endpoints)
+  * [Entity Collection Endpoints](Entity-Collection-Endpoints)
   * [Self Hosting](Self-Hosting)
   * [API Documentation](Api-Documentation)
   * [Postman Tests](Postman-Tests)
