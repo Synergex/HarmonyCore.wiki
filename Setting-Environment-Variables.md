@@ -24,7 +24,30 @@ Note that if you generate unit tests then there is a generated file called UnitT
 
 ### Customizing SelfHostEnvironment
 
+If you want to customize the way that the SelfHostEnvironment code sets environment variables then you can do so by adding a partial class and implementing one or more partial methods.
 
+To add custom code to override the setting of environment variables, we suggest adding a source file named `SelfHostEnvironmentCustom.dbl` to the project, defining a partial class, and then implementing the partial method `SetLogicalsCustom`, like this:
+
+```
+  namespace Services.Host
+
+      public partial static class SelfHostEnvironment
+
+          partial static method SetLogicalsCustom, void
+              required in logicals, @List<string>
+          proc
+
+              ;Add your custom code here
+
+          endmethod
+
+      endclass
+
+  endnamespace
+``` 
+As you can see, when we call your partial class we pass to you a collection of all of the environment variable names that are required for data file location. You can then add whatever code you need to determine the required values for each of those logical names, and use XCALL SETLOG to set those values.
+
+The partial `SetLogicalsCustom` method is called before the standard `setLogicals` method, so if you set values for the environment variables, we will detect that a value has already been set and will not overwrite your value.
 
 ## Environment Variables from appsettings.json
 
