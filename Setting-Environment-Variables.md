@@ -1,7 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
 # Setting Environment Variables
-
 Synergy applications frequently use environment variables (which we sometimes refer to as logical names) for various purposes, not least of which is to locate the application data files. These environment variables can be set in a variety of ways:
 
 * Via code in the SelfHostEnvironment class
@@ -9,23 +8,23 @@ Synergy applications frequently use environment variables (which we sometimes re
 * Via SFWINIPATH and the synergy.ini file (on Windows)
 
 ## Environment Variables via SelfHostEnvironment
+When you generate a self-hosting environment, one of the source files that gets created is SelfHostEnvironment.dbl. This file contains a class that has code to prepare the hosting environment for your web services application.
 
-When you generate a self-hosting environment one of the source files that is generated is SelfHostEnvironment.dbl This file contains a class that has code to prepare the hosting environment for your web services application.
+The class defines two main public methods named `Initialize` and `Cleanup`. Code in `Initialize` is used to initialize the environment during service startup, and code in `Cleanup` called during service shutdown.
 
-The class defines two main public methods named `Initialize` and `Cleanup`. As you can probably guess, the code in the `Initialize` method is used to initialize the environment during service startup, and the code in the `Cleanup` method is used during shutdown.
+The `Initialize` method, calls a private method named `setLogicals`, and the purpose of the code in that method is to generate a list of all of the environment variables that are used in the file specifications of all of the data files being exposed by your web services and check if each of them has a defined value in the environment. If any of the environment variables are found not to be set to a value then they are defined as pointing to the `SampleData` folder.
 
-The `Initialize` method in turn calls a private method named `setLogicals`, and the purpose of the code in that method is to generate a list of all of the environment variables that are used in the file specifications of all of the data files being exposed by your web services and check if each of them has a defined value in the environment. If any of the environment variables are found not to be set to a value then they are defined as pointing to the `SampleData` folder.
-
-By the way, the name of the default folder is in turn defined by a user-defined token in the file `UserDefinedTokens.tkn`, like this:
+By the way, the name of the default folder is in turn defined by a user-defined token in the file `UserDefinedTokens.tkn` (in the main solution directory), like this:
 
 ```
   <DATA_FOLDER>SampleData</DATA_FOLDER>
 ```
-You will find this file in the main solution directory.
 
-For more information on tokens, see [CodeGen documentation](http://codegen.synergex.com/help/). 
+Note that if you generate unit tests then there is a generated file called UnitTestEnvironment.dbl that performs the same functions for your unit testing environment.
 
-By the way, if you generate unit tests then there is a generated file called UnitTestEnvironment.dbl that performs the same functions for your unit testing environment.
+### Customizing SelfHostEnvironment
+
+
 
 ## Environment Variables from appsettings.json
 
