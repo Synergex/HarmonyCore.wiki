@@ -42,7 +42,7 @@
   * [Authentication](Authentication)
   * [Controlling OData Metadata](Controlling-OData-Metadata)
   * [Custom Properties](Custom-Properties)
-  * [Multi-Tenancy](Supporting-Multi-Tenancy)
+  * [Multi-Tenancy](Multi-Tenancy)
   * [Stored Procedure Routing](Stored-Procedure-Routing)
   * [Creating Unit Tests](Creating-Unit-Tests)
 
