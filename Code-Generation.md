@@ -2,9 +2,9 @@
 
 # Code Generation
 
-In most Harmony Core development environments CodeGen will be used to generate much of the code required to build the API.
+Almost all Harmony Core development environments rely heavily on the automatic generation of source code by [CodeGen](https://github.com/Synergex/CodeGen/wiki).
 
-The `harmonycore` project template provides two files that can be used to drive the required code generation. These files can both be found in the Solution Items folder in the Visual Studio solution, and are named:
+The `harmonycore` and `harmonydemo` [solution templates](Solution-Templates) provide two files that can be used to drive the required code generation. These files are both found in the Solution Items folder in the Visual Studio solution, and are named:
 
 * regen.bat
 * UserDefinedTokens.tkn
