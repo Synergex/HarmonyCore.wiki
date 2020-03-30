@@ -56,11 +56,11 @@ In addition to the sample repository schema mentioned earlier, we also provide a
 
 ## The "harmonydemo" Template
 
-This template creates an environment that is similar to that created by the `harmonycore` template, but includes the following additional components.
+This template creates an environment that is similar to that created by the `harmonycore` template but includes the following additional components.
 
 * The `regen.bat` file is pre-configured to generate various web services based on the Harmony Core sample data, and the batch file has been executed to generate code for the environment.
 
-* The `Services` project already contains various source files that are used to configure the sample services. Also the HTML page in the `wwwroot` folder has additional content, including various links to example operations for the sample services.
+* The `Services` project already contains various source files that are used to configure the sample services. Also, the HTML page in the `wwwroot` folder has additional content, including various links to example operations for the sample services.
 
 * The `Services.Controllers` project contains the code generated web service controllers for the various web services that are included in the environment.
 
