@@ -38,7 +38,7 @@
   * [Optimistic Concurrency](Optimistic-Concurrency)
   * [Primary Key Generation](Primary-Key-Generation)
   * [Repeatable Unit Tests](Repeatable-Unit-Tests)
-  * [Synergy Logicals](Synergy-Logicals)
+  * [Setting Environment Variables](Setting-Environment-Variables)
   * [Authentication](Authentication)
   * [Controlling OData Metadata](Controlling-OData-Metadata)
   * [Custom Properties](Custom-Properties)
