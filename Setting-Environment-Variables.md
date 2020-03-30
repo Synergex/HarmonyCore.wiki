@@ -86,7 +86,7 @@ There are two other partial methods that can be used to customize the environmen
   endnamespace
 ```
 
-## Environment Variables from appsettings.json
+## Using appsettings.json
 
 Environment variable settings in an appsettings.json file are used at runtime. See [appsettings.json](#appsettingsjson-files) below.
 
@@ -111,6 +111,6 @@ Harmony Core, like many .NET Core applications, uses configuration settings in a
 If a setting in appsettings.json is changed while your web service is running, the corresponding environment setting is automatically updated via the ASP.NET Core configuration system without requiring the web service to be restarted. 
 One of the primary advantages to using appsettings.json is that you can have more than one of these files. For example, if you have an appsettings.json file, its settings will be superseded by an appsettings.Mydevelopment.json file if your application is run in a “Mydevelopment” environment. For information on environments, see [Microsoft’s documentation on environments in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/environments), and for more information on appsettings.json files, see [Microsoft Documentation on ASP.NET configuration](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/).
 
-## Environment Variables via SFWINIPATH and synergy.ini
+## Using synergy.ini
 
 If the Synergy environment variable [SFWINIPATH](https://www.synergex.com/docs/evso/evsoChap1SFWINIPATH.htm) is set in your environment before the [Synergy Runtime library](https://www.synergex.com/docs/sdi/gsChap7Synergynetrequirements.htm) is loaded for your web service, settings in the [synergy] and [colors] sections of the specified synergy.ini file will be used for the web service.
