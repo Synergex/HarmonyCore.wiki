@@ -2,7 +2,7 @@
 
 # Creating a Harmony Core Demo Solution
 
-Using the `harmonydemo` solution template is a quick way to create a fully configured and working Harmony Core development environment, and is a great way for a new Harmony Core developer to become familiar with how Harmony Core works. You can also use the resulting solution as the starting point for your own Harmony Core development, as it is easy to remove the code that is generated for the Harmony Core sample environment and start generating code for your own data structures and business logic instead. 
+Using the [harmonydemo template](Solution-Templates#the-harmonydemo-template) is a quick way to create a fully configured and working Harmony Core development environment, and is a great way for a new Harmony Core developer to become familiar with how Harmony Core works. You can also use the resulting solution as the starting point for your own Harmony Core development, as it is easy to remove the code that is generated for the Harmony Core sample environment and start generating code for your own data structures and business logic instead. 
 
 In this topic, we use the `harmonydemo` template to create, build, run, and explore a basic Harmony Core solution and the web services that it creates. We also discuss how you can replace the sample code and data with your own code and data. This topic includes the following:
 
