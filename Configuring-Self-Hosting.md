@@ -1,18 +1,64 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Self Hosting Your Service
+# Configuring Self Hosting
 
-Having [generated a basic environment](Basic-Environment) and generated some [data endpoints](Data-Endpoints) the next thing you will need to do is provide additional code into your `Services.Host` project; adding code that knows about and exposes the API's that are now presented by your `Services.Models` and `Services.Controllers` projects.
+Soon after generating the first endpoints in your service, you will need to generate a self-hosting environment to allow you to run and test your service.
 
-Again, the code that you will need to do this can be generated using CodeGen.
+The term self-hosting refers to the fact that in .NET Core environments, web applications are typically hosted within a custom application that you will also write. In most cases, this will be a simple console application. Even if you ultimately plan to host your services in a web server such as Internet Information Server (IIS), you will still need to generate a self-hosting application, and that application will in-turn be hosted and managed by IIS.
+
+The Harmony Core [solution templates](Solution-Templates) already provide a project for creating a self-hosting console application, the project is called Services.Host, but by default, it doesn't contain any code. This is because the code that will be needed in the self-hosting application will depend on the types of endpoints and other options that you select by configuring the various options in the regen batch file. Several options cause additional code to be generated into the self-hosting program.
 
 ## Generating a Self-Hosting Program
 
-The code generation batch file (regen.bat) is pre-configured to generate an appropriate self-hosting console application, and this functionality is unlocked by enabling the `ENABLE_SELF_HOST_GENERATION` option.
+To generate the required self-hosting code into the `Services.Host` project you must enable the `ENABLE_SELF_HOST_GENERATION` option in the regen batch file by removing the rem comment from the beginning of the line, like this:
 
-In addition, if you are working with the Harmony Core sample data, you can generate additional code that will cause the sample ISAM files to be created and loaded each time your server application starts, and deleted again when your server application stops. This functionality is unlocked by enabling the `ENABLE_CREATE_TEST_FILES` option in regen.bat.
+```
+  set ENABLE_SELF_HOST_GENERATION=YES
+```
 
-If you are not using the Harmony Core sample data, and instead are building an API using your own data, then the easiest way to get started and make your data available is to drop a copy of all of your data files into the `SampleData` folder that you will find below 
+Enabling this option causes two new source files to be generated into the Services.Host folder the next time the regen batch file is executed:
+
+```
+  SelfHost.dbl
+  SelfHostEnvironment.dbl
+```
+
+Note that these new source files are not automatically added to the Visual Studio Services.Host project, so you must do that manually.
+
+## Generating Sample Data
+
+In addition to generating a self-hosting application, if you are working with the Harmony Core sample data you can generate additional code that causes the sample data files to be created and loaded each time your server application starts, and deleted again when your server application stops. Using this mechanism means that you will have consistent test data each time you start the service, which can be especially important if you incorporate any type of unit testing within your development environment.
+
+This functionality is unlocked by enabling the `ENABLE_CREATE_TEST_FILES` option in regen batch file, like this:
+
+```
+  set ENABLE_CREATE_TEST_FILES=-define ENABLE_CREATE_TEST_FILES
+```
+
+**IMPORTANT:** Do not enable this option unless you are working with **SAMPLE DATA** and wish to create and delete your data files each time your services start and stop. If you enable this option in a production environment it will **CAUSE YOUR DATA FILES TO BE DELETED!**
+
+## Setting Logical Names for Data File Access
+
+By default, the generated self-hosting code detects any logical names that are used to access your data files, based on the file specifications present in your repository, and sets those logical names to point to the included `SampleData` folder each time your service starts. This means that the easiest way to get up and running with your own data is to drop a copy of your data files into the `SampleData` folder.
+
+In most cases, however, you are likely to want to access your data files from their current location in your environment. To do so you will need to do two things:
+
+1. Prevent the self-hosting code from setting environment variables during service startup.
+2. Provide appropriate values for the environment variables another way.
+
+## Preventing Startup from Setting Environment Variables
+
+You can prevent the startup code setting data access environment variables to point to the SampleData folder by enabling the `DO_NOT_SET_FILE_LOGICALS` option in regen batch file, like this:
+
+```
+  set DO_NOT_SET_FILE_LOGICALS=-define DO_NOT_SET_FILE_LOGICALS
+```
+
+## Setting Environment Variables Another Way
+
+
+
+
 
 These two options cause two things to happen:
 
