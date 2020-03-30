@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Read Only Data Endpoints
+# Entity Collection Endpoints
 
 Most developers get started with building their REST API by exposing data-centric endpoints that consumers can use to query for information.
 
