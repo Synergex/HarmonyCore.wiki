@@ -1,10 +1,10 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Creating and Building a Harmony Core Solution
+# Creating and Building a Harmony Core Demo Solution
 
-The harmonycore project template is the starting point for Harmony Core development. You can use a solution created from this template to understand how a Harmony Core solution and its constituent elements work, and you can use it as the starting point for your own Harmony Core development. 
+Using the `harmonydemo` solution template is a quick way to create a fully configured and working Harmony Core development environment, and is a great way for a new Harmony Core developer to become familiar with how Harmony Core works. You can also use the resulting solution as the starting point for your own Harmony Core development, as it is easy to remove the code that is generated for the Harmony Core sample environment and start generating code for your own data structures and business logic instead. 
 
-In this topic, we use the harmonycore template to create, build, run, and explore the basic Harmony Core solution and the web service it creates. We also discuss how you can replace the sample code and data with your own code and data. This topic includes the following:
+In this topic, we use the `harmonydemo` template to create, build, run, and explore a basic Harmony Core solution and the web services that it creates. We also discuss how you can replace the sample code and data with your own code and data. This topic includes the following:
 
 - [Creating a Solution](#creating-a-solution) 
 - [Using .NET Core CLI Tools to Build and Run a Simple Web Service](#using-net-core-cli-tools-to-build-and-run-a-simple-web-service) 
@@ -23,7 +23,7 @@ In this topic, we use the harmonycore template to create, build, run, and explor
 
 ## Creating a Solution
 
-In the following steps, we’ll create a solution from the harmonycore project template. This template is distributed in the [Harmony.Core.ProjectTemplates](https://www.nuget.org/packages/Harmony.Core.ProjectTemplates/) NuGet package. It contains everything you need (projects, references, sample code, etc.) to get a simple Harmony Core web service up and running in a few easy steps, which are explained in this topic. 
+In the following steps, we’ll create a solution from the harmonydemo template, which provides everything you need (projects, references, sample code and data, etc.) to get a simple Harmony Core web service up and running in a few easy steps. 
 
 To create a solution from the harmonycore project template,
 
