@@ -49,6 +49,28 @@ As you can see, when we call your partial class we pass to you a collection of a
 
 The partial `SetLogicalsCustom` method is called before the standard `setLogicals` method, so if you set values for the environment variables, we will detect that a value has already been set and will not overwrite your value.
 
+There are two other partial methods that can be used to customize the environment, as follows:
+
+```
+  namespace Services.Host
+
+      public partial static class SelfHostEnvironment
+
+          partial static method InitializeCustom, void
+          proc
+              ;This method is called AFTER default code in `Initialize` has run.
+          endmethod
+
+          partial static method CleanupCustom, void
+          proc
+              ;This method is called AFTER default code in `Cleanup` has run.
+          endmethod
+
+      endclass
+
+  endnamespace
+```
+
 ## Environment Variables from appsettings.json
 
 Environment variable settings in an appsettings.json file are used at runtime. See [appsettings.json](#appsettingsjson-files) below.
