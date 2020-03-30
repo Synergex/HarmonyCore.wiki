@@ -61,7 +61,7 @@ Ignore this warning and the NU1605 warnings that follow it. The NU1503 warning s
 
 ## Using .NET Core CLI Tools to Build and Run a Simple Web Service
 
-Once you’ve created a solution from the `harmonydemo` template, you can use .NET Core CLI tools (included in the [.NET Core SDK](Required-Tools)) to build the solution and run the resulting Harmony Core web service. This will be a very simple OData web service that includes a simple static home page and is based on code, data, and a repository that are included in every solution created from the `harmonydemo` template. (The code, data, and repository are discussed in [Exploring the Sample Code and Data](#exploring-the-sample-code-and-data) below.)
+Once you’ve created a solution from the `harmonydemo` template, you can use .NET Core command-line tools (included in the .NET Core SDK) to build the solution and run the resulting Harmony Core web service. This will be a very simple OData web service that includes a simple static home page and is based on code, data, and a repository that are included in every solution created from the `harmonydemo` template. (The code, data, and repository are discussed in [Exploring the Sample Code and Data](#exploring-the-sample-code-and-data) below.)
 
 To build and run the simple web service,
 
@@ -244,11 +244,11 @@ Once you have added the newly-generated files to the projects, you should be abl
 
 ## Exploring the Sample Code and Data
 
-The preceding sections demonstrate how a solution created from the harmonycore project template exposes a very simple RESTful API via a self-hosted web service. The following sections describe how this API is implemented and the data and repository for the API.
+The preceding sections demonstrate how a solution created from the `harmonydemo` project template exposes a very simple RESTful API via a self-hosted web service. The following sections describe how this API is implemented and the data and repository for the API.
 
 ### Understanding the Sample Data and Repository
 
-When you use the harmonycore project template to create a solution, the solution will include a repository project (named Repository), and the solution folder will contain a SampleData directory. The SampleData directory contains the sample data for the solution, and the Repository project is for the repository that describes that data. 
+When you use the `harmonydemo` project template to create a solution, the solution will include a repository project (named Repository), and the solution folder will contain a SampleData directory. The SampleData directory contains the sample data for the solution, and the Repository project is for the repository that describes that data. 
 
 The sample data contains five ISAM files, each with one structure: customers, orders, order items, inventory items, and vendors. In the repository, these structures have relations that reflect the following: 
 
@@ -310,7 +310,6 @@ tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmPropert
 tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmProperty>() {{"Size",itemType.FindProperty("Size")}})
 tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmProperty>() {{"CommonName",itemType.FindProperty("CommonName")}})
 ```
-
 
 ### Examining the DbContext class
 
