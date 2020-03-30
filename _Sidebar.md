@@ -4,7 +4,6 @@
   * [Required Tools](Required-Tools)
   * [Solution Templates](Solution-Templates)
   * [Code Generation](Code-Generation)
-  * [Generated Files](Generated-Files)
   * [Data Objects](DataObjects)
   * [Contexts](Contexts)
   * [Adapters](Adapters)
