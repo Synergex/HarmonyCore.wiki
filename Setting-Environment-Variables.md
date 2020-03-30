@@ -5,7 +5,7 @@ Synergy applications frequently use environment variables (which we sometimes re
 
 * [SelfHostEnvironment](#using-selfhostenvironment)
 * [appsettings.json](#using-appsettingsjson)
-* [synergy.ini]() file (on Windows)
+* [synergy.ini](#using-synergyini) (on Windows)
 
 ## Using SelfHostEnvironment
 When you generate a self-hosting environment, one of the source files that gets created is SelfHostEnvironment.dbl. This file contains a class that has code to prepare the hosting environment for your web services application.
