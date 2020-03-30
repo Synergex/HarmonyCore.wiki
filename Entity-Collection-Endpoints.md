@@ -2,7 +2,9 @@
 
 # Entity Collection Endpoints
 
-Entity collection endpoints allow you to expose collections of all entities, for example "all customers", "all orders", etc. Your first thought might be "wait, why would I want to do that, I don't have a use case for exposing everything at once", but remember that you're building an OData service, and with OData, the developers that write applications to interact with your service will use OData query URL's to specify the data that they need. So exposing collections of all entities is completely normal, and in fact, is the most common thing that all OData services do. 
+Entity collection endpoints allow you to expose collections of all entities, for example "all customers", "all orders", etc.
+
+Your first reaction might be "wait, why would I want to do that, I don't have a use case for exposing everything at once".  But remember, you're building an OData service, and with OData, the developers writing applications to interact with your service will use OData query URLs to specify the data that they need. So exposing collections of all entities is completely normal. In fact, it is the most common thing that OData services do.
 
 Here is an example of an entity collection endpoint URL:
 
@@ -12,13 +14,13 @@ Here is an example of an entity collection endpoint URL:
 
 ## Enabling the Feature
 
-The generation of entity collection endpoints is controlled via the `ENABLE_GET_ALL` option in regen.bat. Enable the feature by removing the `rem` comment from the beginning of the line, like this:
+To generate endpoints that expose a collection of all entities you must enable the ENABLE_GET_ALL option in the regen batch file by removing the `rem` comment from the beginning of the line, like this:
 
 ```
   ENABLE_GET_ALL=-define ENABLE_GET_ALL
 ```
 
-Enabling this option causes an additional method to be generated in each of your controller classes. For example:
+Enabling this option causes an additional GET method to be generated in each of your controller classes. Here is an example method that returns all customers:
 
 ```
   {ODataRoute("Customers")}
