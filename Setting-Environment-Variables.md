@@ -33,14 +33,15 @@ To add custom code to override the setting of environment variables, we suggest 
 
       ;;; <summary>
       ;;; Code to customize the self hosting environment.
-      ;;; This method will be called BEFORE environment variables
-      ;;; are defaulted to the SampleData folder.
       ;;; <summary>
       public partial static class SelfHostEnvironment
 
           ;;; <summary>
           ;;; Code to set custom values for data access environment variables.
+          ;;; This method will be called BEFORE environment variables
+          ;;; are defaulted to the SampleData folder.
           ;;; <summary>
+          ;;; <param name="logicals">A list of the environment variables to set.</param>
           partial static method SetLogicalsCustom, void
               required in logicals, @List<string>
           proc
@@ -62,14 +63,22 @@ There are two other partial methods that can be used to customize the environmen
 
       public partial static class SelfHostEnvironment
 
+          ;;; <summary>
+          ;;; Code to perform custom initialization.
+          ;;; This method will be called AFTER standard initialization code.
+          ;;; <summary>
           partial static method InitializeCustom, void
           proc
-              ;This method is called AFTER default code in `Initialize` has run.
+              
           endmethod
 
+          ;;; <summary>
+          ;;; Code to perform custom cleanup.
+          ;;; This method will be called AFTER standard cleanup code.
+          ;;; <summary>
           partial static method CleanupCustom, void
           proc
-              ;This method is called AFTER default code in `Cleanup` has run.
+              
           endmethod
 
       endclass
