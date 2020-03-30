@@ -25,7 +25,7 @@ Enabling this option causes two new source files to be generated into the Servic
 
 Note that these new source files are not automatically added to the Visual Studio Services.Host project, so you must do that manually.
 
-## Generating Sample Data
+## Generating Harmony Core Sample Data
 
 In addition to generating a self-hosting application, if you are working with the Harmony Core sample data you can generate additional code that causes the sample data files to be created and loaded each time your server application starts, and deleted again when your server application stops. Using this mechanism means that you will have consistent test data each time you start the service, which can be especially important if you incorporate any type of unit testing within your development environment.
 
@@ -36,6 +36,13 @@ This functionality is unlocked by enabling the `ENABLE_CREATE_TEST_FILES` option
 ```
 
 **IMPORTANT:** Do not enable this option unless you are working with **SAMPLE DATA** and wish to create and delete your data files each time your services start and stop. If you enable this option in a production environment it will **CAUSE YOUR DATA FILES TO BE DELETED!**
+
+## Generating Custom Sample Data
+
+It is possible to use the auto-create / auto-delete mechanism to create your own data files as the service starts and ends. To do this you must:
+
+1. Provide a sequential file containing the data to be loaded. The file must be in the same location and have the same file name as the actual data file, but with a `.txt` file extension.
+2. Provide an XDL file for the data file, again in the same location, with the same name, but with a file extension of `.xdl`.
 
 ## Setting Logical Names for Data File Access
 
