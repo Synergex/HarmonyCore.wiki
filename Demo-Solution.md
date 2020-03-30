@@ -83,9 +83,9 @@ To build and run the simple web service,
     Microsoft (R) Build Engine version 16.5.0+d4cbfca49 for .NET Core
     Copyright (C) Microsoft Corporation. All rights reserved.
 
-    Restore completed in 29.01 ms for D:\temp\fred\Services.Isolated\Services.Isolated.synproj.
-    Restore completed in 28.67 ms for D:\temp\fred\Services\Services.synproj.
-    Restore completed in 28.62 ms for D:\temp\fred\Services.Models\Services.Models.synproj.
+    Restore completed in 29.01 ms for C:\...\Services.Isolated\Services.Isolated.synproj.
+    Restore completed in 28.67 ms for C:\...\Services\Services.synproj.
+    Restore completed in 28.62 ms for C:\...\Services.Models\Services.Models.synproj.
     ```
 
     If you see a “Build succeeded” message at the end of the output, your Harmony Core application is ready to run. You can ignore NU1605 warnings, which log version issues that the project creation process had to workaround.
