@@ -18,7 +18,7 @@ To generate endpoints that expose a single entity, by primary key, you must enab
   ENABLE_GET_ONE=-define ENABLE_GET_ONE
 ```
 
-When the code is generated this option causes an additional GET method to be generated in each controller class. Here is an example of such a GET method:
+Enabling this option causes an additional GET method to be generated in each of your controller classes. Here is an example method that returns a single customer:
 
 ```
   {ODataRoute("(CustomerNumber={aCustomerNumber})")}
