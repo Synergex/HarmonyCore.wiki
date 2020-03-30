@@ -16,7 +16,7 @@
   * [Updating a Harmony Core Solution](Updating-Harmony-Core)
 
 * Creating a Basic Service
-  * [Creating a Development Solution](Development-Solution)
+  * [Creating a Demo Solution](Demo-Solution)
   * [Code Generation](Code-Generation)
   * [Basic Environment](Basic-Environment)
   * [Data Endpoints](Data-Endpoints)
