@@ -1,8 +1,7 @@
 * [Home](Home)
 
-* The Basics
+* Basics
   * [Required Tools](Required-Tools)
-  * [Environment Setup](Environment-Setup)
   * [Solution Templates](Solution-Templates)
   * [Generated Files](Generated-Files)
   * [Data Objects](DataObjects)
@@ -10,12 +9,13 @@
   * [Adapters](Adapters)
   * [Logging](Logging)
 
-* Preparing  Your Environment
+* Environment Setup
+  * [Environment Setup](Environment-Setup)
   * [Repository Setup](Repository-Setup)
   * [Customization File](Customization-File)
   * [Updating a Harmony Core Solution](Updating-Harmony-Core)
 
-* Creating an OData Service
+* Creating a Basic Service
   * [Creating a Development Solution](Development-Solution)
   * [Code Generation](Code-Generation)
   * [Basic Environment](Basic-Environment)
@@ -30,7 +30,7 @@
   * [Expanding Relations](Expanding-Relations)
   * [Create, Update and Delete](Create-Update-Delete)
 
-* Extending the Environment
+* Advanced Topics
   * [Custom Field Types](Custom-Field-Types)
   * [Field Level Security](Field-Level-Security)
   * [File I/O](FileIO)
@@ -44,8 +44,6 @@
   * [Custom Properties](Custom-Properties)
   * [Multi-Tenancy](Supporting-Multi-Tenancy)
   * [Stored Procedure Routing](Stored-Procedure-Routing)
-
-* Unit Testing
   * [Creating Unit Tests](Creating-Unit-Tests)
 
 * Traditional Bridge
@@ -53,7 +51,7 @@
   * [Dynamic Call Protocol](Dynamic-Call-Protocol)
   * [Implementing Traditional Bridge](Implementing-Traditional-Bridge)
 
-* Hosting in IIS
+* IIS Hosting
   * [Publishing to IIS](Publishing-your-Project-to-IIS)
   * [STDOUT logging in IIS](STDOUT-Logging-in-IIS)
 
