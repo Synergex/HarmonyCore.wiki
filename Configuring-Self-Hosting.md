@@ -63,35 +63,17 @@ You can prevent the startup code setting data access environment variables to po
 
 ## Setting Environment Variables Another Way
 
+If you suppress the automatic setting of environment variables then you will need to ensure that your services are able to access your data files, by causing those environment variables to be set some other way. Exactly how to do this depends on your exact requirements. You will find several options by reviewing:
 
+* [Setting Environment Variables](Setting-Environment-Variables)
+* [Runtime File Specs](Runtime-File-Specs)
+* [Multi-Tenancy](Multi-Tenancy)
 
+## Examining the Self Host Program
 
-
-These two options cause two things to happen:
-
-1. An additional CodeGen command to be executed to generate a new SelfHost.dbl program:
-
-        codegen -s %FILE_STRUCTURES% -ms ^
-                -t ODataSelfHost ODataSelfHostEnvironment ^
-                -o %SolutionDir%%HostProject% ^
-                -n %HostProject% ^
-                    %STDOPTS%
-
-2. The enabling of code within the generated program to create and load the ISAM files each time the host program starts, and delete them again when the program ends.
-
-* Save your changes to regen.bat and then execute the batch file to regenerate the code.
-
-The information in the Output window should now end with:
-
-        Task complete, 1 file generated.
-
-        - SelfHost.dbl
-
-### Examine the Self Host Program
-
-* Edit Services.Host\SelfHost.dbl
+* Edit 
   
-The mainline of the self-hosting program is not too different to the version initially provided by the project template, but you will notice the addition of two new method calls to initialize the environment before host startup, and clean up before program end.
+The source file `Services.Host\SelfHost.dbl` contains the DBL mainline for the self-hosting program.
 
 Notice the code UseStartup<Startup>(). This is a reference to the Startup class that we generated and inspected earlier, so this part of the statement configures the environment according to all of the code in our Startup class, and then calls the .Run() method which starts the server running in a console window. The server will continue running until we manually close it down, at which time the Cleanup method will run.
 
@@ -159,7 +141,7 @@ To verify that the service is running we can ask it to display information about
 
 You should once again see a response that includes the hyperlink to the service metadata, and a list of the main entities being exposed.
 
-From this information we can determine that we can go to the URL for any of these endpoints and expect to see a collection (EntitySet) of entities of that type. Let’s give that a try:
+From this information, we can determine that we can go to the URL for any of these endpoints and expect to see a collection (EntitySet) of entities of that type. Let’s give that a try:
 
 * Modify the URL in the browser to https://localhost:8086/odata/Customers and press enter.
 
