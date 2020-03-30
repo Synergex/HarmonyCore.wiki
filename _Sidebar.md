@@ -16,7 +16,7 @@
   * [Updating a Harmony Core Solution](Updating-Harmony-Core)
 
 * Creating a Basic Service
-  * [Creating a Demo Solution](Demo-Solution)
+  * [Creating a Demo Solution](Creating-a-Demo-Solution)
   * [Development Environment Tour](Development-Environment-Tour)
   * [Data Endpoints](Data-Endpoints)
   * [Self Hosting](Self-Hosting)
