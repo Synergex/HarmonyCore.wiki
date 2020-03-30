@@ -14,9 +14,10 @@ Your first reaction might be "wait, why would I want to do that, I don't have a 
 
 ## Enabling the Feature
 
-To generate endpoints that expose a collection of all entities you must enable the ENABLE_GET_ALL option in the regen batch file by removing the `rem` comment from the beginning of the line, like this:
+To generate endpoints that expose a collection of all entities you must enable the `ENABLE_ODATA_ENVIRONMENT` and `ENABLE_GET_ALL` option in the regen batch file by removing the `rem` comment from the beginning of the line, like this:
 
 ```
+  set ENABLE_ODATA_ENVIRONMENT=YES
   set ENABLE_GET_ALL=-define ENABLE_GET_ALL
 ```
 
