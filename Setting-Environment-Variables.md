@@ -2,7 +2,7 @@
 
 # Setting Environment Variables
 
-Synergy applications commonly use environment variables (which we sometimes refer to as logical names) for various purposes, not least of which is to locate the application data files. These environment variables can be set in a variety of ways:
+Synergy applications frequently use environment variables (which we sometimes refer to as logical names) for various purposes, not least of which is to locate the application data files. These environment variables can be set in a variety of ways:
 
 * Via code in the SelfHostEnvironment class
 * Via the appsettings.json file
@@ -10,7 +10,23 @@ Synergy applications commonly use environment variables (which we sometimes refe
 
 ## Environment Variables via SelfHostEnvironment
 
-SelfHostEnvironment.dbl and UnitTestEnvironment.dbl are generated files that prepare the hosting environment for your web application and unit tests. The `setLogicals` methods for `SelfHostEnvironment` and `UnitTestEnvironment` are generated with settings for file definitions in the repository for your data files. The web service will use data files with the specified names in the first folder it encounters with the name specified by the `DATA_FOLDER` setting (a user token set in UserDefinedTokens.tkn). For more information on tokens, see [CodeGen documentation](http://codegen.synergex.com/help/). 
+When you generate a self-hosting environment one of the source files that is generated is SelfHostEnvironment.dbl This file contains a class that has code to prepare the hosting environment for your web services application.
+
+The class defines two main public methods named `Initialize` and `Cleanup`. As you can probably guess, the code in the `Initialize` method is used to initialize the environment during service startup, and the code in the `Cleanup` method is used during shutdown.
+
+The `Initialize` method in turn calls a private method named `setLogicals`, and the purpose of the code in that method is to generate a list of all of the environment variables that are used in the file specifications of all of the data files being exposed by your web services and check if each of them has a defined value in the environment. If any of the environment variables are found not to be set to a value then they are defined as pointing to the `SampleData` folder.
+
+By the way, the name of the default folder is in turn defined by a user-defined token in the file `UserDefinedTokens.tkn`, like this:
+
+```
+  <DATA_FOLDER>SampleData</DATA_FOLDER>
+```
+You will find this file in the main solution directory.
+
+For more information on tokens, see [CodeGen documentation](http://codegen.synergex.com/help/). 
+
+By the way, if you generate unit tests then there is a generated file called UnitTestEnvironment.dbl that performs the same functions for your unit testing environment.
+
 ## Environment Variables from appsettings.json
 
 Environment variable settings in an appsettings.json file are used at runtime. See [appsettings.json](#appsettingsjson-files) below.
