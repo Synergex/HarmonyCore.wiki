@@ -63,41 +63,11 @@ If at any time you wish to remove the self-signed HTTPS certificate from your sy
 
 ## Installing the Harmony Core Solution Templates
 
-The easiest way to get started with Harmony Core development is to download and install the solution templates that can be used to create pre-configured Harmony Core development environments.
-
-These templates are provided via a NuGet package [Harmony.Core.ProjectTemplates](https://www.nuget.org/packages/Harmony.Core.ProjectTemplates). 
-
-Use the following command to download and install the templates:
-
-```
-    dotnet new -i Harmony.Core.ProjectTemplates
-```
-
-You can verify that the templates have been installed by typing:
-
-```
-    dotnet new --list
-```
-You will see a list of installed project templates, and you should see at least three Synergy templates listed:
-
-```
-Synergy EF Provider Solution   efprovider   Synergy   Solution
-Harmony Core Starter Solution  harmonycore  Synergy   Solution
-Harmony Core Demo Solution     harmonydemo  Synergy   Solution
-```
-For additional information refer to [Solution Templates](Solution-Templates)
-
-### Removing the Harmony Core Solution Templates
-
-You can remove the Harmony Core solution templates from your system with the following command:
-
-```
-    dotnet new -u Harmony.Core.ProjectTemplates
-```
+The Harmony Core environment includes several [solution templates](Solution-Templates) that can be used to easily create new development environments. Refer to [installing the templates](Solution-Templates#installing-the-templates) to get started.
 
 ## Recommended Chrome Plugin
 
-A convenient way to test the GET operations of a REST API is simply to use a web browser and type in the URL of the operation that you wish to exercise. But most web browsers don't do a great job of rendering JSON data in a way that is easy for a human to read.
+A convenient way to test the GET operations of a REST API is to use a web browser and type in the URL of the operation that you wish to exercise. Unfortunately, most web browsers don't do a great job of rendering JSON data in a way that is easy for a human to read.
 
 If you use the popular [Google Chrome](https://www.google.com/chrome/index.html) browser then there are several [JSON Chrome Extensions](https://chrome.google.com/webstore/search/JSON) that improve how JSON data is rendered within the browser. This can make testing of GET operations in the browser a much more pleasant experience.
 
