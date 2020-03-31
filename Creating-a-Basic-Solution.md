@@ -86,27 +86,9 @@ Start Visual Studio and use the `Open a Project or Solution` option to open the 
 
 ![Harmony Core Logo](images/CoreTemplateProjects.png)
 
-## Providing Your Repository Schema
-
-The first thing you should do is to bring a copy of your repository into the environment. The starter environment already includes a `Repository` project, and if you look in that project you will see that we have also included the repository schema information for the Harmony Core sample repository in a file named `repository.scm`.
-
-If your intention is to start generating services for your own data structures and files, then we recommend that you replace the content of repository.scm with your own repository schema. Having done so, right-click the repository project and select `Rebuild` to load the schema data into the repository. You should see something like this in the Output window:
-
-```
-1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
-========== Rebuild All: 1 succeeded, 0 failed, 0 skipped ==========
-```
-
 ## Customizing the Service
 
-In the previous steps, you have created a "shell" environment into which you can start adding various types of data-centric or code-centric RESTful Web Service endpoints. The direction that you take from this point will depend on your requirements, but to get a good basic understanding of how Harmony Core services are built and work, we recommend following the following workflow.
+In the previous steps, you have created a "shell" environment into which you can start adding various types of data-centric or code-centric RESTful Web Service endpoints. The direction that you take from this point will depend on your requirements, but to get a good basic understanding of how Harmony Core services are built and work, we recommend following a specific path through the remaining tutorials.
 
-* 1
-* 2
-* 3
-
-In terms of the instructions that you will find in subsequent pages, we will continue to use the Harmony Core sample repository, but you may prefer to continue with your own schema. In that case, do realize that it may be necessary for you to make some changes in your repository, to provide additional information that Harmony Core can leverage, or by adding things like relations, which may not already be present in your repository.
-
-You will find more specific information in [Repository Setup](Repository-Setup).
-
+If you are working the `Creating a Basic Solution` tutorial, continue with [Enabling OData Support](Enabling-OData-Support)
 
