@@ -69,86 +69,34 @@ If you suppress the automatic setting of environment variables then you will nee
 * [Runtime File Specs](Runtime-File-Specs)
 * [Multi-tenancy](Multi-Tenancy)
 
-## Examining the Self Host Program
+## Understanding the SelfHost Program
 
-if you edit the source file `Services.Host\SelfHost.dbl` you will see that it contains the DBL mainline for the self-hosting program for your service; to run an instance of your service, simply execute the resulting console application (Services.Host.exe).
+## Understanding the SelfHostEnvironment Class
 
-Notice the code UseStartup<Startup>(). This is a reference to the Startup class that we generated and inspected earlier, so this part of the statement configures the environment according to all of the code in our Startup class, and then calls the .Run() method which starts the server running in a console window. The server will continue running until we manually close it down, at which time the Cleanup method will run.
+## Starting the Self-Host Program
 
-The Initialize and Cleanup methods are below, they essentially:
+### Starting the Self-Host Program From Visual Studio 
 
-1. Ensure that environment variables that are needed to open data files are set.
-2. Delete any data files that are already present in the data folder.
-3. Create a new set of data files in the data folder
-
-The idea is to ensure that in our development environment the data is reset to a known state each time the self-hosting program runs. This behavior is set by the ENABLE_CREATE_TEST_FILES option that we enabled earlier; if that setting is not present then the data files will not be created and deleted on startup and shutdown, but the default environment will still set logical names to the SampleData folder and assume that all files are present in that location.
-
-### Examine the Self Host Environment Class
-
-
-## Provide Custom Code to Set Logical Names
+You should see a console window appear with text similar to this:
 
 ```
-    import System.Collections.Generic
-
-    namespace Services.Host
-
-        public partial class SelfHostEnvironment
-                
-            partial static method SetLogicalsCustom, void
-                required in logicals, @List<string>
-            proc
-                data logical, string
-                data sts, i4
-                foreach logical in logicals
-                begin
-                    xcall setlog(logical,"D:\HarmonyData",sts)
-                end
-            endmethod
-
-        endclass
-
-    endnamespace
+  Hosting environment: Development
+  Content root path: C:\Program Files\dotnet
+  Now listening on: http://localhost:8085
+  Now listening on: https://localhost:8086
+  Application started. Press Ctrl+C to shut down.
 ```
 
-### Start the Self-Host Program
+Look in the SampleData folder, you should find that the five ISAM files have been created and loaded with data. These data files will be deleted again when the hosting program closes.
 
-It’s finally time to start our self-hosting program and interact with our own web services:
+### Starting the Self-Host Program From the Command Line 
 
-* Press F5 to start the program.
+## Stopping the Self-Host Program
 
-You should once again see the console window appear with text similar to this:
+### Stopping the Self-Host Program From Visual Studio 
 
-        Hosting environment: Development
-        Content root path: C:\Program Files\dotnet
-        Now listening on: http://localhost:8085
-        Now listening on: https://localhost:8086
-        Application started. Press Ctrl+C to shut down.
+Look in the SampleData folder, you should find that the five ISAM files have been deleted.
 
-* Look in the SampleData folder, you should find that the five ISAM files have been created and loaded with data.
+### Stopping the Self-Host Program From the Command Line 
 
-These data files will be deleted again when the hosting program closes.
-
-* Leave the program running.
-
-### Test Basic Functionality in a Browser
-
-To verify that the service is running we can ask it to display information about its available endpoints, which we do by navigating to the root path of the OData service:
-
-* Open a Web browser and navigate to https://localhost:8086/odata
-
-You should once again see a response that includes the hyperlink to the service metadata, and a list of the main entities being exposed.
-
-From this information, we can determine that we can go to the URL for any of these endpoints and expect to see a collection (EntitySet) of entities of that type. Let’s give that a try:
-
-* Modify the URL in the browser to https://localhost:8086/odata/Customers and press enter.
-
-You should see the data for a collection of customers returned.
-
-* Modify the URL in the browser to https://localhost:8086/odata/Customers(8)
-
-You should now see the data for the single customer that you selected. You should be able to repeat the same process with the other four endpoints.
-
-* Switch focus back to the self-host program and type `Ctrl + C` (you may need to do it twice) to close the program.
-
-You will notice that the program has been logging the activity that resulted from our calls.
+Switch focus back to the self-host program, then type `Ctrl + C` to close the program.
