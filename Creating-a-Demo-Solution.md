@@ -91,7 +91,7 @@ D:\MyApi\TraditionalBridge\TraditionalBridge.synproj : warning NU1503: Skipping 
 
 This warning is produced because the new solution includes a Traditional Synergy ELB project. When a .NET Core solution is created, Microsofts tooling performs a NuGet package restore on each project in the solution to download and required dependencies. But doing a NuGet restore on a Traditional Synergy project isn't valid, hence the warning message, which can be ignored.
 
-## Using .NET Core CLI Tools to Build and Run a Simple Web Service
+## Build and Run the Web Service
 
 Once you’ve created a solution from the `harmonydemo` template, you can use .NET Core command-line tools (included in the .NET Core SDK) to build the solution and run the resulting Harmony Core web service. This will be a very simple OData web service that includes a simple static home page and is based on code, data, and a repository that are included in every solution created from the `harmonydemo` template. (The code, data, and repository are discussed in [Exploring the Sample Code and Data](#exploring-the-sample-code-and-data) below.)
 
