@@ -15,9 +15,12 @@
   * [Customization File](Customization-File)
   * [Updating a Harmony Core Solution](Updating-Harmony-Core)
 
-* Creating a Basic Service
+* Creating a Demo Service
   * [Creating a Demo Solution](Creating-a-Demo-Solution)
   * [Development Environment Tour](Development-Environment-Tour)
+
+* Creating a Basic Service
+  * [Creating a Basic Solution](Creating-a-Basic-Solution)
   * [Entity Collection Endpoints](Entity-Collection-Endpoints)
   * [Single Entity Endpoints](Single-Entity-Endpoints)
   * [Configuring Self Hosting](Configuring-Self-Hosting)
