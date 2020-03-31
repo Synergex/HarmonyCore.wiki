@@ -21,7 +21,7 @@ dotnet new -i Harmony.Core.ProjectTemplates
 3. Enter a command like the one below to create a new solution. Specifying the `-o <folderName>` option allows you to create a new subfolder for the solution, otherwise the solution will be created in the current folder. By default, the name of the new solution will be based on the name of the containing folder, but you can specify the `-n <solutionName>` option to provide a custom name for the solution.
 
 ```
-dotnet new harmonydemo [-o <folderName>] [-n <solutionName>]
+dotnet new harmonycore [-o <folderName>] [-n <solutionName>]
 ```
 
 You should see various messages scroll by as the solution is created. Here is an example of the output when creating a new solution in a sub folder named MyWebApi:
