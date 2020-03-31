@@ -17,7 +17,7 @@ To create a new solution from the `harmonycore` template:
 3. Enter the following at the command prompt to create the new solution. Replace `<folderName>` with the name of the subfolder that you would like to create and replace `<solutionName>` with the name of the solution that you would like to create. IN many cases these names will be the same. 
 
 ```
-dotnet new harmonycore -n <solutionName> -o <folderName>
+  dotnet new harmonydemo [ -o <folderName> [ -n <solutionName> ]]
 ```
 
 You should see various messages scroll by as the solution is created. The output should start with something like this:
