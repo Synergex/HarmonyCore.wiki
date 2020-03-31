@@ -22,9 +22,9 @@
 * Creating a Basic Service
   * [Creating a Basic Solution](Creating-a-Basic-Solution)
   * [Enabling OData Support](Enabling-OData-Support)
+  * [Configuring Self Hosting](Configuring-Self-Hosting)
   * [Entity Collection Endpoints](Entity-Collection-Endpoints)
   * [Single Entity Endpoints](Single-Entity-Endpoints)
-  * [Configuring Self Hosting](Configuring-Self-Hosting)
   * [API Documentation](Api-Documentation)
   * [Postman Tests](Postman-Tests)
   * [Alternate Key Endpoints](Alternate-Key-Endpoints)
