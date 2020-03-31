@@ -227,13 +227,6 @@ When you are finished testing, close your browser and stop the server applicatio
 
 ## Working in Visual Studio
 
-Earlier, you created, built and ran a sample web service from a Windows command prompt. You could continue using the .NET Core command-line tools to build, test, and run the web service, and you could use a text editor to edit the various source files. But it is more productive to work in and IDE like Visual Studio!
+Recently you created, built and ran a sample web service from a Windows command prompt, but from this point on it makes sense to continue your work in Visual Studio. You should be able to start Visual Studio (we strongly recommend not using any version earlier than 2019) and open the development solution in the normal way.
 
-1. Open the solution in Visual Studio. You can do this from a Windows command prompt by moving to the solution folder and then entering the following command, where `solutionName` is the name of your Harmony Core solution:
-    ```
-    solutionName.sln`
-    ```
-
-2. Once the solution is open in Visual Studio, click the **Collapse All** button in the Solution Explorer toolbar. If Solution Explorer is not visible in Visual Studio, open it by pressing Ctrl + Alt + L.
-
-3. Right-click the Services.Host project node in Solution Explorer and select **Set as StartUp Project** from the context menu. This ensures that the correct project will start when you run or debug your solution from Visual Studio.
+After opening the solution, make sure that you can see the Solution Explorer window, then right-click on the `Services.Host` project select `Set as StartUp Project`. This ensures that the correct project will start when you run or debug your solution from Visual Studio.
