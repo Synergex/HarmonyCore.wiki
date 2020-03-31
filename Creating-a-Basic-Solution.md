@@ -2,7 +2,7 @@
 
 # Creating a Basic Solution
 
-Using the [harmonycore template](Solution-Templates#the-harmonycore-template) is a quick way to create a basic development environment for a custom Harmony Core service that you can easily customize to meet your exact needs.
+Using the [harmonycore](Solution-Templates#the-harmonycore-template) template is a quick way to create a basic development environment for a custom Harmony Core service that you can easily customize to meet your exact needs.
 
 ## Creating a New Solution
 
