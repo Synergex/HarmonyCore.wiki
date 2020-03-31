@@ -24,7 +24,7 @@ dotnet new -i Harmony.Core.ProjectTemplates
 dotnet new harmonycore [-o <folderName>] [-n <solutionName>]
 ```
 
-You should see various messages scroll by as the solution is created. Here is an example of the output when creating a new solution in a sub folder named MyWebApi:
+You should see various messages scroll by as the solution is created. Here is an example of the output when creating a new solution in a sub folder named MyApi:
 
 ```
 D:\> dotnet new harmonycore -o MyApi
