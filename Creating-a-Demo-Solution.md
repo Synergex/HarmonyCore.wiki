@@ -24,7 +24,7 @@ dotnet new -i Harmony.Core.ProjectTemplates
 dotnet new harmonydemo [-o <folderName>] [-n <solutionName>]
 ```
 
-You should see various messages scroll by as the solution is created. Here is an example of the output when creating a new solution in a sub folder named MyWebApi:
+You should see various messages scroll by as the solution is created. Here is an example of the output when creating a new solution in a sub-folder named MyApi:
 
 ```
 D:\> dotnet new harmonydemo -o MyApi
@@ -93,53 +93,97 @@ This warning is produced because the new solution includes a Traditional Synergy
 
 ## Build and Run the Web Service
 
-Once you’ve created a solution from the `harmonydemo` template, you can use .NET Core command-line tools (included in the .NET Core SDK) to build the solution and run the resulting Harmony Core web service. This will be a very simple OData web service that includes a simple static home page and is based on code, data, and a repository that are included in every solution created from the `harmonydemo` template. (The code, data, and repository are discussed in [Exploring the Sample Code and Data](#exploring-the-sample-code-and-data) below.)
+Once you’ve created a solution from the `harmonydemo` template, you can use .NET Core command-line tools (included in the .NET Core SDK) to build the solution and run the resulting Harmony Core web service.
 
-To build and run the simple web service,
+To build and run the simple web service, open a command prompt, make sure you are in the same folder as the new solution that was just created, then set the environment variable `SolutionDir` to point to that location, ensuring that the path specified ends with a trailing backslash character:
 
-1. At a command prompt, make sure you are in the same folder as the new solution that was just created, then set the environment variable `SolutionDir` to point to that location, ensuring that the path specified ends with a trailing backslash character:
+```
+cd <solutionFolder>
+set SolutionDir = %CD%\
+```
 
-    ```
-    cd <solutionFolder>
-    set SolutionDir = %CD%\
-    ```
+Then move into the Services.Host directory, which contains the project that defines the self-hosting program. From here you can build the solution, like this:
 
-2. Now move into the Services.Host directory, which contains the project that defines the self-hosting program. From here you can build the solution, like this:
-    ```
-    cd Services.Host
-    dotnet build
-    ```
+```
+cd Services.Host
+dotnet build
+```
 
-    As the project builds, you will see messages that start with something like this:
-    ```
-    Microsoft (R) Build Engine version 16.5.0+d4cbfca49 for .NET Core
-    Copyright (C) Microsoft Corporation. All rights reserved.
+As the project builds, you will see various messages, like this:
 
-    Restore completed in 29.01 ms for C:\...\Services.Isolated\Services.Isolated.synproj.
-    Restore completed in 28.67 ms for C:\...\Services\Services.synproj.
-    Restore completed in 28.62 ms for C:\...\Services.Models\Services.Models.synproj.
-    ```
+```
+D:\MyApi\Services.Host> dotnet build
+Microsoft (R) Build Engine version 16.5.0+d4cbfca49 for .NET Core
+Copyright (C) Microsoft Corporation. All rights reserved.
 
-    If you see a “Build succeeded” message at the end of the output, your Harmony Core application is ready to run. You can ignore NU1605 warnings, which log version issues that the project creation process had to workaround.
+  Restore completed in 29.4 ms for D:\MyApi\Services.Models\Services.Models.synproj.
+  Restore completed in 29.36 ms for D:\MyApi\Services\Services.synproj.
+  Restore completed in 29.36 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
+  Restore completed in 29.34 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
+  Restore completed in 31.99 ms for D:\MyApi\Services.Host\Services.Host.synproj.
+  Restore completed in 28.51 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
+  Restore completed in 28.46 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
+  Restore completed in 28.46 ms for D:\MyApi\Services.Models\Services.Models.synproj.
+  Restore completed in 29.08 ms for D:\MyApi\Services.Host\Services.Host.synproj.
+  Restore completed in 28.49 ms for D:\MyApi\Services\Services.synproj.
+  Repository ->
+  Restore completed in 5.79 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
+  Restore completed in 5.79 ms for D:\MyApi\Services.Models\Services.Models.synproj.
+  Restore completed in 35.05 ms for D:\MyApi\Services\Services.synproj.
+  Restore completed in 34.68 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
+  Restore completed in 34.71 ms for D:\MyApi\Services.Models\Services.Models.synproj.
+  Restore completed in 35.94 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
+  Restore completed in 31.8 ms for D:\MyApi\Services.Models\Services.Models.synproj.
+  Restore completed in 31.15 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
+  Restore completed in 31.16 ms for D:\MyApi\Services.Models\Services.Models.synproj.
+  Restore completed in 31.15 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
+  Services.Models -> D:\MyApi\Services.Models\bin\Debug\netcoreapp3.1\Services.Models.dll
+  Services.Controllers -> D:\MyApi\Services.Controllers\bin\Debug\netcoreapp3.1\Services.Controllers.dll
+  Services.Isolated -> D:\MyApi\Services.Isolated\bin\Debug\netcoreapp3.1\Services.Isolated.dll
+  Services -> D:\MyApi\Services\bin\Debug\netcoreapp3.1\Services.dll
+  Services.Host -> D:\MyApi\Services.Host\bin\Debug\netcoreapp3.1\Services.Host.dll
 
-3. Start the self-hosting program by entering the following command:
-    ```
-    dotnet run
-    ```
-    You should see output that ends with something like the following. (Again, ignore NU1605 errors.)
-    ```
-    API documentation is available at https://localhost:8086/api-docs
-    Hosting environment: Development
-    Content root path: D:\MyWebServices\Services.Host\bin\Debug\netcoreapp2.1\
-    Now listening on: http://localhost:8085
-    Now listening on: https://localhost:8086
-    Application started. Press Ctrl+C to shut down.
-    ```
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
 
-4. To view the home page for the web service, use a browser to navigate to https://localhost:8086.
+Time Elapsed 00:00:19.16
 
-5. Try the various links on the page. For example, if you click on the “Single customer” link under the “Primary key access” heading, you should see a response with the following. Note that this is formatted because it was accessed via Chrome with the [JSON Viewer plugin](Required-Tools).
-    ```
+D:\MyApi\Services.Host>
+```
+
+If you see a “Build succeeded” message near to the end of the output, your Harmony Core application is ready to run.
+
+Now you can start the self-hosting program by entering the following command:
+
+```
+dotnet run
+```
+
+As the self-hosting program starts you should see output similar to this:
+
+```
+API documentation is available at https://localhost:8086/api-docs
+Hosting environment: Development
+Content root path: D:\MyApi\Services.Host\bin\Debug\netcoreapp3.1\
+Now listening on: http://localhost:8085
+Now listening on: https://localhost:8086
+Application started. Press Ctrl+C to shut down.
+```
+
+## Testing the Web Service
+
+If you read the output from the hosting program you will notice that part of the information is the URL that your web service is listening at. By default this will be:
+
+```
+https://localhost:8086.
+```
+
+Open a web browser and navigate to that URL; you should see the default home page for the Harmony Core demo service. This is simply a static HTML page that contains various links to various things exposed by the service. 
+
+Try out some of the links on the page. For example, if you click on the [Single customer](https://localhost:8086/odata/v1/Customers(1)) link you should see a response that looks something like this:
+
+```
     // 20191212142744
     // https://localhost:8086/odata/v1/Customers(1)
 
@@ -161,12 +205,25 @@ To build and run the simple web service,
       "CreditLimit": 2000.00,
       "GlobalRFA": "ACAAAAAA4xlSqQ=="
     }
-    ```
-    This confirms that the web service is working.
+```
 
-6. Close the browser window and stop the server application by switching focus to the command prompt and pressing Ctrl + C.
+This confirms that the web service is working.
 
-## Opening the Solution in Visual Studio and Setting the Startup Project
+If the data looks more like this:
+
+```
+{"@odata.context":"https://localhost:8086/odata/v1/$metadata#Customers/$entity","@odata.etag":"W/\"YmluYXJ5J0
+FDQUFBQUFBNHhsU3FRPT0n\"","CustomerNumber":1,"Name":"San Pablo Nursery","Street":"1324 San Pablo Dam Road","Cit
+y":"San Pablo","State":"CA","ZipCode":94806,"Contact":"Karen Graham","Phone":"(555) 912-2341","Fax":"(555) 912-2342","FavoriteItem":13,"PaymentTermsCode":"01","TaxId":559244251,"CreditLimit":2000.00,"GlobalRFA":"ACAAAAAA4x
+lSqQ=="}
+```
+Then you don't have a JSON-formatting browser plug-in installed. Not to worry, that's what the data actually looks like!
+
+## Stopping the Self-Hosting Program
+
+When you are finished testing, close your browser and stop the server application by switching focus to the command prompt window and pressing Ctrl + C.
+
+## Working in Visual Studio
 
 Earlier, you created, built and ran a sample web service from a Windows command prompt. You could continue using the .NET Core command-line tools to build, test, and run the web service, and you could use a text editor to edit the various source files. But it is more productive to work in and IDE like Visual Studio!
 
