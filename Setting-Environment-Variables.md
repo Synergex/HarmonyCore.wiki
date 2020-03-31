@@ -88,7 +88,59 @@ There are two other partial methods that can be used to customize the environmen
 
 ## Using appsettings.json
 
-Environment variable settings in an appsettings.json file are used at runtime. See [appsettings.json](#appsettingsjson-files) below.
+The default environment that is created by the Harmony Core solution templates includes two files that can be used to store application settings. These files are:
+
+```
+  Services.Host\appsettings.json
+  Services.Host\appsettings.Development.json
+```
+
+There is also code in the generated Startup class (Services\Startup.dbl) that:
+
+1. Sets environment variables based on all application settings.
+2. Makes the settings available as a service through the dependency injection container.
+
+By default, the appsettings.json files are used to configure the verbosity ports that the Harmony Core service listens on, and the verbosity of the logging environment. The normal appsettings.json file contains:
+
+```
+  {
+    "AppSettings": {
+      "HttpPort": 80,
+      "HttpsPort": 443,
+      "EnvironmentVariables": [
+        {
+          "Name": "HARMONY_TOKEN_DURATION",
+          "Value": "1"
+        },
+        {
+          "Name": "HARMONY_LOG_LEVEL",
+          "Value": "2"
+        }
+      ]
+    }
+}
+```
+
+While the appsettings.Development.json contains:
+
+```
+{
+  "AppSettings": {
+    "HttpPort": 8085,
+    "HttpsPort": 8086,
+    "EnvironmentVariables": [
+      {
+        "Name": "HARMONY_TOKEN_DURATION",
+        "Value": "8767"
+      },
+      {
+        "Name": "HARMONY_LOG_LEVEL",
+        "Value": "6"
+      }
+    ]
+  }
+}
+```
 
 Harmony Core, like many .NET Core applications, uses configuration settings in appsettings.json files. The `Startup` class that’s generated for a Harmony Core web service turns settings in appsettings.json into logicals. For example, the following code from an appsettings.json file sets HARMONY_LOG_LEVEL to 2:
 
@@ -108,8 +160,13 @@ Harmony Core, like many .NET Core applications, uses configuration settings in a
   }
 }
 ```
-If a setting in appsettings.json is changed while your web service is running, the corresponding environment setting is automatically updated via the ASP.NET Core configuration system without requiring the web service to be restarted. 
-One of the primary advantages to using appsettings.json is that you can have more than one of these files. For example, if you have an appsettings.json file, its settings will be superseded by an appsettings.Mydevelopment.json file if your application is run in a “Mydevelopment” environment. For information on environments, see [Microsoft’s documentation on environments in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/environments), and for more information on appsettings.json files, see [Microsoft Documentation on ASP.NET configuration](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/).
+The settings file that is used is determined by the value of the environment variable `ASPNETCORE_ENVIRONMENT`, which is set in the `Services.Host` Visual Studio project to a value of `Development`, thus causing the `appsettings.Development,json` file to be used.
+
+When your service is started outside of the Visual Studio environment, this environment variable would not be present (unless you set it yourself), and so the `appsettings.json` file would be used.
+
+If you change the content of the appsettings.json file while your service is running, the ASP.NET Core configuration system will detect the change and will update the application settings on the fly.
+ 
+For additional information on environments, see [Microsoft’s documentation on environments in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/environments), and for more information on appsettings.json files, see [Microsoft Documentation on ASP.NET configuration](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/).
 
 ## Using synergy.ini
 
