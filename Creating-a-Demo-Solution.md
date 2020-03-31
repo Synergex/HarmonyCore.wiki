@@ -4,23 +4,6 @@
 
 Using the [harmonydemo template](Solution-Templates#the-harmonydemo-template) is a quick way to create a fully configured and working Harmony Core development environment, and is a great way for a new Harmony Core developer to become familiar with how Harmony Core works. You can also use the resulting solution as the starting point for your own Harmony Core development, as it is easy to remove the code that is generated for the Harmony Core sample environment and start generating code for your own data structures and business logic instead. 
 
-In this topic, we use the `harmonydemo` template to create, build, run, and explore a basic Harmony Core solution and the web services that it creates. We also discuss how you can replace the sample code and data with your own code and data. This topic includes the following:
-
-- [Creating a New Solution](#creating-a-new-solution) 
-- [Using .NET Core CLI Tools to Build and Run a Simple Web Service](#using-net-core-cli-tools-to-build-and-run-a-simple-web-service) 
-- [Opening the Solution in Visual Studio and Setting the Startup Project](#opening-the-solution-in-visual-studio-and-setting-the-startup-project)
-- [Generating Code](#generating-code)
-- [Building and Running the Web Service from Visual Studio](#building-and-running-the-web-service-from-visual-studio)
-- [Exploring the Sample Code and Data](#exploring-the-sample-code-and-data)
-    - [Understanding the Sample Data and Repository](#understanding-the-sample-data-and-repository)
-    - [Examining a Model Class](#examining-a-model-class)
-    - [Examining a MetaData Class](#examining-a-metadata-class)
-    - [Examining Code that Creates the EDM](#examining-code-that-creates-the-edm)
-    - [Examining the DbContext Class](#examining-the-dbcontext-class)
-    - [Examining a Controller Class](#examining-a-controller-class)
-    - [Examining Startup.dbl](#examining-startupdbl)
-- [Replacing the Sample Code and Data](#replacing-the-sample-code-and-data)
-
 ## Creating the New Solution
 
 In the following steps, we’ll create a solution from the `harmonydemo` template, which provides everything you need (projects, references, sample code, and data, etc.) to get a simple web service up and running in a few easy steps. 
