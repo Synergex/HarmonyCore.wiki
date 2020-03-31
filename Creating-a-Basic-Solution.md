@@ -83,7 +83,7 @@ Having used the `dotnet` command-line tool to create your new development soluti
 
 Start Visual Studio and use the `Open a Project or Solution` option to open the new solution, then go to Solution Explorer. If you can't see Explorer, select `View -> Solution Explorer` from the menu. If the contents of the Solution Explorer are expanded, start by clicking the `Collapse All` button. Having done so you should see something like this:
 
-![Harmony Core Logo](images/DemoTemplateProjects.png)
+![Harmony Core Logo](images/CoreTemplateProjects.png)
 
 ## Providing Your Repository Schema
 
