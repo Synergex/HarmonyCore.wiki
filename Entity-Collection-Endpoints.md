@@ -35,3 +35,7 @@ Enabling this option causes an additional GET method to be generated in each of 
       mreturn Ok(DBContext.Customers)
   endmethod
 ```
+
+***
+If you are working the **Creating a Basic Solution** tutorial, continue with [Single Entity Endpoints](Single-Entity-Endpoints)
+***
