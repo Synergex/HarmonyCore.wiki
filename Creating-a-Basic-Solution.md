@@ -97,75 +97,14 @@ If your intention is to start generating services for your own data structures a
 ========== Rebuild All: 1 succeeded, 0 failed, 0 skipped ==========
 ```
 
-Note that for the remainder of this tutorial we will continue to work with the Harmony Core sample repository and data.
+## Customizing the Service
 
-## Configuring The Regen Batch File
+In the previous steps, you have created a "shell" environment into which you can start adding various types of data-centric or code-centric RESTful Web Service endpoints. The direction that you take from this point will depend on your requirements, but to get a good basic understanding of how Harmony Core services are built and work, we recommend following the following workflow.
 
-One of the advantages when using the `harmonycore` template as the starting point for Harmony Core development is that code generation is built into the solution. Code generation uses repository definitions to create the OData and Entity Framework classes needed to expose your data via OData web services. 
+* 1
+* 2
+* 3
 
-1. In Solution Explorer, double-click on `Solution Items\regen.bat` to edit the file.
-
-2. Find the code that sets the `DATA_STRUCTURES` environment variable. Notice that this setting lists all the repository structures for the sample data (which is described in [Understanding the Sample Data and Repository](#understanding-the-sample-data-and-repository) below). 
-
-Before you can generate code the names of the repository structures for the data you want to be exposed must be listed in the DATA_STRUCTURES environment variable. For the sample data and repository, this is already configured, so don’t change this setting.
-
-Pick options
-ODATA
-SELF HOST
-CREATE DATA
-API VERSIONING
-NO ENDPOINTS!!!!
-
-3. Close and save the regen batch file. 
-
-## Generating Initial Code
-
-4. With the solution open in Visual Studio, select **Tools > Command Prompt** from the Visual Studio menu, and at the command prompt navigate to the solution directory (e.g., "cd ..").
-
-5. Move up to the solution folder, then execute the regen.bat file, like this:
-    ```
-    cd ..
-    regen.bat
-    ````
-
-You should see messages as the code generation process completes, and if all is well the final message should say "DONE".
-
-The following files are generated:
-- DbContext.dbl, which has an entity framework `DbContext` class, is generated to the Services.Models folder.
-- EdmBuilder.dbl, which has an entity framework `EdmBuilder` class, is generated to the Services folder.
-- Startup.dbl, which has a `Startup` class, is generated to the Services folder.
-
-## Adding Generated Code to Projects
+In terms of the instructions that you will find in subsequent pages, we will continue to use the Harmony Core sample repository, but you may prefer to continue with your own schema. In that case, do realize that it may be necessary for you to make some changes in your repository, to provide additional information that Harmony Core can leverage, or by adding things like relations, which may not already be present in your repository.
 
 
-## Building the Solution
-
-
-## Running Your Service For the First Time
-
-In the Visual Studio Solution Explorer, right-click the Services.Host project and select **Set as StartUp Project**. This ensures that the correct project will start when you run or debug your solution from Visual Studio.
-
-Start the application
-
-You should see output that ends with something like the following.
-
-```
-  API documentation is available at https://localhost:8086/api-docs
-  Hosting environment: Development
-  Content root path: D:\MyWebServices\Services.Host\bin\Debug\netcoreapp2.1\
-  Now listening on: http://localhost:8085
-  Now listening on: https://localhost:8086
-  Application started. Press Ctrl+C to shut down.
-```
-
-Visiting Your Services Home Page
-
-To view the home page for the web service, use a browser to navigate to https://localhost:8086.
-
-## Testing GET Operations in a Browser
-
-There are no operations to test yet, just service info and metadata.
-
-## Stopping The Service
-
-Stop the server application by switching focus to the command prompt and pressing Ctrl + C.
