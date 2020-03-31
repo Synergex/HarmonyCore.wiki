@@ -21,6 +21,7 @@
 
 * Creating a Basic Service
   * [Creating a Basic Solution](Creating-a-Basic-Solution)
+  * [Enabling OData Support](Enabling-OData-Support)
   * [Entity Collection Endpoints](Entity-Collection-Endpoints)
   * [Single Entity Endpoints](Single-Entity-Endpoints)
   * [Configuring Self Hosting](Configuring-Self-Hosting)
