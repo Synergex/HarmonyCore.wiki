@@ -79,6 +79,11 @@ D:\>
 
 ## Opening the Solution in Visual Studio
 
+Having used the `dotnet` command-line tool to create your new development solution,  you can now work in Visual Studio from this point on. Although Visual Studio 2017 is theoretically supported, we find that .NET Core development in Visual Studio 2017 is not in great shape, and Microsoft are putting all of their resources on Visual Studio 2019, which we strongly recommend using.
+
+Start Visual Studio and use the `Open a Project or Solution` option to open the new solution, then go to Solution Explorer. If you can't see Explorer, select `View -> Solution Explorer` from the menu. If the contents of the Solution Explorer are expanded, start by clicking the `Collapse All` button. Having done so you should see something like this:
+
+![Harmony Core Logo](images/DemoTemplateProjects.png)
 
 ## Providing Your Repository Schema
 
