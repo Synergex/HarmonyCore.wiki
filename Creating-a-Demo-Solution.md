@@ -179,7 +179,9 @@ If you read the output from the hosting program you will notice that part of the
 https://localhost:8086.
 ```
 
-Open a web browser and navigate to that URL; you should see the default home page for the Harmony Core demo service. This is simply a static HTML page that contains various links to various things exposed by the service. 
+Open a web browser and navigate to that URL; you should see the default home page for the Harmony Core demo service. This is simply a static HTML page that contains various links to various things exposed by the service:
+
+![Harmony Core Demo Home Page](images/HomePage.png)
 
 Try out some of the links on the page. For example, if you click on the [Single customer](https://localhost:8086/odata/v1/Customers(1)) link you should see a response that looks something like this:
 
