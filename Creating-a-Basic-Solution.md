@@ -107,4 +107,6 @@ In the previous steps, you have created a "shell" environment into which you can
 
 In terms of the instructions that you will find in subsequent pages, we will continue to use the Harmony Core sample repository, but you may prefer to continue with your own schema. In that case, do realize that it may be necessary for you to make some changes in your repository, to provide additional information that Harmony Core can leverage, or by adding things like relations, which may not already be present in your repository.
 
+You will find more specific information in [Repository Setup](Repository-Setup).
+
 
