@@ -8,5 +8,5 @@
 
 
 ***
-If you are working the **Creating a Basic Solution** tutorial, continue with [Entity Collection Endpoints](Entity-Collection-Endpoints)
+If you are working the **Creating a Basic Solution** tutorial, continue with [Configuring Self Hosting](Configuring-Self-Hosting)
 ***
