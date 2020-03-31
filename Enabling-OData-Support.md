@@ -119,8 +119,14 @@ set ENABLE_ODATA_ENVIRONMENT=YES
 
 ## Generating the Initial Code
 
-Make sure that you have saved your changes to the regen batch file, then use the `Tools > Command Prompt (x64)` menu option to open a Windows command prompt. In the command prompt
+Make sure that you have saved your changes to the regen batch file, then use the `Tools > Command Prompt (x64)` menu option to open a Windows command prompt. In the command prompt, type the following commands:
 
+```
+cd ..
+regen
+```
+
+As the regen batch file executes you will see various messages confirming which source files are being generated, like this:
 
 ```
 codegen -s CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -a CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -fo CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -t ODataModel ODataMetaData -i D:\MyApi\Templates -o D:\MyApi\Services.Models -n Services.Models -e -lf -u D:\MyApi\UserDefinedTokens.tkn -rps D:\MyApi\Repository\bin\Debug\rpsmain.ism D:\MyApi\Repository\bin\Debug\rpstext.ism -r
@@ -163,12 +169,37 @@ Task complete, 2 files generated.
 
 DONE!
 ```
+If you inspect the output closely you will see that a total of 18 source files were generated into three different locations:
+
+```
+Services
+Services.Controllers
+Services.Models
+```
 
 ## Adding the Code to Projects
 
+The next step is to add the new source files that were just generated to the various Visual Studio projects:
+
+1. Right-click on the `Services` project and select `Add > Existing Item`
+2. Select the two source files (`EdmBuilder.dbl and Startup.dbl`) and click the `Add` button.
+3. Repeat the process for the Services.Controllers project, adding five new source files. If in doubt, select them all.
+4. Repeat the process for the Services.Models project, adding eleven new source files. If in doubt, select them all.
 
 ## Building the Service
 
+```
+1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
+2>------ Rebuild All started: Project: Services.Models, Configuration: Debug Any CPU ------
+3>------ Rebuild All started: Project: Services.Controllers, Configuration: Debug Any CPU ------
+4>------ Rebuild All started: Project: Services.Isolated, Configuration: Debug Any CPU ------
+5>------ Rebuild All started: Project: Services, Configuration: Debug Any CPU ------
+6>------ Rebuild All started: Project: Services.Host, Configuration: Debug Any CPU ------
+6>	bin\Debug\netcoreapp3.1\(0,0): Error DBL-F-NULPR: %DBL-F-NULPR, No primary files specified
+6>Done building project "Services.Host.synproj" -- FAILED.
+StopBuild: Build canceled because project Services.Host failed to build.
+Build has been canceled.
+```
 
 ***
 If you are working the **Creating a Basic Solution** tutorial, continue with [Configuring Self Hosting](Configuring-Self-Hosting)
