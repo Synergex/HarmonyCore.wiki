@@ -82,14 +82,14 @@ Restore succeeded.
 D:\>
 ```
 
-You will notice that early in these messages is an NU1503 warning:
+You may notice an NU1503 warning early in the output:
 
 ```
 Running 'dotnet restore' on MyApi\MyApi.sln...
 D:\MyApi\TraditionalBridge\TraditionalBridge.synproj : warning NU1503: Skipping restore for project 'D:\MyApi\TraditionalBridge\TraditionalBridge.synproj'. The project file may be invalid or missing targets required for restore. [D:\MyApi\MyApi.sln]
 ```
 
-This warning is being generated because the solution that was just created includes a Traditional Synergy ELB project named TraditionalBridge.synproj. When a .NET Core solution is created a NuGet package restore is performed for each project in the solution, but it is not valid to perform this operation on a Traditional Synergy project, hence the warning message, which can be ignored.
+This warning is produced because the new solution includes a Traditional Synergy ELB project. When a .NET Core solution is created, Microsofts tooling performs a NuGet package restore on each project in the solution to download and required dependencies. But doing a NuGet restore on a Traditional Synergy project isn't valid, hence the warning message, which can be ignored.
 
 ## Using .NET Core CLI Tools to Build and Run a Simple Web Service
 
