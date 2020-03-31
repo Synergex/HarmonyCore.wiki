@@ -97,14 +97,14 @@ Once you’ve created a solution from the `harmonydemo` template, you can use .N
 
 To build and run the simple web service,
 
-1. At a command prompt, move into the new folder that was just created, and set an environment variable called `SolutionDir` to point to that location, ensuring that the path specified ends with a trailing backslash character:
+1. At a command prompt, make sure you are in the same folder as the new solution that was just created, then set the environment variable `SolutionDir` to point to that location, ensuring that the path specified ends with a trailing backslash character:
 
     ```
-    cd <folderName>
+    cd <solutionFolder>
     set SolutionDir = %CD%\
     ```
 
-2. Next, move to the Services.Host directory. This is the location of the self-hosting program. Then you can build the new solution, like this:
+2. Now move into the Services.Host directory, which contains the project that defines the self-hosting program. From here you can build the solution, like this:
     ```
     cd Services.Host
     dotnet build
