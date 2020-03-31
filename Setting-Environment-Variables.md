@@ -170,4 +170,6 @@ For more information about environments, refer to Microsoft’s [Use multiple en
 
 ## Using synergy.ini
 
-If the Synergy environment variable [SFWINIPATH](https://www.synergex.com/docs/evso/evsoChap1SFWINIPATH.htm) is set in your environment before the [Synergy Runtime library](https://www.synergex.com/docs/sdi/gsChap7Synergynetrequirements.htm) is loaded for your web service, settings in the [synergy] and [colors] sections of the specified synergy.ini file will be used for the web service.
+On Windows systems, if the environment variable [SFWINIPATH](https://www.synergex.com/docs/evso/evsoChap1SFWINIPATH.htm) is set in your environment before the [Synergy Runtime library](https://www.synergex.com/docs/sdi/gsChap7Synergynetrequirements.htm) is loaded for your web service, then the settings in the [synergy] and [colors] sections of the specified synergy.ini will be available for use as environment variables in your service.
+
+Bear in mind though that you can't rely on either of the two mechanisms described above to set the value of the `SFWINIPATH` environment variable, as both are implemented by running Synergy code, so the Synergy runtime has already been loaded and so it is already too late to set SFWINIPATH and process the synergy.ini file.
