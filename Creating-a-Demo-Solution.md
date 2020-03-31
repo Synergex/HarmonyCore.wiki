@@ -21,43 +21,92 @@ In this topic, we use the `harmonydemo` template to create, build, run, and expl
     - [Examining Startup.dbl](#examining-startupdbl)
 - [Replacing the Sample Code and Data](#replacing-the-sample-code-and-data)
 
-## Creating a New Solution
+## Creating the New Solution
 
-In the following steps, we’ll create a solution from the `harmonydemo` template, which provides everything you need (projects, references, sample code, and data, etc.) to get a simple Harmony Core web service up and running in a few easy steps. 
+In the following steps, we’ll create a solution from the `harmonydemo` template, which provides everything you need (projects, references, sample code, and data, etc.) to get a simple web service up and running in a few easy steps. 
 
-To create a solution from the `harmonydemo` project template:
+To create a new solution:
 
-1. Make sure the template is installed on your machine. For information on checking for this template on your machine and installing it, see [installing the templates](Solution-Templates#installing-the-templates).
+1. Make sure the template is installed on your machine, and that you have the latest version available:
+
+```
+dotnet new -i Harmony.Core.ProjectTemplates
+```
 
 2. Open a Windows command prompt and move to the location where you would like the solution to be created. In the next step, a subfolder will be created in this location, and files and folders for the new solution will be added to that subfolder.
 
-3. Enter the following at the command prompt to create the new solution. Replace `<folderName>` with the name of the subfolder that you would like to create and replace `<solutionName>` with the name of the solution that you would like to create. IN many cases these names will be the same. 
+3. Enter a command like the one below to create a new solution. Specifying the `-o <folderName>` option allows you to create a new subfolder for the solution, otherwise the solution will be created in the current folder. By default, the name of the new solution will be based on the name of the containing folder, but you can specify the `-n <solutionName>` option to provide a custom name for the solution.
 
 ```
-dotnet new harmonydemo [ -o <folderName> [ -n <solutionName> ]]
+dotnet new harmonydemo [-o <folderName>] [-n <solutionName>]
 ```
 
-You should see various messages scroll by as the solution is created. The output should start with something like this:
+You should see various messages scroll by as the solution is created. Here is an example of the output when creating a new solution in a sub folder named MyWebApi:
 
 ```
+D:\> dotnet new harmonydemo -o MyApi
 The template "Harmony Core Demo Solution" was created successfully.
 
 Processing post-creation actions...
-```
+Running 'dotnet restore' on MyApi\MyApi.sln...
+D:\MyApi\TraditionalBridge\TraditionalBridge.synproj : warning NU1503: Skipping restore for project 'D:\MyApi\TraditionalBridge\TraditionalBridge.synproj'. The project file may be invalid or missing targets required for restore. [D:\MyApi\MyApi.sln]
+  Restore completed in 487.16 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
+  Restore completed in 487.08 ms for D:\MyApi\Services\Services.synproj.
+  Restore completed in 487.08 ms for D:\MyApi\Services.Host\Services.Host.synproj.
+  Restore completed in 487.13 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
+  Restore completed in 487.08 ms for D:\MyApi\Services.Models\Services.Models.synproj.
 
-And it should end with this:
-
-```
 Restore succeeded.
+Running 'dotnet restore' on MyApi\Repository/Repository.synproj...
+  Nothing to do. None of the projects specified contain packages to restore.
+
+Restore succeeded.
+Running 'dotnet restore' on MyApi\Services/Services.synproj...
+  Restore completed in 33.58 ms for D:\MyApi\Services.Models\Services.Models.synproj.
+  Restore completed in 33.61 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
+  Restore completed in 33.58 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
+  Restore completed in 33.68 ms for D:\MyApi\Services\Services.synproj.
+
+Restore succeeded.
+Running 'dotnet restore' on MyApi\Services.Controllers/Services.Controllers.synproj...
+  Restore completed in 32.91 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
+  Restore completed in 32.91 ms for D:\MyApi\Services.Models\Services.Models.synproj.
+
+Restore succeeded.
+Running 'dotnet restore' on MyApi\Services.Host/Services.Host.synproj...
+  Restore completed in 27.57 ms for D:\MyApi\Services\Services.synproj.
+  Restore completed in 28.28 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
+  Restore completed in 28.29 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
+  Restore completed in 27.58 ms for D:\MyApi\Services.Models\Services.Models.synproj.
+  Restore completed in 30.45 ms for D:\MyApi\Services.Host\Services.Host.synproj.
+
+Restore succeeded.
+Running 'dotnet restore' on MyApi\Services.Isolated/Services.Isolated.synproj...
+  Restore completed in 28.43 ms for D:\MyApi\Services.Models\Services.Models.synproj.
+  Restore completed in 28.65 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
+  Restore completed in 28.65 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
+
+Restore succeeded.
+Running 'dotnet restore' on MyApi\Services.Models/Services.Models.synproj...
+  Restore completed in 26.78 ms for D:\MyApi\Services.Models\Services.Models.synproj.
+
+Restore succeeded.
+Running 'dotnet restore' on MyApi\TraditionalBridge/TraditionalBridge.synproj...
+
+Restore succeeded.
+
+
+D:\>
 ```
 
-You may notice that one of the first messages is a NU1503 warning:
+You will notice that early in these messages is an NU1503 warning:
 
 ```
-C:\MyWebServices\TraditionalBridge\TraditionalBridge.synproj : warning NU1503: Skipping restore for project 'C:\MyWebServices\TraditionalBridge\TraditionalBridge.synproj'. The project file may be invalid or missing targets required for restore. [C:\MyWebServices\MyWebServices.sln]
+Running 'dotnet restore' on MyApi\MyApi.sln...
+D:\MyApi\TraditionalBridge\TraditionalBridge.synproj : warning NU1503: Skipping restore for project 'D:\MyApi\TraditionalBridge\TraditionalBridge.synproj'. The project file may be invalid or missing targets required for restore. [D:\MyApi\MyApi.sln]
 ```
 
-Ignore this warning and the NU1605 warnings that follow it. The NU1503 warning shown above occurs because the TraditionalBridge project created in this process is not a .NET Core project. The NU1605 warnings record NuGet package version issues that the project creation process had to workaround.
+This warning is being generated because the solution that was just created includes a Traditional Synergy ELB project named TraditionalBridge.synproj. When a .NET Core solution is created a NuGet package restore is performed for each project in the solution, but it is not valid to perform this operation on a Traditional Synergy project, hence the warning message, which can be ignored.
 
 ## Using .NET Core CLI Tools to Build and Run a Simple Web Service
 
