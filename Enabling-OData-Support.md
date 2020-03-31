@@ -46,17 +46,123 @@ We're also assuming that each STRUCTURE is assigned to exactly one FILE definiti
 If these assumptions are correct, as indeed they are for the Harmony Core sample repository, then all you need to do is list the structures that you want to use, separated by spaces, 
 in the DATA_STRUCTURES environment variable.
 
-In the file, specify the names of five repository structures, like this:
+Edit the batch file and use the DATA_STRUCTURES environment variable to specify the names of the five repository structures, like this:
 
 ```
 set DATA_STRUCTURES=CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS
 ```
 
+When working with your own repository you may find that you need to specify more information using some of the other environment variables. Just below in the batch file, you will find a brief description relating to the use of each of the other environment variables. 
+
+## Code Generation Options
+
+The batch code generation batch file defines various options that determine which source files are generated, from which CodeGen templates, and in some cases what code is generated within those files.
+
+If you scroll down to around line 90 you will see a large block of `set` statements that are all commented out via `rem` (remark) statements, like this:
+
+```
+rem set ENABLE_ODATA_ENVIRONMENT=YES
+rem set ENABLE_GET_ALL=-define ENABLE_GET_ALL
+rem set ENABLE_GET_ONE=-define ENABLE_GET_ONE
+rem set ENABLE_SELF_HOST_GENERATION=YES
+rem set DO_NOT_SET_FILE_LOGICALS=-define DO_NOT_SET_FILE_LOGICALS
+rem set ENABLE_CREATE_TEST_FILES=-define ENABLE_CREATE_TEST_FILES
+rem set ENABLE_SWAGGER_DOCS=-define ENABLE_SWAGGER_DOCS
+rem set ENABLE_API_VERSIONING=-define ENABLE_API_VERSIONING
+rem set ENABLE_POSTMAN_TESTS=YES
+rem set ENABLE_ALTERNATE_KEYS=-define ENABLE_ALTERNATE_KEYS
+rem set ENABLE_COUNT=-define ENABLE_COUNT
+rem set ENABLE_PROPERTY_ENDPOINTS=-define ENABLE_PROPERTY_ENDPOINTS
+rem set ENABLE_PROPERTY_VALUE_DOCS=-define ENABLE_PROPERTY_VALUE_DOCS
+rem set ENABLE_SELECT=-define ENABLE_SELECT
+rem set ENABLE_FILTER=-define ENABLE_FILTER
+rem set ENABLE_ORDERBY=-define ENABLE_ORDERBY
+rem set ENABLE_TOP=-define ENABLE_TOP
+rem set ENABLE_SKIP=-define ENABLE_SKIP
+rem set ENABLE_RELATIONS=-define ENABLE_RELATIONS
+rem set ENABLE_PUT=-define ENABLE_PUT
+rem set ENABLE_POST=-define ENABLE_POST
+rem set ENABLE_PATCH=-define ENABLE_PATCH
+rem set ENABLE_DELETE=-define ENABLE_DELETE
+rem set ENABLE_SPROC=-define ENABLE_SPROC
+rem set ENABLE_ADAPTER_ROUTING=-define ENABLE_ADAPTER_ROUTING
+rem set ENABLE_AUTHENTICATION=-define ENABLE_AUTHENTICATION
+rem set ENABLE_CUSTOM_AUTHENTICATION=-define ENABLE_CUSTOM_AUTHENTICATION
+rem set ENABLE_FIELD_SECURITY=-define ENABLE_FIELD_SECURITY
+rem set ENABLE_SIGNALR=-define ENABLE_SIGNALR
+rem set ENABLE_UNIT_TEST_GENERATION=YES
+rem set ENABLE_CASE_SENSITIVE_URL=-define ENABLE_CASE_SENSITIVE_URL
+rem set ENABLE_CORS=-define ENABLE_CORS
+rem set ENABLE_IIS_SUPPORT=-define ENABLE_IIS_SUPPORT
+rem set ENABLE_OVERLAYS=-f o
+rem set ENABLE_ALTERNATE_FIELD_NAMES=-af
+rem set ENABLE_READ_ONLY_PROPERTIES=-define ENABLE_READ_ONLY_PROPERTIES
+rem set ENABLE_TRADITIONAL_BRIDGE_GENERATION=YES
+rem set ENABLE_XFSERVERPLUS_MIGRATION=YES
+rem set ENABLE_XFSERVERPLUS_MODEL_GENERATION=YES
+rem set ENABLE_BRIDGE_SAMPLE_DISPATCHERS=-define ENABLE_BRIDGE_SAMPLE_DISPATCHERS
+rem set ENABLE_BRIDGE_OPTIONAL_PARAMETERS=YES
+```
+
+Each of these options is used to enable or disable some feature, or some functionality within the resulting RESTful web service. Each of these options does one of two things:
+
+1. Cause additional source files to be generated.
+2. Cause some change in the content of the files being generated.
+
 ## Selecting Options for a Basic OData Environment
 
+The next step is to select the specific options needed to get a basic OData environment up and running. To do this, remove the `rem` comments from the following options:
+
+```
+set ENABLE_ODATA_ENVIRONMENT=YES
+```
 
 ## Generating the Initial Code
 
+Make sure that you have saved your changes to the regen batch file, then use the `Tools > Command Prompt (x64)` menu option to open a Windows command prompt. In the command prompt
+
+
+```
+codegen -s CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -a CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -fo CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -t ODataModel ODataMetaData -i D:\MyApi\Templates -o D:\MyApi\Services.Models -n Services.Models -e -lf -u D:\MyApi\UserDefinedTokens.tkn -rps D:\MyApi\Repository\bin\Debug\rpsmain.ism D:\MyApi\Repository\bin\Debug\rpstext.ism -r
+
+Task complete, 10 files generated.
+
+ - Customer.dbl
+ - Item.dbl
+ - Order.dbl
+ - OrderItem.dbl
+ - Vendor.dbl
+ - CustomerMetaData.dbl
+ - ItemMetaData.dbl
+ - OrderMetaData.dbl
+ - OrderItemMetaData.dbl
+ - VendorMetaData.dbl
+
+codegen -s CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -a CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -fo CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -t ODataController -i D:\MyApi\Templates -o D:\MyApi\Services.Controllers -n Services.Controllers -e -lf -u D:\MyApi\UserDefinedTokens.tkn -rps D:\MyApi\Repository\bin\Debug\rpsmain.ism D:\MyApi\Repository\bin\Debug\rpstext.ism -r
+
+Task complete, 5 files generated.
+
+ - CustomersController.dbl
+ - ItemsController.dbl
+ - OrdersController.dbl
+ - OrderItemsController.dbl
+ - VendorsController.dbl
+
+codegen -s CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -ms -a CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -fo CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -t ODataDbContext -i D:\MyApi\Templates -o D:\MyApi\Services.Models -n Services.Models -e -lf -u D:\MyApi\UserDefinedTokens.tkn -rps D:\MyApi\Repository\bin\Debug\rpsmain.ism D:\MyApi\Repository\bin\Debug\rpstext.ism -r
+
+Task complete, 1 file generated.
+
+ - DbContext.dbl
+
+codegen -s CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -ms -a CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -fo CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -t ODataEdmBuilder ODataStartup -i D:\MyApi\Templates -o D:\MyApi\Services -n Services -ut CONTROLLERS_NAMESPACE=Services.Controllers MODELS_NAMESPACE=Services.Models -e -lf -u D:\MyApi\UserDefinedTokens.tkn -rps D:\MyApi\Repository\bin\Debug\rpsmain.ism D:\MyApi\Repository\bin\Debug\rpstext.ism -r
+
+Task complete, 2 files generated.
+
+ - EdmBuilder.dbl
+ - Startup.dbl
+
+DONE!
+```
 
 ## Adding the Code to Projects
 
