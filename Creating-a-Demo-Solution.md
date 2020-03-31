@@ -23,7 +23,7 @@ In this topic, we use the `harmonydemo` template to create, build, run, and expl
 
 ## Creating a New Solution
 
-In the following steps, we’ll create a solution from the `harmonydemo` template, which provides everything you need (projects, references, sample code and data, etc.) to get a simple Harmony Core web service up and running in a few easy steps. 
+In the following steps, we’ll create a solution from the `harmonydemo` template, which provides everything you need (projects, references, sample code, and data, etc.) to get a simple Harmony Core web service up and running in a few easy steps. 
 
 To create a solution from the `harmonydemo` project template:
 
@@ -34,7 +34,7 @@ To create a solution from the `harmonydemo` project template:
 3. Enter the following at the command prompt to create the new solution. Replace `<folderName>` with the name of the subfolder that you would like to create and replace `<solutionName>` with the name of the solution that you would like to create. IN many cases these names will be the same. 
 
 ```
-dotnet new harmonydemo -n <solutionName> -o <folderName>
+dotnet new harmonydemo [ -o <folderName> [ -n <solutionName> ]]
 ```
 
 You should see various messages scroll by as the solution is created. The output should start with something like this:
