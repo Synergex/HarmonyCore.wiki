@@ -61,7 +61,7 @@ You can prevent the startup code setting data access environment variables to po
   set DO_NOT_SET_FILE_LOGICALS=-define DO_NOT_SET_FILE_LOGICALS
 ```
 
-## Setting Environment Variables Another Way
+## Customizing Environment Variables
 
 If you suppress the automatic setting of environment variables then you will need to ensure that your services are able to access your data files, by causing those environment variables to be set some other way. Exactly how to do this depends on your exact requirements. You will find several options by reviewing:
 
