@@ -100,3 +100,7 @@ Look in the SampleData folder, you should find that the five ISAM files have bee
 ### Stopping the Self-Host Program From the Command Line 
 
 Switch focus back to the self-host program, then type `Ctrl + C` to close the program.
+
+***
+If you are working the **Creating a Basic Solution** tutorial, continue with [Entity Collection Endpoints](Entity-Collection-Endpoints)
+***
