@@ -166,7 +166,7 @@ When your service is started outside of the Visual Studio environment, this envi
 
 If you change the content of the appsettings.json file while your service is running, the ASP.NET Core configuration system will detect the change and will update the application settings on the fly.
  
-To find out more about environments, refer to Microsoft’s documentation on [ASP.NET Core Environments](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/environments), and for more information on appsettings.json files, see the Microsoft Documentation on [ASP.NET configuration](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/).
+To find out more about environments, refer to Microsoft’s documentation on [ASP.NET Core Environments](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/environments), and for more information on appsettings.json files, see the Microsoft Documentation on [Configuration in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/).
 
 ## Using synergy.ini
 
