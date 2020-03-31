@@ -67,13 +67,11 @@ If you suppress the automatic setting of environment variables then you will nee
 
 * [Setting Environment Variables](Setting-Environment-Variables)
 * [Runtime File Specs](Runtime-File-Specs)
-* [Multi-Tenancy](Multi-Tenancy)
+* [Multi-tenancy](Multi-Tenancy)
 
 ## Examining the Self Host Program
 
-* Edit 
-  
-The source file `Services.Host\SelfHost.dbl` contains the DBL mainline for the self-hosting program.
+if you edit the source file `Services.Host\SelfHost.dbl` you will see that it contains the DBL mainline for the self-hosting program for your service; to run an instance of your service, simply execute the resulting console application (Services.Host.exe).
 
 Notice the code UseStartup<Startup>(). This is a reference to the Startup class that we generated and inspected earlier, so this part of the statement configures the environment according to all of the code in our Startup class, and then calls the .Run() method which starts the server running in a console window. The server will continue running until we manually close it down, at which time the Cleanup method will run.
 
