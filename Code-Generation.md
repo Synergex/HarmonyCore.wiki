@@ -346,3 +346,4 @@ If you prefer you can add a custom tool to the Visual Studio tools menu to make 
 Having taken these steps you can now use the menu option `Tools > Generate Code` to execute the regen.bat file, and you will see the output from the code generator in the Output window.
 
 Note: In recent versions of Visual Studio this mechanism has become somewhat unreliable. If you see an error message stating the RPSMFIL is not set then for some reason Visual Studio is not projecting your full environment into the process that is running your command. It sometimes helps to ensure that you have a Synergy source file open in the editor when you attempt to run the tool, but on other occasions, the automation simply fails, and you will need to run the batch file manually.
+
