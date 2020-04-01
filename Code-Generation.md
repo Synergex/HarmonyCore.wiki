@@ -18,6 +18,14 @@ When developers work in Synergy/DE they have access to an excellent source of me
 
 It’s all about metadata! CodeGen takes information about a data structure and combines it with rules that have been defined in a template file in order to create useful code.
 
+You don't need to be a CodeGen expert to be successful with Harmony Core development, but if you want to learn more then you should refer to the CodeGen documentation. If you have CodeGen installed on your Windows development system then you can access the local documentation via the command:
+
+```
+codegen -docs
+```
+
+Or you can view the [documentation for the latest version of CodeGen](http://codegen.synergex.com/help) on-line.
+
 ## Template Files
 
 Template files are text files that define some piece of generic source code. They contain a combination of actual source code and tokens that have special meaning to CodeGen. Template files have a .tpl file extension. When CodeGen processes a template file, any tokens that are encountered in the template cause it to take some action. Some tokens cause some piece of information obtained from the metadata source to be written to the output file, while other tokens cause CodeGen to perform some specific action.
