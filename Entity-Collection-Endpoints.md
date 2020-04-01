@@ -5,7 +5,7 @@
 Entity collection endpoints allow you to expose collections of all entities, for example "all customers", "all orders", etc. Here is an example of an entity collection endpoint URL:
 
 ```
-  https://api.acme.com/odata/v1/Customers
+  https://localhost:8086/odata/Customers
 ```
 
 Your first reaction might be "why would I want to do that, I don't have a use case for exposing everything at once".  But remember, you're building an OData service, and with OData, the developers writing applications to interact with your service will use OData query URLs to specify the data that they need. So exposing collections of all entities is completely normal. In fact, it is the most common thing that OData services do.
