@@ -99,7 +99,21 @@ The next step is to add the new source files that were just generated to the Vis
 
 ## Understanding the SelfHostEnvironment Class
 
-## Starting the Self-Host Program
+## Building the Code
+
+The entire solution should now be in a buildable and runnable (although there are no endpoints yet) state. To build the project, select `Build > Rebuild Solution` from the Visual Studio menu. Check the `Output` window, you should see something like this:
+
+```
+1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
+2>------ Rebuild All started: Project: Services.Models, Configuration: Debug Any CPU ------
+3>------ Rebuild All started: Project: Services.Controllers, Configuration: Debug Any CPU ------
+4>------ Rebuild All started: Project: Services.Isolated, Configuration: Debug Any CPU ------
+5>------ Rebuild All started: Project: Services, Configuration: Debug Any CPU ------
+6>------ Rebuild All started: Project: Services.Host, Configuration: Debug Any CPU ------
+========== Rebuild All: 6 succeeded, 0 failed, 0 skipped ==========
+```
+
+## Running the Code
 
 
 You should see a console window appear with text similar to this:
