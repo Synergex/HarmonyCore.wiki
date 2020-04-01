@@ -56,14 +56,14 @@ In Visual Studio, press `F5` (start debugging) to start the self-hosting applica
 
 Open your web browser and navigate to the single customer endpoint, specifying the value for the primary key of an exising customer record:
 
-* https://localhost:8086/odata/Customers(1)
+* https://localhost:8086/odata/Customers(7)
 
 You should see a JSON response that includes the full record for the specified customer. You should also be able to do the same with the "single entity" endpoints for the other four entity types:
 
-* https://localhost:8086/odata/Items(1)
-* https://localhost:8086/odata/Orders(1)
-* https://localhost:8086/odata/OrderItems(1,1)
-* https://localhost:8086/odata/Vendors(1)
+* https://localhost:8086/odata/Items(17)
+* https://localhost:8086/odata/Orders(143)
+* https://localhost:8086/odata/OrderItems(143,1)
+* https://localhost:8086/odata/Vendors(40)
 
 When you are done with your testing, stop the self-hosting application.
 
