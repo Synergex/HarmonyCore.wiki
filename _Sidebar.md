@@ -15,11 +15,11 @@
   * [Customization File](Customization-File)
   * [Updating a Harmony Core Solution](Updating-Harmony-Core)
 
-* Creating a Demo Service
+* Tutorial: Creating a Demo Service
   * [Creating a Demo Solution](Creating-a-Demo-Solution)
   * [Development Environment Tour](Development-Environment-Tour)
 
-* Creating a Basic Service
+* Tutorial: Creating a Basic Service
   * [Creating a Basic Solution](Creating-a-Basic-Solution)
   * [Enabling OData Support](Enabling-OData-Support)
   * [Configuring Self Hosting](Configuring-Self-Hosting)
