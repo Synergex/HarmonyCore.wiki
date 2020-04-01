@@ -52,11 +52,11 @@ The method accepts no parameters, and returns a collection of all customers. You
 
 In Visual Studio, press `F5` (start debugging) to start the self-hosting application. Once again you should see the console window appear, with the messages confirming that your service is running.
 
-Open your web browser and navigate to https://localhost:8086/odata/Customers.
+Open your web browser and navigate to the "all customers" endpoint:
 
-You should see a JSON response that includes the full record for all 38 customers in the sample customer data file.
+* https://localhost:8086/odata/Customers
 
-You should also be able to do the same with the "all entities" endpoints for the other four entity types:
+You should see a JSON response that includes the full record for all 38 customers in the sample customer data file. You should also be able to do the same with the "all entities" endpoints for the other four entity types:
 
 * https://localhost:8086/odata/Items
 * https://localhost:8086/odata/Orders
