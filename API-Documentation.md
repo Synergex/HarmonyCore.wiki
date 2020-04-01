@@ -1,12 +1,16 @@
 ![Harmony Core Logo](images/logo.png)
 
+**IMPORTANT:** The documentation produced by the feature discussed here is Swagger UI documentation in the form of static YAML files that were code generated using a CodeGen template. This form of documentation does contain basic and accurate information but does have limitations when compared to other available sources of documentation.
+
+If you chose to enable [API Versioning](API-Versioning) for your web service (which we strongly recommend for ALL services) then your service will also get Swagger UI documentation of a different type. In this scenario, the documentation is automatically generated at runtime, based on your exposed services, and is much more complete than manually generated documentation.
+
+Note that the `API Documentation` and `API Versioning` features are mutually exclusive, only one of these features should be enabled, and we strongly recommend that you use [API Versioning](API-Versioning)
+
 # Generating API Documentation
 
 Every good web API includes documentation to assist developers in understanding how to interact with the service, and in many cases the documentation is interactive, allowing a developers to actually exercise the service in real time to experience how it service works.
 
 A set of open source tools named [Swagger](https://swagger.io/) has emerged as a popular way of designing, modelling, building and documenting REST APIs.
-
-For ASP.NET Web API there is a toolset called [Swashbuckle](https://github.com/domaindrivendev/Swashbuckle.AspNetCore) that is able to parse the WebAPI controllers and data models and automatically generate the swagger data necessary to generate a Swagger UI. Unfortunately that toolset doesn’t currently work well with OData services, although it appears that the developers are working on that.
 
 So for now the approach we take with Harmony Core is to use CodeGen to generate a swagger data file, and then feed that file into the Swagger UI subsystem in order to produce documentation. This approach is producing usable results, but is an area that we intend to improve upon in the future as various third-party technologies mature.
 

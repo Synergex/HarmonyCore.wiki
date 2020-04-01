@@ -230,3 +230,7 @@ When you are finished testing, close your browser and stop the server applicatio
 Recently you created, built and ran a sample web service from a Windows command prompt, but from this point on it makes sense to continue your work in Visual Studio. You should be able to start Visual Studio (we strongly recommend not using any version earlier than 2019) and open the development solution in the normal way.
 
 After opening the solution, make sure that you can see the Solution Explorer window, then right-click on the `Services.Host` project select `Set as StartUp Project`. This ensures that the correct project will start when you run or debug your solution from Visual Studio.
+
+***
+> Next topic: [Development Environment Tour](Development-Environment-Tour)
+***

@@ -77,3 +77,7 @@ proc
 endmethod
 ```
 The above is also an example of how you can provide an explicit route path and enable (and control) the way the underlying framework can satisfy OData queries.
+
+***
+> Next topic: [Required Tools](Required-Tools)
+***

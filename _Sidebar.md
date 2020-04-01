@@ -4,7 +4,6 @@
   * [Required Tools](Required-Tools)
   * [Solution Templates](Solution-Templates)
   * [Code Generation](Code-Generation)
-  * [Data Objects](DataObjects)
 
 * Environment Setup
   * [Repository Setup](Repository-Setup)
@@ -22,6 +21,7 @@
   * [Entity Collection Endpoints](Entity-Collection-Endpoints)
   * [Single Entity Endpoints](Single-Entity-Endpoints)
   * [API Documentation](Api-Documentation)
+  * [API Versioning](Api-Versioning)
   * [Postman Tests](Postman-Tests)
   * [Alternate Key Endpoints](Alternate-Key-Endpoints)
   * [Result Set Counts](Result-Set-Counts)
@@ -37,6 +37,8 @@
   * [Controlling OData Metadata](Controlling-OData-Metadata)
   * [Custom Field Types](Custom-Field-Types)
   * [Custom Properties](Custom-Properties)
+  * [Customizing Generated Code](Customizing-Generated-Code)
+  * [Data Objects](DataObjects)
   * [Field Level Security](Field-Level-Security)
   * [File I/O](FileIO)
   * [Logging](Logging)

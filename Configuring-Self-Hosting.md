@@ -159,4 +159,6 @@ Look in the SampleData folder, you should find that the five ISAM files have bee
 
 If you prefer you can also stop the self-hosting program directly from the console application by setting focus to that window and then typing `Ctrl + C` to close the program.
 
-> If you are working on the **Creating a Basic Solution** tutorial, continue with [Entity Collection Endpoints](Entity-Collection-Endpoints)
+***
+> Next topic: [Entity Collection Endpoints](Entity-Collection-Endpoints)
+***
