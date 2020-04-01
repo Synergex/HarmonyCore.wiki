@@ -41,5 +41,5 @@ Enabling this option causes an additional GET method to be generated in each of 
 ```
 
 ***
-If you are working the **Creating a Basic Solution** tutorial, continue with [Api Documentation](Api-Documentation)
+If you are working on the **Creating a Basic Solution** tutorial, continue with [Api Documentation](Api-Documentation)
 ***
