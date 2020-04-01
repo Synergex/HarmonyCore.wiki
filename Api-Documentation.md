@@ -1,5 +1,11 @@
 ![Harmony Core Logo](images/logo.png)
 
+**IMPORTANT:** The documentation produced by the feature discussed here is Swagger UI documentation in the form of static YAML files that were code generated using a CodeGen template. This form of documentation does contain basic and accurate information but does have limitations when compared to other available sources of documentation.
+
+If you chose to enable [API Versioning](API-Versioning) for your web service (which we strongly recommend for ALL services) then your service will also get Swagger UI documentation of a different type. In this scenario, the documentation is automatically generated at runtime, based on your exposed services, and is much more complete than manually generated documentation.
+
+Note that the `API Documentation` and `API Versioning` features are mutually exclusive, only one of these features should be enabled, and we strongly recommend that you use [API Versioning](API-Versioning)
+
 # Generating API Documentation
 
 Every good web API includes documentation to assist developers in understanding how to interact with the service, and in many cases the documentation is interactive, allowing a developers to actually exercise the service in real time to experience how it service works.
