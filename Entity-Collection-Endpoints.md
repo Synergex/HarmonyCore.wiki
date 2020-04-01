@@ -44,11 +44,9 @@ proc
     mreturn Ok(DBContext.Customers)
 endmethod
 ```
-The method accepts no parameters, and returns a collection of all customers. You will find similar code in all of your other controllers.
+The method accepts no parameters and returns a collection of all customers. You will find similar code in all of your other controllers.
 
 ## Testing the Feature
-
-## Running the Code
 
 In Visual Studio, press `F5` (start debugging) to start the self-hosting application. Once again you should see the console window appear, with the messages confirming that your service is running.
 
