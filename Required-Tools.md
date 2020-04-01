@@ -30,6 +30,8 @@ For Harmony Core development, you must have the following on a Windows developme
     ```
     codegen -checkversion
     ```
+* [Harmony Core Solution Templates](Solution-Templates)
+  * Templates to make it easy to get up and running quickly within a recommended pre-configured environment.
 
 * Internet access
   * Initially required to download NuGet packages.
