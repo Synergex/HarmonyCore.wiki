@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Publishing to IIS
+# Publishing in IIS
 
 This topic discusses the basic steps you'll need to follow to publish a Harmony Core web service to an IIS server: 
 
@@ -11,6 +11,7 @@ This topic discusses the basic steps you'll need to follow to publish a Harmony 
 5. [Add Traditional Bridge files if necessary](#add-traditional-bridge-files).
 6. [Set environment variables](#set-environment-variables).
 7. [Create an IIS application](#create-an-iis-application).
+8. [Configuring STDOUT Logging in IIS](#stdout-logging-in-iis)
 8. [Example publish batch file](#example-publish-batch-file)
 
 For an example that shows how a batch file can be used to prepare a new deployment of a Harmony Core application, see [Example Publish Batch File](#example-publish-batch-file) below.
@@ -122,9 +123,22 @@ If your application does not have a default HTML home page, try one of these:
 https://localhost/odata
 https://localhost/odata/v1
 ```
+## STDOUT Logging in IIS
+
+To enable the logging of STDOUT messages when running under IIS:
+
+1. Go to the folder where your application is deployed to and create a **logs** folder inside that folder.
+
+2. Edit the **web.config** file that is provided by the publish mechanism and edit the **<aspNetCore>** token by changing the value of **stdoutLogEnabled** from **false** to **true**.
+
+IIS should restart your application when it sees the web.config file change, but if you don't see a log file created then try manually restarting the IIS application and application pool.
+
+**Note:** We have now modified the default Harmony Core project templates to cause the logs folder to be created automatically during a publish, so depending on the version of the project templates that were used to create your project you may find that the folder already exists.
+
 ## Example Publish Batch File
 
 The following shows how a batch file could be used to automate the process of preparing a new deployment of your application:
+
 ```
 @echo off
 setlocal
@@ -149,6 +163,8 @@ popd
 endlocal
 pause
 ```
+
 As you can see, the batch file uses two environment variables: 
+
 * SolutionDir, which points to the root folder of the development project
 * DeployDir, which points to the folder where a runtime copy of the application should be created
