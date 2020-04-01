@@ -15,11 +15,22 @@ Your first reaction might be "why would I want to do that, I don't have a use ca
 To generate endpoints that expose a collection of all entities you must enable the `ENABLE_ODATA_ENVIRONMENT` and `ENABLE_GET_ALL` options in the regen batch file by removing the `rem` comments from the beginning of the lines, like this:
 
 ```
-  set ENABLE_ODATA_ENVIRONMENT=YES
   set ENABLE_GET_ALL=-define ENABLE_GET_ALL
 ```
 
-Enabling this option causes an additional GET method to be generated in each of your controller classes. Here is an example method that returns all customers:
+## Generating the Code
+
+Make sure that you have saved your changes to the regen batch file, then use the `Tools > Command Prompt (x64)` menu option to open a Windows command prompt. In the command prompt, type the following commands:
+
+```
+cd ..
+regen
+```
+As the regen batch file executes you will see various messages confirming which source files are being generated. Look for the word `DONE` to indicate that all code generation tasks completed successfully.
+
+## What Changed
+
+Enabling this feature causes an additional GET method to be generated in each of your controller classes. Here is what the new method looks like in `Services.Controllers\CustomersConroller.dbl`.
 
 ```
   {ODataRoute("Customers")}
@@ -33,8 +44,7 @@ Enabling this option causes an additional GET method to be generated in each of 
       mreturn Ok(DBContext.Customers)
   endmethod
 ```
-
-## Generating the Code
+The method accepts no parameters, and returns a collection of all customers. You will find similar code in all of your other controllers.
 
 ## Testing the Feature
 
