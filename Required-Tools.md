@@ -37,6 +37,9 @@ For Harmony Core development, you must have the following on a Windows developme
      dotnet new -i Harmony.Core.ProjectTemplates
     ```
 
+* [Harmony Core Solution Upgrade Tool]()
+  *
+
 * Internet access
   * Initially required to download NuGet packages.
 
