@@ -41,7 +41,9 @@ For Harmony Core development, you must have the following on a Windows developme
 
 See [Environment Setup](Environment-Setup) for information on installing and trusting an SSL developer certificate and installing the Harmony Core project template. 
 
-The following tools are also recommended:
+## Other Recommended Tools
+
+The following tools are also recommended, but not required:
 
 * [Postman](https://www.getpostman.com)
   * A popular tool for developers to interact with and test HTTP-based services.
