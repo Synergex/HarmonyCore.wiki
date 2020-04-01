@@ -5,8 +5,6 @@
   * [Solution Templates](Solution-Templates)
   * [Code Generation](Code-Generation)
   * [Data Objects](DataObjects)
-  * [Contexts](Contexts)
-  * [Adapters](Adapters)
   * [Logging](Logging)
 
 * Environment Setup
@@ -35,7 +33,9 @@
   * [Create, Update and Delete](Create-Update-Delete)
 
 * Advanced Topics
+  * [Adapters](Adapters)
   * [Authentication](Authentication)
+  * [Contexts](Contexts)
   * [Controlling OData Metadata](Controlling-OData-Metadata)
   * [Custom Field Types](Custom-Field-Types)
   * [Custom Properties](Custom-Properties)
