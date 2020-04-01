@@ -80,7 +80,7 @@ proc
     end
     finally
     begin
-        if (chopen(ch<StructureName>))
+        if (ch<StructureName>&&%chopen(ch<StructureName>))
             close ch<StructureName>
     end
     endtry
@@ -120,7 +120,7 @@ proc
     end
     finally
     begin
-        if (chopen(chDepartment))
+        if (chDepartment&&%chopen(chDepartment))
             close chDepartment
     end
     endtry
