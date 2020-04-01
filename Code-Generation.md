@@ -170,21 +170,3 @@ If you prefer you can add a custom tool to the Visual Studio tools menu to make 
 * Click the `OK` button to create the custom tool.
 
 Having taken these steps you can now use the menu option `Tools > Generate Code` each time you need to execute the regen.bat script, and you will see the output from the code generator in the Output window.
-
-## Avoiding Editing Generated Code
-
-We recommend that you avoid editing generated source files if possible. This allows you to regenerate your source files from updated and improved templates at any time, without losing custom changes. 
-
-We provide several extensibility mechanisms to help you avoid editing generated code, and if at all possible developers should use these mechanisms in preference to editing generated code.
-
-### Partial Classes
-
-Wherever possible we try to implement Harmony Core functionality as [partial classes](https://www.synergex.com/docs/#lrm/lrmChap4CLASSENDCLASS.htm?Highlight=partial), giving developers the opportunity to extend the default base functionality by writing additional complimentary code in separate source files. 
-
-### Partial Methods
-
-In several key places in the environment, where we know, or think that it is likely that you will need to plug in custom code, we have defined [partial methods](https://www.synergex.com/docs/#lrm/lrmChap4METHODENDMETHOD.htm?Highlight=partial). You can implement these partial methods (in separate source files within the same project) to add your own custom logic.
-
-### Editing Template Files
-
-As a last resort, rather than editing individual source files, determine whether it is possible to effect the change that you need by editing the CodeGen template files instead of generated source files. This may require advanced knowledge of CodeGen and CodeGen template files. If you get to this stage, please reach out to us to see if we can help. We prefer to find a solution that does not even require you to edit template files, even if that means that we need to make a change in the core environment.
