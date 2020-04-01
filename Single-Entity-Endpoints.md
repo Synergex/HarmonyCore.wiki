@@ -62,7 +62,7 @@ You should see a JSON response that includes the full record for the specified c
 
 * https://localhost:8086/odata/Items(17)
 * https://localhost:8086/odata/Orders(143)
-* https://localhost:8086/odata/OrderItems(143,1)
+* https://localhost:8086/odata/OrderItems(3,1)
 * https://localhost:8086/odata/Vendors(40)
 
 When you are done with your testing, stop the self-hosting application.
