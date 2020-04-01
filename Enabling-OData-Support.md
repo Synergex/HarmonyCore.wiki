@@ -252,5 +252,5 @@ Build has been canceled.
 All of the code that was just generated should compile, but the Services.Host project will currently fail. The reason for the failure is that the project does not currently contain any self-hosting code.
 
 ***
-Next topic: [Configuring Self Hosting](Configuring-Self-Hosting)
+> Next topic: [Configuring Self Hosting](Configuring-Self-Hosting)
 ***
