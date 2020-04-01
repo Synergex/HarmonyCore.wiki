@@ -64,11 +64,3 @@ If at any time you wish to remove the self-signed HTTPS certificate from your sy
 ## Installing the Harmony Core Solution Templates
 
 The Harmony Core environment includes several [solution templates](Solution-Templates) that can be used to easily create new development environments. Refer to [installing the templates](Solution-Templates#installing-the-templates) to get started.
-
-## Recommended Chrome Plugin
-
-A convenient way to test the GET operations of a REST API is to use a web browser and type in the URL of the operation that you wish to exercise. Unfortunately, most web browsers don't do a great job of rendering JSON data in a way that is easy for a human to read.
-
-If you use the popular [Google Chrome](https://www.google.com/chrome/index.html) browser then there are several [JSON Chrome Extensions](https://chrome.google.com/webstore/search/JSON) that improve how JSON data is rendered within the browser. This can make testing of GET operations in the browser a much more pleasant experience.
-
-In particular, one such extension that we have used and can recommend is [JSON Viewer](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh).
