@@ -37,6 +37,7 @@
   * [Controlling OData Metadata](Controlling-OData-Metadata)
   * [Custom Field Types](Custom-Field-Types)
   * [Custom Properties](Custom-Properties)
+  * [Customizing Generated Code](Customizing-Generated-Code)
   * [Field Level Security](Field-Level-Security)
   * [File I/O](FileIO)
   * [Logging](Logging)
