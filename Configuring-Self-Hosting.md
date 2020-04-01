@@ -2,9 +2,11 @@
 
 # Configuring Self Hosting
 
-Soon after generating the first endpoints in your service, you will need to generate a self-hosting environment to allow you to run and test your service.
+In order to be able to run an instance of your service, you will need to generate a "self-hosting" application.
 
 The term self-hosting refers to the fact that in .NET Core environments, web applications are typically hosted within a custom application that you will also write. In most cases, this will be a simple console application. Even if you ultimately plan to host your services in a web server such as Internet Information Server (IIS), you will still need to generate a self-hosting application, and that application will in-turn be hosted and managed by IIS.
+
+Of course, you are not expected to implement the functionality of a web server yourself, that functionality is provided by the ASP.NET Core environment in the form of a web server called [Kestrel](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel). You simply write an application that uses Kestrel to host an instance of your web site and/or services.
 
 The Harmony Core [solution templates](Solution-Templates) already provide a project for creating a self-hosting console application, the project is called Services.Host, but by default, it doesn't contain any code. This is because the code that will be needed in the self-hosting application will depend on the types of endpoints and other options that you select by configuring the various options in the regen batch file. Several options cause additional code to be generated into the self-hosting program.
 
@@ -16,14 +18,31 @@ To generate the required self-hosting code into the `Services.Host` project you 
   set ENABLE_SELF_HOST_GENERATION=YES
 ```
 
-Enabling this option causes two new source files to be generated into the Services.Host folder the next time the regen batch file is executed:
+## Generating the Updated Code
+
+Make sure that you have saved your changes to the regen batch file, then use the `Tools > Command Prompt (x64)` menu option to open a Windows command prompt. In the command prompt, type the following commands:
+
+```
+cd ..
+regen
+```
+
+As the regen batch file executes you will see various messages confirming which source files are being generated.
+
+## What Additional Files were Generated
+
+Having enabled the 'ENABLE_SELF_HOST_GENERATION' option, two additional source files will have been generated into the Services.Host folder:
 
 ```
   SelfHost.dbl
   SelfHostEnvironment.dbl
 ```
+## Adding the Code to the Visual Studio Projects
 
-Note that these new source files are not automatically added to the Visual Studio Services.Host project, so you must do that manually.
+The next step is to add the new source files that were just generated to the Visual Studio project:
+
+1. Right-click on the `Services.Host` project and select `Add > Existing Item`
+2. Select the two new source files and click the `Add` button.
 
 ## Generating Harmony Core Sample Data
 
