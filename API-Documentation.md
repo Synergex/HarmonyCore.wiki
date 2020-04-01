@@ -12,8 +12,6 @@ Every good web API includes documentation to assist developers in understanding 
 
 A set of open source tools named [Swagger](https://swagger.io/) has emerged as a popular way of designing, modelling, building and documenting REST APIs.
 
-For ASP.NET Web API there is a toolset called [Swashbuckle](https://github.com/domaindrivendev/Swashbuckle.AspNetCore) that is able to parse the WebAPI controllers and data models and automatically generate the swagger data necessary to generate a Swagger UI. Unfortunately that toolset doesn’t currently work well with OData services, although it appears that the developers are working on that.
-
 So for now the approach we take with Harmony Core is to use CodeGen to generate a swagger data file, and then feed that file into the Swagger UI subsystem in order to produce documentation. This approach is producing usable results, but is an area that we intend to improve upon in the future as various third-party technologies mature.
 
 Swagger is an extensive toolset, and we’re not going to get into great detail about what it is or how it works. We’re simply going to use one small part of Swagger that is known as Swagger UI. It’s a tool that can be used to interpret information that defines the endpoints and data structures of a Web API and is presented in a “swagger file”, and present the information in the form of a Web-based UI that allows developers to browse the details of the API, and interact with the actual service.
