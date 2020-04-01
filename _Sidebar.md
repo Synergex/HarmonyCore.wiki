@@ -5,7 +5,6 @@
   * [Solution Templates](Solution-Templates)
   * [Code Generation](Code-Generation)
   * [Data Objects](DataObjects)
-  * [Logging](Logging)
 
 * Environment Setup
   * [Environment Setup](Environment-Setup)
@@ -40,6 +39,7 @@
   * [Custom Properties](Custom-Properties)
   * [Field Level Security](Field-Level-Security)
   * [File I/O](FileIO)
+  * [Logging](Logging)
   * [Optimistic Concurrency](Optimistic-Concurrency)
   * [Multi-Tenancy](Multi-Tenancy)
   * [Primary Key Generation](Primary-Key-Generation)
