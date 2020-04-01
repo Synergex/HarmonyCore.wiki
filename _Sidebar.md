@@ -35,29 +35,26 @@
   * [Create, Update and Delete](Create-Update-Delete)
 
 * Advanced Topics
-  * [Custom Field Types](Custom-Field-Types)
-  * [Field Level Security](Field-Level-Security)
-  * [File I/O](FileIO)
-  * [Runtime File Specs](Runtime-File-Specs)
-  * [Optimistic Concurrency](Optimistic-Concurrency)
-  * [Primary Key Generation](Primary-Key-Generation)
-  * [Repeatable Unit Tests](Repeatable-Unit-Tests)
-  * [Setting Environment Variables](Setting-Environment-Variables)
   * [Authentication](Authentication)
   * [Controlling OData Metadata](Controlling-OData-Metadata)
+  * [Custom Field Types](Custom-Field-Types)
   * [Custom Properties](Custom-Properties)
+  * [Field Level Security](Field-Level-Security)
+  * [File I/O](FileIO)
+  * [Optimistic Concurrency](Optimistic-Concurrency)
   * [Multi-Tenancy](Multi-Tenancy)
+  * [Primary Key Generation](Primary-Key-Generation)
+  * [Publishing in IIS](Publishing-in-IIS)
+  * [Runtime File Specs](Runtime-File-Specs)
+  * [Repeatable Unit Tests](Repeatable-Unit-Tests)
+  * [Setting Environment Variables](Setting-Environment-Variables)
   * [Stored Procedure Routing](Stored-Procedure-Routing)
-  * [Creating Unit Tests](Creating-Unit-Tests)
+  * [Unit Testing](Unit-Testing)
 
 * Traditional Bridge
   * [Traditional Bridge](Traditional-Bridge)
   * [Dynamic Call Protocol](Dynamic-Call-Protocol)
   * [Implementing Traditional Bridge](Implementing-Traditional-Bridge)
-
-* IIS Hosting
-  * [Publishing in IIS](Publishing-in-IIS)
-  * [STDOUT logging in IIS](STDOUT-Logging-in-IIS)
 
 * Miscellaneous
   * [Documentation Roadmap](Harmony-Core-Documentation-Roadmap)
