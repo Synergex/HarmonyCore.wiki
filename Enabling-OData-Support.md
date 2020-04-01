@@ -176,7 +176,7 @@ Services
 Services.Controllers
 Services.Models
 ```
-## What was Generated
+## What Code was Generated
 
 The CodeGen commands that were just executed by the regen batch file generated the following source files:
 
@@ -229,7 +229,13 @@ The next step is to add the new source files that were just generated to the var
 3. Repeat the process for the Services.Controllers project, adding five new source files. If in doubt, select them all.
 4. Repeat the process for the Services.Models project, adding eleven new source files. If in doubt, select them all.
 
+It would be a good idea to take a few minutes to review and start to become familiar with some of the code that was just added.
+
 ## Building the Service
+
+You don't have a fully working solution yet, but to check that things are in good shape you can attempt to build the service.
+
+From the menu, select `Build > Rebuild Solution`, then check the Output window, where you should see something like this:
 
 ```
 1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
@@ -243,6 +249,7 @@ The next step is to add the new source files that were just generated to the var
 StopBuild: Build canceled because project Services.Host failed to build.
 Build has been canceled.
 ```
+All of the code that was just generated should compile, but the Services.Host project will currently fail because it doesn't currently contain any self-hosting code.
 
 ***
 If you are working the **Creating a Basic Solution** tutorial, continue with [Configuring Self Hosting](Configuring-Self-Hosting)
