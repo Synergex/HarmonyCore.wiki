@@ -177,7 +177,7 @@ You will also notice that in addition to defining the fields that make up the re
 
 CodeGen can leverage all of this information, and much more when generating code that deals with these STRUCTURES.
 
-## Template Files
+## CodeGen Template Files
 
 Template files are text files that define some piece of generic source code. They contain a combination of actual source code and tokens that have special meaning to CodeGen. Template files have a .tpl file extension. When CodeGen processes a template file, any tokens that are encountered in the template cause it to take some action. Some tokens cause some piece of information obtained from the metadata source to be written to the output file, while other tokens cause CodeGen to perform some specific action.
 
