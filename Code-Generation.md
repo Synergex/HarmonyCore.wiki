@@ -49,7 +49,7 @@ If a programmer wanted to be able to generate code for Synergy external subrouti
 ; Author:      <AUTHOR>
 ; Created:     <DATE> at <TIME>
 
-.include “<STRUCTURE_NAME>” repository, structure=”str<StructureName>”, end
+.include "<STRUCTURE_NAME>" repository, structure="str<StructureName>", end
 
 subroutine Get<StructureName>
     <PRIMARY_KEY>
@@ -71,8 +71,8 @@ proc
 
     try
     begin
-        open(ch<StructureName>=syn_freechn(),i:i,”<FILE_NAME>”)
-        read(ch<StructureName>,a<StructureName>,keyval(ch<StructureName>,a<StructureName>,0))
+        open(ch<StructureName>=0,i:i,"<FILE_NAME>")
+        read(ch<StructureName>,a<StructureName>,%keyval(ch<StructureName>,a<StructureName>,0))
     end
     catch (ex)
     begin
@@ -90,7 +90,7 @@ proc
 endsubroutine
 ```
 
-Having created the template, the developer could then process the template in conjunction with the repository structure DEPARTMENT, and CodeGen would create an output file like the one below. Notice that the template file includes a <CODEGEN_FILENAME> rule, so in this case the name of the output file would be GetDepartment.dbl. The file would contain:
+Having created the template, the developer could then process the template in conjunction with the repository structure DEPARTMENT, and CodeGen would create an output file like the one below. Notice that the template file includes a <CODEGEN_FILENAME> rule, so in this case, the name of the output file would be GetDepartment.dbl. The file would contain:
 
 ```
 ; Description: Returns a DEPARTMENT record
@@ -111,8 +111,8 @@ proc
 
     try
     begin
-        open(chDepartment=syn_freechn(),i:i,”DAT:department.ism”)
-        read(chDepartment,aDepartment,keyval(chDepartment,aDepartment,0))
+        open(chDepartment=0,i:i,"DAT:department.ism")
+        read(chDepartment,aDepartment,%keyval(chDepartment,aDepartment,0))
     end
     catch (ex)
     begin
