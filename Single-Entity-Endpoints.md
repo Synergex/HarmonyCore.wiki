@@ -68,5 +68,5 @@ You should see a JSON response that includes the full record for the specified c
 When you are done with your testing, stop the self-hosting application.
 
 ***
-If you are working on the **Creating a Basic Solution** tutorial, continue with [Api Documentation](Api-Documentation)
+> Next topic: [Api Documentation](Api-Documentation)
 ***
