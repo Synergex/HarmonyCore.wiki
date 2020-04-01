@@ -299,9 +299,9 @@ The `harmonycore` and `harmonydemo` [solution templates](Solution-Templates) pro
 * Code generation batch file (regen.bat)
 * User defined tokens file (UserDefinedTokens.tkn)
 * Template files
-  * Templates\*.tpl
-  * Templates\SignalR\*.tpl
-  * Templates\TraditionalBridge\*.tpl
+  * Templates\\*.tpl
+  * Templates\\SignalR\\*.tpl
+  * Templates\\TraditionalBridge\\*.tpl
 
 All of these files are accessible from the Visual Studio Solution Explorer via the `Solution Items` and `Templates` folders. 
 
@@ -327,10 +327,10 @@ For example, you might include the user-defined token `<DEVELOPER_EMAIL_ADDRESS>
 
 ## Automating Code Generation in Visual Studio
 
-It is likely that as you develop you may need to generate your code on many occasions, as you add more and more data files to the REST API for example. If you wish you can execute the regen.bat file manually:
+It is likely that as you develop with Harmony Core you may need to generate your code on many occasions, as you add more and more data files to the REST API for example. If you wish you can execute the regen.bat file manually:
 
 * From the `Tools` menu select `Comand Prompt (x64)`. It is important to open the command prompt in this way so that the command prompt inherits your environment settings from the Visual Studio environment.
-* In the command prompt, move to the solution folder where regen.bat is located.
+* In the command prompt, move up to the solution folder where regen.bat is located.
 * Execute the batch file.
 
 If you prefer you can add a custom tool to the Visual Studio tools menu to make it easier to execute the regen.bat file. To do so:
@@ -343,4 +343,6 @@ If you prefer you can add a custom tool to the Visual Studio tools menu to make 
 * `Check` the `Use Output window` option
 * Click the `OK` button to create the custom tool.
 
-Having taken these steps you can now use the menu option `Tools > Generate Code` each time you need to execute the regen.bat script, and you will see the output from the code generator in the Output window.
+Having taken these steps you can now use the menu option `Tools > Generate Code` to execute the regen.bat file, and you will see the output from the code generator in the Output window.
+
+Note: In recent versions of Visual Studio this mechanism has become somewhat unreliable. If you see an error message stating the RPSMFIL is not set then for some reason Visual Studio is not projecting your full environment into the process that is running your command. It sometimes helps to ensure that you have a Synergy source file open in the editor when you attempt to run the tool, but on other occasions, the automation simply fails, and you will need to run the batch file manually.
