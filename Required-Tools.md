@@ -4,15 +4,19 @@
 
 For Harmony Core development, you must have the following on a Windows development machine:
 
-* [Visual Studio 2019](https://visualstudio.microsoft.com/downloads) with all updates applied.
+* [Visual Studio](https://visualstudio.microsoft.com/downloads)
+  * 2019 or later with all updates applied.
   * Although .NET Core development is technically possible in Visual Studio 2017, it is generally not in great shape and we do not recommend trying it.
 
-* [.NET Core SDK](https://www.microsoft.com/net/download) 3.1 or higher.
+* [.NET Core SDK](https://www.microsoft.com/net/download)
+  * 3.1 or higher.
   * To determine which version of the .NET Core SDK is on your machine, enter the following at a Windows command prompt:
     ```
     dotnet --version
     ```
-* [.NET Framework Runtime](https://dotnet.microsoft.com/download) 4.7.2 or higher
+
+* [.NET Framework Runtime](https://dotnet.microsoft.com/download)
+  * 4.7.2 or higher
 
 * [Synergy/DE](https://www.synergex.com/current-version) 11.1.1 or higher
   * Synergy/DE 32-bit
@@ -28,14 +32,14 @@ For Harmony Core development, you must have the following on a Windows developme
     ```
 
 * Internet access
-  * Initially required to download NuGet packages
+  * Initially required to download NuGet packages.
 
 See [Environment Setup](Environment-Setup) for information on installing and trusting an SSL developer certificate and installing the Harmony Core project template. 
 
 The following tools are also recommended:
 
 * [Postman](https://www.getpostman.com)
-  * A popular tool for interacting with (e.g., testing) HTTP-based services 
+  * A popular tool for developers to interact with and test HTTP-based services.
 
 * [JSON Viewer](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh)
   * A Chrome extension that formats and color-codes JSON data viewed in Chrome
