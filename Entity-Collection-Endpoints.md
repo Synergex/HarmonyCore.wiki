@@ -37,5 +37,5 @@ Enabling this option causes an additional GET method to be generated in each of 
 ```
 
 ***
-If you are working the **Creating a Basic Solution** tutorial, continue with [Single Entity Endpoints](Single-Entity-Endpoints)
+If you are working on the **Creating a Basic Solution** tutorial, continue with [Single Entity Endpoints](Single-Entity-Endpoints)
 ***
