@@ -32,6 +32,10 @@ For Harmony Core development, you must have the following on a Windows developme
     ```
 * [Harmony Core Solution Templates](Solution-Templates)
   * Templates to make it easy to get up and running quickly within a recommended pre-configured environment.
+  * To check that you have the latest version of the templates, use this command:
+    ```
+     dotnet new -i Harmony.Core.ProjectTemplates
+    ```
 
 * Internet access
   * Initially required to download NuGet packages.
