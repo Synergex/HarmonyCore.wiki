@@ -57,12 +57,16 @@ set ENABLE_CREATE_TEST_FILES=-define ENABLE_CREATE_TEST_FILES
 
 ## Generating Custom Sample Data
 
-It is possible to use the auto-create / auto-delete mechanism to create your own data files as the service starts and ends. To do this you must:
+> Skip this section if you are working through the **Creating a Basic Solution** tutorial.
+
+If you are working with your own repository and data files then it is still possible to use the auto-create / auto-delete mechanism to create your own data files as the service starts and ends. To do this you must:
 
 1. Provide a sequential file containing the data to be loaded. The file must be in the same location and have the same file name as the actual data file, but with a `.txt` file extension.
 2. Provide an XDL file for the data file, again in the same location, with the same name, but with a file extension of `.xdl`.
 
 ## Setting Logical Names for Data File Access
+
+> Skip this section if you are working through the **Creating a Basic Solution** tutorial.
 
 By default, the generated self-hosting code detects any logical names that are used to access your data files, based on the file specifications present in your repository, and sets those logical names to point to the included `SampleData` folder each time your service starts. This means that the easiest way to get up and running with your own data is to drop a copy of your data files into the `SampleData` folder.
 
@@ -80,6 +84,8 @@ You can prevent the startup code setting data access environment variables to po
 ```
 
 ## Customizing Environment Variables
+
+> Skip this section if you are working through the **Creating a Basic Solution** tutorial.
 
 If you suppress the automatic setting of environment variables then you will need to ensure that your services are able to access your data files, by causing those environment variables to be set some other way. Exactly how to do this depends on your exact requirements. You will find several options by reviewing:
 
@@ -119,6 +125,4 @@ Look in the SampleData folder, you should find that the five ISAM files have bee
 
 Switch focus back to the self-host program, then type `Ctrl + C` to close the program.
 
-***
-If you are working the **Creating a Basic Solution** tutorial, continue with [Entity Collection Endpoints](Entity-Collection-Endpoints)
-***
+> If you are working the **Creating a Basic Solution** tutorial, continue with [Entity Collection Endpoints](Entity-Collection-Endpoints)
