@@ -24,7 +24,7 @@ Template files are text files that define some piece of generic source code. The
 
 Most templates are written to create output based on a source of metadata, which is usually a repository structure. Most of the useful metadata is found in repository STRUCTURE and FIELD definitions, but some tokens require you to define KEYS, TAGS, RELATIONS and FILES in the repository also. For more information, refer to [Repository Setup](Repository Setup).
 
-For a simple example of how a repository structure can be used as a source of metadata, consider the following hypothetical structure definition
+For a simple example of how a repository structure can be used as a source of metadata, consider the following hypothetical structure definition:
 
 ```
 STRUCTURE DEPARTMENT
