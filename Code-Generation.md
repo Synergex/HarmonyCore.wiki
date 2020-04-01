@@ -30,7 +30,7 @@ In the remainder of this document, we'll try to give you a very basic understand
 
 ## Repository Structures
 
-Think of a repository STRUCTURE as a glorified record definition. A record definition for a simple CUSTOMER record might look something like this:
+Synergy applications define their primary data structures via record definitions. For example, a record definition for a simple CUSTOMER record might look something like this:
 
 ```
 RECORD CUSTOMER             ; Customer record
@@ -50,9 +50,9 @@ RECORD CUSTOMER             ; Customer record
 ENDRECORD
 ```
 
-The record definition defines an overall name for the record, and goes on to define the name, data type and size of each field within the record. Comments are also used to provide a description of each field.
+The record definition defines an overall name and description for the record and goes on to define the name, data type and size of each field within the record. Comments are also used to provide a description of each field.
 
-A repository STRUCTURE definition includes all of this same information and more. For example:
+Think of a repository STRUCTURE as a glorified record definition, it includes all of the same information as a record definition, and more. For example:
 
 ```
 Structure CUSTOMER    DBL ISAM
