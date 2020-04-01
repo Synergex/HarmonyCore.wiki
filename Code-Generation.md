@@ -20,6 +20,8 @@ When developers work in Synergy/DE they have access to an excellent source of me
 
 It’s all about metadata! CodeGen takes information about a data structure and combines it with rules that have been defined in a template file in order to create useful code.
 
+### CodeGen Documentation
+
 If you want to learn more then you should refer to the CodeGen documentation. If you have CodeGen installed on your Windows development system then you can access the local documentation via the command:
 
 ```
