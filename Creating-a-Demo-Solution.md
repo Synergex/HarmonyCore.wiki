@@ -232,5 +232,5 @@ Recently you created, built and ran a sample web service from a Windows command 
 After opening the solution, make sure that you can see the Solution Explorer window, then right-click on the `Services.Host` project select `Set as StartUp Project`. This ensures that the correct project will start when you run or debug your solution from Visual Studio.
 
 ***
-Next topic: [Development Environment Tour](Development-Environment-Tour)
+> Next topic: [Development Environment Tour](Development-Environment-Tour)
 ***
