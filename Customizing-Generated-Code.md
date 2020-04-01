@@ -1,3 +1,5 @@
+![Harmony Core Logo](images/logo.png)
+
 # Customizing Generated Code
 
 We recommend that you avoid editing generated source files if possible. This allows you to regenerate your source files from updated and improved templates at any time, without losing custom changes.
