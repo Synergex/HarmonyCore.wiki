@@ -15,7 +15,7 @@ The Harmony Core [solution templates](Solution-Templates) already provide a proj
 To generate the required self-hosting code into the `Services.Host` project you must enable the `ENABLE_SELF_HOST_GENERATION` option in the regen batch file by removing the rem comment from the beginning of the line, like this:
 
 ```
-  set ENABLE_SELF_HOST_GENERATION=YES
+set ENABLE_SELF_HOST_GENERATION=YES
 ```
 
 ## Generating the Updated Code
@@ -26,16 +26,15 @@ Make sure that you have saved your changes to the regen batch file, then use the
 cd ..
 regen
 ```
+As the regen batch file executes you will see various messages confirming which source files are being generated. Look for the word `DONE` to indicate that all code generation tasks completed successfully.
 
-As the regen batch file executes you will see various messages confirming which source files are being generated.
-
-## What Additional Files were Generated
+## Which Additional Files were Generated
 
 Having enabled the 'ENABLE_SELF_HOST_GENERATION' option, two additional source files will have been generated into the Services.Host folder:
 
 ```
-  SelfHost.dbl
-  SelfHostEnvironment.dbl
+SelfHost.dbl
+SelfHostEnvironment.dbl
 ```
 ## Adding the Code to the Visual Studio Projects
 
@@ -51,7 +50,7 @@ In addition to generating a self-hosting application, if you are working with th
 This functionality is unlocked by enabling the `ENABLE_CREATE_TEST_FILES` option in regen batch file, like this:
 
 ```
-  set ENABLE_CREATE_TEST_FILES=-define ENABLE_CREATE_TEST_FILES
+set ENABLE_CREATE_TEST_FILES=-define ENABLE_CREATE_TEST_FILES
 ```
 
 **IMPORTANT:** Do not enable this option unless you are working with **SAMPLE DATA** and wish to create and delete your data files each time your services start and stop. If you enable this option in a production environment it will **CAUSE YOUR DATA FILES TO BE DELETED!**
