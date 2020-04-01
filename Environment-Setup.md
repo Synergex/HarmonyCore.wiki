@@ -60,7 +60,3 @@ If at any time you wish to remove the self-signed HTTPS certificate from your sy
 ```
     dotnet dev-certs --clean
 ```
-
-## Installing the Harmony Core Solution Templates
-
-The Harmony Core environment includes several [solution templates](Solution-Templates) that can be used to easily create new development environments. Refer to [installing the templates](Solution-Templates#installing-the-templates) to get started.
