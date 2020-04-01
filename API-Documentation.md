@@ -92,7 +92,7 @@ https://localhost:8086/api-docs
 
 You should see something like this:
 
-![Harmony Core Logo](images/TutorialApiDocumentation.png.png)
+![API Documentation Home Page](images/TutorialApiDocumentation.png)
 
 Take a few minutes to browse the API documentation and familiarize yourself with how it presents its self and works. In particular, try the `Try it out` functionality which lets you interact with the actual running service in real-time.
 
