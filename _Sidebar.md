@@ -56,7 +56,7 @@
   * [Implementing Traditional Bridge](Implementing-Traditional-Bridge)
 
 * IIS Hosting
-  * [Publishing to IIS](Publishing-your-Project-to-IIS)
+  * [Publishing in IIS](Publishing-in-IIS)
   * [STDOUT logging in IIS](STDOUT-Logging-in-IIS)
 
 * Miscellaneous
