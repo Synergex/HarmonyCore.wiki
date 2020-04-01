@@ -97,3 +97,7 @@ You should see something like this:
 Take a few minutes to browse the API documentation and familiarize yourself with how it presents its self and works. In particular, try the `Try it out` functionality which lets you interact with the actual running service in real-time.
 
 At the top of the documentation page, you will find a link to the underlying swagger file (the YAML document). Like with the OData metadata, tooling is available that knows how to consume the raw swagger data and do things like generate client-side libraries to interact with your REST API.
+
+***
+> Next topic: [Api Versioning](Api-Versioning)
+***
