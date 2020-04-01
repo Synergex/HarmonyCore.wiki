@@ -101,7 +101,6 @@ If you suppress the automatic setting of environment variables then you will nee
 
 ## Starting the Self-Host Program
 
-### Starting the Self-Host Program From Visual Studio 
 
 You should see a console window appear with text similar to this:
 
@@ -115,16 +114,10 @@ You should see a console window appear with text similar to this:
 
 Look in the SampleData folder, you should find that the five ISAM files have been created and loaded with data. These data files will be deleted again when the hosting program closes.
 
-### Starting the Self-Host Program From the Command Line 
-
 ## Stopping the Self-Host Program
-
-### Stopping the Self-Host Program From Visual Studio 
 
 Look in the SampleData folder, you should find that the five ISAM files have been deleted.
 
-### Stopping the Self-Host Program From the Command Line 
+If you prefer you can also stop the self-hosting program directly from the console application by setting focus to that window and then pressing `Ctrl + C` to close the program.
 
-Switch focus back to the self-host program, then type `Ctrl + C` to close the program.
-
-> If you are working the **Creating a Basic Solution** tutorial, continue with [Entity Collection Endpoints](Entity-Collection-Endpoints)
+> If you are working through the **Creating a Basic Solution** tutorial, continue with [Entity Collection Endpoints](Entity-Collection-Endpoints)
