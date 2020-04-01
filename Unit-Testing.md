@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Creating Unit Tests 
+# Unit Testing
 
 Before using the following procedure to create unit tests, you must first use the harmonycore project template to [create a solution](Development-Solution) and you must [generate code for your API](Basic-Environment). The harmonycore template includes functionality that automates unit test creation. (It also includes functionality for repeatable unit tests; see [Repeatable Unit Tests](Repeatable-Unit-Tests) for more information.)
 
