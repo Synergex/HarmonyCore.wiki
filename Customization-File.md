@@ -47,5 +47,5 @@ You can add any number of objects to the array to customize any number of relati
 If a relation should be excluded from validation you can do so by adding `"RequiresMatch": false` to the json relation object. This will let the codegen template know that It shouldn't attempt to validate the existence of objects on the other side of that relation during Put/Post/Patch operations.
 
 ***
-Next topic: [SSL Certificate](SSL Certificate)
+> Next topic: [SSL Certificate](SSL Certificate)
 ***
