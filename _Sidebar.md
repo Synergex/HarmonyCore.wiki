@@ -4,7 +4,6 @@
   * [Required Tools](Required-Tools)
   * [Solution Templates](Solution-Templates)
   * [Code Generation](Code-Generation)
-  * [Data Objects](DataObjects)
 
 * Environment Setup
   * [Repository Setup](Repository-Setup)
@@ -38,6 +37,7 @@
   * [Custom Field Types](Custom-Field-Types)
   * [Custom Properties](Custom-Properties)
   * [Customizing Generated Code](Customizing-Generated-Code)
+  * [Data Objects](DataObjects)
   * [Field Level Security](Field-Level-Security)
   * [File I/O](FileIO)
   * [Logging](Logging)
