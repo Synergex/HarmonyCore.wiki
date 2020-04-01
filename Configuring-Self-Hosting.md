@@ -118,6 +118,6 @@ Look in the SampleData folder, you should find that the five ISAM files have bee
 
 Look in the SampleData folder, you should find that the five ISAM files have been deleted.
 
-If you prefer you can also stop the self-hosting program directly from the console application by setting focus to that window and then pressing `Ctrl + C` to close the program.
+If you prefer you can also stop the self-hosting program directly from the console application by setting focus to that window and then typing `Ctrl + C` to close the program.
 
 > If you are working through the **Creating a Basic Solution** tutorial, continue with [Entity Collection Endpoints](Entity-Collection-Endpoints)
