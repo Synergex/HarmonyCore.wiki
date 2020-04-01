@@ -11,7 +11,6 @@
   * [Environment Setup](Environment-Setup)
   * [Repository Setup](Repository-Setup)
   * [Customization File](Customization-File)
-  * [Updating a Harmony Core Solution](Updating-Harmony-Core)
 
 * Tutorial: Creating a Demo Service
   * [Creating a Demo Solution](Creating-a-Demo-Solution)
@@ -50,6 +49,7 @@
   * [Setting Environment Variables](Setting-Environment-Variables)
   * [Stored Procedure Routing](Stored-Procedure-Routing)
   * [Unit Testing](Unit-Testing)
+  * [Updating a Harmony Core Solution](Updating-Harmony-Core)
 
 * Traditional Bridge
   * [Traditional Bridge](Traditional-Bridge)
