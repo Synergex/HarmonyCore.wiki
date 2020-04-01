@@ -22,12 +22,11 @@
   * [Single Entity Endpoints](Single-Entity-Endpoints)
   * [API Documentation](Api-Documentation)
   * [API Versioning](Api-Versioning)
-  * [Postman Tests](Postman-Tests)
-  * [Alternate Key Endpoints](Alternate-Key-Endpoints)
-  * [Result Set Counts](Result-Set-Counts)
-  * [Individual Property Endpoints](Individual-Property-Endpoints)
   * [OData Query Support](OData-Query-Support)
+  * [Alternate Key Endpoints](Alternate-Key-Endpoints)
+  * [Individual Property Endpoints](Individual-Property-Endpoints)
   * [Expanding Relations](Expanding-Relations)
+  * [Postman Tests](Postman-Tests)
   * [Create, Update and Delete](Create-Update-Delete)
 
 * Advanced Topics
