@@ -34,7 +34,7 @@ STRUCTURE DEPARTMENT
 ENDSTRUCTURE
 ```
 
-If a programmer wanted to create a template for a Synergy external subroutine which would accept the value of the primary key for a record and then read and returned the record, they might write a template like this:
+If a programmer wanted to be able to generate code for Synergy external subroutines which would accept the value of the primary key for a record and then read and return the record, they might write a template like this:
 
 ```
 <CODEGEN_FILENAME>Get<StructureName>.dbl</CODEGEN_FILENAME>
