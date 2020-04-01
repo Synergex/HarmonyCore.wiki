@@ -2,9 +2,11 @@
 
 # Configuring Self Hosting
 
-Soon after generating the first endpoints in your service, you will need to generate a self-hosting environment to allow you to run and test your service.
+In order to be able to run an instance of your service, you will need to generate a "self-hosting" application.
 
 The term self-hosting refers to the fact that in .NET Core environments, web applications are typically hosted within a custom application that you will also write. In most cases, this will be a simple console application. Even if you ultimately plan to host your services in a web server such as Internet Information Server (IIS), you will still need to generate a self-hosting application, and that application will in-turn be hosted and managed by IIS.
+
+Of course, you are not expected to implement the functionality of a web server yourself, that functionality is provided by the ASP.NET Core environment in the form of a web server called [Kestrel](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel). You simply write an application that uses Kestrel to host an instance of your web site and/or services.
 
 The Harmony Core [solution templates](Solution-Templates) already provide a project for creating a self-hosting console application, the project is called Services.Host, but by default, it doesn't contain any code. This is because the code that will be needed in the self-hosting application will depend on the types of endpoints and other options that you select by configuring the various options in the regen batch file. Several options cause additional code to be generated into the self-hosting program.
 
@@ -13,17 +15,8 @@ The Harmony Core [solution templates](Solution-Templates) already provide a proj
 To generate the required self-hosting code into the `Services.Host` project you must enable the `ENABLE_SELF_HOST_GENERATION` option in the regen batch file by removing the rem comment from the beginning of the line, like this:
 
 ```
-  set ENABLE_SELF_HOST_GENERATION=YES
+set ENABLE_SELF_HOST_GENERATION=YES
 ```
-
-Enabling this option causes two new source files to be generated into the Services.Host folder the next time the regen batch file is executed:
-
-```
-  SelfHost.dbl
-  SelfHostEnvironment.dbl
-```
-
-Note that these new source files are not automatically added to the Visual Studio Services.Host project, so you must do that manually.
 
 ## Generating Harmony Core Sample Data
 
@@ -32,19 +25,23 @@ In addition to generating a self-hosting application, if you are working with th
 This functionality is unlocked by enabling the `ENABLE_CREATE_TEST_FILES` option in regen batch file, like this:
 
 ```
-  set ENABLE_CREATE_TEST_FILES=-define ENABLE_CREATE_TEST_FILES
+set ENABLE_CREATE_TEST_FILES=-define ENABLE_CREATE_TEST_FILES
 ```
 
 **IMPORTANT:** Do not enable this option unless you are working with **SAMPLE DATA** and wish to create and delete your data files each time your services start and stop. If you enable this option in a production environment it will **CAUSE YOUR DATA FILES TO BE DELETED!**
 
 ## Generating Custom Sample Data
 
-It is possible to use the auto-create / auto-delete mechanism to create your own data files as the service starts and ends. To do this you must:
+> Skip this section if you are working through the **Creating a Basic Solution** tutorial.
+
+If you are working with your own repository and data files then it is still possible to use the auto-create / auto-delete mechanism to create your own data files as the service starts and ends. To do this you must:
 
 1. Provide a sequential file containing the data to be loaded. The file must be in the same location and have the same file name as the actual data file, but with a `.txt` file extension.
 2. Provide an XDL file for the data file, again in the same location, with the same name, but with a file extension of `.xdl`.
 
 ## Setting Logical Names for Data File Access
+
+> Skip this section if you are working through the **Creating a Basic Solution** tutorial.
 
 By default, the generated self-hosting code detects any logical names that are used to access your data files, based on the file specifications present in your repository, and sets those logical names to point to the included `SampleData` folder each time your service starts. This means that the easiest way to get up and running with your own data is to drop a copy of your data files into the `SampleData` folder.
 
@@ -55,6 +52,8 @@ In most cases, however, you are likely to want to access your data files from th
 
 ## Preventing Startup from Setting Environment Variables
 
+> Skip this section if you are working through the **Creating a Basic Solution** tutorial.
+
 You can prevent the startup code setting data access environment variables to point to the SampleData folder by enabling the `DO_NOT_SET_FILE_LOGICALS` option in regen batch file, like this:
 
 ```
@@ -63,19 +62,59 @@ You can prevent the startup code setting data access environment variables to po
 
 ## Customizing Environment Variables
 
+> Skip this section if you are working through the **Creating a Basic Solution** tutorial.
+
 If you suppress the automatic setting of environment variables then you will need to ensure that your services are able to access your data files, by causing those environment variables to be set some other way. Exactly how to do this depends on your exact requirements. You will find several options by reviewing:
 
 * [Setting Environment Variables](Setting-Environment-Variables)
 * [Runtime File Specs](Runtime-File-Specs)
 * [Multi-tenancy](Multi-Tenancy)
 
+## Generating the Updated Code
+
+Make sure that you have saved your changes to the regen batch file, then use the `Tools > Command Prompt (x64)` menu option to open a Windows command prompt. In the command prompt, type the following commands:
+
+```
+cd ..
+regen
+```
+As the regen batch file executes you will see various messages confirming which source files are being generated. Look for the word `DONE` to indicate that all code generation tasks completed successfully.
+
+## Which Additional Files were Generated
+
+Having enabled the 'ENABLE_SELF_HOST_GENERATION' option, two additional source files will have been generated into the Services.Host folder:
+
+```
+Services.Host\SelfHost.dbl
+Services.Host\SelfHostEnvironment.dbl
+```
+## Adding the Code to the Visual Studio Projects
+
+The next step is to add the new source files that were just generated to the Visual Studio project:
+
+1. Right-click on the `Services.Host` project and select `Add > Existing Item`
+2. Select the two new source files and click the `Add` button.
+
 ## Understanding the SelfHost Program
 
 ## Understanding the SelfHostEnvironment Class
 
-## Starting the Self-Host Program
+## Building the Code
 
-### Starting the Self-Host Program From Visual Studio 
+The entire solution should now be in a buildable and runnable (although there are no endpoints yet) state. To build the project, select `Build > Rebuild Solution` from the Visual Studio menu. Check the `Output` window, you should see something like this:
+
+```
+1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
+2>------ Rebuild All started: Project: Services.Models, Configuration: Debug Any CPU ------
+3>------ Rebuild All started: Project: Services.Controllers, Configuration: Debug Any CPU ------
+4>------ Rebuild All started: Project: Services.Isolated, Configuration: Debug Any CPU ------
+5>------ Rebuild All started: Project: Services, Configuration: Debug Any CPU ------
+6>------ Rebuild All started: Project: Services.Host, Configuration: Debug Any CPU ------
+========== Rebuild All: 6 succeeded, 0 failed, 0 skipped ==========
+```
+
+## Running the Code
+
 
 You should see a console window appear with text similar to this:
 
@@ -89,14 +128,10 @@ You should see a console window appear with text similar to this:
 
 Look in the SampleData folder, you should find that the five ISAM files have been created and loaded with data. These data files will be deleted again when the hosting program closes.
 
-### Starting the Self-Host Program From the Command Line 
-
 ## Stopping the Self-Host Program
-
-### Stopping the Self-Host Program From Visual Studio 
 
 Look in the SampleData folder, you should find that the five ISAM files have been deleted.
 
-### Stopping the Self-Host Program From the Command Line 
+If you prefer you can also stop the self-hosting program directly from the console application by setting focus to that window and then typing `Ctrl + C` to close the program.
 
-Switch focus back to the self-host program, then type `Ctrl + C` to close the program.
+> If you are working through the **Creating a Basic Solution** tutorial, continue with [Entity Collection Endpoints](Entity-Collection-Endpoints)

@@ -39,3 +39,7 @@ Enabling this option causes an additional GET method to be generated in each of 
       mreturn new SingleResult<Customer>(_DbContext.Customers.AsNoTracking().FindQuery<Customer>(_DbContext, aCustomerNumber))
   endmethod
 ```
+
+***
+If you are working the **Creating a Basic Solution** tutorial, continue with [Api Documentation](Api-Documentation)
+***
