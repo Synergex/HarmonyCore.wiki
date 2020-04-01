@@ -83,3 +83,7 @@ The Harmony Core solution templates can be removed from your system with the fol
 ```
 dotnet new -u Harmony.Core.ProjectTemplates
 ```
+
+***
+Next topic: [Code Generation](Code-Generation)
+***
