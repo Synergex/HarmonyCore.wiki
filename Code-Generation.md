@@ -294,151 +294,35 @@ endsubroutine
 
 ## Code Generation in Harmony Core Environments
 
-The `harmonycore` and `harmonydemo` [solution templates](Solution-Templates) provide two files that can be used to drive the required code generation. These files are both found in the Solution Items folder in the Visual Studio solution, and are named:
+The `harmonycore` and `harmonydemo` [solution templates](Solution-Templates) provide all of the files that are needed to drive the code generation environment within a Harmony Core development environment. These files are
 
-* regen.bat
-* UserDefinedTokens.tkn
+* Code generation batch file (regen.bat)
+* User defined tokens file (UserDefinedTokens.tkn)
+* Template files
+  * Templates\*.tpl
+  * Templates\SignalR\*.tpl
+  * Templates\TraditionalBridge\*.tpl
 
-The solution templates also provide various [CodeGen Template Files](http://codegen.synergex.com/help/topics/idh-topic100.htm), each of which defines the basic content for each type of source file that can be used to build up a Harmony Core solution.
+All of these files are accessible from the Visual Studio Solution Explorer via the `Solution Items` and `Templates` folders. 
 
-## Code Generation Batch File (regen.bat)
+## Code Generation Batch File
 
-You will find this batch file in the main solution folder, and also you can access it in Visual Studio via the `Solution Items` folder in Solution Explorer. The file is pre-configured with commands that will perform the code generation required to build out a typical Harmony Core REST APIs, based on various options that are selectable within the file.
+This batch file contains all of the commands necessary to generate code for a Harmony Core environment. As a Harmony Core developer, you will need to edit this file to:
 
-Towards the top of the file you will see a section of code that defines several environment variables, like this:
+1. Specify the repository STRUCTURES and FILES to be processed, and to "ALIAS" the names of structures.
+2. To determine which Harmony Core features you want your RESTful web services to implement.
 
-```
-rem ================================================================================================================================
-rem Specify the names of the projects to generate code into:
+We won't go into further detail here, but you will find extensive information and instructions for editing the batch file in other places in the documentation.
 
-set ServicesProject=Services
-set ModelsProject=Services.Models
-set ControllersProject=Services.Controllers
-set HostProject=Services.Host
-set TestProject=Services.Test
-```
+## User-Defined Tokens File
 
-These environment variables are used to define the folders that various types of code will be generated into. The values are pre-configured to match the project folders that were provided by the project template.
+User-defined tokens are a CodeGen concept that allows template developers to inject user-specified information into output files during code generation.
 
-Just below you will see a section of code that looks like this:
+For example, you might include the user-defined token `<DEVELOPER_EMAIL_ADDRESS>` in a template file, and one mechanism for specifying the actual value to be used is to use a user-defined tokens file, which might contain something like this:
 
 ```
-rem ==================================================================================
-rem Specify the names of the repository structures to generate code from:
+<DEVELOPER_EMAIL_ADDRESS>jodah.developer@gmail.com</DEVELOPER_EMAIL_ADDRESS>
 
-set DATA_STRUCTURES=
-set FILE_STRUCTURES=%DATA_STRUCTURES%
-
-rem DATA_STRUCTURES Is a list all of structures that you wish to generate models and
-rem                 controllers for. In other words it declares all of the "entities"
-rem                 that are being represented and exposed by the environment.
-rem
-rem FILE_STRUCTURES If you don't have multi-record format files then this should be the
-rem                 same as DATA_STRUCTURES. But if you do then FILE_STRUCTURES should
-rem                 only list ONE of the structures assigned to each file, so this list
-rem                 will be a subset of DATA_STRUCTURES.
-```
-
-The `DATA_STRUCTURES` environment variable is used to define which repository structures will be processed by CodeGen, and hence which source files will be produced. Simply list the named of those structures, separated by spaces, like this:
-
-```
-set DATA_STRUCTURES=CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS
-```
-
-In the sample environment we have implemented a mechanism that enables appropriate primary key values to be generated when new records are added via POST operations. This basically involves a “system parameters” relative file that defines data such as “next customer number” and “next order number”.
-
-Further down in the file you will find a block of code that looks like this:
-
-```
-rem ================================================================================
-rem Comment or uncomment the following lines to enable or disable optional features:
-
-rem set ENABLE_GET_ALL=-define ENABLE_GET_ALL
-rem set ENABLE_GET_ONE=-define ENABLE_GET_ONE
-rem set ENABLE_SELF_HOST_GENERATION=YES
-rem set ENABLE_CREATE_TEST_FILES=-define ENABLE_CREATE_TEST_FILES
-rem set ENABLE_SWAGGER_DOCS=-define ENABLE_SWAGGER_DOCS
-rem set ENABLE_POSTMAN_TESTS=YES
-rem set ENABLE_ALTERNATE_KEYS=-define ENABLE_ALTERNATE_KEYS
-rem set ENABLE_COUNT=-define ENABLE_COUNT
-rem set ENABLE_PROPERTY_ENDPOINTS=-define ENABLE_PROPERTY_ENDPOINTS
-rem set ENABLE_PROPERTY_VALUE_DOCS=-define ENABLE_PROPERTY_VALUE_DOCS
-rem set ENABLE_SELECT=-define ENABLE_SELECT
-rem set ENABLE_FILTER=-define ENABLE_FILTER
-rem set ENABLE_ORDERBY=-define ENABLE_ORDERBY
-rem set ENABLE_TOP=-define ENABLE_TOP
-rem set ENABLE_SKIP=-define ENABLE_SKIP
-rem set ENABLE_RELATIONS=-define ENABLE_RELATIONS
-rem set ENABLE_PUT=-define ENABLE_PUT
-rem set ENABLE_POST=-define ENABLE_POST
-rem set ENABLE_PATCH=-define ENABLE_PATCH
-rem set ENABLE_DELETE=-define ENABLE_DELETE
-rem set ENABLE_SPROC=-define ENABLE_SPROC
-rem set ENABLE_AUTHENTICATION=-define ENABLE_AUTHENTICATION
-rem set ENABLE_FIELD_SECURITY=-define ENABLE_FIELD_SECURITY
-rem set ENABLE_UNIT_TEST_GENERATION=YES
-rem set ENABLE_CASE_SENSITIVE_URL=-define ENABLE_CASE_SENSITIVE_URL
-rem set ENABLE_CORS=-define ENABLE_CORS
-rem set ENABLE_IIS_SUPPORT=-define ENABLE_IIS_SUPPORT
-rem set ENABLE_OVERLAYS=-f o
-```
-
-Each of these represents an option to enable a certain piece of functionality in your Harmony Core environment. Some of these options cause addiditional files to be generated, while others affect what code is generated in some of the source files.
-
-As you can see all of the options are commented out by default, so they are not active. You can remove the `rem` statement before an option in order to enable the option.
-
-All of these options and exactly what each option is used for is discussed throughout the various pages of this documentation.
-
-## User Defined Tokens File
-
-UserDefinedTokens.tkn is a CodeGen user-defined tokens file that is used to define values for several things. Thes values are inserted into various places in various generated source files. 
-
-The fact that the values are provided via user defined tokens gives you the opportunity to change the values to whatever you need to in order to build the REST API the way you want it.
-
-The user defined tokens file looks like this:
-
-```
-;
-; User defined tokens for the Harmony Core sample environment
-;
-<SERVICES_NAMESPACE>Services</SERVICES_NAMESPACE>
-<MODELS_NAMESPACE>Services.Models</MODELS_NAMESPACE>
-<CLIENT_MODELS_NAMESPACE>Services.Test.Models</CLIENT_MODELS_NAMESPACE>
-<UNIT_TESTS_NAMESPACE>Services.Test.UnitTests</UNIT_TESTS_NAMESPACE>
-;
-<DATA_FOLDER>SampleData</DATA_FOLDER>
-;
-<API_DOCS_PATH>api-docs</API_DOCS_PATH>
-<API_TITLE>Harmony Core Sample API</API_TITLE>
-<API_VERSION>1.0.0</API_VERSION>
-<API_DESCRIPTION>This environment presents an example of using Harmony Core to expose a collection of RESTful Web Service endpoints that allow you to interact with a small sample dataset.</API_DESCRIPTION>
-<API_TERMS_URL>/license.html</API_TERMS_URL>
-<API_CONTACT_EMAIL>jodah.veloper@synergexpsg.com</API_CONTACT_EMAIL>
-<API_LICENSE_NAME>BSD 2-Clause License</API_LICENSE_NAME>
-<API_LICENSE_URL>https://github.com/Synergex/HarmonyCore/blob/master/LICENSE.md</API_LICENSE_URL>
-<API_ENABLE_QUERY_PARAMS>(MaxExpansionDepth=4)</API_ENABLE_QUERY_PARAMS>
-;
-<SERVER_PROTOCOL>https</SERVER_PROTOCOL>
-<SERVER_NAME>localhost</SERVER_NAME>
-<SERVER_HTTP_PORT>8085</SERVER_HTTP_PORT>
-<SERVER_HTTPS_PORT>8086</SERVER_HTTPS_PORT>
-<SERVER_BASE_PATH>odata</SERVER_BASE_PATH>
-;
-<OAUTH_SERVER>http://localhost:5000</OAUTH_SERVER>
-<OAUTH_API>api1</OAUTH_API>
-<OAUTH_CLIENT>ro.client</OAUTH_CLIENT>
-<OAUTH_SECRET>CBF7EBE6-D46E-41A7-903B-766A280616C3</OAUTH_SECRET>
-<OAUTH_TEST_USER>jodah</OAUTH_TEST_USER>
-<OAUTH_TEST_PASSWORD>P@ssw0rd</OAUTH_TEST_PASSWORD>
-;
-<ROLES_GET>Employee,Manager</ROLES_GET>
-<ROLES_POST>Manager</ROLES_POST>
-<ROLES_PUT>Manager</ROLES_PUT>
-<ROLES_PATCH>Manager</ROLES_PATCH>
-<ROLES_DELETE>Manager</ROLES_DELETE>
-;
-<BRIDGE_SMC_INTERFACE>SampleXfplEnv</BRIDGE_SMC_INTERFACE>
-;
 ```
 
 ## Automating Code Generation in Visual Studio
