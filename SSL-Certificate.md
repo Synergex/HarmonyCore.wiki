@@ -39,5 +39,5 @@ If at any time you wish to remove the self-signed HTTPS certificate from your sy
 ```
 
 ***
-Next topic: [Creating a Demo Solution](Creating-a-Demo-Solution)
+> Next topic: [Creating a Demo Solution](Creating-a-Demo-Solution)
 ***
