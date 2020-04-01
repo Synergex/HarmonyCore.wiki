@@ -195,7 +195,6 @@ If a programmer wanted to be able to generate code for Synergy external subrouti
 ;// Date:            4/1/2020
 ;//--------------------------------------------------------
 ; Description: Returns a <STRUCTURE_NAME> record
-; Author:      <AUTHOR>
 ; Created:     <DATE> at <TIME>
 
 .include "<STRUCTURE_NAME>" repository, structure="str<StructureName>", end
@@ -251,13 +250,12 @@ Having created the template, the developer could then process the template in co
 codegen -t ReadSynergyRecord -s CUSTOMER -r
 ```
 
-This command instructs CodeGen to combine template code from the file `ReadSynergyRecord.tpl` with repository metadata for the structure `CUSTOMER`, which will result in the creation of a file named `GetCustomer.dbl`. The `-r` option instructs CodeGen to replace the file if it already exists.
+This command instructs CodeGen to combine template code from the file `ReadSynergyRecord.tpl` with repository metadata for the structure `CUSTOMER`, which will result in the creation of a file named `GetCustomer.dbl`. The `-r` option causes an existing file to be replaced.
 
 Based on the definition of the `CUSTOMER` structure above, the resulting source file would contain the following code:
 
 ```
-; Description: Returns a DEPARTMENT record
-; Author:      Jodah Veloper
+; Description: Returns a CUSTOMER record
 ; Created:     4/1/2020 at 11:14
 
 .include "CUSTOMER" repository, structure="strCustomer", end
