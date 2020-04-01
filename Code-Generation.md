@@ -347,3 +347,6 @@ Having taken these steps you can now use the menu option `Tools > Generate Code`
 
 Note: In recent versions of Visual Studio this mechanism has become somewhat unreliable. If you see an error message stating the RPSMFIL is not set then for some reason Visual Studio is not projecting your full environment into the process that is running your command. It sometimes helps to ensure that you have a Synergy source file open in the editor when you attempt to run the tool, but on other occasions, the automation simply fails, and you will need to run the batch file manually.
 
+***
+Next topic: [Repository Setup](Repository-Setup)
+***
