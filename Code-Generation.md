@@ -28,21 +28,148 @@ Or you can view the [documentation for the latest version of CodeGen](http://cod
 
 In the remainder of this document, we'll try to give you a very basic understanding of how CodeGen works, so that you understand what is happening when you generate code.
 
+## Repository Structures
+
+Think of a repository STRUCTURE as a glorified record definition. A record definition for a simple CUSTOMER record might look something like this:
+
+```
+RECORD CUSTOMER             ; Customer record
+  CUSTOMER_NUMBER    ,D6    ; Customer number                                   
+  NAME               ,A30   ; Customer name                                     
+  STREET             ,A25   ; Street address                                    
+  CITY               ,A20   ; City                                              
+  STATE              ,A2    ; State                                             
+  ZIP_CODE           ,D9    ; Zip code                                          
+  CONTACT            ,A25   ; Contact name                                      
+  PHONE              ,D10   ; Phone number                                      
+  FAX                ,D10   ; Fax number                                        
+  FAVORITE_ITEM      ,D6    ; Customers favorite item                           
+  PAYMENT_TERMS_CODE ,A2    ; Payment terms code                                
+  TAX_ID             ,D9    ; Customers tax ID number                           
+  CREDIT_LIMIT       ,D7.2  ; Credit limit                                      
+ENDRECORD
+```
+
+The record definition defines an overall name for the record, and goes on to define the name, data type and size of each field within the record. Comments are also used to provide a description of each field.
+
+A repository STRUCTURE definition includes all of this same information and more. For example:
+
+```
+Structure CUSTOMER    DBL ISAM
+   Description "Customer record"
+ 
+Field CUSTOMER_NUMBER   Type DECIMAL   Size 6
+   Description "Customer number"
+   Long Description
+      "SAMPLE_DATA=355232;"
+   Report Just LEFT   Input Just LEFT
+   Required
+ 
+Field NAME   Type ALPHA   Size 30
+   Description "Customer name"
+   Long Description
+      "SAMPLE_DATA=Abe's Nursery;"
+   Required
+ 
+Field STREET   Type ALPHA   Size 25
+   Description "Street address"
+   Long Description
+      "SAMPLE_DATA=1032 Main Street;"
+   Required
+ 
+Field CITY   Type ALPHA   Size 20
+   Description "City"
+   Long Description
+      "SAMPLE_DATA=Springfield;"
+   Required
+ 
+Field STATE   Type ALPHA   Size 2
+   Description "State"
+   Long Description
+      "SAMPLE_DATA=MO;"
+   Required
+ 
+Field ZIP_CODE   Type DECIMAL   Size 9
+   Description "Zip code"
+   Long Description
+      "SAMPLE_DATA=64127;"
+   Report Just LEFT   Input Just LEFT
+   Required
+ 
+Field CONTACT   Type ALPHA   Size 25
+   Description "Contact name"
+   Long Description
+      "SAMPLE_DATA=Abe Albright;"
+ 
+Field PHONE   Template PHONE
+   Description "Phone number"
+   Long Description
+      "SAMPLE_DATA=(555) 123-4567;"
+   Required
+ 
+Field FAX   Template PHONE
+   Description "Fax number"
+   Long Description
+      "SAMPLE_DATA=(555) 987-6543;"
+ 
+Field FAVORITE_ITEM   Type DECIMAL   Size 6
+   Description "Customers favorite item"
+   Long Description
+      "SAMPLE_DATA=7;"
+   Report Just LEFT   Input Just LEFT
+   Required
+ 
+Field PAYMENT_TERMS_CODE   Type ALPHA   Size 2
+   Description "Payment terms code"
+   Long Description
+      "SAMPLE_DATA=30;"
+   Required
+   Selection List 0 0 0  Entries "CA", "30", "60", "90"
+ 
+Field TAX_ID   Type DECIMAL   Size 9
+   Description "Customers tax ID number"
+   Long Description
+      "SAMPLE_DATA=546874521;"
+      "HARMONY_ROLES=Manager;"
+ 
+Field CREDIT_LIMIT   Type DECIMAL   Size 7   Precision 2
+   Description "Credit limit"
+   Long Description
+      "SAMPLE_DATA=5000;"
+   Required
+ 
+Key CUSTOMER_NUMBER   ACCESS   Order ASCENDING   Dups NO
+   Segment FIELD   CUSTOMER_NUMBER  SegType DECIMAL
+ 
+Key STATE   ACCESS   Order ASCENDING   Dups YES   Insert END   Modifiable YES
+   Krf 001
+   Description "State"
+   Segment FIELD   STATE  SegType ALPHA  SegOrder ASCENDING
+ 
+Key ZIP   ACCESS   Order ASCENDING   Dups YES   Insert END   Modifiable YES
+   Krf 002
+   Description "Zip code"
+   Segment FIELD   ZIP_CODE  SegType DECIMAL  SegOrder ASCENDING
+ 
+Key PAYMENT_TERMS   ACCESS   Order ASCENDING   Dups YES   Insert END
+   Modifiable YES   Krf 003
+   Description "Payment terms code"
+   Segment FIELD   PAYMENT_TERMS_CODE  SegType ALPHA  SegOrder ASCENDING
+ 
+Key FAVORITE_ITEM   FOREIGN
+   Segment FIELD   FAVORITE_ITEM
+ 
+Relation  2   CUSTOMERS CUSTOMER_NUMBER   ORDERS CUSTOMER_NUMBER
+ 
+Relation  3   CUSTOMERS FAVORITE_ITEM   ITEMS ITEM_NUMBER
+
+```
+
 ## Template Files
 
 Template files are text files that define some piece of generic source code. They contain a combination of actual source code and tokens that have special meaning to CodeGen. Template files have a .tpl file extension. When CodeGen processes a template file, any tokens that are encountered in the template cause it to take some action. Some tokens cause some piece of information obtained from the metadata source to be written to the output file, while other tokens cause CodeGen to perform some specific action.
 
-Most templates are written to create output based on a source of metadata, which is usually a repository structure. Most of the useful metadata is found in repository STRUCTURE and FIELD definitions, but some tokens require you to define KEYS, TAGS, RELATIONS and FILES in the repository also. For more information, refer to [Repository Setup](Repository Setup).
-
-For a simple example of how a repository structure can be used as a source of metadata, consider the following hypothetical structure definition:
-
-```
-STRUCTURE DEPARTMENT
-    DEPT_ID           ,A10   ;Department ID (primary key)
-    DEPT_NAME         ,A30   ;Department name
-    DEPT_MANAGER      ,D4    ;Managers employee ID
-ENDSTRUCTURE
-```
+Most templates are written to create output based on a source of metadata, which is usually a repository structure. Most of the useful metadata is found in repository STRUCTURE and FIELD definitions, but some tokens require you to define KEYS, TAGS, RELATIONS and FILES in the repository also. For more information, refer to [Repository Setup](Repository-Setup).
 
 If a programmer wanted to be able to generate code for Synergy external subroutines which would accept the value of the primary key for a record and then read and return the record, they might write a template like this:
 
