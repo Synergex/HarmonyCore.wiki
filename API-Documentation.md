@@ -16,57 +16,84 @@ So for now the approach we take with Harmony Core is to use CodeGen to generate 
 
 Swagger is an extensive toolset, and we’re not going to get into great detail about what it is or how it works. We’re simply going to use one small part of Swagger that is known as Swagger UI. It’s a tool that can be used to interpret information that defines the endpoints and data structures of a Web API and is presented in a “swagger file”, and present the information in the form of a Web-based UI that allows developers to browse the details of the API, and interact with the actual service.
 
-## Generating a Swagger File
+## Enabling API Documentation
 
-To enable the generation of swagger API documentation in your Harmony Core development environment, edit your code generation batch file (`regen.bat`) and then locate and un-comment the `ENABLE_SWAGGER_DOCS` option.
-
-Enabling this option causes one additional CodeGen command to be executed:
-
-        codegen -s %DATA_STRUCTURES% -ms ^
-                -t ODataSwaggerYaml ^
-                -o %SolutionDir%%ServicesProject%\wwwroot ^
-                   %STDOPTS%
-
-And also causes additional code to be generated in the Startup class and SelfHost program.
-
-Save your changes and then use it to regenerate your code.  If the generation of the swagger file was successful then one of the CodeGen messages should confirm the name of the file:
+To enable the generation of swagger API documentation in your Harmony Core development environment, edit your code generation batch file (`regen.bat`) and activate the ENABLE_SWAGGER_DOCS option by removing the `rem` statement from the beginning of the line, like this:
 
 ```
-    - SwaggerFile.yaml
+set ENABLE_SWAGGER_DOCS=-define ENABLE_SWAGGER_DOCS
+```
+## What Changes
+
+Enabling this option causes two additional CodeGen commands to be executed when you generate your code. In turn, these commands cause the following additional files to be generated:
+
+```
+Services\wwwroot\SwaggerFile.yaml
+Services\wwwroot\<StructureNoplural>Types.yaml (one per repository structure)
 ```
 
-## Adding the Swagger File to your Project
+In addition, enabling this option also causes changes WITHIN some existing source files:
 
-Having created your swagger file for the first time, you should add it into your development environment, adding it to the `wwwroot` folder in the `Services` project.
+1. Code is added to `Services.Host\SelfHost.dbl` to make the program display the URL to of the documentation in the self-hosting applications console window.
 
-## Ensuring Distribution with Your Application
+2. Various code changes are made in `Services\Startup.dbl` to enable the Swagger UI environment.
 
-Having added the file to the project, you should also select the file in Solution Explorer and then use the Properties window to set the value of `Copy to Output Directory` to `Copy always`. This will ensure that your API documentation is published to your web servers root content folder when you build or publish the application.
+## Generate the Code
 
-A swagger file is a file that describes the capabilities of a RESTful API and the data structures exposed by the API. Swagger files are usually presented in a format called YAML (YAML Ain’t Markup Language!), and can optionally use a JSON format also. We use the YAML format, because the YAML structure is very well suited for code generation.
+Save your changes to the batch file and regenerate your code.  You should see the output from the two new CodeGen commands included in the output messages:
 
-## What's in a Swagger File
+```
+codegen -s CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -ms -a CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -fo CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -t ODataSwaggerYaml -i D:\MyApi\Templates -o D:\MyApi\Services\wwwroot -e -lf -u D:\MyApi\UserDefinedTokens.tkn -define ENABLE_GET_ALL -define ENABLE_GET_ONE -define ENABLE_CREATE_TEST_FILES -define ENABLE_SWAGGER_DOCS -rps D:\MyApi\Repository\bin\Debug\rpsmain.ism D:\MyApi\Repository\bin\Debug\rpstext.ism -r
 
-It's not important for you to be familiar with the content of a swagger file in order to take advantage of the documentation that can be generated from it, but if you are interested then go ahead and take a look in the file.
+Task complete, 1 file generated.
 
-> **IMPORTANT:** Swagger files contain [YAML](http://yaml.org/) data, the heirarchy of which is HIGHLY dependent on indentation. Be VERY CAREFUL not to change ANYTHING in the file!
+ - SwaggerFile.yaml
 
-You will see that the file contains a hierarchical definition of our entire API and data models.
+codegen -s CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -a CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -fo CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -t ODataSwaggerType -i D:\MyApi\Templates -o D:\MyApi\Services\wwwroot -e -lf -u D:\MyApi\UserDefinedTokens.tkn -define ENABLE_GET_ALL -define ENABLE_GET_ONE -define ENABLE_CREATE_TEST_FILES -define ENABLE_SWAGGER_DOCS -rps D:\MyApi\Repository\bin\Debug\rpsmain.ism D:\MyApi\Repository\bin\Debug\rpstext.ism -r
 
-The content of this file will constantly change each and every time we generate code with different options in our regen script.
+Task complete, 5 files generated.
 
-## Exploring the API Documentation
+ - CustomerTypes.yaml
+ - ItemTypes.yaml
+ - OrderTypes.yaml
+ - OrderItemTypes.yaml
+ - VendorTypes.yaml
 
-In addition to the generation of the swagger file, enabling the `ENABLE_SWAGGER_DOCS` option also caused additional code to be inserted into the Startup class of your environment.
+```
 
-As a result of these changes your self hosting program should now be configured to serve up the swagger documentation when requested in a browser, and you should be able to start your service and view the documentation, and use it ti interact with your REST API:
+## Add the New Files to your Project
 
-In Visual Studio, press `F5` to start the self-hosting environment.
+Having created your swagger files for the first time, you need to add them to your development environment, by adding them to the `wwwroot` folder in the `Services` project. To do so:
 
-When the application starts you should see additional information announcing that API documentation is available and providing the documentation URL.
+1. In Solution Explorer, in the Services project, right-click on the `wwwroot` folder and select `Add > Existing Item`.
+2. Browse into the Services\wwwroot folder.
+3. Change the file types dropdown from `Synergy Files` to `All Files`.
+4. In the `File name` box type *.yaml and press `enter`.
+5. Select all of the YAML files and click the `Add` button.
 
-Open a browser and go to https://localhost:8086/api-docs 
+## Distributing the Documentation
 
-Take a few minutes to browse the API documentation and familiarize yourself with how it presents its self and works. In particular try the `Try it out` functionality which lets you interact with the actual running service in real time.
+To ensure that the documentation files are deployed to production systems, it is necessary to mark them to be distributed as content files. To do this:
 
-At the top of the documentation page you will find a link to the underlying swagger file (the YAML document). Like with the OData metadata, tooling is available that knows how to consume the raw swagger data and do things like generate client-side libraries to interact with your REST API.
+1. Select all of the YAML files.
+2. Press F4 to display the Properties window.
+3. Change the value of `Copy to Output Directory` from `Do not copy` to `Copy always`.
+4. Close the Properties window.
+
+This will ensure that your API documentation is published to your web servers root content folder when you build or publish the application.
+
+## Viewing the API Documentation
+
+Having added API documentation to your services, it should be available whenever the service is running. The self-hosting console app should display the URL of the API documentation, which is usually:
+
+```
+https://localhost:8086/api-docs
+```
+
+You should see something like this:
+
+![Harmony Core Logo](images/TutorialApiDocumentation.png.png)
+
+Take a few minutes to browse the API documentation and familiarize yourself with how it presents its self and works. In particular, try the `Try it out` functionality which lets you interact with the actual running service in real-time.
+
+At the top of the documentation page, you will find a link to the underlying swagger file (the YAML document). Like with the OData metadata, tooling is available that knows how to consume the raw swagger data and do things like generate client-side libraries to interact with your REST API.
