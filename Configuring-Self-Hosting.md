@@ -77,6 +77,8 @@ In most cases, however, you are likely to want to access your data files from th
 
 ## Preventing Startup from Setting Environment Variables
 
+> Skip this section if you are working through the **Creating a Basic Solution** tutorial.
+
 You can prevent the startup code setting data access environment variables to point to the SampleData folder by enabling the `DO_NOT_SET_FILE_LOGICALS` option in regen batch file, like this:
 
 ```
