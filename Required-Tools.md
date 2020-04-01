@@ -54,5 +54,5 @@ The following tools are also recommended, but not required:
   * A Chrome extension that formats and color-codes JSON data viewed in Chrome
 
 ***
-Next topic: [Solution Templates](Solution-Templates)
+> Next topic: [Solution Templates](Solution-Templates)
 ***
