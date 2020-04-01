@@ -21,6 +21,7 @@
   * [Entity Collection Endpoints](Entity-Collection-Endpoints)
   * [Single Entity Endpoints](Single-Entity-Endpoints)
   * [API Documentation](Api-Documentation)
+  * [API Versioning](Api-Versioning)
   * [Postman Tests](Postman-Tests)
   * [Alternate Key Endpoints](Alternate-Key-Endpoints)
   * [Result Set Counts](Result-Set-Counts)
