@@ -4,6 +4,140 @@
 
 Almost all Harmony Core development environments rely heavily on the automatic generation of source code by [CodeGen](https://github.com/Synergex/CodeGen/wiki).
 
+## What is CodeGen
+
+CodeGen is a tool that software developers working in a Synergy Development Environment can use to generate source code. That code might be Synergy DBL code, or might be source code for some other language. CodeGen is not restricted to producing code for any particular development environment or programming language.
+
+Of course, you can’t just use CodeGen to generate any piece of source code that you can imagine. Before code can be generated a developer must declare the rules that define how a given piece of source code should be created. These rules are defined in template files. CodeGen interprets the code and instructions that a developer has defined in a template file in order to produce useful output.
+
+Defining rules in a template file is only part of the story though. To be really useful CodeGen also needs to have another source of information that defines a context for what is to be generated.
+
+Most software applications revolve around the collection, presentation, manipulation, and storage of data. That data is ultimately stored in some type of persistent storage such as in a collection of data files, or in tables in a relational database. When developers work on a particular piece of source code they combine the knowledge that they have about an application's data (metadata) with rules or "business logic", in order to create source code that addresses a particular requirement. CodeGen does the same thing.
+
+When developers work in Synergy/DE they have access to an excellent source of metadata that is called the Synergy/DE Repository. A repository holds extensive information about the data structures used by an application, and the attributes of those data structures. A repository can also contain information about the relationships between the various data structures, and even about underlying data storage mechanisms. A Synergy repository is a very rich source of metadata and is the primary source of metadata used by CodeGen.
+
+It’s all about metadata! CodeGen takes information about a data structure and combines it with rules that have been defined in a template file in order to create useful code.
+
+## Template Files
+
+Template files are text files that define some piece of generic source code. They contain a combination of actual source code and tokens that have special meaning to CodeGen. Template files have a .tpl file extension. When CodeGen processes a template file, any tokens that are encountered in the template cause it to take some action. Some tokens cause some piece of information obtained from the metadata source to be written to the output file, while other tokens cause CodeGen to perform some specific action.
+
+Most templates are written to create output based on a source of metadata, which is usually a repository structure. Most of the useful metadata is found in repository STRUCTURE and FIELD definitions, but some tokens require you to define KEYS, TAGS, RELATIONS and FILES in the repository also. For more information, refer to [Repository Setup](Repository Setup).
+
+For a simple example of how a repository structure can be used as a source of metadata, consider the following hypothetical structure definition
+
+STRUCTURE DEPARTMENT
+    DEPT_ID           ,A10   ;Department ID (primary key)
+    DEPT_NAME         ,A30   ;Department name
+    DEPT_MANAGER      ,D4    ;Managers employee ID
+ENDSTRUCTURE
+
+If a programmer wanted to create a template for a Synergy external subroutine which would accept the value of the primary key for a record and then read and returned the record, they might write a template like this:
+
+```
+<CODEGEN_FILENAME>Get<StructureName>.dbl</CODEGEN_FILENAME>
+;//<CATEGORY>Synergy Subroutines</CATEGORY>
+;//<DESCRIPTION>Creates a subroutine that returns a record from a file</DESCRIPTION>
+;//--------------------------------------------------------
+;// Template author: Jodah Veloper
+;// Revision:        1.0
+;// Date:            4/1/2020
+;//--------------------------------------------------------
+;;
+;; Description: Returns a <STRUCTURE_NAME> record
+;;
+;; Author:      <AUTHOR>
+;;
+;; Created:     <DATE> at <TIME>
+;;
+
+.include “<STRUCTURE_NAME>” repository, structure=”str<StructureName>”, end
+
+subroutine Get<StructureName>
+    <PRIMARY_KEY>
+    <SEGMENT_LOOP>
+    required in  a<SegmentName>, <segment_spec>
+    </SEGMENT_LOOP>
+    </PRIMARY_KEY>
+    required out a<StructureName>, str<StructureName>
+
+    stack record
+        ch<StructureName>, int
+    endrecord
+proc
+    <PRIMARY_KEY>
+    <SEGMENT_LOOP>
+    a<StructureName>.<segment_name> = a<SegmentName>
+    </SEGMENT_LOOP>
+    </PRIMARY_KEY>
+
+    try
+    begin
+        open(ch<StructureName>=syn_freechn(),i:i,”<FILE_NAME>”)
+        read(ch<StructureName>,a<StructureName>,keyval(ch<StructureName>,a<StructureName>,0))
+    end
+    catch (ex)
+    begin
+        clear a<StructureName>
+    end
+    finally
+    begin
+        if (chopen(ch<StructureName>))
+            close ch<StructureName>
+    end
+    endtry
+
+    xreturn
+
+endsubroutine
+```
+
+Having created the template, the developer could then process the template in conjunction with the repository structure DEPARTMENT, and CodeGen would create an output file like the one below. Notice that the template file includes a <CODEGEN_FILENAME> rule, so in this case the name of the output file would be GetDepartment.dbl. The file would contain:
+
+```
+;;
+;; Description: Returns a DEPARTMENT record
+;;
+;; Author:      Jodah Veloper
+;;
+;; Created:     11/28/2014 at 12:00
+;;
+
+.include "DEPARTMENT" repository, structure="strDepartment", end
+
+subroutine GetDepartment
+    required in  aDeptId, a10
+    required out aDepartment, strDepartment
+
+    stack record
+        chDepartment, int
+    endrecord
+proc
+    aDepartment.dept_id = aDeptId
+
+    try
+    begin
+        open(chDepartment=syn_freechn(),i:i,”DAT:department.ism”)
+        read(chDepartment,aDepartment,keyval(chDepartment,aDepartment,0))
+    end
+    catch (ex)
+    begin
+        clear aDepartment
+    end
+    finally
+    begin
+        if (chopen(chDepartment))
+            close chDepartment
+    end
+    endtry
+
+    xreturn
+
+endsubroutine
+```
+
+## Code Generation in Harmony Core Environments
+
 The `harmonycore` and `harmonydemo` [solution templates](Solution-Templates) provide two files that can be used to drive the required code generation. These files are both found in the Solution Items folder in the Visual Studio solution, and are named:
 
 * regen.bat
