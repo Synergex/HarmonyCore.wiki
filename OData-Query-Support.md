@@ -34,3 +34,7 @@ The OData query options doen't cause any additional files to be generated, but c
 * Additional capabilities are documented in the [swagger file](Api-Documentation), if enabled.
 
 If you build the new code and then run the self host program, you should be able to test the OData query capabilities with most of your current endpoints.
+
+***
+> Next topic: [Alternate Key Endpoints](Alternate-Key-Endpoints)
+***
