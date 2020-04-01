@@ -91,5 +91,5 @@ Start Visual Studio and use the `Open a Project or Solution` option to open the 
 In the previous steps, you have created a "shell" environment into which you can start adding various types of data-centric or code-centric RESTful Web Service endpoints. The direction that you take from this point will depend on your requirements, but to get a good basic understanding of how Harmony Core services are built and work, we recommend following a specific path through the remaining tutorials.
 
 ***
-Next topic: [Enabling OData Support](Enabling-OData-Support)
+> Next topic: [Enabling OData Support](Enabling-OData-Support)
 ***
