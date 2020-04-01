@@ -9,14 +9,13 @@ The `harmonycore` and `harmonydemo` [solution templates](Solution-Templates) pro
 * regen.bat
 * UserDefinedTokens.tkn
 
+The solution templates also provide various [CodeGen Template Files](http://codegen.synergex.com/help/topics/idh-topic100.htm), each of which defines the basic content for each type of source file that can be used to build up a Harmony Core solution.
+
 ## Code Generation Batch File (regen.bat)
 
-This batch file is pre configured with commands that will perform the code generation that is required to build out a typical Harmony Core REST API. 
+You will find this batch file in the main solution folder, and also you can access it in Visual Studio via the `Solution Items` folder in Solution Explorer. The file is pre-configured with commands that will perform the code generation required to build out a typical Harmony Core REST APIs, based on various options that are selectable within the file.
 
-1.	Look under Solution Items and edit the regen.bat file.
-2.	Near the top of the file look for a comment “Specify the names of the projects to generate code into:”
-
-Near the top of the file you will see a section of code that defines several environment variables, like this:
+Towards the top of the file you will see a section of code that defines several environment variables, like this:
 
 ```
 rem ================================================================================================================================
