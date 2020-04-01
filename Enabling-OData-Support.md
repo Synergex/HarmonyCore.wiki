@@ -176,6 +176,49 @@ Services
 Services.Controllers
 Services.Models
 ```
+## What was Generated
+
+The CodeGen commands that were just executed by the regen batch file generated the following source files:
+
+### In the Services.Models Project Folder
+
+Model classes. Classes that are used to "wrap" an instance of a Synergy record in an OO way. One model class is produced for each of the repository structures selected for processing.
+
+* Customer.dbl
+* Item.dbl
+* Order.dbl
+* OrderItem.dbl
+* Vendor.dbl
+
+Metadata classes. Classes that provide additional information about the model classes, as well as things like keys and relationships, to the Harmony Core environment. One metadata class is produced for each of the repository structures selected for processing.
+
+* CustomerMetaData.dbl
+* ItemMetaData.dbl
+* OrderMetaData.dbl
+* OrderItemMetaData.dbl
+* VendorMetaData.dbl
+
+DB Context class. A class that represents the available data, and is used by code elsewhere in the service to access data at runtime.
+
+* DbContext.dbl
+
+### In the Services.Controllers Project Folder
+
+Controller classes. Web service controllers that expose web service endpoints to consumers of the service. Initially these controllers don't have any functionality because no endpoint types have been selected yet. One controller class is produced for each of the repository structures selected for processing.
+
+* CustomersController.dbl
+* ItemsController.dbl
+* OrdersController.dbl
+* OrderItemsController.dbl
+* VendorsController.dbl
+
+### In the Services Project Folder
+
+EDM Builder class. A class that builds an `Entity Data Model` for use by the Synergy EF Core provider that is used to access the data.
+* EdmBuilder.dbl
+
+Startup class. A class that contains code to configure the ASP.NET, OData and EF Core environments at service startup.
+* Startup.dbl
 
 ## Adding the Code to Projects
 
