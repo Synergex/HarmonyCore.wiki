@@ -45,13 +45,9 @@ If a programmer wanted to create a template for a Synergy external subroutine wh
 ;// Revision:        1.0
 ;// Date:            4/1/2020
 ;//--------------------------------------------------------
-;;
-;; Description: Returns a <STRUCTURE_NAME> record
-;;
-;; Author:      <AUTHOR>
-;;
-;; Created:     <DATE> at <TIME>
-;;
+; Description: Returns a <STRUCTURE_NAME> record
+; Author:      <AUTHOR>
+; Created:     <DATE> at <TIME>
 
 .include “<STRUCTURE_NAME>” repository, structure=”str<StructureName>”, end
 
@@ -97,13 +93,9 @@ endsubroutine
 Having created the template, the developer could then process the template in conjunction with the repository structure DEPARTMENT, and CodeGen would create an output file like the one below. Notice that the template file includes a <CODEGEN_FILENAME> rule, so in this case the name of the output file would be GetDepartment.dbl. The file would contain:
 
 ```
-;;
-;; Description: Returns a DEPARTMENT record
-;;
-;; Author:      Jodah Veloper
-;;
-;; Created:     11/28/2014 at 12:00
-;;
+; Description: Returns a DEPARTMENT record
+; Author:      Jodah Veloper
+; Created:     11/28/2014 at 12:00
 
 .include "DEPARTMENT" repository, structure="strDepartment", end
 
