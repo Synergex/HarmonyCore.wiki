@@ -249,7 +249,7 @@ From the menu, select `Build > Rebuild Solution`, then check the Output window, 
 StopBuild: Build canceled because project Services.Host failed to build.
 Build has been canceled.
 ```
-All of the code that was just generated should compile, but the Services.Host project will currently fail because it doesn't currently contain any self-hosting code.
+All of the code that was just generated should compile, but the Services.Host project will currently fail. The reason for the failure is that the project does not currently contain any self-hosting code.
 
 ***
 If you are working the **Creating a Basic Solution** tutorial, continue with [Configuring Self Hosting](Configuring-Self-Hosting)
