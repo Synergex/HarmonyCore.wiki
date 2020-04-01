@@ -18,31 +18,6 @@ To generate the required self-hosting code into the `Services.Host` project you 
 set ENABLE_SELF_HOST_GENERATION=YES
 ```
 
-## Generating the Updated Code
-
-Make sure that you have saved your changes to the regen batch file, then use the `Tools > Command Prompt (x64)` menu option to open a Windows command prompt. In the command prompt, type the following commands:
-
-```
-cd ..
-regen
-```
-As the regen batch file executes you will see various messages confirming which source files are being generated. Look for the word `DONE` to indicate that all code generation tasks completed successfully.
-
-## Which Additional Files were Generated
-
-Having enabled the 'ENABLE_SELF_HOST_GENERATION' option, two additional source files will have been generated into the Services.Host folder:
-
-```
-SelfHost.dbl
-SelfHostEnvironment.dbl
-```
-## Adding the Code to the Visual Studio Projects
-
-The next step is to add the new source files that were just generated to the Visual Studio project:
-
-1. Right-click on the `Services.Host` project and select `Add > Existing Item`
-2. Select the two new source files and click the `Add` button.
-
 ## Generating Harmony Core Sample Data
 
 In addition to generating a self-hosting application, if you are working with the Harmony Core sample data you can generate additional code that causes the sample data files to be created and loaded each time your server application starts, and deleted again when your server application stops. Using this mechanism means that you will have consistent test data each time you start the service, which can be especially important if you incorporate any type of unit testing within your development environment.
@@ -94,6 +69,31 @@ If you suppress the automatic setting of environment variables then you will nee
 * [Setting Environment Variables](Setting-Environment-Variables)
 * [Runtime File Specs](Runtime-File-Specs)
 * [Multi-tenancy](Multi-Tenancy)
+
+## Generating the Updated Code
+
+Make sure that you have saved your changes to the regen batch file, then use the `Tools > Command Prompt (x64)` menu option to open a Windows command prompt. In the command prompt, type the following commands:
+
+```
+cd ..
+regen
+```
+As the regen batch file executes you will see various messages confirming which source files are being generated. Look for the word `DONE` to indicate that all code generation tasks completed successfully.
+
+## Which Additional Files were Generated
+
+Having enabled the 'ENABLE_SELF_HOST_GENERATION' option, two additional source files will have been generated into the Services.Host folder:
+
+```
+SelfHost.dbl
+SelfHostEnvironment.dbl
+```
+## Adding the Code to the Visual Studio Projects
+
+The next step is to add the new source files that were just generated to the Visual Studio project:
+
+1. Right-click on the `Services.Host` project and select `Add > Existing Item`
+2. Select the two new source files and click the `Add` button.
 
 ## Understanding the SelfHost Program
 
