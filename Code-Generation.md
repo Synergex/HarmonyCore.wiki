@@ -26,11 +26,13 @@ Most templates are written to create output based on a source of metadata, which
 
 For a simple example of how a repository structure can be used as a source of metadata, consider the following hypothetical structure definition
 
+```
 STRUCTURE DEPARTMENT
     DEPT_ID           ,A10   ;Department ID (primary key)
     DEPT_NAME         ,A30   ;Department name
     DEPT_MANAGER      ,D4    ;Managers employee ID
 ENDSTRUCTURE
+```
 
 If a programmer wanted to create a template for a Synergy external subroutine which would accept the value of the primary key for a record and then read and returned the record, they might write a template like this:
 
