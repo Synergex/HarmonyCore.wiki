@@ -115,20 +115,45 @@ The entire solution should now be in a buildable and runnable (although there ar
 
 ## Running the Code
 
-
-You should see a console window appear with text similar to this:
+In Visual Studio, press `F5` (start debugging) to start the self-hosting application. You should see a console window appear with text similar to this:
 
 ```
-  Hosting environment: Development
-  Content root path: C:\Program Files\dotnet
-  Now listening on: http://localhost:8085
-  Now listening on: https://localhost:8086
-  Application started. Press Ctrl+C to shut down.
+Hosting environment: Development
+Content root path: D:\MyApi\Services.Host\bin\Debug\netcoreapp3.1\
+Now listening on: http://localhost:8085
+Now listening on: https://localhost:8086
+Application started. Press Ctrl+C to shut down.
 ```
-
 Look in the SampleData folder, you should find that the five ISAM files have been created and loaded with data. These data files will be deleted again when the hosting program closes.
 
+## Interacting with the Service
+
+Your web service currently has very limited functionality, because you have not yet enabled the options to create any data-centric endpoints. But there is SOME functionality present. All OData services provide two things:
+
+1. An OData Service Document that lists the OData entities that the service knows about.
+2. An OData Metadata document that defines the operations and data types exposed by the service.
+
+Solutions based on the `harmonycore` template include a static HTML home page that includes links to both of these resources.
+
+Use a web browser to open the URL https://localhost:8086. You should see a very the service home page, that looks like this:
+
+![Harmony Core Logo](images/HomePageBasic.png)
+
+If you click on the [OData Service Document](https://localhost:8086/odata) link you should see something like this:
+
+![Harmony Core Logo](images/ODataEndpoints.png)
+
+This document lists the data types that the service knows about; but we haven't yet implemented any operations for any of those types, so the information is not currently useful to us.
+
+If you click on the [OData Metadata Document](https://localhost:8086/odata/$metadata) link you should see something like this:
+
+![Harmony Core Logo](images/ODataMetaData.png)
+
+This XML document currently defines the data types that are going to be exposed by the service, but again, there is not yet any information about service endpoints because none have been created yet.
+
 ## Stopping the Self-Host Program
+
+To stop the self-hosting program, either type `Shift + F5` (stop debugging) in Visual Studio, or focus the console window and type `Ctrl + C`.
 
 Look in the SampleData folder, you should find that the five ISAM files have been deleted.
 
