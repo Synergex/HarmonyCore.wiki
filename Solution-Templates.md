@@ -85,5 +85,5 @@ dotnet new -u Harmony.Core.ProjectTemplates
 ```
 
 ***
-Next topic: [Code Generation](Code-Generation)
+> Next topic: [Code Generation](Code-Generation)
 ***
