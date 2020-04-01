@@ -56,3 +56,7 @@ This is an example of an individual property endpoint method:
 As you can see from the sample code, the entity framework provider (represented by DBContext) is used to obtain the full entity requested, but only the value of a single property (Name in this case) is returned to the consumer of the REST API.
 
 If you build the new code and then run the self host program, you should be able to interact with the additional endpoints.
+
+***
+> Next topic: [Expanding Relations](Expanding-Relations)
+***
