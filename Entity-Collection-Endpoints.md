@@ -66,5 +66,5 @@ The data returned by the Orders and OrderItems endpoints is relatively large and
 When you are done with your testing, stop the self-hosting application.
 
 ***
-If you are working on the **Creating a Basic Solution** tutorial, continue with [Single Entity Endpoints](Single-Entity-Endpoints)
+> Next topic: [Single Entity Endpoints](Single-Entity-Endpoints)
 ***
