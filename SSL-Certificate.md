@@ -1,29 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Environment Setup
-
-This document describes the various things that you need to have in place in order to perform basic development with the Harmony Core framework.
-
-## Verifying your .NET Core SDK Version
-
-Before attempting to develop with Harmony Core you should verify the version of the installed .NET Core SDK. Harmony Core development requires at least version 3.1 of the SDK. 
-
-Open a Command Prompt and type the following command:
-
-```
-    dotnet --version
-```
-
-You should see a response similar to this:
-
-```
-    C:\>dotnet --version
-    3.1.200
-```
-
-If you don’t get a response, or if you see a version number lower than 3.1 then you don’t have the required SDK and you must remedy that. You can download the .NET Core SDK from https://www.microsoft.com/net/download
-
-## Creating an HTTPS Developer Certificate
+# Creating an SSL Developer Certificate
 
 Harmony Core defaults to requiring HTTPS communication between consumers and the Harmony Core service, and to be able to use HTTP on a local development system it is necessary to obtain, install and trust an HTTPS certificate. Most development systems use a "self-signed" certificate for this purpose, and fortunately, the .NET Core SDK now has tooling to make the creation, installation and trusting of such a certificate very easy.
 
@@ -33,7 +10,7 @@ In a command prompt window, execute the following command to generate and instal
 ```
 You may see a message saying “A valid HTTPS certificate is already present”. If so, no problem, you already have a certificate.
 
-### Trusting the HTTPS Developer Certificate
+## Trusting the HTTPS Developer Certificate
 
 Having created a self signed HTTPS certificate the next step is to register the certificate as trusted on your local system.
 
@@ -53,7 +30,7 @@ If your developer certificate is already trusted you will see a message similar 
 ```
 In this case, no further action is needed.
 
-### Removing the HTTPS Certificate
+## Removing the HTTPS Certificate
 
 If at any time you wish to remove the self-signed HTTPS certificate from your system, you can do so by executing the following command:
 

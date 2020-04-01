@@ -7,9 +7,9 @@
   * [Data Objects](DataObjects)
 
 * Environment Setup
-  * [Environment Setup](Environment-Setup)
   * [Repository Setup](Repository-Setup)
   * [Customization File](Customization-File)
+  * [SSL Certificate](SSL-Certificate)
 
 * Tutorial: Creating a Demo Service
   * [Creating a Demo Solution](Creating-a-Demo-Solution)

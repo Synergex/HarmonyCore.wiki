@@ -36,10 +36,12 @@ For Harmony Core development, you must have the following on a Windows developme
 * [Harmony Core Solution Upgrade Tool](Updating-Harmony-Core#obtaining-the-upgrade-tool)
   * A command-line tool to make it easy to upgrade existing Harmony Core projects to the latest version of Harmony Core, as well as the latest version of other dependant assemblies.
 
+* [SSL Certificate](SSL-Certificate)
+  * Harmony Core web services are exposed via the HTTPS protocol, so you will need an SSL certificate to install on your web server.
+  * For development, .NET Core provides a way to create, install and trust a "self-signed certificate".
+
 * Internet access
   * Initially required to download NuGet packages.
-
-See [Environment Setup](Environment-Setup) for information on installing and trusting an SSL developer certificate and installing the Harmony Core project template. 
 
 ## Other Recommended Tools
 

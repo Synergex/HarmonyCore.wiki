@@ -4,7 +4,9 @@
 
 Multi-tenancy is an architecture that enables a web service to serve multiple customers or multiple customer sites. (I.e., multiple customers or sites are served from the same URL.) The customers or sites may share some or all data files, but the service must be able to distinguish one customer/site's request from another. 
 
-Implementing multi-tenancy in Harmony Core is a straightforward process that involves limited project customization if you used the harmonycore project template to create your Harmony Core solution (see [Environment Setup](Environment-Setup)). Use the StartupCustom.dbl file in the Service project to implement partial methods referenced in the generated Startup.dbl file. If your Services project does not have this file, start by creating it. It will need to include a partial `Services.Startup` class with partial `ConfigureServiceCustom`, `ConfigureCustomBeforeMvc` and `ConfigureCustom` methods. For example:
+Implementing multi-tenancy in Harmony Core is a straightforward process that involves limited project customization if you used the [Harmony Core Solution Templates](Solution-Templates) to create your Harmony Core solution.
+
+Use the StartupCustom.dbl file in the Service project to implement partial methods referenced in the generated Startup.dbl file. If your Services project does not have this file, start by creating it. It will need to include a partial `Services.Startup` class with partial `ConfigureServiceCustom`, `ConfigureCustomBeforeMvc` and `ConfigureCustom` methods. For example:
 ```
 import Harmony.AspNetCore.Context
 import Harmony.Core.Interface
