@@ -1,4 +1,4 @@
-* [What is Harmony Core](Home)
+* [Introduction](Home)
 
 * Basics
   * [Required Tools](Required-Tools)
