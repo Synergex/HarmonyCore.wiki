@@ -30,12 +30,8 @@ For Harmony Core development, you must have the following on a Windows developme
     ```
     codegen -checkversion
     ```
-* [Harmony Core Solution Templates](Solution-Templates)
-  * Templates to make it easy to get up and running quickly within a recommended pre-configured environment.
-  * To check that you have the latest version of the templates, use this command:
-    ```
-     dotnet new -i Harmony.Core.ProjectTemplates
-    ```
+* [Harmony Core Solution Templates](Solution-Templates#installing-the-templates)
+  * These templates make it easy to get up and running quickly within a recommended pre-configured development environment.
 
 * [Harmony Core Solution Upgrade Tool](Updating-Harmony-Core#obtaining-the-upgrade-tool)
   * A command-line tool to make it easy to upgrade existing Harmony Core projects to the latest version of Harmony Core, as well as the latest version of other dependant assemblies.
