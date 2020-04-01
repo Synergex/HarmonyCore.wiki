@@ -63,6 +63,8 @@ You should see a JSON response that includes the full record for all 38 customer
 * https://localhost:8086/odata/OrderItems
 * https://localhost:8086/odata/Vendors
 
+The data returned by the Orders and OrderItems endpoints is relatively large and might take a few seconds to render in your browser. REST assured (pun intended), the Harmony Core service returned the data very quickly, but it takes your web browser a few seconds to deal with all of that incoming data!
+
 When you are done with your testing, stop the self-hosting application.
 
 ***
