@@ -85,8 +85,8 @@ As the regen batch file executes you will see various messages confirming which 
 Having enabled the 'ENABLE_SELF_HOST_GENERATION' option, two additional source files will have been generated into the Services.Host folder:
 
 ```
-SelfHost.dbl
-SelfHostEnvironment.dbl
+Services.Host\SelfHost.dbl
+Services.Host\SelfHostEnvironment.dbl
 ```
 ## Adding the Code to the Visual Studio Projects
 
