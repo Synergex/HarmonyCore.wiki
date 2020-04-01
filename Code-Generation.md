@@ -239,44 +239,59 @@ proc
 endsubroutine
 ```
 
-Having created the template, the developer could then process the template in conjunction with the repository structure DEPARTMENT, and CodeGen would create an output file like the one below. Notice that the template file includes a <CODEGEN_FILENAME> rule, so in this case, the name of the output file would be GetDepartment.dbl. The file would contain:
+Notice that the top of the template file includes the use of a `<CODEGEN_FILENAME>` token, which is used to set the name of the output file based on the name of the repository STRUCTURE being used at the time.
+
+The developer might choose to name this template file something like `ReadSynergyRecord.tpl`, trying to describe the type of code that the template produces; in this case a subroutine that accepts a primary key value and reads and returns the associated data record.
+
+## Generating Code
+
+Having created the template, the developer could then process the template in conjunction with one or more repository structures, and CodeGen would create the appropriate output file(s). For example, a CodeGen command like this could be used:
+
+```
+codegen -t ReadSynergyRecord -s CUSTOMER -r
+```
+
+This command instructs CodeGen to combine template code from the file `ReadSynergyRecord.tpl` with repository metadata for the structure `CUSTOMER`, which will result in the creation of a file named `GetCustomer.dbl`. The `-r` option instructs CodeGen to replace the file if it already exists.
+
+Based on the definition of the `CUSTOMER` structure above, the resulting source file would contain the following code:
 
 ```
 ; Description: Returns a DEPARTMENT record
 ; Author:      Jodah Veloper
-; Created:     11/28/2014 at 12:00
+; Created:     4/1/2020 at 11:14
 
-.include "DEPARTMENT" repository, structure="strDepartment", end
+.include "CUSTOMER" repository, structure="strCustomer", end
 
-subroutine GetDepartment
-    required in  aDeptId, a10
-    required out aDepartment, strDepartment
+subroutine GetCustomer
+    required in  aCustomerNumber, d6
+    required out aCustomer, strCustomer
 
     stack record
-        chDepartment, int
+        chCustomer, int
     endrecord
 proc
-    aDepartment.dept_id = aDeptId
+    aCustomer.customer_number = aCustomerNumber
 
     try
     begin
-        open(chDepartment=0,i:i,"DAT:department.ism")
-        read(chDepartment,aDepartment,%keyval(chDepartment,aDepartment,0))
+        open(chCustomer=0,i:i,"DAT:customers.ism")
+        read(chCustomer,aCustomer,%keyval(chCustomer,aCustomer,0))
     end
     catch (ex)
     begin
-        clear aDepartment
+        clear aCustomer
     end
     finally
     begin
-        if (chDepartment&&%chopen(chDepartment))
-            close chDepartment
+        if (chCustomer&&%chopen(chCustomer))
+            close chCustomer
     end
     endtry
 
     xreturn
 
 endsubroutine
+
 ```
 
 ## Code Generation in Harmony Core Environments
