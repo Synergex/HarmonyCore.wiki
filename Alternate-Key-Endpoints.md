@@ -36,3 +36,7 @@ Here is an example of an alternate key endpoint method:
 ```
 
 If you build the new code and then run the self host program, you should be able to interact with the additional endpoints.
+
+***
+> Next topic: [Individual Property Endpoints](Individual-Property-Endpoints)
+***
