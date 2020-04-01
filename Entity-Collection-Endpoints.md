@@ -5,7 +5,7 @@
 Entity collection endpoints allow you to expose collections of all entities, for example "all customers", "all orders", etc. Here is an example of an entity collection endpoint URL:
 
 ```
-  https://localhost:8086/odata/Customers
+https://localhost:8086/odata/Customers
 ```
 
 Your first reaction might be "why would I want to do that, I don't have a use case for exposing everything at once".  But remember, you're building an OData service, and with OData, the developers writing applications to interact with your service will use OData query URLs to specify the data that they need. So exposing collections of all entities is completely normal. In fact, it is the most common thing that OData services do.
@@ -15,7 +15,7 @@ Your first reaction might be "why would I want to do that, I don't have a use ca
 To generate endpoints that expose a collection of all entities you must enable the `ENABLE_ODATA_ENVIRONMENT` and `ENABLE_GET_ALL` options in the regen batch file by removing the `rem` comments from the beginning of the lines, like this:
 
 ```
-  set ENABLE_GET_ALL=-define ENABLE_GET_ALL
+set ENABLE_GET_ALL=-define ENABLE_GET_ALL
 ```
 
 ## Generating the Code
@@ -33,16 +33,16 @@ As the regen batch file executes you will see various messages confirming which 
 Enabling this feature causes an additional GET method to be generated in each of your controller classes. Here is what the new method looks like in `Services.Controllers\CustomersConroller.dbl`.
 
 ```
-  {ODataRoute("Customers")}
-  {EnableQuery(MaxExpansionDepth=4)}
-  ;;; <summary>
-  ;;; Get all Customers
-  ;;; </summary>
-  ;;; <returns>Returns an IActionResult indicating the status of the operation and containing any data that was returned.</returns>
-  public method GetCustomers, @IActionResult
-  proc
-      mreturn Ok(DBContext.Customers)
-  endmethod
+{ODataRoute("Customers")}
+{EnableQuery(MaxExpansionDepth=4)}
+;;; <summary>
+;;; Get all Customers
+;;; </summary>
+;;; <returns>Returns an IActionResult indicating the status of the operation and containing any data that was returned.</returns>
+public method GetCustomers, @IActionResult
+proc
+    mreturn Ok(DBContext.Customers)
+endmethod
 ```
 The method accepts no parameters, and returns a collection of all customers. You will find similar code in all of your other controllers.
 
