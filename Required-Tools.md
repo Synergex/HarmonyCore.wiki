@@ -9,7 +9,7 @@ For Harmony Core development, you must have the following on a Windows developme
   * Although .NET Core development is technically possible in Visual Studio 2017, it is generally not in great shape and we do not recommend trying it.
 
 * [.NET Core SDK](https://www.microsoft.com/net/download)
-  * 3.1 or higher.
+  * 3.1.200 or higher.
   * To determine which version of the .NET Core SDK is on your machine, enter the following at a Windows command prompt:
     ```
     dotnet --version
