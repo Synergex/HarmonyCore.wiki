@@ -30,7 +30,7 @@ Or you can view the [documentation for the latest version of CodeGen](http://cod
 
 In the remainder of this document, we'll try to give you a very basic understanding of how CodeGen works, so that you understand what is happening when you generate code.
 
-## Repository Structures
+## Record Layouts
 
 Synergy applications define their primary data structures via record definitions. For example, a record definition for a simple CUSTOMER record might look something like this:
 
@@ -53,6 +53,8 @@ ENDRECORD
 ```
 
 The record definition defines an overall name and description for the record and goes on to define the name, data type and size of each field within the record. Comments are also used to provide a description of each field.
+
+## Repository Structures
 
 Think of a repository STRUCTURE as a glorified record definition, it includes all of the same information as a record definition, and more. For example:
 
