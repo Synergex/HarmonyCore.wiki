@@ -26,6 +26,8 @@ codegen -docs
 
 Or you can view the [documentation for the latest version of CodeGen](http://codegen.synergex.com/help) on-line.
 
+In the remainder of this document, we'll try to give you a very basic understanding of how CodeGen works, so that you understand what is happening when you generate code.
+
 ## Template Files
 
 Template files are text files that define some piece of generic source code. They contain a combination of actual source code and tokens that have special meaning to CodeGen. Template files have a .tpl file extension. When CodeGen processes a template file, any tokens that are encountered in the template cause it to take some action. Some tokens cause some piece of information obtained from the metadata source to be written to the output file, while other tokens cause CodeGen to perform some specific action.
