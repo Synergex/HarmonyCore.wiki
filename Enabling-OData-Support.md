@@ -220,7 +220,7 @@ EDM Builder class. A class that builds an `Entity Data Model` for use by the Syn
 Startup class. A class that contains code to configure the ASP.NET, OData and EF Core environments at service startup.
 * Startup.dbl
 
-## Adding the Code to Projects
+## Adding the Code to the Visual Studio Projects
 
 The next step is to add the new source files that were just generated to the various Visual Studio projects:
 
