@@ -8,11 +8,11 @@ Note that the `API Documentation` and `API Versioning` features are mutually exc
 
 # Generating API Documentation
 
-Every good web API includes documentation to assist developers in understanding how to interact with the service, and in many cases the documentation is interactive, allowing a developers to actually exercise the service in real time to experience how it service works.
+Every good web API includes documentation to assist developers in understanding how to interact with the service, and in many cases the documentation is interactive, allowing developers to actually exercise the service in real-time to experience how it service works.
 
-A set of open source tools named [Swagger](https://swagger.io/) has emerged as a popular way of designing, modelling, building and documenting REST APIs.
+A set of open source tools named [Swagger](https://swagger.io/) has emerged as a popular way of designing, modeling, building and documenting REST APIs.
 
-So for now the approach we take with Harmony Core is to use CodeGen to generate a swagger data file, and then feed that file into the Swagger UI subsystem in order to produce documentation. This approach is producing usable results, but is an area that we intend to improve upon in the future as various third-party technologies mature.
+So, for now, the approach we take with Harmony Core is to use CodeGen to generate a swagger data file and then feed that file into the Swagger UI subsystem in order to produce documentation. This approach is producing usable results but is an area that we intend to improve upon in the future as various third-party technologies mature.
 
 Swagger is an extensive toolset, and we’re not going to get into great detail about what it is or how it works. We’re simply going to use one small part of Swagger that is known as Swagger UI. It’s a tool that can be used to interpret information that defines the endpoints and data structures of a Web API and is presented in a “swagger file”, and present the information in the form of a Web-based UI that allows developers to browse the details of the API, and interact with the actual service.
 
@@ -23,6 +23,9 @@ To enable the generation of swagger API documentation in your Harmony Core devel
 ```
 set ENABLE_SWAGGER_DOCS=-define ENABLE_SWAGGER_DOCS
 ```
+
+**Note:** Do not enable this option at the same time as the 'ENABLE_API_VERSIONING' feature. These two features are mutually exclusive.
+
 ## What Changes
 
 Enabling this option causes two additional CodeGen commands to be executed when you generate your code. In turn, these commands cause the following additional files to be generated:
