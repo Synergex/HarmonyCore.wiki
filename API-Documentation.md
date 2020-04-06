@@ -24,7 +24,7 @@ To enable the generation of swagger API documentation in your Harmony Core devel
 set ENABLE_SWAGGER_DOCS=-define ENABLE_SWAGGER_DOCS
 ```
 
-**Note:** Do not enable this option at the same time as the 'ENABLE_API_VERSIONING' feature. These two features are mutually exclusive.
+**Note:** Do not enable this option at the same time as the `ENABLE_API_VERSIONING` feature. These two features are mutually exclusive.
 
 ## What Changes
 
