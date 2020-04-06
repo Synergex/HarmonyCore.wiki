@@ -4,6 +4,7 @@
   * [Required Tools](Required-Tools)
   * [Solution Templates](Solution-Templates)
   * [Code Generation](Code-Generation)
+  * [Reference Material](Reference-Material)
 
 * Environment Setup
   * [Repository Setup](Repository-Setup)
