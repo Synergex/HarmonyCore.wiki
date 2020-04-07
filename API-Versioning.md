@@ -76,29 +76,29 @@ Enabling this option causes the following changes in the environment:
 
 When you build and run your service you will notice that all of the endpoint URL's now include the current version of your API, currently `v1`. For example, the OData service document will now be at the URL:
 
-    ````
-    https://localhost:8086/odata/v1
-    ```
+````
+https://localhost:8086/odata/v1
+```
 
 The OData metadata will be available at:
 
-    ```
-    https://localhost:8086/odata/v1/$metadata
-    ```
+```
+https://localhost:8086/odata/v1/$metadata
+```
 
 And all of your code generated endpoints will also include the version number in the URL. For example, in the sample data set, you will now find the all customers endpoint at:
 
-    ```
-    https://localhost:8086/odata/v1/customers
-    ```
+```
+https://localhost:8086/odata/v1/customers
+```
 
 ## Viewing API Documentation
 
 As mentioned earlier, you will also notice that the self-hosting application displays the URL where the runtime-generated Swagger documentation can be viewed. For example:
 
-    ```
-    API documentation is available at https://localhost:8086/api-docs
-    ```
+```
+API documentation is available at https://localhost:8086/api-docs
+```
 
 Navigating to that URL, you should see something like this:
 
