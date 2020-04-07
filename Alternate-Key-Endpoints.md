@@ -68,6 +68,9 @@ For example, if you are working with the Harmony Coree sample repository and dat
 * https://localhost:8086/odata/v1/items(FlowerColor='white')
   * Get all items with white flowers.
 
+* https://localhost:8086/odata/v1/vendors(PaymentTermsCode='30')
+  * Get all vendors with a payment terms code of '30'.
+
 ***
 > Next topic: [Individual Property Endpoints](Individual-Property-Endpoints)
 ***
