@@ -2,11 +2,21 @@
 
 # Alternate Key Endpoints
 
-In addition to generating OData endpoints that are driven off the primary key of each entity being exposed, it is also possible to generate endpoints that inherently filter the data based on the values associated with the entities alternate keys. For example a customer entity might have an alternate key that allows customer data to be accessed by the state the customer is located in, and Harmony Core can leverage those alternate keys by exposing endpoints that allows the data to be accessed that way. If it made sense for the original application to be able to access the date that way, then it likely makes sense for a web API to offer endpoints to accessed the data the same way.
+In addition to generating OData endpoints that allow entities to be accessed by their primary key, usually resulting in a single entity being returned, it is also possible to generate endpoints that access data based on any alternate keys that may be defined for each entity type.
 
-The generation of additional endpoints to expose data via alternate keys is enabled via an option in the code generation batch file (`regen.bat`). The name of the option is `ENABLE_ALTERNATE_KEYS`. 
+Some of these endpoints may result in a single entity being returned; for example you might access a customer entity via a key associated with their main office telephone number. Yet other endpoints may result in multiple entities being returned; for example, a key allowing you to access all customers in a particular city or state.
 
-To enable the generation of these additional endpoints, edit `regen.bat` then locate and un-comment the `ENABLE_ALTERNATE_KEYS` option. Make sure you save changes to the file, then execute the batch file to regenerate your code.
+## Enabling Alternate Key Endpoints
+
+To enable the generation of these additional endpoints, edit `regen.bat` then locate and remove the `rem` comment from the `ENABLE_ALTERNATE_KEYS` option, like this:
+
+```
+
+```
+
+## Generating the Code
+
+Make sure you save changes to the file, then execute the batch file to regenerate your code.
 
 No additional files will be generated as a result of  this change; the option enables additional areas of code in the template files being used, in turn generating additional code into several source files:
 
