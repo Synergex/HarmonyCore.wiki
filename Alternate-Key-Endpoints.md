@@ -11,41 +11,62 @@ Some of these endpoints may result in a single entity being returned; for exampl
 To enable the generation of these additional endpoints, edit `regen.bat` then locate and remove the `rem` comment from the `ENABLE_ALTERNATE_KEYS` option, like this:
 
 ```
-
+set ENABLE_ALTERNATE_KEYS=-define ENABLE_ALTERNATE_KEYS
 ```
 
 ## Generating the Code
 
-Make sure you save changes to the file, then execute the batch file to regenerate your code.
+Make sure you save changes to the batch file, then execute it to regenerate your code.
+
+## What Changed
 
 No additional files will be generated as a result of  this change; the option enables additional areas of code in the template files being used, in turn generating additional code into several source files:
 
-* New endpoint methods were added to controller classes.
-* The alternate key endpoints are added additional API documentation is added to the [swagger file](Api-Documentation), if enabled.
-* Additional tests are added to the [postman export file](Postman-Tests), if enabled.
+* A new get method (endpoints) will be added in the controller classes, one for each alternate key.
+* If API documentation is being generated (either manually via [API Documentation](Api-Documentation) or automatically via [API Versioning](Api-Versioning) then the new alternate key endpoints will appear in the documentaiton.
+* If [Postman Tests](Postman-Tests) are being generated (more on this later) then additional test operations will be generated into the Postman file. Note that these new tests will not be automatically imported into Postman, you will need to re-import the file in Postman. 
 
 Here is an example of an alternate key endpoint method:
 
 ```
-    {ODataRoute("Customers(State={aState})")}
-    {EnableQuery(MaxExpansionDepth=4)}
-    ;;; <summary>
-    ;;; Get customers by alternate key key State.
-    ;;; </summary>
-    ;;; <param name="aState">State</param>
-    ;;; <returns>Returns an IActionResult indicating the status of the operation and containing any data that was returned.</returns>
-    public method GetCustomersByState, @IActionResult
-        {FromODataUri}
-        required in aState, String
-    proc
-        data result = DBContext.Customers.FindAlternate("State",aState)
-        if (result == ^null)
-            mreturn NotFound()
-        mreturn Ok(result)
-    endmethod
+        {ODataRoute("(State={aState})")}
+        {Produces("application/json")}
+        {ProducesResponseType(^typeof(ODataValue<IEnumerable<Customer>>),StatusCodes.Status200OK)}
+        {ProducesResponseType(StatusCodes.Status404NotFound)}
+        {EnableQuery(MaxExpansionDepth=4)}
+        ;;; <summary>
+        ;;; Get customers by alternate key key State.
+        ;;; </summary>
+        ;;; <param name="aState">State</param>
+        ;;; <returns>Returns an IActionResult indicating the status of the operation and containing any data that was returned.</returns>
+        public method GetCustomersByState, @IActionResult
+            {FromODataUri}
+            required in aState, String
+        proc
+            data result = _DbContext.Customers.AsNoTracking().FindAlternate("State",aState)
+            if (result == ^null)
+                mreturn NotFound()
+            mreturn Ok(result)
+        endmethod
 ```
 
-If you build the new code and then run the self host program, you should be able to interact with the additional endpoints.
+Bear in mind that the `Produces` and `ProducesResponseType` attributes are associated with the use of [API Versioning](Api-Versioning), so if that option is not in use then you won;t see those attributes in the code.
+
+## Testing the New Functionality
+
+Build the new code and then run the self-hosting program, you should be able to interact with the additional endpoints. The new functionality comes in the form of additional GET methods in controllers, so you can test the functionality in several ways:
+
+1. By typing URLs into a web browser.
+2. By using the "Try it Out" functionality in your API Documentation (if in use).
+3. By using Postman, with or without the generated Postman tests. 
+
+For example, if you are working with the Harmony Coree sample repository and data, you these are some of the additional operations that should now be available:
+
+* https://localhost:8086/odata/v1/customers(State='WA')
+  * Get all customers in the state of Washington.
+
+* https://localhost:8086/odata/v1/items(FlowerColor='white')
+  * Get all items with white flowers.
 
 ***
 > Next topic: [Individual Property Endpoints](Individual-Property-Endpoints)
