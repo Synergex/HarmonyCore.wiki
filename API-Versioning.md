@@ -76,7 +76,7 @@ Enabling this option causes the following changes in the environment:
 
 When you build and run your service you will notice that all of the endpoint URL's now include the current version of your API, currently `v1`. For example, the OData service document will now be at the URL:
 
-````
+```
 https://localhost:8086/odata/v1
 ```
 
