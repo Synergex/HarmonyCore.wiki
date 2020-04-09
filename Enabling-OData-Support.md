@@ -58,7 +58,7 @@ When working with your own repository you may find that you need to specify more
 
 The batch code generation batch file defines various options that determine which source files are generated, from which CodeGen templates, and in some cases what code is generated within those files.
 
-If you scroll down to around line 90 you will see a large block of `set` statements that are all commented out via `rem` (remark) statements, like this:
+If you scroll down a little further in the file you will see a large block of `set` statements that are all commented out via `rem` (remark) statements, like this:
 
 ```
 rem set ENABLE_ODATA_ENVIRONMENT=YES
