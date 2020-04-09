@@ -90,7 +90,11 @@ Also, note the following possible changes:
 
 ## Building the Project
 
-Make sure that you have added the new source files into your `Services.Controllers` Visual Studio project, then rebuild the solution and start the self-hosting application. you should be able to interact with the additional endpoints:
+Make sure that you have added the new source files into your `Services.Controllers` Visual Studio project, then rebuild the solution. 
+
+## Testing the New Functionality
+
+and start the self-hosting application. you should be able to interact with the additional endpoints:
 
 1. By typing URLs into a web browser.
 2. By using the "Try it Out" functionality in your API Documentation (if in use).
