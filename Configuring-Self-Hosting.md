@@ -95,10 +95,6 @@ The next step is to add the new source files that were just generated to the Vis
 1. Right-click on the `Services.Host` project and select `Add > Existing Item`
 2. Select the two new source files and click the `Add` button.
 
-## Understanding the SelfHost Program
-
-## Understanding the SelfHostEnvironment Class
-
 ## Building the Code
 
 The entire solution should now be in a buildable and runnable (although there are no endpoints yet) state. To build the project, select `Build > Rebuild Solution` from the Visual Studio menu. Check the `Output` window, you should see something like this:
