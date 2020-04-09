@@ -28,13 +28,140 @@ public readwrite property REL_Orders, @ICollection<Order>
 public readwrite property REL_Item, @Item
 ```
 
+## Expanding Navigation Properties
 
+To traverse data between two related data files, you use the navigation property that represents the relationship in an OData `$expand` expression, like this:
 
+```
+https://localhost:8086/odata/v1/customers(1)?$expand=REL_Orders
+```
 
+This URL would be used to return all of the information for customer 1, and in addition to the properties that represent the data fields in the customer record, you will see an additional property named `REL_Orders` that will contain all of the information for all of the orders associated with that company. Like this:
 
+```
+{
+  "@odata.context": "https://harmonycoreapp.azurewebsites.net/odata/v1/$metadata#Customers(REL_Orders())/$entity",
+  "@odata.etag": "W/\"YmluYXJ5J0FDQUFBQUFBNHhsU3FRPT0n\"",
+  "CustomerNumber": 1,
+  "Name": "San Pablo Nursery",
+  "Street": "1324 San Pablo Dam Road",
+  "City": "San Pablo",
+  "State": "CA",
+  "ZipCode": 94806,
+  "Contact": "Karen Graham",
+  "Phone": "(555) 912-2341",
+  "Fax": "(555) 912-2342",
+  "FavoriteItem": 13,
+  "PaymentTermsCode": "01",
+  "TaxId": 559244251,
+  "CreditLimit": 2000,
+  "GlobalRFA": "ACAAAAAA4xlSqQ==",
+  "REL_Orders": [
+    {
+      "@odata.etag": "W/\"YmluYXJ5J3VGZ0FBQUFBRkFmRyt3PT0n\"",
+      "OrderNumber": 133,
+      "CustomerNumber": 1,
+      "PlacedBy": "Karen Graham",
+      "CustomerReference": "IVZ3579",
+      "PaymentTermsCode": "CA",
+      "DateOrdered": "2017-01-19T00:00:00Z",
+      "DateCompleted": "2017-01-20T00:00:00Z",
+      "GlobalRFA": "uFgAAAAAFAfG+w=="
+    },
+    {
+      "@odata.etag": "W/\"YmluYXJ5J0tGd0FBQUFBZEpFdEp3PT0n\"",
+      "OrderNumber": 141,
+      "CustomerNumber": 1,
+      "PlacedBy": "Karen Graham",
+      "CustomerReference": "KGX4931",
+      "PaymentTermsCode": "CA",
+      "DateOrdered": "2017-01-20T00:00:00Z",
+      "DateCompleted": "2017-01-23T00:00:00Z",
+      "GlobalRFA": "KFwAAAAAdJEtJw=="
+    }
+}
+```
 
+In the example above, the customer only has two orders on file.
 
+Of course you can combine the use of `$expand` with the other OData operations discussed in [OData Equey Support](OData-Qurey-Support). For example you would use `$select` to constrain the properties that are returned for the customer record, like this:
 
+```
+https://localhost:8086/odata/v1/customers(1)?$select=CustomerNumber,Name&$expand=REL_Orders
+```
+
+Which would result in data like this:
+
+```
+{
+  "@odata.context": "https://harmonycoreapp.azurewebsites.net/odata/v1/$metadata#Customers(REL_Orders())/$entity",
+  "@odata.etag": "W/\"YmluYXJ5J0FDQUFBQUFBNHhsU3FRPT0n\"",
+  "CustomerNumber": 1,
+  "Name": "San Pablo Nursery",
+  "REL_Orders": [
+    {
+      "@odata.etag": "W/\"YmluYXJ5J3VGZ0FBQUFBRkFmRyt3PT0n\"",
+      "OrderNumber": 133,
+      "CustomerNumber": 1,
+      "PlacedBy": "Karen Graham",
+      "CustomerReference": "IVZ3579",
+      "PaymentTermsCode": "CA",
+      "DateOrdered": "2017-01-19T00:00:00Z",
+      "DateCompleted": "2017-01-20T00:00:00Z",
+      "GlobalRFA": "uFgAAAAAFAfG+w=="
+    },
+    {
+      "@odata.etag": "W/\"YmluYXJ5J0tGd0FBQUFBZEpFdEp3PT0n\"",
+      "OrderNumber": 141,
+      "CustomerNumber": 1,
+      "PlacedBy": "Karen Graham",
+      "CustomerReference": "KGX4931",
+      "PaymentTermsCode": "CA",
+      "DateOrdered": "2017-01-20T00:00:00Z",
+      "DateCompleted": "2017-01-23T00:00:00Z",
+      "GlobalRFA": "KFwAAAAAdJEtJw=="
+    }
+}
+```
+You can also use those same operations to constrain the data returned for each order. To do so, add a pair of parentheses immediately after the navigation property, then use the OData operations within the parentheses. Like this:
+
+```
+https://localhost:8086/odata/v1/customers(1)?$select=CustomerNumber,Name&$expand=REL_Orders($select=OrderNumber,CustomerReference)
+```
+
+Which would result in data like this:
+
+```
+{
+  "@odata.context": "https://harmonycoreapp.azurewebsites.net/odata/v1/$metadata#Customers(REL_Orders())/$entity",
+  "@odata.etag": "W/\"YmluYXJ5J0FDQUFBQUFBNHhsU3FRPT0n\"",
+  "CustomerNumber": 1,
+  "Name": "San Pablo Nursery",
+  "REL_Orders": [
+    {
+      "@odata.etag": "W/\"YmluYXJ5J3VGZ0FBQUFBRkFmRyt3PT0n\"",
+      "OrderNumber": 133,
+      "CustomerReference": "IVZ3579",
+    },
+    {
+      "@odata.etag": "W/\"YmluYXJ5J0tGd0FBQUFBZEpFdEp3PT0n\"",
+      "OrderNumber": 141,
+      "CustomerReference": "KGX4931",
+    }
+}
+```
+
+It is also possible to expand multiple relations at the same level, and here is an example of doing so:
+
+```
+https://localhost:8086/odata/v1/customers(1)?$expand=REL_Orders,REL_Item
+```
+
+And you can also expand multiple hierarchical relationships. This example retrieves data from five separate files:
+
+```
+https://localhost:8086/odata/v1/customers(1)?$expand=REL_Orders($expand=REL_OrderItems($expand=REL_Item($expand=REL_Vendor)))
+```
 
 ## Enabling Relation Expansion
 
