@@ -34,7 +34,6 @@
   * [Adapters](Adapters)
   * [Authentication](Authentication)
   * [Contexts](Contexts)
-  * [Controlling OData Metadata](Controlling-OData-Metadata)
   * [Custom Field Types](Custom-Field-Types)
   * [Custom Properties](Custom-Properties)
   * [Customizing Generated Code](Customizing-Generated-Code)
@@ -50,6 +49,7 @@
   * [Repeatable Unit Tests](Repeatable-Unit-Tests)
   * [Setting Environment Variables](Setting-Environment-Variables)
   * [Stored Procedure Routing](Stored-Procedure-Routing)
+  * [Suppressing OData Metadata](Suppressing-OData-Metadata)
   * [Unit Testing](Unit-Testing)
   * [Updating a Harmony Core Solution](Updating-Harmony-Core)
 
