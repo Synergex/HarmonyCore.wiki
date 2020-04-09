@@ -2,60 +2,107 @@
 
 # Individual Property Endpoints
 
-In addition to returning entire entities, for example, a customer entity, the OData controllers can be configured to expose endpoints that return the individual properties of an entity. For example a consumer could request only the Name of a customer, or only the price of an inventory item.
+In addition to returning entire entities, for example, a customer entity, the generated OData controllers can be configured to expose endpoints that return the individual properties of an entity. For example, a developer could retrieve only the Name of a customer, or only the price of an inventory item.
+
+Individual property endpoints always operate using the primary key of an entity, and even when enabled, will only be generated for structures with unique primary keys.
 
 In many cases, supporting this feature allows client developers to target exactly the data they need, and obtain that data with minimal overhead and optimal performance; the endpoints are very efficient and fast because they return such a small amount of data.
 
 An example of the data returned by one of these endpoints looks like this:
 
 ```
-    {
-        "@odata.context": "https://localhost:8086/odata/$metadata#Customers(8)/Name",
-        "value": "Broadway Nursery"
-    }
+{
+    "@odata.context": "https://localhost:8086/odata/$metadata#Customers(8)/Name",
+    "value": "Broadway Nursery"
+}
 ```
 
-As you can see, the data returned is fairly minimal. But there is another option that is even more efficient in terms of the size of the data returned. By appending “/$value” to the URL it is possible to request that only the raw value of the data is returned, like this:
+The data returned is fairly minimal, but it can be minimized even more by [suppressing the OData metadata](Suppressing-OData-Metadata) that is being returned. Doing so would result in data that looks like this:
 
 ```
-    Broadway Nursery
+{
+    "value": "Broadway Nursery"
+}
 ```
 
-In the Harmony Core environment this capability is enabled by editing the code generation batch file (`regen.bat`) and removing the comment from the `ENABLE_PROPERTY_ENDPOINTS` option.
-
-Having done so, save the changes to the batch file and execute it to regenerate your code.
-
-The `ENABLE_PROPERTY_ENDPOINTS` option doen't cause any additional files to be generated, but causes additional content to be generated into various files, specifically:
-
-* Additional endpoint methods are added to controller classes.
-* Additional endpoints are documented in the [swagger file](Api-Documentation), if enabled.
-* Additional tests are added to the [postman file](Postman-Tests), if enabled.
-
-This is an example of an individual property endpoint method:
+But there is another option that is even more efficient in terms of the size of the data returned. By appending `/$value` to the property endpoint URL it is possible to request that only the raw value of the data is returned, like this:
 
 ```
-    {ODataRoute("Customers({key})/Name")}
-    ;;; <summary>
-    ;;; Get the Name property of a single Customer, by primary key.
-    ;;; </summary>
-    ;;; <param name="key">Customer name</param>
-    ;;; <returns>
-    ;;; Returns a string containing the value of the requested property.
-    ;;;</returns>
-    public method GetName, @IActionResult
-        {FromODataUri}
-        required in key, int
-    proc
-        data result = DBContext.Customers.Find(key)
-        if (result==^null)
-            mreturn NotFound()
-        mreturn OK(result.Name)
-    endmethod
+Broadway Nursery
+```
+
+## Enabling Individual Property Endpoints
+
+To enable the generation of these additional endpoints, edit regen.bat then locate and remove the rem comment from the `ENABLE_PROPERTY_ENDPOINTS` option, like this:
+
+```
+set ENABLE_PROPERTY_ENDPOINTS=-define ENABLE_PROPERTY_ENDPOINTS
+```
+
+## Generating the Code
+
+Make sure you save changes to the batch file, then execute it to regenerate your code.
+
+## What Changed
+
+The `ENABLE_PROPERTY_ENDPOINTS` option results in the generation of a web service endpoint method for every non-primary-key field in each structure. For structures with a large number of fields this can represent a significant amount of code being added to the controller classes, so to maintain code readability the new individual property endpoint methods are generated into separate source files in the `Services.Controllers` project folder.
+
+The names of these new source files will be the same as the names of all of your existing controller class source files, but suffixed with `PropertyEndpoints`. So for example, if you generate controllers for a structure named CUSTOMERS you will now see the following source files in the `Services.Controllers` project folder:
+
+```
+CustomersController.dbl
+CustomersControllerPropertyEndpoints.dbl
+```
+
+The newly generated files use a technique called `partial classes` which means that the code from these pairs of source files is essentially added together by the compiler, the additional code in the new source files simply adds to the code in the existing files.
+
+Here is an example of an individual property endpoint method:
+
+```
+{ODataRoute("({key})/Name")}
+{Produces("application/json")}
+{ProducesResponseType(StatusCodes.Status200OK)}
+{ProducesResponseType(StatusCodes.Status404NotFound)}
+;;; <summary>
+;;; Get the Name property of a single Customer, by primary key.
+;;; </summary>
+;;; <param name="key">Customer name</param>
+;;; <returns>
+;;; Returns a string containing the value of the requested property.
+;;;</returns>
+public method GetName, @IActionResult
+    {FromODataUri}
+    required in key, int
+proc
+    data result = _DbContext.Customers.Find(key)
+    if (result==^null)
+        mreturn NotFound()
+    mreturn OK(result.Name)
+endmethod
 ```
 
 As you can see from the sample code, the entity framework provider (represented by DBContext) is used to obtain the full entity requested, but only the value of a single property (Name in this case) is returned to the consumer of the REST API.
 
-If you build the new code and then run the self host program, you should be able to interact with the additional endpoints.
+Also, note the following possible changes:
+
+* If API documentation is being generated (either manually via [API Documentation](Api-Documentation) or automatically via [API Versioning](Api-Versioning) then the new alternate key endpoints will appear in the documentaiton.
+* If [Postman Tests](Postman-Tests) are being generated (more on this later) then additional test operations will be generated into the Postman file. Note that these new tests will not be automatically imported into Postman, you will need to re-import the file in Postman.
+
+## Building the Project
+
+Make sure that you have added the new source files into your `Services.Controllers` Visual Studio project, then rebuild the solution and start the self-hosting application. you should be able to interact with the additional endpoints:
+
+1. By typing URLs into a web browser.
+2. By using the "Try it Out" functionality in your API Documentation (if in use).
+3. By using Postman, with or without the generated Postman tests.
+
+For example, if you are working with the Harmony Coree sample repository and data, these are some of the additional operations that should now be available:
+
+* https://localhost:8086/odata/v1/customers(1)/Name
+  * Get the name for customer 1
+
+* https://localhost:8086/odata/v1/customers(1)/Name/$value
+  * Get the name for customer 1, raw data only
 
 ***
 > Next topic: [Expanding Relations](Expanding-Relations)
