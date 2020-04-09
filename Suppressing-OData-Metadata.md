@@ -1,10 +1,10 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Controlling OData Metadata
+# Suppressing OData Metadata
 
 OData services typically serve up some amount of metadata; information about the service and about the data entities exposed by the service. For starters, if you navigate to the base address of an OData service you will usually see a list of the entities that are being exposed.
 
-For a default Harmony Core service running in the self hosting process on your local development machine this information is usually available at the URL ```https://localhost:8086/odata/v1``` and it generally looks like this:
+For a default Harmony Core service running in the self-hosting process on your local development machine this information is usually available at the URL ```https://localhost:8086/odata/v1``` and it generally looks like this:
 
 ```
 {
@@ -41,7 +41,7 @@ For a default Harmony Core service running in the self hosting process on your l
 
 Notice that towards the top there is a line that defines the odata.context which is a link to the full and complete OData metadata for the service. This information is in an XML format.
 
-When you request information from a service by issuing a GET request, you will typically also see an amount of metadata. For example, if you query for a single customer by issuing a request like this:
+When you request information from a service via a GET request, you will typically also see an amount of metadata. For example, if you query for a single customer by issuing a request like this:
 
 ```
 https://localhost:8086/odata/v1/Customers(1)
