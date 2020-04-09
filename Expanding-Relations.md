@@ -12,7 +12,7 @@ If enabled, OData services allow you to traverse these relationships when constr
 
 The mechanism for traversing a data relationship is via `navigation properties`, which are properties that are added to each data model class to represent the relationship to some other data file. To avoid naming collisions between the actual field properties and navigation properties, the name of all navigation properties is prefixed with `REL_`, signifying a relation.
 
-Here is an example. In the Harmony Core sample repository and data, the CUSTOMERS structure has relationship to the ORDERS structure, with one customer having zero or more orders in the orders file. There is also a relationship from CUSTOMERS to ITEMS, because the customer record contains the item code of the customer's favorite item. IN this scenario, you would see two navigation properties added to the customer data object:
+Here is an example. In the Harmony Core sample repository and data, the CUSTOMERS structure has relationship to the ORDERS structure, with one customer having zero or more orders in the orders file. There is also a relationship from CUSTOMERS to ITEMS, because the customer record contains the item code of the customer's favorite item. In this scenario, you will see two navigation properties added to the customer data object, like this:
 
 ```
 ;;; <summary>
