@@ -191,10 +191,13 @@ Enabling this option does not cause any additional source files to be generated.
 
 Rebuild the solution and start the self-hosting application.
 
-If you are working with the Harmony Coree sample repository and data, these are some of the additional operations that should now be available:
+If you are working with the Harmony Core sample repository and data then, after rebuilding your solution and starting the self-hosting application, these are some of the additional operations that should now be available:
+
+* https://localhost:8086/odata/v1/customers(1)?$expand=REL_Item($select=CommonName)
+  * Get customer 1 along with the name of their favorite item.
 
 * https://localhost:8086/odata/v1/customers(1)?$expand=REL_Orders
-  * Get customer 1 along with all of their orders.
+  * Get customer 1 along with all associated orders.
 
 * https://localhost:8086/odata/v1/customers(1)?$expand=REL_Orders($expand=REL_OrderItems)
   * Get customer 1 along with all of their orders, and all items for each order.
