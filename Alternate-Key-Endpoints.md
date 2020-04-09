@@ -60,7 +60,7 @@ Build the new code and then run the self-hosting program, you should be able to 
 2. By using the "Try it Out" functionality in your API Documentation (if in use).
 3. By using Postman, with or without the generated Postman tests. 
 
-For example, if you are working with the Harmony Coree sample repository and data, you these are some of the additional operations that should now be available:
+For example, if you are working with the Harmony Coree sample repository and data, these are some of the additional operations that should now be available:
 
 * https://localhost:8086/odata/v1/customers(State='WA')
   * Get all customers in the state of Washington.
