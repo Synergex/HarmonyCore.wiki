@@ -5,7 +5,7 @@
 Single entity endpoints allow you to a single instance of an entity at a time, via its primary key. For example, "one customer", "one order", etc. Here is an example of a single entity endpoint URL:
 
 ```
-https://localhost:8086/odata/Customers(1)
+https://localhost:8086/odata/v1/Customers(1)
 ```
 
 ## Enabling the Feature
@@ -54,16 +54,16 @@ The method accepts a single parameter, a customer ID in this case, and returns t
 
 In Visual Studio, press `F5` (start debugging) to start the self-hosting application. Once again you should see the console window appear, with the messages confirming that your service is running.
 
-Open your web browser and navigate to the single customer endpoint, specifying the value for the primary key of an exising customer record:
+Open your web browser and navigate to the single customer endpoint, specifying the value for the primary key of an existing customer record:
 
-* https://localhost:8086/odata/Customers(7)
+* https://localhost:8086/odata/v1/Customers(7)
 
 You should see a JSON response that includes the full record for the specified customer. You should also be able to do the same with the "single entity" endpoints for the other four entity types:
 
-* https://localhost:8086/odata/Items(17)
-* https://localhost:8086/odata/Orders(143)
-* https://localhost:8086/odata/OrderItems(3,1)
-* https://localhost:8086/odata/Vendors(40)
+* https://localhost:8086/odata/v1/Items(17)
+* https://localhost:8086/odata/v1/Orders(143)
+* https://localhost:8086/odata/v1/OrderItems(3,1)
+* https://localhost:8086/odata/v1/Vendors(40)
 
 When you are done with your testing, stop the self-hosting application.
 
