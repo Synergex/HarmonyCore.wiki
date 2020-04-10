@@ -34,6 +34,8 @@ Enabling this feature causes an additional GET method to be generated in each of
 
 ```
 {ODataRoute("Customers")}
+{Produces("application/json")}
+{ProducesResponseType(^typeof(ODataValue<IEnumerable<Customer>>),StatusCodes.Status200OK)}
 {EnableQuery(MaxExpansionDepth=4)}
 ;;; <summary>
 ;;; Get all Customers
@@ -44,6 +46,7 @@ proc
     mreturn Ok(DBContext.Customers)
 endmethod
 ```
+
 The method accepts no parameters and returns a collection of all customers. You will find similar code in all of your other controllers.
 
 ## Testing the Feature
