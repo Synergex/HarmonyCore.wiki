@@ -128,6 +128,9 @@ Your web service currently has very limited functionality, because you have not 
 
 1. An OData Service Document that lists the OData entities that the service knows about.
 2. An OData Metadata document that defines the operations and data types exposed by the service.
+3. A starter page for API documentation based on Swagger UI, although your service currently has no endpoints to document!
+
+## Viewing the Service Home Page
 
 Solutions based on the `harmonycore` template include a static HTML home page that includes links to both of these resources.
 
@@ -135,21 +138,29 @@ Use a web browser to open the URL https://localhost:8086. You should see a very 
 
 ![Harmony Core Logo](images/HomePageBasic.png)
 
-If you click on the [OData Service Document](https://localhost:8086/odata) link you should see something like this:
+## Viewing the OData Service Document
+
+Click on the [OData Service Document](https://localhost:8086/odata) link and you should see something like this:
 
 ![Harmony Core Logo](images/ODataEndpoints.png)
 
 This document lists the data types that the service knows about; but we haven't yet implemented any operations for any of those types, so the information is not currently useful to us.
 
-If you click on the [OData Metadata Document](https://localhost:8086/odata/$metadata) link you should see something like this:
+## Viewing the OData Metadata Document
+
+Click on the [OData Metadata Document](https://localhost:8086/odata/$metadata) link and you should see something like this:
 
 ![Harmony Core Logo](images/ODataMetaData.png)
 
 This XML document currently defines the data types that are going to be exposed by the service, but again, there is not yet any information about service endpoints because none have been created yet.
 
-If you click on the [API Documentation](https://localhost:8086/api-docs) link you should see something like this:
+## Viewing the API Documentation
+
+Click on the [API Documentation](https://localhost:8086/api-docs) link and you should see something like this:
 
 ![Base API Documentation](images/ApiDocsNoEndpoints.png)
+
+Notice the text **No operations defined in spec!** This is because the API documentation for Harmony Core services is generated at runtime based on the web service endpoints exposed by the service, and your service does not currently expose any endpoints.
 
 ## Stopping the Self-Host Program
 
