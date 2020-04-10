@@ -2,10 +2,10 @@
 
 # Entity Collection Endpoints
 
-Entity collection endpoints allow you to expose collections of all entities, for example "all customers", "all orders", etc. Here is an example of an entity collection endpoint URL:
+Entity collection endpoints allow you to expose collections of all entities, for example, "all customers", "all orders", etc. Here is an example of an entity collection endpoint URL:
 
 ```
-https://localhost:8086/odata/Customers
+https://localhost:8086/odata/v1/Customers
 ```
 
 Your first reaction might be "why would I want to do that, I don't have a use case for exposing everything at once".  But remember, you're building an OData service, and with OData, the developers writing applications to interact with your service will use OData query URLs to specify the data that they need. So exposing collections of all entities is completely normal. In fact, it is the most common thing that OData services do.
@@ -55,14 +55,14 @@ In Visual Studio, press `F5` (start debugging) to start the self-hosting applica
 
 Open your web browser and navigate to the "all customers" endpoint:
 
-* https://localhost:8086/odata/Customers
+* https://localhost:8086/odata/v1/Customers
 
 You should see a JSON response that includes the full record for all 38 customers in the sample customer data file. You should also be able to do the same with the "all entities" endpoints for the other four entity types:
 
-* https://localhost:8086/odata/Items
-* https://localhost:8086/odata/Orders
-* https://localhost:8086/odata/OrderItems
-* https://localhost:8086/odata/Vendors
+* https://localhost:8086/odata/v1/Items
+* https://localhost:8086/odata/v1/Orders
+* https://localhost:8086/odata/v1/OrderItems
+* https://localhost:8086/odata/v1/Vendors
 
 The data returned by the Orders and OrderItems endpoints is relatively large and might take a few seconds to render in your browser. REST assured (pun intended), the Harmony Core service returned the data very quickly, but it takes your web browser a few seconds to deal with all of that incoming data!
 
