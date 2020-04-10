@@ -124,17 +124,15 @@ Look in the SampleData folder, you should find that the five ISAM files have bee
 
 ## Interacting with the Service
 
-Your web service currently has very limited functionality, because you have not yet enabled the options to create any data-centric endpoints. But there is SOME functionality present. All OData services provide two things:
+Your web service currently has very limited functionality, because you have not yet enabled the options to create any data-centric endpoints. But there is SOME functionality present. Your service should currently expose:
 
 1. An OData Service Document that lists the OData entities that the service knows about.
 2. An OData Metadata document that defines the operations and data types exposed by the service.
-3. A starter page for API documentation based on Swagger UI, although your service currently has no endpoints to document!
+3. API documentation based on Swagger UI, although your service currently has no endpoints to document!
 
 ## Viewing the Service Home Page
 
-Solutions based on the `harmonycore` template include a static HTML home page that includes links to both of these resources.
-
-Use a web browser to open the URL https://localhost:8086. You should see a very the service home page, that looks like this:
+Solutions based on the `harmonycore` template include a static HTML home page that includes links to the resources. If you use a web browser to open the URL `https://localhost:8086` you should see that page, which looks like this:
 
 ![Harmony Core Logo](images/HomePageBasic.png)
 
