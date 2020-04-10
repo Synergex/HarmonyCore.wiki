@@ -147,6 +147,10 @@ If you click on the [OData Metadata Document](https://localhost:8086/odata/$meta
 
 This XML document currently defines the data types that are going to be exposed by the service, but again, there is not yet any information about service endpoints because none have been created yet.
 
+If you click on the [API Documentation](https://localhost:8086/api-docs) link you should see something like this:
+
+![Base API Documentation](images/ApiDocsNoEndpoints.png)
+
 ## Stopping the Self-Host Program
 
 To stop the self-hosting program, either type `Shift + F5` (stop debugging) in Visual Studio, or focus the console window and type `Ctrl + C`.
