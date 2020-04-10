@@ -162,11 +162,9 @@ Notice the text **No operations defined in spec!** This is because the API docum
 
 ## Stopping the Self-Host Program
 
-To stop the self-hosting program, either type `Shift + F5` (stop debugging) in Visual Studio, or focus the console window and type `Ctrl + C`.
+To stop the self-hosting program, either switch focus back to Visual Studio and type `Shift + F5` (stop debugging), or switch focus to the console window of the self-hosting application and type `Ctrl + C`.
 
-Look in the SampleData folder, you should find that the five ISAM files have been deleted.
-
-If you prefer you can also stop the self-hosting program directly from the console application by setting focus to that window and then typing `Ctrl + C` to close the program.
+If you check the `SampleData` folder, you should find that the five ISAM files have been deleted.
 
 ***
 > Next topic: [Entity Collection Endpoints](Entity-Collection-Endpoints)
