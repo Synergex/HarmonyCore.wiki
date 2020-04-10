@@ -138,7 +138,7 @@ Solutions based on the `harmonycore` template include a static HTML home page th
 
 ## Viewing the OData Service Document
 
-Click on the [OData Service Document](https://localhost:8086/odata) link and you should see something like this:
+Click on the [OData Service Document](https://localhost:8086/odata/v1) link and you should see something like this:
 
 ![Harmony Core Logo](images/ODataEndpoints.png)
 
@@ -146,7 +146,7 @@ This document lists the data types that the service knows about; but we haven't 
 
 ## Viewing the OData Metadata Document
 
-Click on the [OData Metadata Document](https://localhost:8086/odata/$metadata) link and you should see something like this:
+Click on the [OData Metadata Document](https://localhost:8086/odata/v1/$metadata) link and you should see something like this:
 
 ![Harmony Core Logo](images/ODataMetaData.png)
 
