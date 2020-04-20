@@ -27,11 +27,11 @@
   * [Individual Property Endpoints](Individual-Property-Endpoints)
   * [Expanding Relations](Expanding-Relations)
   * [Postman Tests](Postman-Tests)
+  * [Supporting CRUD Operations](Supporting-CRUD-Operations)
   * [Adding Create Endpoints](Adding-Create-Endpoints)
   * [Adding Upsert Endpoints](Adding-Upsert-Endpoints)
   * [Adding Patch Endpoints](Adding-Patch-Endpoints)
   * [Adding Delete Endpoints](Adding-Delete-Endpoints)
-  * [Create, Update and Delete](Create-Update-Delete)
 
 * Advanced Topics
   * [Adapters](Adapters)
