@@ -28,6 +28,7 @@
   * [Expanding Relations](Expanding-Relations)
   * [Postman Tests](Postman-Tests)
   * [Supporting CRUD Operations](Supporting-CRUD-Operations)
+  * [Adding a Primary Key Factory](Primary-Key-Factory-Class)
   * [Adding Create Endpoints](Adding-Create-Endpoints)
   * [Adding Upsert Endpoints](Adding-Upsert-Endpoints)
   * [Adding Patch Endpoints](Adding-Patch-Endpoints)
