@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Create, Update and Delete
+# Supporting CRUD Operations
 
 Everything that has been discussed so far has been related to endpoints that allow data to be queryied in a variety of ways by issuing HTTP GET requests. But many web services also allow data to be created, updated and deleted. This topic explores how to extend our generated web service to support those operations.
 
@@ -15,31 +15,4 @@ The operations are as follows:
 | PATCH       | Update an existing entity, altering specific properties only. |
 | DELETE      | Delete an entity. |
 
-Each of these operations can be enabled individually by editing the code generation batch file (`regen.bat`) and removing the comment comment from one or more of the following options:
-
-       ENABLE_PUT
-       ENABLE_POST
-       ENABLE_PATCH
-       ENABLE_DELETE
-
-Having enabled the options that you requirs, save the changes to the batch file and execute it to regenerate your code.
-
-The content of the Output window will be the same as previously, but additional content has been generated into the controller classes, documentation files, etc.
-
-## The PUT Method
-
-Use PUT to update an existing entity.
-
-Use PUT to create a new entity.
-
-## The POST Method
-
-Use POST to create a new entity.
-
-## The PATCH Method
-
-Use PATCH to update an entity .
-
-## The DELETE Method
-
-Use DELETE to delete an entity.
+Each of these operation types can be individually enabled via options in the code generation batch file.
