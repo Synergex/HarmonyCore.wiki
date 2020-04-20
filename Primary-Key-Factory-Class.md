@@ -62,6 +62,7 @@ Harmony Core has many extensibility points and one of the patterns that we frequ
 If you were to edit the actual file, your changes would be lost the next time that code is re-generated for the project. By providing the custom code in a partial method in a partial class, you overcome that problem.
 
 1. In the Visual Studio Solution Explorer, right-click on the `Services` project and select `Add > Class`.
+
 2. In the `Add New Item - Services` dialog, set the name of the new file to `StartupCustom.dbl` then click the `Add` button.
 
 The new class should look like this:
@@ -90,17 +91,61 @@ public partial class Startup
 
 ```
 partial method ConfigureServicesCustom, void
-    services, @IServiceCollection 
+    services, @Microsoft.Extensions.DependencyInjection.IServiceCollection
 proc
 
 endmethod
 ```
 
-5. The final step is to tell Harmony Core about the existence of your custom primary key factory class so that it can start using it. This is done by adding the following code to the new partial method that you just added:
+The final step is to tell Harmony Core about the existence of your custom primary key factory class so that it can start using it.
+
+5. Add two additional import statements near the top of the file:
+
+```
+import Harmony.Core.Interface
+import Microsoft.Extensions.DependencyInjection
+```
+
+6. And finally, add the following code to the new partial method that you recently added:
 
 ```
 services.AddScoped<IPrimaryKeyFactory,PrimaryKeyGenerator>()
 ```
+
+The code in your source file should now look like this:
+
+```
+import System
+import System.Collections.Generic
+import System.Text
+import Harmony.Core.Interface
+import Microsoft.Extensions.DependencyInjection
+
+namespace Services
+
+    public partial class Startup
+	
+        partial method ConfigureServicesCustom, void
+            services, @IServiceCollection 
+        proc
+            services.AddScoped<IPrimaryKeyFactory,PrimaryKeyGenerator>()
+        endmethod
+        
+    endclass
+
+endnamespace
+```
+
+7. Save the changes to the source file.
+
+8. Right-click on the `Services` project and select `Build`. Check the `Output` window to ensure that the build was successful.
+
+```
+1>------ Build started: Project: Services, Configuration: Debug Any CPU ------
+========== Build: 1 succeeded, 0 failed, 4 up-to-date, 0 skipped ==========
+```
+
+Your service now includes a custom primary key factory class that is capable of generating appropriate primary key values for the five data files that are exposed by your service.
 
 ***
 > Next topic: [Adding Create Endpoints](Adding-Create-Endpoints)
