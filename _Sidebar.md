@@ -11,11 +11,11 @@
   * [Customization File](Customization-File)
   * [SSL Certificate](SSL-Certificate)
 
-* Tutorial: Creating a Demo Service
+* Creating a Demo Service
   * [Creating a Demo Solution](Creating-a-Demo-Solution)
   * [Development Environment Tour](Development-Environment-Tour)
 
-* Tutorial: Creating a Basic Service
+* Creating a Basic Service
   * [Creating a Basic Solution](Creating-a-Basic-Solution)
   * [Enabling OData Support](Enabling-OData-Support)
   * [Configuring Self Hosting](Configuring-Self-Hosting)
