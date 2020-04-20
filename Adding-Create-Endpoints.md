@@ -14,7 +14,9 @@ If you need to create a new entity but have the primary key value for the new en
 
 ## Enabling Create Endpoints
 
-IMPORTANT: Before enabling create endpoints you MUST have completed the [Adding a Primary Key Factory Class](Primary-Key-Factory-Class) step.
+***
+**IMPORTANT**: Before enabling create endpoints you MUST have completed the [Adding a Primary Key Factory Class](Primary-Key-Factory-Class) step.
+***
 
 ## Generating the Code
 
