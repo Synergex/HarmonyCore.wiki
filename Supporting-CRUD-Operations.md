@@ -2,20 +2,20 @@
 
 # Supporting CRUD Operations
 
-Everything that has been discussed so far has been related to endpoints that allow data to be queryied in a variety of ways by issuing HTTP GET requests. But many web services also allow data to be created, updated and deleted. This topic explores how to extend our generated web service to support those operations.
+Up to this point, everything that has been discussed so far has been related to endpoints that allow data to be queried in a variety of ways by issuing HTTP GET requests. But many web services also allow data to be created, updated and deleted. So to wrap up the tutorial, we will explore how to extend your OData service to support those operations.
 
-Once again we’ll be generating additional operation methods into our web service controller classes, and once again we can control which operations are added by enabling various options within our regen script.
+Once again this will be achieved by enabling various options in the code generation batch file, and in each case those options will result in the generation of additional endpoint methods into the web service controller classes.
 
-The operations are as follows:
+In RESTful web services, the type of CRUD operation to be completed is determined by the HTTP verb that is used to access a particular endpoint. As you already know, if you want to get a particular entity, perhaps a customer entity, you do so by using an HTTP GET request to the customer endpoint.
 
-| HTTP METHOD | Capability  |
+Creating, updating, patching and deleting an entity is similar, except that a different HTTP verb is used to indicate the type of operation to be performed. Those HTTP verbs and the operations they are associated with are as follows:
+
+| HTTP Verb   | Type of operation  |
 | ----------- | ----------- |
-| POST        | Create a new entity; primary key values are automatically assigned by the service. |
-| PUT         | Replace (full update) an existing entity, creating a new one if it does not exist. |
-| PATCH       | Update an existing entity, altering specific properties only. |
-| DELETE      | Delete an entity. |
-
-Each of these operation types can be individually enabled via options in the code generation batch file.
+| POST        | Creates a new entity, with the primary key of the new entity being selected by custom code in the service. |
+| PUT         | Upserts an entity, if the entity exists it is replaced, otherwise a new entity is created. |
+| PATCH       | Applies specific changes to an existing entity, altering specific properties only. |
+| DELETE      | Deletes an entity. |
 
 ***
 > Next topic: [Adding Create Endpoints](Adding-Create-Endpoints)
