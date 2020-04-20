@@ -16,3 +16,7 @@ The operations are as follows:
 | DELETE      | Delete an entity. |
 
 Each of these operation types can be individually enabled via options in the code generation batch file.
+
+***
+> Next topic: [Adding Create Endpoints](Adding-Create-Endpoints)
+***
