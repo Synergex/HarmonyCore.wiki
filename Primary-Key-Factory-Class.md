@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Primary a Primary Key Factory Class
+# Adding a Primary Key Factory Class
 
 
 
