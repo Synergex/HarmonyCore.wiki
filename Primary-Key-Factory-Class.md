@@ -50,19 +50,57 @@ When you started this tutorial you created your development solution based on a 
 ========== Build: 1 succeeded, 0 failed, 4 up-to-date, 0 skipped ==========
 ```
 
-## Examine the Constructor Method
+## Examining the Code
 
 
-## Examine the IncrementKeyImplementation Method
+## Making the Code Available as a Service
 
+In order for the custom Primary Key Factory to become available and active in the environment at runtime, it is necessary to provide some custom code that will be executed as your Harmony Core service starts up.
 
-## Examine the CommitImplementation Method
+Harmony Core has many extensibility points and one of the patterns that we frequently use to allow you to plug in custom code is to make use of `partial classes` and `partial methods`. You will use one of those extensibility points now. Essentially what you are about to do is add some custom code into the `Startup.ConfigureServices` method, but without having to edit the source file that contains the actual method (Startup.dbl) because that file is code-generated.
 
+If you were to edit the actual file, your changes would be lost the next time that code is re-generated for the project. By providing the custom code in a partial method in a partial class, you overcome that problem.
 
-## Examine the the Abort Method
+1. In the Visual Studio Solution Explorer, right-click on the `Services` project and select `Add > Class`.
+2. In the `Add New Item - Services` dialog, set the name of the new file to `StartupCustom.dbl` then click the `Add` button.
 
+The new class should look like this:
 
+```
+import System
+import System.Collections.Generic
+import System.Text
 
+namespace Services
+
+    public class StartupCustom
+	
+    endclass
+
+endnamespace
+```
+
+3. Change the statement that declares the name of the class by adding the `partial` keyword, and change the name of the class to `Startup` like this:
+
+```
+public partial class Startup
+```
+
+4. Add the following code between the class and endclass statements, to declare the partial method:
+
+```
+partial method ConfigureServicesCustom, void
+    services, @IServiceCollection 
+proc
+
+endmethod
+```
+
+5. The final step is to tell Harmony Core about the existence of your custom primary key factory class so that it can start using it. This is done by adding the following code to the new partial method that you just added:
+
+```
+services.AddScoped<IPrimaryKeyFactory,PrimaryKeyGenerator>()
+```
 
 ***
 > Next topic: [Adding Create Endpoints](Adding-Create-Endpoints)
