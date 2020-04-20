@@ -12,9 +12,9 @@ When performing an HTTP POST there are several requirements that the client must
 
 If you need to create a new entity but have the primary key value for the new entity provided by the client, use an [Upsert operation](Adding-Upsert-Endpoints) instead.
 
-## Primary Key Generation
-
 ## Enabling Create Endpoints
+
+IMPORTANT: Before enabling create endpoints you MUST have completed the []() step.
 
 ## Generating the Code
 
