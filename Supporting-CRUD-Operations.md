@@ -18,5 +18,5 @@ Creating, updating, patching and deleting an entity is similar, except that a di
 | DELETE      | Deletes an entity. |
 
 ***
-> Next topic: [Adding Create Endpoints](Adding-Create-Endpoints)
+> Next topic: [Adding a Primary Key Factory](Primary-Key-Factory-Class)
 ***
