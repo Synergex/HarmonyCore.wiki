@@ -35,7 +35,7 @@ To customize relation names you must add a property named **CustomRelations** to
       "ToStructure": "ITEMS",
       "ToKey": "ITEM_NUMBER",
       "RelationName": "REL_CustomerFavoriteItem",
-      "RequiresMatch": true,
+      "RequiresMatch": false,
       "RelationType": "C"
     }
   ]
