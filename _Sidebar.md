@@ -37,6 +37,7 @@
 * Advanced Topics
   * [Adapters](Adapters)
   * [Authentication](Authentication)
+  * [Collection Counts](Collection-Counts)
   * [Contexts](Contexts)
   * [Custom Field Types](Custom-Field-Types)
   * [Custom Properties](Custom-Properties)
