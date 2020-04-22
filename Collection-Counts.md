@@ -53,7 +53,7 @@ Another way to use this feature is to use a slightly different syntax to instruc
 ```
 https://localhost:8086/odata/v1/Customers?$count=true
 ```
-This request causes all customer entities to be returned, but you will notice that an additional piece of metadata (@odata.count) is included in the response:
+This request causes all customer entities to be returned, but you will notice that an additional piece of metadata `@odata.count` is included in the response:
 ```
 {
     "@odata.context": "https://harmonycoreapp.azurewebsites.net/odata/v1/$metadata#Customers",
@@ -65,6 +65,19 @@ This request causes all customer entities to be returned, but you will notice th
         "Name": "San Pablo Nursery",
         "Street": "1324 San Pablo Dam Road",
 ```
-
+Note that this functionality can be combined with other OData query expressions, for example:
+```
+https://localhost:8086/odata/v1/Customers?$filter=State+eq+'CA'&$count=true
+```
+Returns a subset of the collection of customers, based on the specified filter criteria, and also includes the `@odata.count` metadata.
+```
+{
+  "@odata.context": "https://harmonycoreapp.azurewebsites.net/odata/v1/$metadata#Customers",
+  "@odata.count": 13,
+  "value": [
+    {
+      "@odata.etag": "W/\"YmluYXJ5J0FDQUFBQUFBNHhsU3FRPT0n\"",
+      "CustomerNumber": 1,
+```
 
 > **NOTE:** At the time of writing (mid-October 2018) there is a known issue with $count functionality that is currently causing it to only work with the main collection endpoint of each entity. This is documented in [Issue #38](https://github.com/Synergex/HarmonyCore/issues/38).
