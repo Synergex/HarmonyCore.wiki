@@ -48,6 +48,23 @@ The response should now be simply:
 ```
 38
 ```
+Another way to use this feature is to use a slightly different syntax to instruct OData to include the result count in with the result data. For example, the following URL:
+
+```
+https://localhost:8086/odata/v1/Customers?$count=true
+```
+This request causes all customer entities to be returned, but you will notice that an additional piece of metadata (@odata.count) is included in the response:
+```
+{
+    "@odata.context": "https://harmonycoreapp.azurewebsites.net/odata/v1/$metadata#Customers",
+    "@odata.count": 38,
+    "value": [
+      {
+        "@odata.etag": "W/\"YmluYXJ5J0FDQUFBQUFBNHhsU3FRPT0n\"",
+        "CustomerNumber": 1,
+        "Name": "San Pablo Nursery",
+        "Street": "1324 San Pablo Dam Road",
+```
 
 
 > **NOTE:** At the time of writing (mid-October 2018) there is a known issue with $count functionality that is currently causing it to only work with the main collection endpoint of each entity. This is documented in [Issue #38](https://github.com/Synergex/HarmonyCore/issues/38).
