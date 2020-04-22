@@ -10,12 +10,44 @@ To obtain the count of a result set a consumer appends `/$count` to the end of a
 
 Having done so, save the changes to the batch file and execute it to regenerate your code.
 
-The `ENABLE_COUNT` option doesn't cause any additional files to be generated, but causes additional content to be generated into various files, specifically:
+## Enabling Collection Counts
+
+To add support for collection counts you must enable the set `ENABLE_COUNT` option in the regen batch file by removing the rem comments from the beginning of the line, like this:
+
+```
+set ENABLE_COUNT=-define ENABLE_COUNT
+```
+
+## Generating the Code
+
+Check that you have saved the changes to the batch file, then execute it to regenerate your code.
+
+## What Changed
+
+Enabling collection counts does not cause additional files to be generated, but causes additional content to be generated into various files, specifically:
 
 * A new statement `builder.Count()` is added to the OData configuration section of the `Startup` class in the `Services` project.
 * The additional capability is documented in the [API Documentation](Api-Versioning-And-Documentation) if enabled.
 * Additional tests are added to the [postman file](Postman-Tests) if enabled.
 
-If you build the new code and then run the self-host program, you should be able to interact with the additional endpoints.
+## Testing the New Functionality
+
+In Visual Studio, press F5 (start debugging) to start the self-hosting application. Once again you should see the console window appear, and messages confirming that your service is running, open your web browser and navigate to the "all customers" endpoint:
+
+```
+https://localhost:8086/odata/v1/Customers
+```
+
+You should see a JSON response that includes the full record for all 38 customers in the sample customer data file. Now add `/$count` to the end of the URL and re-execute the query:
+
+```
+https://localhost:8086/odata/v1/Customers/$count
+```
+The response should now be simply:
+
+```
+38
+```
+
 
 > **NOTE:** At the time of writing (mid-October 2018) there is a known issue with $count functionality that is currently causing it to only work with the main collection endpoint of each entity. This is documented in [Issue #38](https://github.com/Synergex/HarmonyCore/issues/38).
