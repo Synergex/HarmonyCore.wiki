@@ -76,5 +76,5 @@ Returns a subset of the collection of customers, based on the specified filter c
     {
       "@odata.etag": "W/\"YmluYXJ5J0FDQUFBQUFBNHhsU3FRPT0n\"",
       "CustomerNumber": 1,
-
+```
 > **NOTE:** The $count functionality should work with all endpoints and queries that return a collection, but currently it is only working with the full collection endpoint. We think this is because of a limitation in the underlying OData library that we use, and we'll be investigating further.
