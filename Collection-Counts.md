@@ -62,8 +62,6 @@ This request causes all customer entities to be returned, but you will notice th
       {
         "@odata.etag": "W/\"YmluYXJ5J0FDQUFBQUFBNHhsU3FRPT0n\"",
         "CustomerNumber": 1,
-        "Name": "San Pablo Nursery",
-        "Street": "1324 San Pablo Dam Road",
 ```
 Note that this functionality can be combined with other OData query expressions, for example:
 ```
@@ -78,6 +76,5 @@ Returns a subset of the collection of customers, based on the specified filter c
     {
       "@odata.etag": "W/\"YmluYXJ5J0FDQUFBQUFBNHhsU3FRPT0n\"",
       "CustomerNumber": 1,
-```
 
-> **NOTE:** At the time of writing (mid-October 2018) there is a known issue with $count functionality that is currently causing it to only work with the main collection endpoint of each entity. This is documented in [Issue #38](https://github.com/Synergex/HarmonyCore/issues/38).
+> **NOTE:** The $count functionality should work with all endpoints and queries that return a collection, but currently it is only working with the full collection endpoint. We think this is because of a limitation in the underlying OData library that we use, and we'll be investigating further.
