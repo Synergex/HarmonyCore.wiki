@@ -13,7 +13,7 @@ Creating, updating, patching and deleting an entity is similar, except that a di
 | HTTP Verb   | Type of operation  |
 | ----------- | ----------- |
 | POST        | Creates a new entity, with the primary key of the new entity being selected by custom code in the service. |
-| PUT         | Upserts an entity, if the entity exists it is replaced, otherwise a new entity is created. |
+| PUT         | "Upserts" an entity, if the entity exists it is replaced, otherwise a new entity is created. |
 | PATCH       | Applies specific changes to an existing entity, altering specific properties only. |
 | DELETE      | Deletes an entity. |
 
