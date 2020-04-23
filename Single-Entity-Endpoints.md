@@ -50,6 +50,9 @@ endmethod
 ```
 The method accepts a single parameter, a customer ID in this case, and returns the customer entity (record) that matches that ID. You will find similar code in all of your other controllers.
 
+## Building the Project
+
+Rebuild the Visual Studio solution and check the Output window to ensure that there were no errors.
 ## Testing the Feature
 
 In Visual Studio, press `F5` (start debugging) to start the self-hosting application. Once again you should see the console window appear, with the messages confirming that your service is running.
