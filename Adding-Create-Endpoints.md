@@ -103,8 +103,28 @@ Next you need to add a `Content-Type` header to tell the service that you are se
 
 Your window should now look something like this:
 
+![New Postman Request](images/PostManPartialRequest.png)
 
+The final thing you need to do is to provide the data for the new customer record that you want to create.
 
+11. Copy this JSON data to your clipboard:
+
+```
+{
+  "Name": "Abe's Supplies",
+  "Street": "Aberdeen Avenue",
+  "City": "Chicago",
+  "State": "IL",
+  "ZipCode": 60604,
+  "Contact": "Abe Smithson",
+  "Phone": "(555) 111-2222",
+  "Fax": "(555) 2222-3333",
+  "FavoriteItem": 29,
+  "PaymentTermsCode": "30",
+  "TaxId": 987654321,
+  "CreditLimit": 1000
+}
+```
 
 ***
 > Next topic: [Adding Upsert Endpoints](Adding-Upsert-Endpoints)
