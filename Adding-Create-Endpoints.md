@@ -89,6 +89,23 @@ You should see the new collection appear on the left side of the UI.
 
 ![New Postman Request](images/PostManNewRequest.png)
 
+8. The first thing you need to do is change the request from a `GET` request to a `POST` request. Do this via the drop-down immediately below where it says `Create a Customer`.
+
+9. To the right, where it says `Enter request URL`, enter the URL of the new POST operation to create a customer, like this:
+
+```
+https://localhost:8086/odata/v1/Customers
+```
+
+Next you need to add a `Content-Type` header to tell the service that you are sending `JSON` formatted data in the body of the request.
+
+10. Immediateley below where you entered the URL, click on the `Headers` tab, then click in the `Key` field and enter `Content-Type` (you should get IntelliSense style assistance), then click in the `Value` field in the same row and enter the MIME type `application/json` (again, you should get IntelliSense style assistance).
+
+Your window should now look something like this:
+
+
+
+
 ***
 > Next topic: [Adding Upsert Endpoints](Adding-Upsert-Endpoints)
 ***
