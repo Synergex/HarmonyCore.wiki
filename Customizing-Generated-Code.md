@@ -44,7 +44,28 @@ namespace MyEntities
 endnamespace
 ```
 
-Notice that both files declare a partial class named Person. When the code in these files is compiled, the compiler adds the code from the two files together and produces a single class that has all five properties.
+Notice that both files declare a partial class named Person. When the code in these files is compiled, the compiler adds the code from the two files together and produces a single class that has all five properties. Once compiled, the result is as if the source code had looked like this:
+
+```
+namespace MyEntities
+
+    public class Person
+
+        public readwrite property PersonID, int
+
+        public readwrite property FirstName, string
+
+        public readwrite property LastName, string
+
+        public readwrite property TimeOfBirth, DateTime
+
+        public readwrite property FavoriteColor, Color
+
+    endclass
+
+endnamespace
+```
+
 
 In Harmony Core we use this technique to provide a way to extend or enhance code that has been automatically generated, without the need to edit the actual generated code. One source file is generated, and developers can optionally add a second file to enhance the generated code without editing it.
 
