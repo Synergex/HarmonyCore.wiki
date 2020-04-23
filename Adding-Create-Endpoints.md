@@ -18,9 +18,44 @@ If you need to create a new entity but have the primary key value for the new en
 **IMPORTANT**: Before enabling create endpoints you MUST have completed the [Adding a Primary Key Factory Class](Primary-Key-Factory-Class) step.
 ***
 
+To generate endpoints that allow clients to create new entities via POST operations the `ENABLE_POST`option must be enabled in the regen batch file:
+
+```
+set ENABLE_POST=-define ENABLE_POST
+```
+
 ## Generating the Code
 
+Make sure that you have saved your changes to the regen batch file then execute the file. Remember to look for the word DONE to indicate that all code generation tasks completed successfully.
+
 ## What Changed
+
+Enabling this option simply causes an additional endpoint method to be added to each of the generated OData Controller classes. The new method, with most of the code removed from the procedure division, looks like this:
+
+```
+{ODataRoute}
+{Produces("application/json")}
+{ProducesResponseType(^typeof(Customer),StatusCodes.Status200OK)}
+{ProducesResponseType(StatusCodes.Status400BadRequest)}
+{HttpPost}
+;;; <summary>
+;;; Create a new customer (automatically assigned primary key).
+;;; </summary>
+;;; <returns>Returns an IActionResult indicating the status of the operation and containing any data that was returned.</returns>
+public method PostCustomer, @IActionResult
+    {FromBody}
+    required in aCustomer, @Customer
+proc
+    ;;Remove the primary key fields from ModelState
+    ModelState.Remove("CustomerNumber")
+
+
+endmethod
+```
+
+As you can see the code accepts a single customer object containing the data for the new customer that is to be created. Notice that the aCustomer parameter is decorated with an attribute `{FromBody}`. This indicates that it is expected that the data for the new customer is expected to be passed in the body of the HTTP request (in JSON format).
+
+The one line of code that we left in the procedure division is, in this sample code `ModelState.Remove("CustomerNumber")`. This code ensures that any primary key (CustomerNumber is the primary key field in this case) that is provided by the client is removed before being passed along to the back-end code. Remember that with POST operations the primary key will be provided by the custom [primary key factory class](Primary-Key-Factory-Class).
 
 ## Building the Project
 
