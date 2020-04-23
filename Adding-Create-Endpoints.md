@@ -75,6 +75,19 @@ As we explained earlier, you can [generate postman tests](Postman-Tests) for all
 
 3. Make sure you have disabled **SSL Certificate Verification**. This is necessary because you are currently using a "self-signed" SSL certificate that PostMan will not by default trust. To check this, go to `File > Settings` and look on the `General` tab. Check that the switch control next to `SSL Certificate Verification` is set of the `OFF` position.
 
+4. Create a new `Collection`. This is simply a way of grouping tests together. Think of it as a folder.
+    * In the top left corner, click the `New` button/drop-down and select `Collection`.
+    * Enter a name for the collection, maybe `My Custom Tests` then click the `Create` button.
+
+You should see the new collection appear on the left side of the UI.
+
+5. Open the new collection (click the small arrow) then click on the `Add requests` link that appears immediately below.
+
+6. Enter a name for the request, type `Create a Customer` and press the `Save to My Custom Tests` button.
+
+7. Below the collection, click on the new test, it will currently say `GET  Create a Customer`. You should see a new tab open in the main body of the utility that looks something like this:
+
+![New Postman Request](images/PostManNewRequest.png)
 
 ***
 > Next topic: [Adding Upsert Endpoints](Adding-Upsert-Endpoints)
