@@ -8,7 +8,7 @@ Single entity endpoints allow you to a single instance of an entity at a time, v
 https://localhost:8086/odata/v1/Customers(1)
 ```
 
-## Enabling the Feature
+## Enabling Single Entity Endpoints
 
 To generate endpoints that expose a single entity, by primary key the `ENABLE_ODATA_ENVIRONMENT` and `ENABLE_GET_ONE` options must be enabled in the regen batch file:
 
