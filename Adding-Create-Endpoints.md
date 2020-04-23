@@ -57,10 +57,23 @@ As you can see the code accepts a single customer object containing the data for
 
 The one line of code that we left in the procedure division is, in this sample code `ModelState.Remove("CustomerNumber")`. This code ensures that any primary key (CustomerNumber is the primary key field in this case) that is provided by the client is removed before being passed along to the back-end code. Remember that with POST operations the primary key will be provided by the custom [primary key factory class](Primary-Key-Factory-Class).
 
+You will find similar new code in all of your other controllers.
+
 ## Building the Project
+
+Rebuild the Visual Studio solution and check the Output window to ensure that there were no errors.
 
 ## Testing the New Functionality
 
+1. In Visual Studio, press F5 (start debugging) to start the self-hosting application. Once again you should see the console window appear, with the messages confirming that your service is running.
+
+It is not possible to test the functionality of the new endpoints using a web browser, because the functionality to be tested involves issuing an HTTP POST request. Browsers can issue POST requests, but only via the use of an HTML form or some client-side JavaScript code. So you will need to use some other tool, and our tool of choice is Postman.
+
+As we explained earlier, you can [generate postman tests](Postman-Tests) for all of the generated OData endpoints that your services exposes, but to teach you a little more about Postman, we'll configure things from scratch on this occasion.
+
+2. Start Postman.
+
+3. Make sure you have disabled **SSL Certificate Verification**. This is necessary because you are currently using a "self-signed" SSL certificate that PostMan will not by default trust. To check this, go to `File > Settings` and look on the `General` tab. Check that the switch control next to `SSL Certificate Verification` is set of the `OFF` position.
 
 
 ***
