@@ -77,18 +77,25 @@ namespace MyApp
 
     public partial class Environment
 
-        ;Give developers the chance to add a PreInitialize method, and define its signature
+        ;;; <summary>
+        ;;; Declare the ability to add a PreInitialize method, and define its signature
+        ;;; </summary>
         partial method PreInitialize, void
         endmethod
 
-        ;Give developers the chance to add a PostInitialize method, and define its signature
+        ;;; <summary>
+        ;;; Declare the ability to add a PostInitialize method, and define its signature
+        ;;; </summary>
         partial method PostInitialize, void
         endmethod
 
+        ;;; <summary>
+        ;;; Initialize the environment
+        ;;; </summary>
         public method Initialize, void
 
         proc
-            ;If there is a PreInitialize method, call it.
+            ;Call PreInitialize if present
             PreInitialize()
 
             ;Normal initialization code goes here
@@ -96,11 +103,10 @@ namespace MyApp
 
 
 
-            ;If there is a PostInitialize method, call it.
+            ;Call PostInitialize if present
             PostInitialize()
 
         endmethod
-
 
     endclass
 
@@ -135,8 +141,10 @@ namespace MyApp
 endnamespace
 ```
 
-In several key places in the environment, where we know, or think that it is likely that you will need to plug in custom code, we have defined partial methods. You can implement these partial methods (in separate source files within the same project) to add your own custom logic.
+In the Harmony Core environment, we use this technique in several key places in our generated code, in places where we anticipate that you may need to plug in additional custom code. Let us know if you need more.
 
 ## Editing Template Files
 
-As a last resort, rather than editing individual source files, determine whether it is possible to effect the change that you need by editing the CodeGen template files instead of generated source files. This may require advanced knowledge of CodeGen and CodeGen template files. If you get to this stage, please reach out to us to see if we can help. We prefer to find a solution that does not even require you to edit template files, even if that means that we need to make a change in the core environment.
+As a last resort, rather than editing individual source files, try to determine whether it is possible to cause the change that you need by editing the CodeGen template files instead of generated source files. This may require advanced knowledge of CodeGen and CodeGen template files.
+
+If you get to this stage, please reach out to us to see if we can help. We prefer to find a solution that does not even require you to edit template files, even if that means that we need to make a change in the core environment.
