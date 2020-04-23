@@ -126,6 +126,12 @@ The final thing you need to do is to provide the data for the new customer recor
 }
 ```
 
+12. Back in Postman, click on the `Body` tab, just to the right of the `Headers` tab, click on the `Body` tab, then select the `raw` radio button that appears just below, and `paste` the JSON customer data into the text control below the radio buttons.
+
+Your window should now look something like this:
+
+![New Postman Request](images/PostManCompleteRequest.png)
+
 ***
 > Next topic: [Adding Upsert Endpoints](Adding-Upsert-Endpoints)
 ***
