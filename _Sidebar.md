@@ -37,6 +37,7 @@
 * Advanced Topics
   * [Adapters](Adapters)
   * [Authentication](Authentication)
+  * [Authentication with OAuth 2.0](Authentication-With-OAuth2)
   * [Authorization](Authorization)
   * [Collection Counts](Collection-Counts)
   * [Contexts](Contexts)
