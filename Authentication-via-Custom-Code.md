@@ -43,3 +43,13 @@ And in Postman you will see a response like this:
 
 ![Harmony Core Logo](images/401_unauthorized_postman.png)
 
+As mentioned earlier, when you add the `ENABLE_AUTHENTICATION` option an `{Authorize}` attribute is added to all code-generated controller classes, requiring a valid JWT to be presented in order to access all endpoints exposed by the controller. And if you add custom controllers to your service you can similarly protect those operations simply by adding the `{Authorize}` attribute.
+
+Right now, the problem that you have is that you have protected your entire service, but have not provided a mechanism for clients to obtain a JWT in order to access the service. You will address that next.
+
+## Generating JSON Web Tokens
+
+
+## Adding an Authentication Endpoint
+
+
