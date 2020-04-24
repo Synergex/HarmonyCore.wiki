@@ -34,12 +34,14 @@
   * [Adding Patch Endpoints](Adding-Patch-Endpoints)
   * [Adding Delete Endpoints](Adding-Delete-Endpoints)
 
-* Advanced Topics
-  * [Adapters](Adapters)
-  * [Authentication Overview](Authentication-Overview)
-  * [Authentication via Custom Code](Authentication)
+* Authentication and Authorization
+  * [Authentication and Authorization Overview](Authentication-Overview)
+  * [Authentication via Custom Code](Authentication-via-Custom-Code)
   * [Authentication via OAuth 2.0](Authentication-via-OAuth2)
   * [Authorization](Authorization)
+
+* Advanced Topics
+  * [Adapters](Adapters)
   * [Collection Counts](Collection-Counts)
   * [Contexts](Contexts)
   * [Custom Field Types](Custom-Field-Types)
