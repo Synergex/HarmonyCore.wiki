@@ -22,7 +22,7 @@ Harmony Core supports implementing authentication via one of two mechanisms:
 1. [Authentication via custom code in your service](Authentication-via-Custom-Code)
 2. [Authentication via integration with an OAuth 2.0 server](Authentication-via-OAuth2) (Microsoft AD with ADFS, Azure AD, IdentityServer, etc.)
 
-## Authorization
+# Authorization
 
 Authorization can be used in conjunction with authentication in order to customize the access that a user may or may not have to a service and it's data, based on more granular permissions, or claims.
 
