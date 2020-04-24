@@ -52,6 +52,14 @@ When you started this tutorial you created your development solution based on a 
 
 ## Examining the Code
 
+The Harmony Core sample environment contains "next available" key values for all entity types in a simple relative file that initially contains the following data:
+
+```
+Next customer number          000039
+Next vendor_number            000046
+Next order number             004725
+Next item number              000122
+```
 Take a few minutes to examine the code that you just copied in, and try to understand how it works. The basics are this:
 
 1. This is a class called PrimaryKeyGenerator that inherits functionality from the Harmony Core base class Harmony.Core.FileIO.RecordPrimaryKeyFactory.
