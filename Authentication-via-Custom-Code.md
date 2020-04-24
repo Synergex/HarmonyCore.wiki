@@ -28,6 +28,10 @@ Adding the `ENABLE_AUTHENTICATION` and `ENABLE_CUSTOM_AUTHENTICATION` options ca
 * Three additional namespaces `Microsoft.AspNetCore.Authorization`, `Microsoft.AspNetCore.Authentication.JwtBearer` and `Microsoft.IdentityModel.Tokens` are imported into the `Startup` class in the `Services` project.
 * Additional code is generated into the `Startup.ConfigureServices` and `Startup.Configure` methods.
 
+## Adding New Code to the Solution
+
+1. Add the newly generated file `AuthTools.dbl` to the `Services.Controllers` project.
+
 ## Verifying that Authentication is Required
 
 Rebuild the solution, start the self-hosting application, and attempt to access any endpoint of the service, either using a browser or Postman. For example, try to retrieve all customers:
