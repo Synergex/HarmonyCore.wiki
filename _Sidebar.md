@@ -36,7 +36,7 @@
 
 * Advanced Topics
   * [Adapters](Adapters)
-  * [Authentication](Authentication)
+  * [Custom Authentication](Custom-Authentication)
   * [Authorization](Authorization)
   * [Collection Counts](Collection-Counts)
   * [Contexts](Contexts)
