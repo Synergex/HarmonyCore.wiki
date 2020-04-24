@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Adding a Primary Key Factory Class
+# Creating a Primary Key Factory
 
 A primary key factory class is a class that is responsible for providing appropriate primary key values for new entities created when a client initiates a create operation by performing an HTTP POST to the main collection endpoint of an entity.
 
@@ -8,7 +8,26 @@ It is your job as a developer to provide whatever custom code is necessary to de
 
 The Harmony Core framework provides most of the "plumbing" code to make all of this happen, that code is provided in a class named `Harmony.Core.FileIO.RecordPrimaryKeyFactory`. Your primary key factory method will inherit from that class, and then provide custom code by overriding various methods in the parent class.
 
-## Add a Factory Class
+## The Sample Environment
+
+The Harmony Core sample environment includes a file that provides "next available" key values for all entity types via a simple relative file that initially contains the following data:
+
+```
+Next customer number          000039
+Next vendor_number            000046
+Next order number             004725
+Next item number              000122
+```
+
+But this data file is provided as a text file, we'll add some code to copy the file to a relative file each time the service starts. This guarantees that, as with the actual sample data files, the values of all "next available" keys will be the same each and every time the service starts.
+
+## Adding Custom Code to Provide the Relative File
+
+
+
+
+
+## Adding a Primary Key Factory Class
 
 1. In the Visual Studio Solution Explorer, right-click on the `Services` project and select `Add > Class`.
 2. In the `Add New Item - Services` dialog, set the name of the new file to `PrimaryKeyGenerator.dbl` then click the `Add` button.
@@ -162,14 +181,6 @@ endnamespace
 
 ## Examining the Code
 
-The Harmony Core sample environment contains "next available" key values for all entity types in a simple relative file that initially contains the following data:
-
-```
-Next customer number          000039
-Next vendor_number            000046
-Next order number             004725
-Next item number              000122
-```
 Take a few minutes to examine the code that you just copied in, and try to understand how it works. The basics are this:
 
 1. This is a class called PrimaryKeyGenerator that inherits functionality from the Harmony Core base class Harmony.Core.FileIO.RecordPrimaryKeyFactory.
