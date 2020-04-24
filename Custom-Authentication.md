@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Authentication and Authorization
+# Custom Authentication
 
 Harmony Core supports the following authentication and authorization mechanisms:
 
