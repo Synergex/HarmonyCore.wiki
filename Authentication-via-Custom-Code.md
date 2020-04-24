@@ -35,5 +35,11 @@ Rebuild the solution, start the self-hosting application, and attempt to access 
 https://localhost:8086/odata/v1/Customers
 ```
 
+If you used a web browser you will most likely see a response that looks something like this:
 
+![Harmony Core Logo](images/401_unauthorized_edge.png)
+
+And in Postman you will see a response like this:
+
+![Harmony Core Logo](images/401_unauthorized_postman.png)
 
