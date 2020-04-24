@@ -20,7 +20,8 @@ Make sure you save changes to the batch file, then execute it to regenerate your
 
 Adding the `ENABLE_AUTHENTICATION` and `ENABLE_CUSTOM_AUTHENTICATION` options causes the following changes in the generated code:
 
-* The additional namespace `Microsoft.AspNetCore.Authorization` is imported into all controller classes.
+* A new source file names AuthTools.dbl is generated in the Controllers project and contains sample code for generating a custom JSON Web Token.
+* An additional namespace `Microsoft.AspNetCore.Authorization` is imported into all controller classes.
 * All controller classes are decorated with an `{Authorize}` attribute.
   * If xfServerPlus Migration is enabled then similar changes are made in all `InterfaceController classes`.
 * If [Postman tests](Postman-Tests) are being generated then additional operations which are examples of obtaining access tokens are added to the generated Postman tests file.
