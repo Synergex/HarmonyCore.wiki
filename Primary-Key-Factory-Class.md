@@ -29,17 +29,127 @@ namespace Services
 endnamespace
 ```
 
-## Copy In Sample Code
+## Copy in Sample Code
 
 When you started this tutorial you created your development solution based on a project template named `harmonycore`, that provides a pre-configured project hierarchy but without any pre-existing code. You may remember that there is also a project template named `harmonydemo` that provides a fully implemented environment, and includes a pre-configured Primary Key Factory class. To save some time, you will be importing that same class into your project.
 
-1. Open this link in a new tab in your web browser 
+2. Select and copy all the following code:
 
-   https://raw.githubusercontent.com/Synergex/HarmonyCore/master/Services/PrimaryKeyGenerator.dbl
+```
+;;*****************************************************************************
+;;
+;; Title:       PrimaryKeyGenerator.dbl
+;;
+;; Description: Provides primary key values for create (POST) operations.
+;;
+;;*****************************************************************************
+;; THIS CODE WAS HAND CRAFTED
+;;*****************************************************************************
 
-2. Select and copy all of the displayed code
+import System
+import System.Collections.Generic
+import System.Text
+import Harmony.Core
+import Harmony.Core.FileIO
 
-3. In Visual Studio, select all of the code in the new source file that you recently added, and replace it with the code copied from the web page.
+namespace Services
+
+    .include "SYSPARAMS" repository, structure="strSysParams", end
+
+    public class PrimaryKeyGenerator extends RecordPrimaryKeyFactory
+
+        mFileChannelManager, @IFileChannelManager
+        mChannel, int
+
+        mNextCustomerParam, strSysParams
+        mNextItemParam, strSysParams
+        mNextOrderParam, strSysParams
+        mNextVendorParam, strSysParams
+
+        public method PrimaryKeyGenerator
+            required in aFileChannelManager, @IFileChannelManager
+        proc
+            mFileChannelManager = aFileChannelManager
+            mChannel = mFileChannelManager.GetChannel("DAT:sysparams.ddf",FileOpenMode.UpdateRelative)
+            init mNextCustomerParam
+            init mNextItemParam
+            init mNextOrderParam
+            init mNextVendorParam
+        endmethod
+
+        protected override method IncrementKeyImplementation, @a
+            metaDatainstance, @DataObjectMetadataBase
+        proc
+            using metaDatainstance.RPSStructureName select
+            ("CUSTOMERS"),
+            begin
+                if (!mNextCustomerParam.param_value)
+                    read(mChannel,mNextCustomerParam,1,LOCK:Q_MANUAL_LOCK)
+                mNextCustomerParam.param_value += 1
+                mreturn (@a)%string(mNextCustomerParam.param_value-1)
+            end
+            ("ITEMS"),
+            begin
+                if (!mNextItemParam.param_value)
+                    read(mChannel,mNextItemParam,4,LOCK:Q_MANUAL_LOCK)
+                mNextItemParam.param_value += 1
+                mreturn (@a)%string(mNextItemParam.param_value-1)
+            end
+            ("ORDERS"),
+            begin
+                if (!mNextOrderParam.param_value)
+                    read(mChannel,mNextOrderParam,3,LOCK:Q_MANUAL_LOCK)
+                mNextOrderParam.param_value += 1
+                mreturn (@a)%string(mNextOrderParam.param_value-1)
+            end
+            ("ORDER_ITEMS"),
+            begin
+                throw new NotImplementedException()
+            end
+            ("VENDORS"),
+            begin
+                if (!mNextVendorParam.param_value)
+                    read(mChannel,mNextVendorParam,2,LOCK:Q_MANUAL_LOCK)
+                mNextVendorParam.param_value += 1
+                mreturn (@a)%string(mNextVendorParam.param_value-1)
+            end
+            endusing
+        endmethod
+
+        protected override method CommitImplementation, void
+        proc
+            if (mNextCustomerParam.param_value)
+            begin
+                write(mChannel,mNextCustomerParam,1)
+            end
+            if (mNextItemParam.param_value)
+            begin
+                write(mChannel,mNextItemParam,4)
+            end
+            if (mNextOrderParam.param_value)
+            begin
+                write(mChannel,mNextOrderParam,3)
+            end
+            if (mNextVendorParam.param_value)
+            begin
+                write(mChannel,mNextVendorParam,2)
+            end
+            mFileChannelManager.ReturnChannel(mChannel)
+            mChannel = 0
+        endmethod
+
+        protected override method Abort, void
+        proc
+            mFileChannelManager.ReturnChannel(mChannel)
+            mChannel = 0
+        endmethod
+
+    endclass
+
+endnamespace
+```
+
+3. In Visual Studio, select all of the code in the new source file that you recently added, and replace it with the code copied from this page.
 
 4. Save the changes to the source file.
 
