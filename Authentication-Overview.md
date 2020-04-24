@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Implementing Authentication
+# Authentication Overview
 
 Harmony Core supports user authentication through standards-based security mechanisms. That security mechanism involves client applications initially presenting some kind of user credentials, frequently a username and password, or perhaps an API-key and secret value (essentially the same thing), to a server. The server then performs validation of that information, and if the credentials are valid returns a [JSON Web Token](https://jwt.io/introduction/), which is often referred to as a "JWT".
 
@@ -16,7 +16,7 @@ Once a client has retrieved a JWT, it must return it to the server on each subse
 
 Harmony Core supports the use of JSON Web Tokens issued by one of two mechanisms:
 
-1. Tokens issued by an OAuth 2.0 server (Microsoft AD with ADFS, Azure AD, IdentityServer, etc.)
-2. Tokens issued by custom code in your Harmony Core service.
+1. [Tokens issued by custom code]() in your Harmony Core service.
+2. [Tokens issued by an OAuth 2.0 server]() (Microsoft AD with ADFS, Azure AD, IdentityServer, etc.)
 
-This tutorial will address this second case. In the future we will add an alternative tutorial that walks you through the process of integrating with an OAuth 2.0 server.
+
