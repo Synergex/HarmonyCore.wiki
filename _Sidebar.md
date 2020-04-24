@@ -35,7 +35,7 @@
   * [Adding Delete Endpoints](Adding-Delete-Endpoints)
 
 * Authentication and Authorization
-  * [Authentication and Authorization Overview](Authentication-Overview)
+  * [Authentication and Authorization Overview](Authentication-and-Authorization-Overview)
   * [Authentication via Custom Code](Authentication-via-Custom-Code)
   * [Authentication via OAuth 2.0](Authentication-via-OAuth2)
   * [Authorization](Authorization)
