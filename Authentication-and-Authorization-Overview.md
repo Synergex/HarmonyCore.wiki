@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Authentication Overview
+# Authentication and Authorization Overview
 
 Harmony Core supports user authentication through standards-based security mechanisms. That security mechanism involves client applications initially presenting some kind of user credentials, frequently a username and password, or perhaps an API-key and secret value (essentially the same thing), to a server. The server then performs validation of that information, and if the credentials are valid returns a [JSON Web Token](https://jwt.io/introduction/), which is often referred to as a "JWT".
 
