@@ -36,6 +36,7 @@
 
 * Advanced Topics
   * [Adapters](Adapters)
+  * [Authentication Overview](Authentication-Overview)
   * [Authentication via Custom Code](Authentication)
   * [Authentication via OAuth 2.0](Authentication-via-OAuth2)
   * [Authorization](Authorization)
