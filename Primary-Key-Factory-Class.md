@@ -19,13 +19,7 @@ Next order number             004725
 Next item number              000122
 ```
 
-But this data file is provided as a text file, we'll add some code to copy the file to a relative file each time the service starts. This guarantees that, as with the actual sample data files, the values of all "next available" keys will be the same each and every time the service starts.
-
-## Adding Custom Code to Provide the Relative File
-
-
-
-
+But this data file is provided as a text file. Later in this exercise you will add some custom code to copy the file to a relative file each time the service starts. This guarantees that, as with the actual sample data files, the values of all "next available" keys will be the same each and every time the service starts.
 
 ## Adding a Primary Key Factory Class
 
@@ -294,6 +288,47 @@ endnamespace
 1>------ Build started: Project: Services, Configuration: Debug Any CPU ------
 ========== Build: 1 succeeded, 0 failed, 4 up-to-date, 0 skipped ==========
 ```
+
+## Adding Custom Code to Provide the Relative File
+
+There is one final thing that you need to do before your Primary Key Factory is complete, but this only applies to this sample environment, you would not want to do this in a production environment. The remaining task is to copy in a fresh copy of the "next available" data file each time the service starts. Remember that the code in the sample hosting environment does a similar thing for the actual entity data files.
+
+1. Once again, open the `StartupCustom.dbl` source file that you recently added to the `Services` project.
+
+2. Add the following code to the procedure division of the existing `ConfigureServicesCustom` partial method.
+
+```
+;;Create a new parameter file
+data parameterFile, string, "DAT:sysparams.ddf"
+data tmpChn = 0
+try
+begin
+    open(tmpChn,i:r,parameterFile)
+    close tmpChn
+    xcall delet(parameterFile)
+end
+catch (e, @NoFileFoundException)
+begin
+    nop
+end
+finally
+begin
+    data sourceFile = parameterFile.ToLower().Replace(".ddf",".txt")
+    xcall copy(sourceFile,parameterFile,1)
+end
+endtry
+```
+
+3. Save the changes to the source file.
+
+3. Right-click on the `Services` project and select `Build`. Check the `Output` window to ensure that the build was successful.
+
+```
+1>------ Build started: Project: Services, Configuration: Debug Any CPU ------
+========== Build: 1 succeeded, 0 failed, 4 up-to-date, 0 skipped ==========
+```
+
+## Review
 
 Your service now includes a custom primary key factory class that is capable of generating appropriate primary key values for the five data files that are exposed by your service.
 
