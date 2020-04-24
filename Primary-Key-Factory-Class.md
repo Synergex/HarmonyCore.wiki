@@ -8,7 +8,7 @@ It is your job as a developer to provide whatever custom code is necessary to de
 
 The Harmony Core framework provides most of the "plumbing" code to make all of this happen, that code is provided in a class named `Harmony.Core.FileIO.RecordPrimaryKeyFactory`. Your primary key factory method will inherit from that class, and then provide custom code by overriding various methods in the parent class.
 
-## Add the Factory Class
+## Add a Factory Class
 
 1. In the Visual Studio Solution Explorer, right-click on the `Services` project and select `Add > Class`.
 2. In the `Add New Item - Services` dialog, set the name of the new file to `PrimaryKeyGenerator.dbl` then click the `Add` button.
@@ -29,7 +29,7 @@ namespace Services
 endnamespace
 ```
 
-## Copy in Sample Code
+## Copy in Example Code
 
 When you started this tutorial you created your development solution based on a project template named `harmonycore`, that provides a pre-configured project hierarchy but without any pre-existing code. You may remember that there is also a project template named `harmonydemo` that provides a fully implemented environment, and includes a pre-configured Primary Key Factory class. To save some time, you will be importing that same class into your project.
 
