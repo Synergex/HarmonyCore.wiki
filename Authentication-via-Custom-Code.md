@@ -45,6 +45,20 @@ Before proceeding with the tutorial it is a good idea to review the three new so
 
 This source file is a very simple model class that defines properties named `Username` and `Password`. This model defines the data that clients must pass to the authentication endpoint in order to obtain a JWT.
 
+```
+namespace Services.Models
+
+    public class GetTokenRequest
+
+        public readwrite property Username, string
+
+        public readwrite property Password, string
+
+    endclass
+
+endnamespace
+```
+
 If your application uses simple username/pasword authentication then this model provides exactly what you need. But if there is additional information that you require for a login to be validated, perhaps to identify the "company" or "tenant" that the user is attempting to connect to, then you will need to alter the properties of the model as necessary.
 
 The properties of this class determine the shape of the JSON data that clients must pass in the body of the POST request to the `GetToken` endpoint.
