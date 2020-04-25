@@ -2,6 +2,9 @@
 
 # Authentication via Custom Code
 
+This method of performing authentication can be used when you want to completely control the authentication process within the context of your Harmony Core service and is particularly appropriate if you already have user authentication information managed based on custom code as part of your overall application.
+
+Even though custom code authentication does not use an OAuth 2.0 server to issue JSON Web Tokens, that is really the only difference. A JWT is still issued, by your custom code, and is still passed around between the client and server, and used in exactly the same way. A custom authentication system is no less secure than an OAuth 2.0 based solution (as long as you take appropriate steps to protect the user data in your back-end environment), and works well for many existing application infrastructures.
 
 ## Enabling Custom Authentication
 
