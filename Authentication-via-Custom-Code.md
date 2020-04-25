@@ -60,30 +60,30 @@ If you read the code you will see comments that tell you that if you need to bui
 This file defines a Web API controller that is accessible at the URL `/Authentication` and the controller exposes an endpoint named `GetToken` that is accessible via an `HTTP POST` operation.
 
 ```
-        {AllowAnonymous}
-        {Route("GetToken")}
-        public async method Post_GetToken, @Task<ActionResult>
-            {FromBody}
-            required in aRequest, @GetTokenRequest
-        proc
-            if (!ModelState.IsValid)
-            begin
-                mreturn BadRequest()
-            end
+{AllowAnonymous}
+{Route("GetToken")}
+public async method Post_GetToken, @Task<ActionResult>
+    {FromBody}
+    required in aRequest, @GetTokenRequest
+proc
+    if (!ModelState.IsValid)
+    begin
+        mreturn BadRequest()
+    end
 
-            ;TODO: Authenticate the user login. For now we'll hard code some valid credentials
-            if (aRequest.Username.ToUpper().Equals("USERNAME") && aRequest.Password.Equals("password")) then
-            begin
-                data tokenValidHours, int, 24
-                ;;To add custom claims to the JWT, add parameters to GetToken and pass values here!
-                data accessToken, string, AuthenticationTools.GetToken(aRequest.username,tokenValidHours)
-                mreturn ok(accessToken)
-            end
-            else
-            begin
-                mreturn Unauthorized()
-            end
-        endmethod
+    ;TODO: Authenticate the user login. For now we'll hard code some valid credentials
+    if (aRequest.Username.ToUpper().Equals("USERNAME") && aRequest.Password.Equals("password")) then
+    begin
+        data tokenValidHours, int, 24
+        ;;To add custom claims to the JWT, add parameters to GetToken and pass values here!
+        data accessToken, string, AuthenticationTools.GetToken(aRequest.username,tokenValidHours)
+        mreturn ok(accessToken)
+    end
+    else
+    begin
+        mreturn Unauthorized()
+    end
+endmethod
 ```
 
 Notice that the method is decorated with an `{AllowAnanymous}` attribute. That's important, as it ensures that a valid token is NOT required in order to access the endpoint that is used to obtain a token!
