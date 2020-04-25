@@ -133,10 +133,11 @@ So in order to access your service you must first access the new Authorization/G
 }
 ```
 
-## Obtaining a Token
+## Authenticating to Obtain a Token
 
 
 ## Using the Token to Access the Service
+
 
 
 
