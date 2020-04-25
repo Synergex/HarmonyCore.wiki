@@ -23,8 +23,8 @@ Make sure you save changes to the batch file, then execute it to regenerate your
 
 Adding the `ENABLE_AUTHENTICATION` and `ENABLE_CUSTOM_AUTHENTICATION` options causes the following changes in the generated code:
 
-* A new source file named `AuthenticationModels` is generated into the root folder of the `Services.Models` project.
-* Two new source files named `AuthenticationController` and `AuthenticationTools.dbl` are generated into the root folder of the `Services.Controllers` project.
+* A new source file named `AuthenticationModels.dbl` is generated into the root folder of the `Services.Models` project.
+* Two new source files named `AuthenticationController.dbl` and `AuthenticationTools.dbl` are generated into the root folder of the `Services.Controllers` project.
 * An additional namespace `Microsoft.AspNetCore.Authorization` is imported into all controller classes.
 * All controller classes are decorated with an `{Authorize}` attribute.
   * If xfServerPlus Migration is enabled then similar changes are made in all `InterfaceController classes`.
@@ -39,11 +39,43 @@ Adding the `ENABLE_AUTHENTICATION` and `ENABLE_CUSTOM_AUTHENTICATION` options ca
 
 ## Reviewing the New Code
 
+Before proceeding with the tutorial it is a good idea to review the three new source files that were created.
+
 ### AuthenticationModels.dbl
+
+This source file is a very simple model class that defines properties named `Username` and `Password`. This model defines the data that clients must pass to the authentication endpoint in order to obtain a JWT.
+
+If your application uses simple username/pasword authentication then this model provides exactly what you need. But if there is additional information that you require for a login to be validated, perhaps to identify the "company" or "tenant" that the user is attempting to connect to, then you will need to alter the properties of the model as necessary.
+
+The properties of this class determine the shape of the JSON data that clients must pass in the body of the POST request to the `GetToken` endpoint.
 
 ### AuthenticationTools.dbl
 
+This code is somewhat complex, but what it does is actually quite simple, it produces a public method named `GetToken` that by default accepts a username and a timeout value, and it constructs and returns a JWT that contains the username as a claim named "token", with an expiration date based on the timeout value.
+
+If you read the code you will see comments that tell you that if you need to build additional "claims" into the JWT that is produced, you can modify the `GetToken` method by adding additional parameters, and then add more `ident.AddClaim` calls to store the information passed via those new parameters in the returned JWT.
+
 ### AuthenticationController.dbl
+
+This file defines a Web API controller that is accessible at the URL `/Authentication` and the controller exposes an endpoint named `GetToken` that is accessible via an `HTTP POST` operation.
+
+Notice that the method accepts a single parameter, like this:
+
+```
+{FromBody}
+required in aRequest, @GetTokenRequest
+```
+
+This means that clients must pass data that represents a `GetTokenRequest` object via the body of the HTTP request. Of course, that data is passed in JSON format, like this:
+
+```
+{
+    "Username": "username",
+    "Password": "password"
+}
+```
+
+The code in the method includes some hard-coded logic to verify that the username is "USERNAME" (not case sensitive) and the password is "password" (case sensitive), and if so it calls the `AuthenticationTools.GetToken` method that you just looked at to obtain a JWT containing the authenticated users username. The JWT is then returned to the client via the return value of the method.
 
 ## Verifying that Authentication is Required
 
