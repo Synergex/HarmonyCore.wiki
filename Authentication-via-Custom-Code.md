@@ -20,7 +20,8 @@ Make sure you save changes to the batch file, then execute it to regenerate your
 
 Adding the `ENABLE_AUTHENTICATION` and `ENABLE_CUSTOM_AUTHENTICATION` options causes the following changes in the generated code:
 
-* A new source file names AuthTools.dbl is generated in the Controllers project and contains sample code for generating a custom JSON Web Token.
+* A new source file named `AuthenticationModels` is generated into the root folder of the `Services.Models` project.
+* Two new source files named `AuthenticationController` and `AuthenticationTools.dbl` are generated into the root folder of the `Services.Controllers` project.
 * An additional namespace `Microsoft.AspNetCore.Authorization` is imported into all controller classes.
 * All controller classes are decorated with an `{Authorize}` attribute.
   * If xfServerPlus Migration is enabled then similar changes are made in all `InterfaceController classes`.
@@ -30,7 +31,16 @@ Adding the `ENABLE_AUTHENTICATION` and `ENABLE_CUSTOM_AUTHENTICATION` options ca
 
 ## Adding New Code to the Solution
 
-1. Add the newly generated file `AuthTools.dbl` to the `Services.Controllers` project.
+1. Add the newly generated file `AuthenticationModels.dbl` to the `Services.Models` project.
+3. Add the two newly generated files `AuthenticationController` and `AuthenticationTools.dbl` to the `Services.Controllers` project.
+
+## Reviewing the New Code
+
+### AuthenticationModels.dbl
+
+### AuthenticationTools.dbl
+
+### AuthenticationController.dbl
 
 ## Verifying that Authentication is Required
 
@@ -50,11 +60,19 @@ And in Postman you will see a response like this:
 
 As mentioned earlier, when you add the `ENABLE_AUTHENTICATION` option an `{Authorize}` attribute is added to all code-generated controller classes, requiring a valid JWT to be presented in order to access all endpoints exposed by the controller. And if you add custom controllers to your service you can similarly protect those operations simply by adding the `{Authorize}` attribute.
 
-Right now, the problem that you have is that you have protected your entire service, but have not provided a mechanism for clients to obtain a JWT in order to access the service. You will address that next.
+So in order to access your service you must first access the new Authorization/GetToken endpoint via a POST request, and include an AuthorizationRequest object (in JSON format) in the request body. As you saw earlier, the authentication code is currently hard-coded to look for a username of "username" and a password of "password". So your request body needs to look like this:
 
-## Generating JSON Web Tokens
+```
+{
+    "Username": "username",
+    "Password": "password"
+}
+```
+
+## Obtaining a Token
 
 
-## Adding an Authentication Endpoint
+## Using the Token to Access the Service
+
 
 
