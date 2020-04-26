@@ -20,8 +20,7 @@ Once a client has obtained a JWT, it must return it to the server on each subseq
 Harmony Core supports implementing authentication via one of two mechanisms:
 
 1. [Authentication via custom code in your service](Authentication-via-Custom-Code)
-2. Authentication via integration with an OAuth 2.0 server (Microsoft AD with ADFS, Azure AD, IdentityServer, etc.)
-    * Tutorial coming soon.
+2. Authentication via integration with an OAuth 2.0 server (Microsoft AD with ADFS, Azure AD, IdentityServer, etc.) TUTORIAL COMING SOON.
 
 # Authorization
 
