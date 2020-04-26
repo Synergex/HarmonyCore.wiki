@@ -34,8 +34,12 @@ Adding the `ENABLE_AUTHENTICATION` and `ENABLE_CUSTOM_AUTHENTICATION` options ca
 
 ## Adding New Code to the Solution
 
+As mentioned above, activating custom authentication causes three new source files to be generated into two of your existing project directories. You need to add those new files into your Visual Studio projects.
+
 1. Add the newly generated file `AuthenticationModels.dbl` to the `Services.Models` project.
 3. Add the two newly generated files `AuthenticationController` and `AuthenticationTools.dbl` to the `Services.Controllers` project.
+
+Note that unlike with other areas in Harmony Core code generation, these three source files are intended to provide a basic working example of how to incorporate custom authentication in your environment, but it is likely that you will need to alter or enhance the code to meet your exact requirements. For this reason the regen batch file is configured to generate these source files only if they do not already exist. If the files do exist then they will not be overwritten if you re-generate your code.
 
 ## Reviewing the New Code
 
