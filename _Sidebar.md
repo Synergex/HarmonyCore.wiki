@@ -37,7 +37,7 @@
 * Authentication and Authorization
   * [Authentication and Authorization Overview](Authentication-and-Authorization-Overview)
   * [Authentication via Custom Code](Authentication-via-Custom-Code)
-  * [Authentication via OAuth 2.0](Authentication-via-OAuth2)
+  * Authentication via OAuth 2.0
   * [Authorization](Authorization)
 
 * Advanced Topics
