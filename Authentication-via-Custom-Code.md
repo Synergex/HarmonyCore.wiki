@@ -63,9 +63,31 @@ namespace Services.Models
 endnamespace
 ```
 
-If your application uses simple username/pasword authentication then this model provides exactly what you need. But if there is additional information that you require for a login to be validated, perhaps to identify the "company" or "tenant" that the user is attempting to connect to, then you will need to alter the properties of the model as necessary.
+If your application uses simple username/pasword authentication then this model provides exactly what you need.
+
+But other applications may require additional information from the client in order to process a login, in which case you will need to alter the properties of the model class as necessary.
+
+For example, your application may require that a "Warehouse ID" be provided, and perhaps that data is a numeric code. In that case, you could add an additional property to the model class, like this:
+
+```
+namespace Services.Models
+
+    public class GetTokenRequest
+
+        public readwrite property Username, string
+
+        public readwrite property Password, string
+
+        public readwrite property WarehouseID, int
+
+    endclass
+
+endnamespace
+```
 
 The properties of this class determine the shape of the JSON data that clients must pass in the body of the POST request to the `GetToken` endpoint.
+
+
 
 ### AuthenticationTools.dbl
 
