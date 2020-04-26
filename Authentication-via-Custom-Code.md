@@ -65,35 +65,16 @@ endnamespace
 
 If your application uses simple username/pasword authentication then this model provides exactly what you need.
 
-But other applications may require additional information from the client in order to process a login, in which case you will need to alter the properties of the model class as necessary.
-
-For example, your application may require that a "Warehouse ID" be provided, and perhaps that data is a numeric code. In that case, you could add an additional property to the model class, like this:
-
-```
-namespace Services.Models
-
-    public class GetTokenRequest
-
-        public readwrite property Username, string
-
-        public readwrite property Password, string
-
-        public readwrite property WarehouseID, int
-
-    endclass
-
-endnamespace
-```
-
 The properties of this class determine the shape of the JSON data that clients must pass in the body of the POST request to the `GetToken` endpoint. So to pass username, password and warehouse ID, a client might pass JSON like this:
 
 ```
 {
-    "Username": "jamesp",
-    "Password": "JamesIsCool123".
-    "WarehouseID": 667
+    "Username": "username",
+    "Password": "password"
 }
 ```
+But other applications may require additional information from the client in order to process a login, in which case you will need to alter the properties of the model class as necessary. For example, your application may require that a "Warehouse ID" be provided, and perhaps that data is a numeric code. In that case, you could add an additional property to the model class.
+
 By the way, don't worry about the fact that this JSON data is in plain text, as all communication with a Harmony Core service is encrypted because the use of HTTPS is enforced.
 
 ### AuthenticationTools.dbl
@@ -105,11 +86,22 @@ namespace Services.Controllers
 
     public static class AuthenticationTools
 
-        public static method GetKey, [#]Byte
-            endparams
+        public static method GetIssuer, string
         proc
-            ;TODO: DO NOT HARD CODE THIS LIKE THIS IN PRODUCTION, AND USE SOMETHIONG MUCH MORE COMPLEX!!!!!
-            mreturn Encoding.UTF8.Getbytes("BD704051-AD46-40F8-82E2-B0772B715045")
+            ;TODO: Set the name of the "issuer" of the JWT. This is frequently the name of an organization.
+            mreturn "MyCompany"
+        endmethod
+
+        public static method GetAudience, string
+        proc
+            ;TODO: Set the name of the "audience" of the JWT. This is frequently the name of an API or service.
+            mreturn "MyApi"
+        endmethod
+
+        public static method GetKey, [#]Byte
+        proc
+            ;TODO: Obtain the private encryption key. PLEASE don't do it this way in production environments.
+            mreturn Encoding.UTF8.Getbytes("This is the secret value or password that is used as the encryption key. In production environments you should use something far more complex and random, and should not enbed the value in source code like this. We recommend using some secure key storage mechanism such as Azure KeyVault. DDFA795D-EAC4-4837-8C04-2D11F76E8C33")
         endmethod
 
         private static ourKey, @SymmetricSecurityKey, new SymmetricSecurityKey(GetKey())
