@@ -8,7 +8,7 @@ Even though custom code authentication does not use an OAuth 2.0 server to issue
 
 ## Enabling Custom Authentication
 
-To enable custom authentication the ENABLE_AUTHENTICATION and ENABLE_CUSTOM_AUTHENTICATION options must be enabled in the regen batch file:
+To enable custom authentication. activate the ENABLE_AUTHENTICATION and ENABLE_CUSTOM_AUTHENTICATION options in the regen batch file:
 
 ```
 set ENABLE_AUTHENTICATION=-define ENABLE_AUTHENTICATION
