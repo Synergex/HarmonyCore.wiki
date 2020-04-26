@@ -245,14 +245,7 @@ Notice also that the method accepts a single parameter, like this:
 required in aRequest, @GetTokenRequest
 ```
 
-This means that clients must pass data that represents a `GetTokenRequest` object via the body of the HTTP request. Of course, that data is passed in JSON format, like this:
-
-```
-{
-    "Username": "username",
-    "Password": "password"
-}
-```
+This means that clients must pass data that represents a `GetTokenRequest` object via the body of the HTTP request. Of course, as was discussed earlier, that data is passed in JSON format.
 
 The code in the method includes some hard-coded logic to verify that the username is "USERNAME" (not case sensitive) and the password is "password" (case sensitive), and if so it calls the `AuthenticationTools.GetToken` method that you just looked at to obtain a JWT containing the authenticated users username. The JWT is then returned to the client via the return value of the method.
 
