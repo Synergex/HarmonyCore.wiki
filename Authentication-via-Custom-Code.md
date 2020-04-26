@@ -85,9 +85,16 @@ namespace Services.Models
 endnamespace
 ```
 
-The properties of this class determine the shape of the JSON data that clients must pass in the body of the POST request to the `GetToken` endpoint.
+The properties of this class determine the shape of the JSON data that clients must pass in the body of the POST request to the `GetToken` endpoint. So to pass username, password and warehouse ID, a client might pass JSON like this:
 
-
+```
+{
+    "Username": "jamesp",
+    "Password": "JamesIsCool123".
+    "WarehouseID": 667
+}
+```
+By the way, don't worry about the fact that this JSON data is in plain text, as all communication with a Harmony Core service is encrypted because the use of HTTPS is enforced.
 
 ### AuthenticationTools.dbl
 
