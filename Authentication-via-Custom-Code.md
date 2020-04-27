@@ -2,9 +2,9 @@
 
 # Authentication via Custom Code
 
-This method of performing authentication can be used when you want to completely control the authentication process within the context of your Harmony Core service and is particularly appropriate if you already have user authentication information managed based on custom code as part of your overall application.
+Custom authentication is useful when you need to completely control the user authentication process within the context of your Harmony Core service. It is particularly appropriate if you already have user authentication information managed based on custom code as part of your overall application.
 
-Even though custom code authentication does not use an OAuth 2.0 server to issue JSON Web Tokens, that is really the only difference. A JWT is still issued, by your custom code, and is still passed around between the client and server, and used in exactly the same way. A custom authentication system is no less secure than an OAuth 2.0 based solution, as long as you take appropriate steps to protect the user data in your back-end environment, and works well for many existing application infrastructures.
+Even though custom code authentication does not use an OAuth 2.0 server to issue JSON Web Tokens, that is the only difference. JSON Web Tokens are issued by your custom code, are passed around between the client and server, and are used in the same way. A custom authentication implementation is no less secure than an OAuth 2.0 based solution (as long as you take appropriate steps to protect the user data in your back-end environment) and works well for many existing application infrastructures.
 
 ## Enabling Custom Authentication
 
@@ -21,33 +21,33 @@ Make sure you save changes to the batch file, then execute it to regenerate your
 
 ## What Changed
 
-Adding the `ENABLE_AUTHENTICATION` and `ENABLE_CUSTOM_AUTHENTICATION` options causes the following changes in the generated code:
+Adding the `ENABLE_AUTHENTICATION` and `ENABLE_CUSTOM_AUTHENTICATION` options cause the following changes in the generated code:
 
 * A new source file named `AuthenticationModels.dbl` is generated into the root folder of the `Services.Models` project.
 * Two new source files named `AuthenticationController.dbl` and `AuthenticationTools.dbl` are generated into the root folder of the `Services.Controllers` project.
 * An additional namespace `Microsoft.AspNetCore.Authorization` is imported into all controller classes.
 * All controller classes are decorated with an `{Authorize}` attribute.
   * If xfServerPlus Migration is enabled then similar changes are made in all `InterfaceController classes`.
-* If [Postman tests](Postman-Tests) are being generated then additional operations which are examples of obtaining access tokens are added to the generated Postman tests file.
+* If [Postman tests](Postman-Tests) are being generated, additional operations are added to the Postman tests file, providing examples of obtaining tokens.
 * Three additional namespaces `Microsoft.AspNetCore.Authorization`, `Microsoft.AspNetCore.Authentication.JwtBearer` and `Microsoft.IdentityModel.Tokens` are imported into the `Startup` class in the `Services` project.
 * Additional code is generated into the `Startup.ConfigureServices` and `Startup.Configure` methods.
 
 ## Adding New Code to the Solution
 
-As mentioned above, activating custom authentication causes three new source files to be generated into two of your existing project directories. You need to add those new files into your Visual Studio projects.
+As mentioned above, activating custom authentication causes three new files to be generated into two of your existing project directories. You need to add those files to your Visual Studio projects.
 
 1. Add the newly generated file `AuthenticationModels.dbl` to the `Services.Models` project.
 3. Add the two newly generated files `AuthenticationController` and `AuthenticationTools.dbl` to the `Services.Controllers` project.
 
-Note that unlike with other areas in Harmony Core code generation, these three source files are intended to provide a basic working example of how to incorporate custom authentication in your environment, but it is likely that you will need to alter or enhance the code to meet your exact requirements. For this reason the regen batch file is configured to generate these source files only if they do not already exist. If the files do exist then they will not be overwritten if you re-generate your code.
+Note that unlike with other areas in Harmony Core code generation, these three source files provide a basic working example of how to incorporate custom authentication in your environment, but it is likely that you will need to alter or enhance the code to meet your exact requirements. For that reason, the regen batch file generates these files only if they do not already exist. If the files exist, they will not be overwritten when re-generating the code.
 
 ## Reviewing the New Code
 
-Before proceeding with the tutorial it is a good idea to review the three new source files that were created.
+Before proceeding with the tutorial, it is a good idea to review the three new source files.
 
 ### AuthenticationModels.dbl
 
-This source file is a very simple model class that defines properties named `Username` and `Password`. This model defines the data that clients must pass to the authentication endpoint in order to obtain a JWT.
+This source file is a simple model class that defines properties named `Username` and `Password`. The model defines the data that clients must provide to the authentication endpoint to obtain a JWT.
 
 ```
 namespace Services.Models
@@ -73,13 +73,13 @@ The properties of this class determine the shape of the JSON data that clients m
     "Password": "password"
 }
 ```
-But other applications may require additional information from the client in order to process a login, in which case you will need to alter the properties of the model class as necessary. For example, your application may require that a "Warehouse ID" be provided, and perhaps that data is a numeric code. In that case, you could add an additional property to the model class.
+But other applications may require additional information from the client to process a login, in which case you will need to alter the properties of the model class as necessary. For example, your application may require that a "Warehouse ID" be provided, and perhaps that data is a numeric code. In that case, you could add a property to the model class.
 
-By the way, don't worry about the fact that this JSON data is in plain text, as all communication with a Harmony Core service is encrypted because the use of HTTPS is enforced.
+Don't worry about the fact that this JSON data is in plain text, as all communication with a Harmony Core service is encrypted because the use of HTTPS is enforced.
 
 ### AuthenticationTools.dbl
 
-This code is somewhat complex, but what it does is actually quite simple, it produces a public method named `GetToken` that by default accepts a username and a timeout value, and it constructs and returns a JWT that contains the username as a claim named "token", with an expiration date based on the timeout value.
+This code is somewhat complicated, but what it does is quite simple. It exposes a public method named `GetToken` that, by default, accepts a username and a timeout value. The method then constructs and returns a JWT containing the username as a claim named "token" with an expiration date based on the timeout value.
 
 ```
 namespace Services.Controllers
@@ -375,7 +375,7 @@ If all is well and your token was accepted by the server, you should see an HTTP
 
 You should be able to use the same technique to interact with any other protected operations in your service.
 
-Postman Collection Authentication
+## Postman Collection Authentication
 
 When using Postman, rather than having to configure Bearer Token authentication for each individual request, you can provide the authentication at the collection level. This is preferable as you only need to configure the authentication and provide the token data once. This is particularly useful when the token expires, as it means that you have one place to go to update the token value, and all tests in the collection inherit and use that same authentication information.
 
