@@ -2,8 +2,7 @@
 
 # Repeatable Unit Tests
 
-Successful repeatable unit tests require data that is the same with each run, as well as test constants (key values) that are used with every run. Solutions created from the [harmonycore project template](Development-Solution) include functionality that makes it easy to create a unit test project (see [Creating Unit Tests](Creating-Unit-Tests)) and functionality that makes it easy to set up data and constants for repeatable unit testing.
-
+Successful repeatable unit tests require data that is the same with each run, as well as test constants (key values) that are used with every run. Solutions created from the [harmony core solution templates](Solution-Templates) include functionality that makes it easy to create a unit test project (see [Unit Testing](Unit-Testing)) and functionality that makes it easy to set up data and constants for repeatable unit testing.
 
 ### Using ENABLE_CREATE_TEST_FILES
 With a solution created from the harmonycore template, the easiest way to ensure that unit tests are repeatable is to instruct Harmony Core to rebuild the data prior to each unit test run. You can do this by uncommenting the following CodeGen setting in [regen.bat](Code-Generation): 
