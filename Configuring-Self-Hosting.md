@@ -66,7 +66,7 @@ You can prevent the startup code setting data access environment variables to po
 
 If you suppress the automatic setting of environment variables then you will need to ensure that your services are able to access your data files, by causing those environment variables to be set some other way. Exactly how to do this depends on your exact requirements. You will find several options by reviewing:
 
-* [Setting Environment Variables](Setting-Environment-Variables)
+* [Environment Variables](Environment-Variables)
 * [Runtime File Specs](Runtime-File-Specs)
 * [Multi-tenancy](Multi-Tenancy)
 
