@@ -78,8 +78,7 @@ As we explained earlier, you can [generate postman tests](Postman-Tests) for all
 4. A Postman collection is simply a way of grouping tests together, think of it as a folder. If you already have a collection that you want to use, that's OK. If not, create a new one:
     * In the top left corner, click the `New` button/drop-down and select `Collection`.
     * Enter a name for the collection, maybe `My Custom Tests` then click the `Create` button.
-
-You should see the new collection appear on the left side of the UI.
+    * The new collection should appear on the left side of the UI.
 
 5. Right-click on the collection and select `Add Request` to display a dialog to create a new request.
 
