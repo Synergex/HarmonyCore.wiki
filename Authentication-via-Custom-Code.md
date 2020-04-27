@@ -2,13 +2,13 @@
 
 # Authentication via Custom Code
 
-Custom authentication is useful when you need to completely control the user authentication process within the context of your Harmony Core service. It is particularly appropriate if you already have user authentication information managed based on custom code as part of your overall application.
+Custom authentication is useful when you need to completely control the user authentication process within the context of your Harmony Core service. It is particularly appropriate if you already have user authentication information managed by custom code in your application.
 
-Even though custom code authentication does not use an OAuth 2.0 server to issue JSON Web Tokens, that is the only difference. JSON Web Tokens are issued by your custom code, are passed around between the client and server, and are used in the same way. A custom authentication implementation is no less secure than an OAuth 2.0 based solution (as long as you take appropriate steps to protect the user data in your back-end environment) and works well for many existing application infrastructures.
+Even though custom code authentication does not use an OAuth 2.0 server to issue JSON Web Tokens, that is the only difference. JSON Web Tokens are issued by code that you write, are still passed around between the client and server, and used in the same way. Using custom authentication is no less secure than an OAuth 2.0 based solution (as long as you take appropriate steps to protect the user data in your back-end environment) and works well for many existing application infrastructures.
 
 ## Enabling Custom Authentication
 
-To enable custom authentication. activate the ENABLE_AUTHENTICATION and ENABLE_CUSTOM_AUTHENTICATION options in the regen batch file:
+To enable custom authentication, activate the ENABLE_AUTHENTICATION and ENABLE_CUSTOM_AUTHENTICATION options in the regen batch file:
 
 ```
 set ENABLE_AUTHENTICATION=-define ENABLE_AUTHENTICATION
@@ -26,20 +26,20 @@ Adding the `ENABLE_AUTHENTICATION` and `ENABLE_CUSTOM_AUTHENTICATION` options ca
 * A new source file named `AuthenticationModels.dbl` is generated into the root folder of the `Services.Models` project.
 * Two new source files named `AuthenticationController.dbl` and `AuthenticationTools.dbl` are generated into the root folder of the `Services.Controllers` project.
 * An additional namespace `Microsoft.AspNetCore.Authorization` is imported into all controller classes.
-* All controller classes are decorated with an `{Authorize}` attribute.
-  * If xfServerPlus Migration is enabled then similar changes are made in all `InterfaceController classes`.
+* All controller classes are decorated with an `{Authorize}` attribute, meaning that the operations in the class can only be accessed by authenticated users.
+* If xfServerPlus Migration is enabled then similar changes are made in all `InterfaceController classes`.
 * If [Postman tests](Postman-Tests) are being generated, additional operations are added to the Postman tests file, providing examples of obtaining tokens.
 * Three additional namespaces `Microsoft.AspNetCore.Authorization`, `Microsoft.AspNetCore.Authentication.JwtBearer` and `Microsoft.IdentityModel.Tokens` are imported into the `Startup` class in the `Services` project.
-* Additional code is generated into the `Startup.ConfigureServices` and `Startup.Configure` methods.
+* Additional code is generated into the `ConfigureServices` and `Configure` methods in the `Services` class.
 
 ## Adding New Code to the Solution
 
-As mentioned above, activating custom authentication causes three new files to be generated into two of your existing project directories. You need to add those files to your Visual Studio projects.
+As previously mentioned, activating custom authentication causes three new files to be generated into two of your existing project directories. You need to add those files to your Visual Studio projects.
 
 1. Add the newly generated file `AuthenticationModels.dbl` to the `Services.Models` project.
 3. Add the two newly generated files `AuthenticationController` and `AuthenticationTools.dbl` to the `Services.Controllers` project.
 
-Note that unlike with other areas in Harmony Core code generation, these three source files provide a basic working example of how to incorporate custom authentication in your environment, but it is likely that you will need to alter or enhance the code to meet your exact requirements. For that reason, the regen batch file generates these files only if they do not already exist. If the files exist, they will not be overwritten when re-generating the code.
+Note that unlike with other areas in Harmony Core code generation, these three source files provide a basic working example of how to incorporate custom authentication in your environment, but it is likely that you will need to alter the code to meet your exact requirements. For that reason, the regen batch file generates these files only if they do not exist. If the files exist, they will not be overwritten when re-generating the code.
 
 ## Reviewing the New Code
 
@@ -47,7 +47,7 @@ Before proceeding with the tutorial, it is a good idea to review the three new s
 
 ### AuthenticationModels.dbl
 
-This source file is a simple model class that defines properties named `Username` and `Password`. The model defines the data that clients must provide to the authentication endpoint to obtain a JWT.
+This source file is a simple model class that defines properties named `Username` and `Password`. The model defines the data that clients must provide to the authentication endpoint to prove the identity of the represented user.
 
 ```
 namespace Services.Models
@@ -65,7 +65,7 @@ endnamespace
 
 If your application uses simple username/pasword authentication then this model provides exactly what you need.
 
-The properties of this class determine the shape of the JSON data that clients must pass in the body of the POST request to the `GetToken` endpoint. So to pass username, password and warehouse ID, a client might pass JSON like this:
+The properties of this class determine the shape of the JSON data that clients must pass in the body of the POST request to the `GetToken` endpoint. So to pass a username and password a client might pass JSON like this:
 
 ```
 {
@@ -73,13 +73,14 @@ The properties of this class determine the shape of the JSON data that clients m
     "Password": "password"
 }
 ```
-But other applications may require additional information from the client to process a login, in which case you will need to alter the properties of the model class as necessary. For example, your application may require that a "Warehouse ID" be provided, and perhaps that data is a numeric code. In that case, you could add a property to the model class.
 
-Don't worry about the fact that this JSON data is in plain text, as all communication with a Harmony Core service is encrypted because the use of HTTPS is enforced.
+Other applications may require additional information from the client to process a login, in which case you will need to alter the properties of the model class as necessary. For example, your application may require that a numeric "Warehouse ID" be provided, in which case you would add an additional property to the model class.
+
+Don't worry about the fact that this JSON data is in plain text, as all communication with a Harmony Core service is encrypted because we enforce the use of HTTPS.
 
 ### AuthenticationTools.dbl
 
-This code is somewhat complicated, but what it does is quite simple. It exposes a public method named `GetToken` that, by default, accepts a username and a timeout value. The method then constructs and returns a JWT containing the username as a claim named "token" with an expiration date based on the timeout value.
+This code is somewhat complicated, but what it does is quite simple. It exposes a public method named `GetToken` that, by default, accepts a username and a timeout value. The method then constructs and returns a JSON Web Token containing the username as a claim named "token" with an expiration date based on the timeout value provided.
 
 ```
 namespace Services.Controllers
@@ -182,11 +183,11 @@ namespace Services.Controllers
 endnamespace
 ```
 
-If you read the code you will see comments that tell you that if you need to build additional "claims" into the JWT that is produced, you can modify the `GetToken` method by adding additional parameters, and then add more `ident.AddClaim` calls to store the information passed via those new parameters in the returned JWT.
+If you read the code you will see comments that tell you that if you need to build additional "claims" into the JWT that is produced, you can modify the `GetToken` method by adding additional parameters, and then add more `ident.AddClaim` calls to store the information passed via those new parameters in JSON Web Token that is constructed.
 
 ### AuthenticationController.dbl
 
-This file defines a Web API controller that is accessible at the URL `/Authentication` and the controller exposes an endpoint named `GetToken` that is accessible via an `HTTP POST` operation.
+This file defines a web service controller that is accessible at the URL `/Authentication` and the controller exposes an endpoint named `GetToken` that is accessible via an `HTTP POST` operation.
 
 ```
 namespace Services.Controllers
