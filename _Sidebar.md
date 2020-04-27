@@ -53,7 +53,6 @@
   * [Logging](Logging)
   * [Optimistic Concurrency](Optimistic-Concurrency)
   * [Multi-Tenancy](Multi-Tenancy)
-  * [Primary Key Generation](Primary-Key-Generation)
   * [Publishing in IIS](Publishing-in-IIS)
   * [Runtime File Specs](Runtime-File-Specs)
   * [Repeatable Unit Tests](Repeatable-Unit-Tests)
