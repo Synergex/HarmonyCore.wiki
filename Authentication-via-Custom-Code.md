@@ -369,6 +369,22 @@ Your window should now look something like this, although your token data will b
 
 7. Click the blue `Send` button.
 
+If all is well and your token was accepted by the server, you should see an HTTP 200 (OK) response, and you should see the data for customer 1 returned in the response body, like this:
+
 ![New Postman Request](images/PostManGetCustomer1Response.png)
 
+You should be able to use the same technique to interact with any other protected operations in your service.
 
+Postman Collection Authentication
+
+When using Postman, rather than having to configure Bearer Token authentication for each individual request, you can provide the authentication at the collection level. This is preferable as you only need to configure the authentication and provide the token data once. This is particularly useful when the token expires, as it means that you have one place to go to update the token value, and all tests in the collection inherit and use that same authentication information.
+
+To configure authentication at the collection level:
+
+1. `Right-click` on the collection and in the `EDIT COLLECTION` dialog, select the `Authorization` tab.
+
+2. Just like you did in the individual test earlier, select `Bearer Token` under the `TYPE` field, then paste your current token into the `Token` field.
+
+3. Click the `Update` button to save your changes and close the dialog.
+
+Having done this you can go to any individual tests for which you had manually configured the Authorization information and reset the `TYPE` to the default value of `Inherit auth from parent`.
