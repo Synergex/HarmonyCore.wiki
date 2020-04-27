@@ -131,6 +131,12 @@ Your window should now look something like this:
 
 ![New Postman Request](images/PostManCompleteRequest.png)
 
+13. That's it, you're ready to issue the request. In the top-right corner of the UI, click the `Save` button, then click the `Send` button to issue the POST request.
+
+You should see a response that looks like this:
+
+
+
 ***
 > Next topic: [Adding Upsert Endpoints](Adding-Upsert-Endpoints)
 ***
