@@ -79,7 +79,7 @@ If you intend to enable user authentication or authorization for your API, you c
     * To restrict the visibility of a field to only authenticated users, add the text `HARMONY_AUTHENTICATE` to the field's long description.
     * To restrict the visibility of a field to only authenticated users who are members of one or more roles, add the text `HARMONY_ROLES=role1,role2;` to the field's long description.
 
-See [Field Level Security](Field-Level-Security) for details on Harmony Core's support for this.
+See [Field Security](Field-Security) for details on Harmony Core's support for this.
 
 ### Example Field Data for Swagger
 
