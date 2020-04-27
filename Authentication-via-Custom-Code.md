@@ -281,7 +281,7 @@ Here is the process for setting up a new "Get Token" request in Postman:
 
 3. A Postman collection is simply a way of grouping tests together, think of it as a folder. If you already have a collection that you want to use, that's OK. If not, create a new one:
     * In the top left corner, click the `New` button/drop-down and select `Collection`.
-    * Enter a name for the collection, maybe `Custom Authentication Tests` then click the `Create` button.
+    * Enter a name for the collection, maybe `My Custom Tests` then click the `Create` button.
 
 You should see the new collection appear on the left side of the UI.
 
