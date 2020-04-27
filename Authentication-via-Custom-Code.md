@@ -259,7 +259,7 @@ And in Postman you will see a response like this:
 
 As mentioned earlier, when you add the `ENABLE_AUTHENTICATION` option an `{Authorize}` attribute is added to all code-generated controller classes, requiring a valid JWT to be presented in order to access all endpoints exposed by the controller. And if you add custom controllers to your service you can similarly protect those operations simply by adding the `{Authorize}` attribute.
 
-So in order to access your service you must first access the new Authorization/GetToken endpoint via a POST request, and include an AuthorizationRequest object (in JSON format) in the request body. As you saw earlier, the authentication code is currently hard-coded to look for a username of "username" and a password of "password". So your request body needs to look like this:
+So in order to access your service, you must first access the new Authorization/GetToken endpoint via a POST request and include an AuthorizationRequest object (in JSON format) in the request body. As you saw earlier, the authentication code is currently hard-coded to look for a username of "username" and a password of "password". So your request body needs to look like this:
 
 ```
 {
@@ -270,6 +270,70 @@ So in order to access your service you must first access the new Authorization/G
 
 ## Authenticating to Obtain a Token
 
+From now on, whenever you need to interact with your service, you will need to first POST user credentials to the new GetToken endpoint to obtain a JSON Web Token, and you will need to send that token to the server in an HTTP header every time you attempt to interact with any protected parts of the service. This also means that because you need to issue a POST request to obtain a JWT, and customize the HTTP headers for all requests, you will no longer be able to use a simple web browser to interact with your service, you will need to use Postman (or another similar tool), or custom code.
+
+Here is the process for setting up a new "Get Token" request in Postman:
+
+1. In Visual Studio, start your Harmony Core service and check the console window to ensure that it is running.
+
+2. Start Postman and make sure you have disabled **SSL Certificate Verification**. This is necessary because you are currently using a "self-signed" SSL certificate that PostMan will not by default trust. To check this, go to `File > Settings` and look on the `General` tab. Check that the switch control next to `SSL Certificate Verification` is set of the `OFF` position.
+
+3. A Postman collection is simply a way of grouping tests together, think of it as a folder. If you already have a collection that you want to use, that's OK. If not, create a new one:
+    * In the top left corner, click the `New` button/drop-down and select `Collection`.
+    * Enter a name for the collection, maybe `Custom Authentication Tests` then click the `Create` button.
+
+You should see the new collection appear on the left side of the UI.
+
+4. Right-click on your chosen collection then select the `Add Request` option.
+
+5. Enter a name for the request, type `Get Token` and press the `Save to <CollectionName>` button.
+
+6. Below the collection, click on the new test, it will currently say `GET  Get Token`. You should see a new tab open in the main body of the utility that looks something like this:
+
+![New Postman Request](images/PostManNewTokenRequest.png)
+
+7. The first thing you need to do is change the request from a `GET` request to a `POST` request. Do this via the drop-down immediately below where it says `Get Token`.
+
+8. To the right, where it says `Enter request URL`, enter the URL of the new POST operation to create a customer, like this:
+
+```
+https://localhost:8086/Authentication/GetToken
+```
+
+Next, you need to add a `Content-Type` header to tell the service that you are sending `JSON` formatted data in the body of the request.
+
+9. Immediately below where you entered the URL, click on the `Headers` tab, then click in the `Key` field and enter `Content-Type` (you should get IntelliSense style assistance), then click in the `Value` field in the same row and enter the MIME type `application/json` (again, you should get IntelliSense style assistance).
+
+Your window should now look something like this:
+
+![New Postman Request](images/PostManPartialTokenRequest.png)
+
+The final thing you need to do is to provide the data for the new customer record that you want to create.
+
+10. Copy this JSON data to your clipboard:
+
+```
+{
+  "Username": "username",
+  "Password": "password"
+}
+```
+
+11. Back in Postman, click on the `Body` tab, just to the right of the `Headers` tab, click on the `Body` tab, then select the `raw` radio button that appears just below, and `paste` the JSON customer data into the text control below the radio buttons.
+
+Your window should now look something like this:
+
+![New Postman Request](images/PostManCompleteTokenRequest.png)
+
+12. Click the `Send` button to issue the POST request to your service. You should see a response like this:
+
+![New Postman Request](images/PostManTokenResponse.png)
+
+Notice that the response status is a normal HTTP 200 (OK) response, and notice the data in the response body. It looks garbled, but that's because it is encoded, but that garbled data is your JSON Web Token.
+
+13. Click somewhere in the middle of the JSON Web Token data, then type `Ctrl + A` to select all of the token text, then `Ctrl + C` to copy the token to your clipboard.
+
+By default in the sample generated environment, the token that you just generated is valid for 24 hours and can be used over and over until that time period expires.
 
 ## Using the Token to Access the Service
 
