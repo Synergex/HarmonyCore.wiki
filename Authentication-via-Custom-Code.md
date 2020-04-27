@@ -337,6 +337,62 @@ By default in the sample generated environment, the token that you just generate
 
 ## Using the Token to Access the Service
 
+Now that you have a valid JSON Web Token you can use that token to access any protected endpoints within your service. To do so you must pass the token as a "Bearer Token"  via an HTTP XXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+In the example below we assume that your service is using the Harmonmy Core Sample data, and has been configured to expose individual customers by primary key. If this is not the case then simply use any other protected endpoint below.
+
+1. Right-click on your chosen collection then select the `Add Request` option.
+
+2. Enter a name for the request. Type `Get Customer 1` and press the `Save to <CollectionName>` button.
+
+3. Below the collection, click on the new test, it will currently say `GET  Get Customer 1`. You should see a new tab open in the main body of the utility that looks something like this:
+
+4. To the right, where it says `Enter request URL`, enter the URL of the new operation to get a single customer, like this:
+
+```
+https://localhost:8086/odata/v1/Customers(1)
+```
+
+Your window should now look something like this:
+
+![New Postman Request](images/PostManGetCustomer1RequestPartial.png)
+
+The final thing you need to do is to provide the JSON Web Token. 
+
+5. Below where you entered the URL, select the `Authorization` tab then change the `TYPE` value to `Bearer Token` in the drop-down list.
+
+6. To the right you will see a field with a `Token` prompt. Click in the field and type `Ctrl+V` to paste your JSON Web Token into the field.
+
+Your window should now look something like this, although your token data will be different:
+
+![New Postman Request](images/PostManGetCustomer1RequestComplete.png)
+
+7. Click the blue `Send` button.
 
 
+![New Postman Request](images/PostManGetCustomer1Response.png)
+
+
+```
+{
+  "Username": "username",
+  "Password": "password"
+}
+```
+
+11. Back in Postman, click on the `Body` tab, just to the right of the `Headers` tab, click on the `Body` tab, then select the `raw` radio button that appears just below, and `paste` the JSON customer data into the text control below the radio buttons.
+
+Your window should now look something like this:
+
+![New Postman Request](images/PostManCompleteTokenRequest.png)
+
+12. Click the `Send` button to issue the POST request to your service. You should see a response like this:
+
+![New Postman Request](images/PostManTokenResponse.png)
+
+Notice that the response status is a normal HTTP 200 (OK) response, and notice the data in the response body. It looks garbled, but that's because it is encoded, but that garbled data is your JSON Web Token.
+
+13. Click somewhere in the middle of the JSON Web Token data, then type `Ctrl + A` to select all of the token text, then `Ctrl + C` to copy the token to your clipboard.
+
+By default in the sample generated environment, the token that you just generated is valid for 24 hours and can be used over and over until that time period expires.
 
