@@ -82,7 +82,7 @@ As we explained earlier, you can [generate postman tests](Postman-Tests) for all
 
 5. Right-click on the collection and select `Add Request` to display a dialog to create a new request.
 
-6. Set the `Request name` to `Create a Customer` and press the `Save to My <CollectionName>` button.
+6. Set the `Request name` to `Create a Customer` and press the `Save to <CollectionName>` button.
 
 7. Below the collection, click on the new test, it will currently say `GET  Create a Customer`. You should see a new tab open in the main body of the utility that looks something like this:
 
