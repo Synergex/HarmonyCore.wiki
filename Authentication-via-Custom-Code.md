@@ -369,30 +369,6 @@ Your window should now look something like this, although your token data will b
 
 7. Click the blue `Send` button.
 
-
 ![New Postman Request](images/PostManGetCustomer1Response.png)
 
-
-```
-{
-  "Username": "username",
-  "Password": "password"
-}
-```
-
-11. Back in Postman, click on the `Body` tab, just to the right of the `Headers` tab, click on the `Body` tab, then select the `raw` radio button that appears just below, and `paste` the JSON customer data into the text control below the radio buttons.
-
-Your window should now look something like this:
-
-![New Postman Request](images/PostManCompleteTokenRequest.png)
-
-12. Click the `Send` button to issue the POST request to your service. You should see a response like this:
-
-![New Postman Request](images/PostManTokenResponse.png)
-
-Notice that the response status is a normal HTTP 200 (OK) response, and notice the data in the response body. It looks garbled, but that's because it is encoded, but that garbled data is your JSON Web Token.
-
-13. Click somewhere in the middle of the JSON Web Token data, then type `Ctrl + A` to select all of the token text, then `Ctrl + C` to copy the token to your clipboard.
-
-By default in the sample generated environment, the token that you just generated is valid for 24 hours and can be used over and over until that time period expires.
 
