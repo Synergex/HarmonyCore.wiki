@@ -208,7 +208,7 @@ It is important that “open filename” contain a full file specification. This
 DAT:customer.ism
 ```
 
-If your repository does not contain actual file specifications (perhaps because you have multiple data sets and need to determine the actual file specification at runtime), you will need to provide custom code to resolve “open filename”, and you will need to implement support for multitenancy. See [File Specifications at Runtime](Runtime-File-Specs) and [Supporting Multitenancy](Supporting-Multi-Tenancy) for more information.
+If your repository does not contain actual file specifications (perhaps because you have multiple data sets and need to determine the actual file specification at runtime), you will need to provide custom code to resolve “open filename”, and you will need to implement support for multitenancy. See [Custom File Specs](Custom-File-Specs) and [Supporting Multitenancy](Supporting-Multi-Tenancy) for more information.
 
 ***
 > Next topic: [Customization File](Customization-File)

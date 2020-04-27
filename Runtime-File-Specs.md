@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Runtime-File-Specs
+# Custom File Specs
 
 This document describes the procedure for providing code that will be used to determine data file specs at runtime.
 
