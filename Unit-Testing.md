@@ -14,7 +14,7 @@ To create and run unit tests for a solution created from the harmonycore project
 3. Open project properties for the new project (e.g., right-click the project node in Solution Explorer and select Properties from the context menu), select the [Common Properties](https://www.synergex.com/docs/versions/v111/index.htm#vs/Project_CommonProperties.htm) tab, and select the “Use common properties” option. Then save the changes.
 4. Uncomment the following line in regen.bat (by removing the `rem` keyword from the beginning of the line), and then save the file:
 
-        set ENABLE_UNIT_TEST_GENERATE=YES
+        set ENABLE_UNIT_TEST_GENERATION=YES
 
 5. Delete Program.dbl from your unit test project. The next step will generate a mainline program (and many other files) for the project.
 6.	Run regen.bat. See [Code Generation](Code-Generation) for more information on running this file. This generates a number of files and subfolders for unit testing and puts them in the folder for your unit test project. (This does not add these files to the project. You’ll do this in the next step.)
