@@ -67,4 +67,10 @@ data betterToken = handler.CreateJwtSecurityToken(AuthenticationTools.GetIssuer(
 
 8. Save the file
 
+## Update Calls to GetToken
+
+The final step is to search for any calls to the `GetToken` method and update the call to use `AuthenticationTools.GetToken`. You will most likely find this call in whatever controller class is used to retrieve access tokens. For example in some environments that class is named AuthenticateController.dbl.
+
+## Build and Test
+
 Having made these changes your custom authentication code should once again build and operate as normal. If you have any issues with this process, please contact Steve Ives or Jeff Greene.
