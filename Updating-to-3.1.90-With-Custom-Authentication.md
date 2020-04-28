@@ -6,6 +6,8 @@ Prior to version 3.1.90, implementing custom authentication was a completely man
 
 In version 3.1.90 we added the ability to implement custom authentication via initial code generation, and while the implementation is very similar to the previously used manual pattern, we did make some small improvements that will require you to make some small changes to your current environment.
 
+After using the project upgrade tool to upgrade to version 3.1.90, and after regenerating your code, you will find that the Services project fails to build because code in the Startup class is attempting to call two methods, `AuthenticationTools.GetIssuer()` and `AuthenticationTools.GetAudience()`. These methods won't exist in your current environment.
+
 ## Edit UserDefinedTokens.tkn
 
 Look for any user defined tokend in the file where the name starts with `<CUSTOM_JWT_`. Depending on the implementation you should find some or all of these tokens:
@@ -24,10 +26,12 @@ Look for any user defined tokend in the file where the name starts with `<CUSTOM
 
 ## Rename AuthTools.dbl to AuthenticationTools.dbl
 
-In the `Services.Controllers` project you will find a file named AuthTools.dbl that contains a static class named `AuthTools`. 
+In the `Services.Controllers` project you will find a file named AuthTools.dbl that contains a static class named `AuthTools`.
 
 1. Rename the file to `AuthenticationTools.dbl`.
+
 2. Edit the file and rename the class to `AuthenticationTools`.
+
 3. Add the following two new methods to the top of the class:
 
 ```
@@ -45,6 +49,21 @@ In the `Services.Controllers` project you will find a file named AuthTools.dbl t
 
 ``` 
 
-4. Replace the text "MyCompany" with the previous value of the `<CUSTOM_JWT_ISSUER>` token.
-5. Replace the text "MyApi" with the previous value of the `<CUSTOM_JWT_AUDIENCE>` token.
-6. Save the file
+4. In the `GetIssuer` method, replace the text `MyCompany` with the previous value of the `<CUSTOM_JWT_ISSUER>` token.
+
+5. In the GetAudience method, replace the text `MyApi` with the previous value of the `<CUSTOM_JWT_AUDIENCE>` token.
+
+Now look towards the bottom of the code for a call to `CreateJwtSecurityToken`, and:
+
+6. Change the first parameter (probably "<CUSTOM_JWT_ISSUER>" right now) to pass `AuthenticationTools.GetIssuer()`
+
+7. Change the seconf parameter (probably "<CUSTOM_JWT_AIDIENCE>" right now) to pass `AuthenticationTools.GetAudience()`
+
+Like this:
+
+```
+data betterToken = handler.CreateJwtSecurityToken(AuthenticationTools.GetIssuer(), AuthenticationTools.GetAudience(), ident, new Nullable<DateTime>(current),new Nullable<DateTime>(theFuture), new Nullable<DateTime>(DateTime.Now), credentials, ^null)
+```
+
+8. Save the file
+
