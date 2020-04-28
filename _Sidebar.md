@@ -61,6 +61,7 @@
   * [Suppressing OData Metadata](Suppressing-OData-Metadata)
   * [Unit Testing](Unit-Testing)
   * [Updating a Harmony Core Solution](Updating-Harmony-Core)
+  * [Updating to 3.1.90](Updating-to-3.1.90-With-Custom-Authenticaton-Enabled)
 
 * Traditional Bridge
   * [Traditional Bridge](Traditional-Bridge)
