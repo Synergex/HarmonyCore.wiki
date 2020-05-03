@@ -6,7 +6,7 @@ To make it easy to get started with Harmony Core development we provide several 
 
 ## Installing the Templates
 
-The templates are distributed via a special type of NuGet package called [Harmony.Core.ProjectTemplates](https://www.nuget.org/packages/Harmony.Core.ProjectTemplates). You can download and install the templates by executing the following command:
+The templates are distributed via a NuGet package called [Harmony.Core.ProjectTemplates](https://www.nuget.org/packages/Harmony.Core.ProjectTemplates). You can download and install the templates by executing the following command:
 
 ```
 dotnet new -i Harmony.Core.ProjectTemplates
