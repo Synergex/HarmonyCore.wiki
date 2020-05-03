@@ -6,7 +6,6 @@ For Harmony Core development, you must have the following on a Windows developme
 
 * [Visual Studio](https://visualstudio.microsoft.com/downloads)
   * 2019 or later with all updates applied.
-  * Although .NET Core development is technically possible in Visual Studio 2017, it is generally not in great shape and we do not recommend trying it.
 
 * [.NET Core SDK](https://www.microsoft.com/net/download)
   * 3.1.200 or higher.
@@ -22,6 +21,7 @@ For Harmony Core development, you must have the following on a Windows developme
   * Synergy/DE 32-bit
   * Synergy/DE 64-bit
   * [Synergy DBL Integration for Visual Studio](https://www.synergex.com/development-tools/) (SDI)
+  * We strongly recommend using the very latest version of all Synergy products at all times.
 
 * [CodeGen](https://github.com/Synergex/CodeGen/releases).
   * Always use the latest version of CodeGen for Harmony Core development.
