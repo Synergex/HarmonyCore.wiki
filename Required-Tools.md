@@ -4,24 +4,20 @@
 
 For Harmony Core development, you must have the following on a Windows development machine:
 
-* [Visual Studio](https://visualstudio.microsoft.com/downloads)
-  * 2019 or later with all updates applied.
+* [Visual Studio](https://visualstudio.microsoft.com/downloads) 2019 or later with all updates applied.
 
-* [.NET Core SDK](https://www.microsoft.com/net/download)
-  * 3.1.200 or higher.
+* [.NET Core SDK](https://www.microsoft.com/net/download) 3.1.200 or higher.
   * To determine which version of the .NET Core SDK is on your machine, enter the following at a Windows command prompt:
     ```
     dotnet --version
     ```
 
-* [.NET Framework Runtime](https://dotnet.microsoft.com/download)
-  * 4.7.2 or higher
+* [.NET Framework Runtime](https://dotnet.microsoft.com/download) 4.7.2 or higher
 
 * [Synergy/DE](https://www.synergex.com/current-version) 11.1.1 or higher
-  * Synergy/DE 32-bit
-  * Synergy/DE 64-bit
+  * Synergy/DE 32-bit and 64-bit
   * [Synergy DBL Integration for Visual Studio](https://www.synergex.com/development-tools/) (SDI)
-  * We strongly recommend using the very latest version of all Synergy products at all times.
+  * We recommend using the very latest version of all Synergy products at all times.
 
 * [CodeGen](https://github.com/Synergex/CodeGen/releases).
   * Always use the latest version of CodeGen for Harmony Core development.
