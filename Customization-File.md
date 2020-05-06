@@ -64,11 +64,11 @@ You can add any number of objects to the array to customize any number of relati
 
 ### RelationName Property
 
-This property can be used to customize the name of the navigation property that is added to data model classes to expose the relation. By default, the navigation property will be named REL_\<ToStructureName\>, but when overridden will be set to REL_\<RelationName\>.
+This optional property can be used to customize the name of the navigation property that is added to data model classes to expose the relation. By default, the navigation property will be named REL_\<ToStructureName\>, but when overridden will be set to REL_\<RelationName\>.
 
 ### RelationType Property
 
-This property can be used to override the Harmony Core relation type for the relationship, in the event that CodeGen identifies an incorrect relation type. The relation types are:
+This optional property can be used to override the Harmony Core relation type for the relationship, in the event that CodeGen identifies an incorrect relation type. The relation types are:
 
 |Type|Name|Description|
 |-|-|-|
@@ -80,17 +80,19 @@ This property can be used to override the Harmony Core relation type for the rel
 
 ### RequiresMatch Property (DEPRECATED)
 
-This property was previously used to define whether a relation required validation. When set to true validation would always be attempted. When set to false validation would only be attempted when a non-space (alpha) or non-zero (decimal) value was present in the source field. This mechanism proved to be insufficient to correctly perform validation in several possible scenarios and has been replaced by the ValidationMode property (see below).
+This optional property was previously used to define whether a relation required validation. When set to true validation would always be attempted. When set to false validation would only be attempted when a non-space (alpha) or non-zero (decimal) value was present in the source field. This mechanism proved to be insufficient to correctly perform validation in several possible scenarios and has been replaced by the ValidationMode property (see below).
 
-If RequiresMatch=true is found in a customization file and ValidationMode is not present, the ValidationMode is set to Always.
+If RequiresMatch is not present then a default value of false is used.
 
-If RequiresMatch=false is found in a customization file and ValidationMode is not present, the ValidationMode is set to None.
+If RequiresMatch is present and true, and ValidationMode is not present, the ValidationMode is set to Always.
+
+If RequiresMatch is present and false, and ValidationMode is not present, the ValidationMode is set to Never.
 
 We recommend removing all instances of RequiresMatch and replacement with an appropriate ValidationMode property.
 
 ### ValidationModeProperty
 
-This property defines what validation is performed when processing inbound data and when the ENABLE_RELATIONS_VALIDATION setting is enabled. Possible values for this property are:
+This optional property defines what validation is performed when processing inbound data and when the ENABLE_RELATIONS_VALIDATION setting is enabled. Possible values for this property are:
 
 |Value|Meaning|
 |-|-|
@@ -101,11 +103,30 @@ This property defines what validation is performed when processing inbound data 
 
 ### CustomValidatorName Property
 
-This property will be used to name a custom validation mechanism that will be used to validate relation data. This mechanism has not yet been defined.
+This optional property will be used to name a custom validation mechanism that will be used to validate relation data. This mechanism has not yet been defined.
 
 ### BackRelation Property
 
-Coming soon!
+This optional property can be used to specify the "back relation" that defines a relationship BACK from the "to structure" to the "from structure". If specified, the format of the value of the property should be like this:
+
+```
+A-B-C-D
+```
+
+Where
+
+A is the name of the structure that the backward relation originates from (i.e. the outward relations "ToStructure").
+B is the name of the structure that the backward relation targets (i.e. the outward relations "FromStructure").
+C is the name of the key that the back relation originates from (i.e. the outward relations "ToKey").
+D is the name of the key that the back relation targets (i.e. the outward relations "FromKey").
+
+For example, for a relation from CUSTOMERS.FAVORITE_ITEM (structure.key) to ITEMS.ITEM_NUMBER (structure.key), the back relation specification would be:
+
+```
+"BackRelation": "ITEMS-CUSTOMERS-ITEM_NUMBER-FAVORITE_ITEM"
+```
+
+All of these names should be specified EXACTLY as defined in the repository and must be in uppercase.
 
 ***
 > Next topic: [SSL Certificate](SSL-Certificate)
