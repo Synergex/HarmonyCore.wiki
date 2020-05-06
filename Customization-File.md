@@ -115,10 +115,13 @@ A-B-C-D
 
 Where
 
-A is the name of the structure that the backward relation originates from (i.e. the outward relations "ToStructure").
-B is the name of the structure that the backward relation targets (i.e. the outward relations "FromStructure").
-C is the name of the key that the back relation originates from (i.e. the outward relations "ToKey").
-D is the name of the key that the back relation targets (i.e. the outward relations "FromKey").
+A = the name of the structure that the backward relation originates from (i.e. the outward relations "ToStructure").
+
+B = the name of the structure that the backward relation targets (i.e. the outward relations "FromStructure").
+
+C = the name of the key that the back relation originates from (i.e. the outward relations "ToKey").
+
+D = the name of the key that the back relation targets (i.e. the outward relations "FromKey").
 
 For example, for a relation from CUSTOMERS.FAVORITE_ITEM (structure.key) to ITEMS.ITEM_NUMBER (structure.key), the back relation specification would be:
 
