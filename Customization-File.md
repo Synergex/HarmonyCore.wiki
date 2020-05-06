@@ -27,6 +27,7 @@ To customize relation names you must add a property named **CustomRelations** to
       "ToKey": "CUSTOMER_NUMBER",
       "RelationName": "CustomerOrders",
       "RelationType": "D",
+      "RequiresMatch": false,
       "ValidationMode": "None",
       "CustomValidatorName": "",
       "BackRelation": "ORDERS-CUSTOMERS-CUSTOMER_NUMBER-CUSTOMER_NUMBER"
@@ -38,6 +39,7 @@ To customize relation names you must add a property named **CustomRelations** to
       "ToKey": "ITEM_NUMBER",
       "RelationName": "CustomerFavoriteItem",
       "RelationType": "C",
+      "RequiresMatch": false,
       "ValidationMode": "ValuePresent",
       "CustomValidatorName": "",
       "BackRelation": "ITEMS-CUSTOMERS-ITEM_NUMBER-FAVORITE_ITEM"
@@ -49,6 +51,7 @@ To customize relation names you must add a property named **CustomRelations** to
       "ToKey": "CUSTOMER_NUMBER",
       "RelationName": "CustomerNotes",
       "RelationType": "D",
+      "RequiresMatch": false,
       "ValidationMode": "None",
       "CustomValidatorName": "",
       "BackRelation": "CUSTOMER_NOTES-CUSTOMERS-CUSTOMER_NUMBER-CUSTOMER_NUMBER"
