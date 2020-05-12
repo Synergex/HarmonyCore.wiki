@@ -22,7 +22,11 @@ You should see the API documentation home page, which at this point in the tutor
 
 ![Harmony Core Logo](images/ApiDocsWithGetAll.png)
 
-3. Take time to explore the documentation, which also allows you to interact with the running web services (try clicking `Try it Out` then `Execute`).
+As you can see there are section headings for each of the main entity types, and below those headings are colored lines that represent the various endpoints that are available for that entity type.
+
+Currently, you only see one operation for each entity, which is a GET operation to retrieve the entire collection of entities.
+
+3. Click the blue `GET` button below the `Customers`
 
 4. When you are finished, stop the service by terminating the self-hosting program.
 
