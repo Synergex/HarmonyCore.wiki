@@ -83,7 +83,7 @@ If you suppress the automatic setting of environment variables then you will nee
 
 7. Save your changes to the regen.bat file.
 
-8 If you don't already have a command prompt open in the solution folder, use the `Tools > Command Prompt (x64)` menu option to open a Windows command prompt, and type the following command:
+8. If you don't already have a command prompt open in the solution folder, use the `Tools > Command Prompt (x64)` menu option to open a Windows command prompt, and type the following command:
 
    ```
    cd ..
