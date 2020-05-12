@@ -103,13 +103,13 @@ Once again you should see the console window appear, with the messages confirmin
 
 8. Open your browser and go to the API documentation page:
 
-* https://localhost:8086
+* https://localhost:8086/api-docs/index.html
 
 You should see that the entity collection endpoints are now documented:
 
-![API Docs with Get All Endpoints](images/ApiDocsWithGetAll.png)
+![API Docs with Single Entity Endpoints](images/ApiDocsWithGetOne.png)
 
-9. Open your web browser and navigate to the single customer endpoint, specifying the value for the primary key of an existing customer record:
+9. Now go to the single customer endpoint, specifying the value for the primary key of an existing customer record:
 
 * https://localhost:8086/odata/v1/Customers(7)
 
