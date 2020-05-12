@@ -42,31 +42,87 @@ As the batch file executes you will see various messages confirming which source
 
 Enabling this feature causes an additional GET method to be generated in each of your controller classes. Here is what the new method looks like in `Services.Controllers\CustomersConroller.dbl`.
 
-   ```
-   {ODataRoute("Customers")}
-   {Produces("application/json")}
-   {ProducesResponseType(^typeof(ODataValue<IEnumerable<Customer>>),StatusCodes.Status200OK)}
-   {EnableQuery(MaxExpansionDepth=4)}
-   ;;; <summary>
-   ;;; Get all Customers
-   ;;; </summary>
-   ;;; <returns>Returns an IActionResult indicating the status of the operation and containing any data that was returned. 
-  </returns>
-   public method GetCustomers, @IActionResult
-   proc
-       mreturn Ok(DBContext.Customers)
-   endmethod
-   ```
+5. In Solution Explorer, double click on `Services.Controllers\CustomersConroller.dbl` to edit the file.
+
+You will notice that the class is decorated with two attributes like this:
+
+```
+{ApiVersion("1")}
+{ODataRoutePrefix("Customers")}
+```
+
+The `ApiVersion` attribute determines that the current version of the API is v1.
+
+The `ODataRoute` attribute determines that the URL to access the operations exposed by the controller is the base address of the service (https://localhost:8086/odata/v1/) plus the path specified in the attribute (Customers):
+
+```
+https://localhost:8086/odata/v1/Customers
+```
+
+If you scroll down a little you will see that several class variables are defined, followed by a constructor method that accepts instances of various objects and saves references to them in these class variables. Like this:
+
+```
+;;Services provided via dependency injection
+private _DbContext, @Services.Models.DBContext
+private _ServiceProvider, @IServiceProvider
+private _AppSettings, @IOptions<AppSettings>
+
+;;; <summary>
+;;; Constructs a new instance of CustomersController
+;;; </summary>
+;;; <param name="aDbContext">Database context instance (DI)</param>
+;;; <param name="aServiceProvider">Service provider instance (DI)</param>
+;;; <param name="aAppSettings">Application settings</param>
+public method CustomersController
+    aDbContext, @Services.Models.DBContext
+    aServiceProvider, @IServiceProvider
+    aAppSettings, @IOptions<AppSettings>
+proc
+    this._DbContext = aDbContext
+    this._ServiceProvider = aServiceProvider
+    this._AppSettings = aAppSettings
+endmethod
+
+```
+
+What you are seeing here is dependency injection in action. The services startup code registers several useful services and makes them available throughout the environment via dependency injection, and classes can receive instances of those services, as needed, by declaring parameters on their constructor methods.
+
+The constructor method saves away the references to those service objects in local class variables so that they will be accessible to other code in the class that may need to use them later.
+
+Immediately below the constructor method you will find the `GetCustomers` endpoint method that you just caused to be added. It looks like this:
+
+```
+{ODataRoute}
+{Produces("application/json")}
+{ProducesResponseType(^typeof(ODataValue<IEnumerable<Customer>>),StatusCodes.Status200OK)}
+{EnableQuery(MaxExpansionDepth=4)}
+;;; <summary>
+;;; Get all Customers
+;;; </summary>
+;;; <returns>Returns an IActionResult indicating the status of the operation and containing any data that was returned. 
+/returns>
+public method GetCustomers, @IActionResult
+proc
+    mreturn Ok(DBContext.Customers)
+endmethod
+```
+
+Notice that once again an `{ODataRoute}` attribute decorates the method, but on this occasion does not specify any additional route information. This means that the `GetCustomers` method is available via HTTP GET (because the name of the method starts with the word get) at the base address of the controller:
+
+```
+https://localhost:8086/odata/v1/Customers
+```
 
 The method accepts no parameters and returns a collection of all customers. You will find similar code in all of your other controllers.
 
+
 ## Testing the Feature
 
-5. In Visual Studio, press `F5` (start debugging) to start the self-hosting application.
+6. In Visual Studio, press `F5` (start debugging) to start the self-hosting application.
 
 Once again you should see the console window appear, with the messages confirming that your service is running.
 
-6. Open your web browser and navigate to the "all customers" endpoint:
+7. Open your web browser and navigate to the "all customers" endpoint:
 
    ```
    https://localhost:8086/odata/v1/Customers
@@ -81,7 +137,7 @@ You should see a JSON response that includes the full record for all 38 customer
 
 The data returned by the Orders and OrderItems endpoints is relatively large and might take a few seconds to render in your browser. REST assured (pun intended), the Harmony Core service returned the data very quickly, but it takes your web browser a few seconds to deal with all of that incoming data!
 
-7. When you are done with your testing, stop the self-hosting application.
+8. When you are done with your testing, stop the self-hosting application.
 
 ***
 > Next topic: [Single Entity Endpoints](Single-Entity-Endpoints)
