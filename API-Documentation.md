@@ -46,7 +46,7 @@ This causes the API documentation web app to actually issue an HTTP GET request 
 
 ![API Documentation Response](images/ApiDocsGetAllCustomersResponse.png)
 
-First, you can see an example of t CURL command that you could use to make the same request from the command line, then a confirmation of the URL of the endpoint being accessed. Following that, you will see the actual response from the web service endpoint, an HTTP 200 (OK) in this case, along with the data that was returned.
+First, you can see an example of t CURL command that you could use to make the same request from the command line, then a confirmation of the URL of the endpoint being accessed. Following that, you will see the actual response from the web service endpoint, an HTTP 200 (OK) in this case, along with the data that was returned. And notice that at the lower right corner of the data window is a download button that lets you download the raw data in a JSON file.
 
 Below the data, you can also see all of the HTTP response headers that were returned along with the data.
 
