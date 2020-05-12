@@ -27,7 +27,7 @@ Check that you have saved the changes to the batch file, then execute it to rege
 Enabling collection counts does not cause additional files to be generated, but causes additional content to be generated into various files, specifically:
 
 * A new statement `builder.Count()` is added to the OData configuration section of the `Startup` class in the `Services` project.
-* The additional capability is documented in the [API Documentation](Api-Versioning-And-Documentation) if enabled.
+* The additional capability is documented in the [API Documentation](Api-Documentation) if enabled.
 * Additional tests are added to the [postman file](Postman-Tests) if enabled.
 
 ## Testing the New Functionality

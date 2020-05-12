@@ -19,7 +19,7 @@
   * [Enabling OData Support](Enabling-OData-Support)
   * [Configuring Self Hosting](Configuring-Self-Hosting)
   * [Entity Collection Endpoints](Entity-Collection-Endpoints)
-  * [API Versioning and Documentation](Api-Versioning-And-Documentation)
+  * [API Documentation](Api-Documentation)
   * [Single Entity Endpoints](Single-Entity-Endpoints)
   * [OData Query Support](OData-Query-Support)
   * [Alternate Key Endpoints](Alternate-Key-Endpoints)
@@ -41,6 +41,7 @@
 
 * Advanced Topics
   * [Adapters](Adapters)
+  * [API Versioning](Api-Versioning)
   * [Collection Counts](Collection-Counts)
   * [Contexts](Contexts)
   * [Customization File](Customization-File)

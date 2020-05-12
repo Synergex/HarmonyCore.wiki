@@ -125,5 +125,5 @@ You should see a JSON response that includes the full record for the specified c
 11. When you are done with your testing, stop the self-hosting application.
 
 ***
-> Next topic: [API Versioning and Documentation](API-Versioning-and-Documentation)
+> Next topic: [OData Query Support](OData-Query-Support)
 ***
