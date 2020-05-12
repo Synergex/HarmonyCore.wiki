@@ -135,47 +135,47 @@ The next step is to select the specific options needed to get a basic OData envi
 
 As the regen batch file executes you will see various messages confirming which source files are being generated, like this:
 
-```
-codegen -s CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -a CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -fo CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -t ODataModel ODataMetaData -i D:\MyApi\Templates -o D:\MyApi\Services.Models -n Services.Models -e -lf -u D:\MyApi\UserDefinedTokens.tkn -rps D:\MyApi\Repository\bin\Debug\rpsmain.ism D:\MyApi\Repository\bin\Debug\rpstext.ism -r
+   ```
+   codegen -s CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -a CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -fo CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -t ODataModel ODataMetaData -i D:\MyApi\Templates -o D:\MyApi\Services.Models -n Services.Models -e -lf -u D:\MyApi\UserDefinedTokens.tkn -rps D:\MyApi\Repository\bin\Debug\rpsmain.ism D:\MyApi\Repository\bin\Debug\rpstext.ism -r
 
-Task complete, 10 files generated.
+   Task complete, 10 files generated.
 
- - Customer.dbl
- - Item.dbl
- - Order.dbl
- - OrderItem.dbl
- - Vendor.dbl
- - CustomerMetaData.dbl
- - ItemMetaData.dbl
- - OrderMetaData.dbl
- - OrderItemMetaData.dbl
- - VendorMetaData.dbl
+    - Customer.dbl
+    - Item.dbl
+    - Order.dbl
+    - OrderItem.dbl
+    - Vendor.dbl
+    - CustomerMetaData.dbl
+    - ItemMetaData.dbl
+    - OrderMetaData.dbl
+    - OrderItemMetaData.dbl
+    - VendorMetaData.dbl
 
-codegen -s CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -a CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -fo CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -t ODataController -i D:\MyApi\Templates -o D:\MyApi\Services.Controllers -n Services.Controllers -e -lf -u D:\MyApi\UserDefinedTokens.tkn -rps D:\MyApi\Repository\bin\Debug\rpsmain.ism D:\MyApi\Repository\bin\Debug\rpstext.ism -r
+   codegen -s CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -a CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -fo CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -t ODataController -i D:\MyApi\Templates -o D:\MyApi\Services.Controllers -n Services.Controllers -e -lf -u D:\MyApi\UserDefinedTokens.tkn -rps D:\MyApi\Repository\bin\Debug\rpsmain.ism D:\MyApi\Repository\bin\Debug\rpstext.ism -r
 
-Task complete, 5 files generated.
+   Task complete, 5 files generated.
 
- - CustomersController.dbl
- - ItemsController.dbl
- - OrdersController.dbl
- - OrderItemsController.dbl
- - VendorsController.dbl
+    - CustomersController.dbl
+    - ItemsController.dbl
+    - OrdersController.dbl
+    - OrderItemsController.dbl
+    - VendorsController.dbl
 
-codegen -s CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -ms -a CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -fo CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -t ODataDbContext -i D:\MyApi\Templates -o D:\MyApi\Services.Models -n Services.Models -e -lf -u D:\MyApi\UserDefinedTokens.tkn -rps D:\MyApi\Repository\bin\Debug\rpsmain.ism D:\MyApi\Repository\bin\Debug\rpstext.ism -r
+   codegen -s CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -ms -a CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -fo CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -t ODataDbContext -i D:\MyApi\Templates -o D:\MyApi\Services.Models -n Services.Models -e -lf -u D:\MyApi\UserDefinedTokens.tkn -rps D:\MyApi\Repository\bin\Debug\rpsmain.ism D:\MyApi\Repository\bin\Debug\rpstext.ism -r
 
-Task complete, 1 file generated.
+   Task complete, 1 file generated.
 
- - DbContext.dbl
+    - DbContext.dbl
 
-codegen -s CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -ms -a CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -fo CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -t ODataEdmBuilder ODataStartup -i D:\MyApi\Templates -o D:\MyApi\Services -n Services -ut CONTROLLERS_NAMESPACE=Services.Controllers MODELS_NAMESPACE=Services.Models -e -lf -u D:\MyApi\UserDefinedTokens.tkn -rps D:\MyApi\Repository\bin\Debug\rpsmain.ism D:\MyApi\Repository\bin\Debug\rpstext.ism -r
+   codegen -s CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -ms -a CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -fo CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -t ODataEdmBuilder ODataStartup -i D:\MyApi\Templates -o D:\MyApi\Services -n Services -ut CONTROLLERS_NAMESPACE=Services.Controllers MODELS_NAMESPACE=Services.Models -e -lf -u D:\MyApi\UserDefinedTokens.tkn -rps D:\MyApi\Repository\bin\Debug\rpsmain.ism D:\MyApi\Repository\bin\Debug\rpstext.ism -r
 
-Task complete, 2 files generated.
+   Task complete, 2 files generated.
 
- - EdmBuilder.dbl
- - Startup.dbl
+    - EdmBuilder.dbl
+    - Startup.dbl
 
-DONE!
-```
+   DONE!
+   ```
 If you inspect the output closely you will see that a total of 18 source files were generated into three different locations:
 
 ```
