@@ -231,13 +231,11 @@ Startup class. A class that contains code to configure the ASP.NET, OData and EF
 
 The next step is to add the new source files that were just generated to the various Visual Studio projects:
 
-9. Right-click on the `Services` project and select `Add > Existing Item`
+9. Right-click on the `Services` project and select `Add > Existing Item`, then select the two source files (`EdmBuilder.dbl and Startup.dbl`) and click the `Add` button.
 
-10. Select the two source files (`EdmBuilder.dbl and Startup.dbl`) and click the `Add` button.
+10. Repeat the process for the Services.Controllers project, adding five new source files. If in doubt, select them all.
 
-11. Repeat the process for the Services.Controllers project, adding five new source files. If in doubt, select them all.
-
-12. Repeat the process for the Services.Models project, adding eleven new source files. If in doubt, select them all.
+11. Repeat the process for the Services.Models project, adding eleven new source files. If in doubt, select them all.
 
 It would be a good idea to take a few minutes to review and start to become familiar with some of the code that was just added.
 
@@ -245,7 +243,7 @@ It would be a good idea to take a few minutes to review and start to become fami
 
 You don't have a fully working solution yet, but to check that things are in good shape you can attempt to build the service.
 
-13. From the menu, select `Build > Rebuild Solution`, then check the Output window, where you should see something like this:
+12. From the menu, select `Build > Rebuild Solution`, then check the Output window, where you should see something like this:
 
     ```
     1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
