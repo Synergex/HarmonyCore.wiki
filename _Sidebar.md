@@ -8,7 +8,6 @@
 
 * Environment Setup
   * [Repository Setup](Repository-Setup)
-  * [Customization File](Customization-File)
   * [SSL Certificate](SSL-Certificate)
 
 * Creating a Demo Service
@@ -44,6 +43,7 @@
   * [Adapters](Adapters)
   * [Collection Counts](Collection-Counts)
   * [Contexts](Contexts)
+  * [Customization File](Customization-File)
   * [Custom Field Types](Custom-Field-Types)
   * [Custom File Specs](Custom-File-Specs)
   * [Custom Properties](Custom-Properties)
