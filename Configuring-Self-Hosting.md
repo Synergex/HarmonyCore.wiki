@@ -134,7 +134,11 @@ The entire solution should now be in a buildable and runnable state, although yo
 
 ## Running the Code
 
-14. In Visual Studio, press `F5` (start debugging) to start the self-hosting application.
+14. In Visual Studio Solution Explorer, right-click on the `Services.Host` project then select `Set as Startup Project`.
+
+The name of the project file should now be displayed in bold.
+
+15. Press `F5` (start debugging) to start the self-hosting application.
 
 You should see a console window appear with text similar to this:
 
@@ -146,7 +150,7 @@ You should see a console window appear with text similar to this:
    Application started. Press Ctrl+C to shut down.
    ```
 
-15. Look in the `SampleData` folder, you should find that the five ISAM files have been created and loaded with data. These data files will be deleted again when the hosting program closes.
+16. Look in the `SampleData` folder, you should find that the five ISAM files have been created and loaded with data. These data files will be deleted again when the hosting program closes.
 
 ## Interacting with the Service
 
@@ -160,7 +164,7 @@ Your web service currently has very limited functionality, because you have not 
 
 Solutions based on the `harmonycore` template include a static HTML home page that includes links to the resources.
 
-16. Open a web browser and go to the URL `https://localhost:8086`.
+17. Open a web browser and go to the URL `https://localhost:8086`.
 
 You should see that page, which looks like this:
 
@@ -168,7 +172,7 @@ You should see that page, which looks like this:
 
 ## Viewing the OData Service Document
 
-17. Click on the [OData Service Document](https://localhost:8086/odata/v1) link.
+18. Click on the [OData Service Document](https://localhost:8086/odata/v1) link.
 
 You should see something like this:
 
@@ -178,7 +182,7 @@ This document lists the data types that the service knows about; but we haven't 
 
 ## Viewing the OData Metadata Document
 
-18. Click on the [OData Metadata Document](https://localhost:8086/odata/v1/$metadata) link.
+19. Click on the [OData Metadata Document](https://localhost:8086/odata/v1/$metadata) link.
 
 You should see something like this:
 
@@ -188,7 +192,7 @@ This XML document currently defines the data types that are going to be exposed 
 
 ## Viewing the API Documentation
 
-19. Click on the [API Documentation](https://localhost:8086/api-docs) link.
+20. Click on the [API Documentation](https://localhost:8086/api-docs) link.
 
 You should see the API documentation home page that looks something like this:
 
@@ -198,9 +202,9 @@ Notice the text **No operations defined in spec!** This is because the API docum
 
 ## Stopping the Self-Host Program
 
-20. Either switch focus back to Visual Studio and type `Shift + F5` (stop debugging), or switch focus to the console window of the self-hosting application and type `Ctrl + C`.
+21. Either switch focus back to Visual Studio and type `Shift + F5` (stop debugging), or switch focus to the console window of the self-hosting application and type `Ctrl + C`.
 
-21. Check the `SampleData` folder, you should find that the five ISAM files have been deleted.
+22. Check the `SampleData` folder, you should find that the five ISAM files have been deleted.
 
 ***
 > Next topic: [Entity Collection Endpoints](Entity-Collection-Endpoints)
