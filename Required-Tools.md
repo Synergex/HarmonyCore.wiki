@@ -29,9 +29,9 @@ For Harmony Core development you will need the following components installed on
 * [Harmony Core Solution Templates](Solution-Templates#installing-the-templates)
   * These templates make it easy to get up and running quickly within a recommended pre-configured development environment.
   * Ensure you have the latest templates installed by running this command:
-```
-  dotnet new -i Harmony.Core.ProjectTemplates
-```
+    ```
+   dotnet new -i Harmony.Core.ProjectTemplates
+    ```
 
 * [Harmony Core Solution Upgrade Tool](Updating-Harmony-Core#obtaining-the-upgrade-tool)
   * A command-line tool to make it easy to upgrade existing Harmony Core projects to the latest version of Harmony Core, as well as the latest version of other dependant assemblies.
