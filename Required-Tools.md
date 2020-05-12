@@ -38,19 +38,19 @@ For Harmony Core development you will need the following components installed on
 
 
   * To find out if you have the tool installed, use this command and look for harmony.core.clitool:
-  ```
-  dotnet tool list -g
-  ```
+    ```
+    dotnet tool list -g
+    ```
 
   * If you don't have the tool installed, download and install it with this command:
-  ```
-  dotnet tool install -g Harmony.Core.CliTool 
-  ```
+    ```
+    dotnet tool install -g Harmony.Core.CliTool 
+    ```
 
   * If you do have the tool installed, check for and install any updated version with this command:
-  ```
-  dotnet tool update -g Harmony.Core.CliTool
-  ```
+    ```
+    dotnet tool update -g Harmony.Core.CliTool
+    ```
 
 * [SSL Certificate](SSL-Certificate)
   * Harmony Core web services are exposed via the HTTPS protocol, so you will need an SSL certificate to install on your web server.
