@@ -12,17 +12,17 @@ To create a new solution:
 
 1. Make sure the template is installed on your machine, and that you have the latest version available:
 
-```
-dotnet new -i Harmony.Core.ProjectTemplates
-```
+   ```
+   dotnet new -i Harmony.Core.ProjectTemplates
+   ```
 
 2. Open a Windows command prompt and move to the location where you would like the solution to be created. In the next step, a subfolder will be created in this location, and files and folders for the new solution will be added to that subfolder.
 
 3. Enter a command like the one below to create a new solution. Specifying the `-o <folderName>` option allows you to create a new subfolder for the solution, otherwise the solution will be created in the current folder. By default, the name of the new solution will be based on the name of the containing folder, but you can specify the `-n <solutionName>` option to provide a custom name for the solution.
 
-```
-dotnet new harmonycore [-o <folderName>] [-n <solutionName>]
-```
+   ```
+   dotnet new harmonycore [-o <folderName>] [-n <solutionName>]
+   ```
 
 You should see various messages scroll by as the solution is created. Here is an example of the output when creating a new solution in a subfolder named MyApi:
 
