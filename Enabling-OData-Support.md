@@ -39,20 +39,21 @@ Note that we are currently working on a software utility to replace the regen.ba
 
    ```
 
-This is where you get to specify the names of the repository STRUCTURES associated with the data that you want your RESTful web services to expose. Notice that of the six environment variables being set here, all but the first have default values. This is because we are making several assumptions about the state of the "typical" repository, if there is such a thing.
+This is where you get to specify the names of the repository STRUCTURES associated with the data that you want your RESTful web services to expose.
 
-We're assuming that your data STRUCTURES have meaningful names, in other words, names that make sense to use in the URLs of a RESTful web service. For example, the name CUSTOMERS will probably work reasonably well as it is relatively obvious what the name refers to, whereas CTMMST is not so obvious.
+Notice that the other five environment variables being set here have default values based on the value of the `DATA_STRUCTURES` variable. This is because we are making several assumptions about the state of a "typical" repository, if there is such a thing:
 
-We're also assuming that each STRUCTURE is assigned to exactly one FILE definition and that the name of that FILE definition is the same as the name of the STRUCTURE.
+* We're assuming that your data STRUCTURES have meaningful names, in other words, names that make sense to use in the URLs of a RESTful web service. For example, the name CUSTOMERS will probably work reasonably well as it is relatively obvious what the name refers to, whereas CTMMST is not so obvious.
 
-If these assumptions are correct, as indeed they are for the Harmony Core sample repository, then all you need to do is list the structures that you want to use, separated by spaces, 
-in the DATA_STRUCTURES environment variable.
+* We're also assuming that each STRUCTURE is assigned to exactly one FILE definition and that the name of that FILE definition is the same as the name of the STRUCTURE.
 
-Edit the batch file and use the DATA_STRUCTURES environment variable to specify the names of the five repository structures, like this:
+If these assumptions are correct, as indeed they are for the Harmony Core sample repository, then all you need to do is list the structures that you want to use, separated by spaces, in the `DATA_STRUCTURES` environment variable.
 
-```
-set DATA_STRUCTURES=CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS
-```
+3. Update the value of the `DATA_STRUCTURES` environment variable to specify the names of the five main repository structures in the Harmony Core sample data set, like this:
+
+   ```
+   set DATA_STRUCTURES=CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS
+   ```
 
 When working with your own repository you may find that you need to specify more information using some of the other environment variables. Just below in the batch file, you will find a brief description relating to the use of each of the other environment variables. 
 
