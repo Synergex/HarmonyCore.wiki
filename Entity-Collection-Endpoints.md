@@ -81,9 +81,11 @@ endmethod
 
 ```
 
-What you are seeing here is dependency injection in action. The services startup code registers several useful services and makes them available throughout the environment via dependency injection, and classes can receive instances of those services, as needed, by declaring parameters on their constructor methods.
+This code is not new, it was present prior to enabling the entity collection endpoints, but it is useful to have an overall understanding of what all of the code is doing.
 
-The constructor method saves away the references to those service objects in local class variables so that they will be accessible to other code in the class that may need to use them later.
+What you are seeing here in this constructor method is the dependency injection pattern. The services startup code registers several useful services and makes them available throughout the environment via dependency injection. Classes in the web service can receive instances of those services, as needed, by declaring specifically typed parameters on their constructor methods.
+
+In this case the constructor method doesn't need to use these services directly, so it saves away references to the service objects in local class variables so that they will be accessible to other code in the class that may need to use them later.
 
 Immediately below the constructor method you will find the `GetCustomers` endpoint method that you just caused to be added. It looks like this:
 
