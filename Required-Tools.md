@@ -36,6 +36,22 @@ For Harmony Core development you will need the following components installed on
 * [Harmony Core Solution Upgrade Tool](Updating-Harmony-Core#obtaining-the-upgrade-tool)
   * A command-line tool to make it easy to upgrade existing Harmony Core projects to the latest version of Harmony Core, as well as the latest version of other dependant assemblies.
 
+
+  * To find out if you have the tool installed, use this command and look for harmony.core.clitool:
+  ```
+  dotnet tool list -g
+  ```
+
+  * If you don't have the tool installed, download and install it with this command:
+  ```
+  dotnet tool install -g Harmony.Core.CliTool 
+  ```
+
+  * If you do have the tool installed, check for and install any updated version with this command:
+  ```
+  dotnet tool update -g Harmony.Core.CliTool
+  ```
+
 * [SSL Certificate](SSL-Certificate)
   * Harmony Core web services are exposed via the HTTPS protocol, so you will need an SSL certificate to install on your web server.
   * For development, .NET Core provides a way to create, install and trust a "self-signed certificate".
