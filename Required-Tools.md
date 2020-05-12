@@ -54,7 +54,7 @@ For Harmony Core development you will need the following components installed on
 
 * [SSL Certificate](SSL-Certificate)
   * Harmony Core web services are exposed via the HTTPS protocol, so you will need an SSL certificate to install on your web server.
-  * For development, .NET Core provides a way to create, install and trust a "self-signed certificate".
+  * For development, .NET Core provides a way to create, install and trust a "self-signed certificate". You will be walked through configuring this when you read the [SSL Certificate](SSL-Certificate) topic.
 
 * Internet access
   * Initially required to download NuGet packages.
