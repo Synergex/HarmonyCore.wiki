@@ -40,16 +40,20 @@ Enabling this feature causes an additional GET method to be generated in each of
 
 5. In Solution Explorer, double click on `Services.Controllers\CustomersConroller.dbl` to edit the file.
 
-You will notice that the class is decorated with two attributes like this:
+If you examine the class declaration you will notice the class is decorated with two attributes like this:
 
 ```
 {ApiVersion("1")}
 {ODataRoutePrefix("Customers")}
+;;; <summary>
+;;; OData controller for Customers
+;;; </summary>
+public partial class CustomersController extends ODataController
 ```
 
-The `ApiVersion` attribute determines that the current version of the API is v1.
+The `ApiVersion` attribute determines that the current version of the API is 1, which will be represented as `v1` in the service base address URL.
 
-The `ODataRoute` attribute determines that the URL to access the operations exposed by the controller is the base address of the service (https://localhost:8086/odata/v1/) plus the path specified in the attribute (Customers):
+The `ODataRoute` attribute determines that the URL to access operations exposed by the controller will be the base address of the service plus the path specified in the ODataRoute attribute for the controller class:
 
 ```
 https://localhost:8086/odata/v1/Customers
