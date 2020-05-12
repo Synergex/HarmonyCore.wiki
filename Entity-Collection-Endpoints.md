@@ -126,9 +126,7 @@ Once again you should see the console window appear, with the messages confirmin
 
 7. Open your web browser and navigate to the "all customers" endpoint:
 
-   ```
-   https://localhost:8086/odata/v1/Customers
-   ````
+* https://localhost:8086/odata/v1/Customers
 
 You should see a JSON response that includes the full record for all 38 customers in the sample customer data file. You should also be able to do the same with the "all entities" endpoints for the other four entity types:
 
