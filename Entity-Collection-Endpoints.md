@@ -123,14 +123,29 @@ https://localhost:8086/odata/v1/Customers
 
 The method accepts no parameters and returns a collection of all customers. You will find similar code in all of your other controllers.
 
+## Building the Code
+
+6. Select `Build > Rebuild Solution` from the Visual Studio menu.
+
+7. Check the Output window, you should see something like this:
+
+   ```
+   1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
+   2>------ Rebuild All started: Project: Services.Models, Configuration: Debug Any CPU ------
+   3>------ Rebuild All started: Project: Services.Controllers, Configuration: Debug Any CPU ------
+   4>------ Rebuild All started: Project: Services.Isolated, Configuration: Debug Any CPU ------
+   5>------ Rebuild All started: Project: Services, Configuration: Debug Any CPU ------
+   6>------ Rebuild All started: Project: Services.Host, Configuration: Debug Any CPU ------
+   ========== Rebuild All: 6 succeeded, 0 failed, 0 skipped ==========
+   ```
 
 ## Testing the Feature
 
-6. In Visual Studio, press `F5` (start debugging) to start the self-hosting application.
+8. In Visual Studio, press `F5` (start debugging) to start the self-hosting application.
 
 Once again you should see the console window appear, with the messages confirming that your service is running.
 
-7. Open your web browser and navigate to the "all customers" endpoint:
+9. Open your web browser and navigate to the "all customers" endpoint:
 
 * https://localhost:8086/odata/v1/Customers
 
@@ -143,7 +158,7 @@ You should see a JSON response that includes the full record for all 38 customer
 
 The data returned by the Orders and OrderItems endpoints is relatively large and might take a few seconds to render in your browser. REST assured (pun intended), the Harmony Core service returned the data very quickly, but it takes your web browser a few seconds to deal with all of that incoming data!
 
-8. When you are done with your testing, stop the self-hosting application.
+10. When you are done with your testing, stop the self-hosting application.
 
 ***
 > Next topic: [Single Entity Endpoints](Single-Entity-Endpoints)
