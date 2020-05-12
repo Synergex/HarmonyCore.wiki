@@ -180,6 +180,14 @@ You should see something like this:
 
 This document lists the data types that the service knows about; but we haven't yet implemented any operations for any of those types, so the information is not currently useful to us.
 
+If you see something that looks more like this:
+
+```
+{"@odata.context":"https://localhost:8086/odata/v1/$metadata","value":[{"name":"Customers","kind":"EntitySet","url":"Customers"},{"name":"Items","kind":"EntitySet","url":"Items"},{"name":"Orders","kind":"EntitySet","url":"Orders"},{"name":"OrderItems","kind":"EntitySet","url":"OrderItems"},{"name":"Vendors","kind":"EntitySet","url":"Vendors"}]}
+```
+
+It's the same thing, but your browser doesn't know how to format JSON data. If your browser supports extensions, check its app store for an extension that formats JSON data.
+
 ## Viewing the OData Metadata Document
 
 19. Click on the [OData Metadata Document](https://localhost:8086/odata/v1/$metadata) link.
