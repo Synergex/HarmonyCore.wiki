@@ -83,7 +83,7 @@ Unlike when using the `harmonydemo` template, the code in the projects generated
 
 Having used the `dotnet` command-line tool to create your new development solution you can now work in Visual Studio. 
 
-3. Start Visual Studio
+3. Start Visual Studio 2019
 
 4. Use the `Open a Project or Solution` option to open the new solution.
 
