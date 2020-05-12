@@ -2,7 +2,7 @@
 
 # Required Tools
 
-For Harmony Core development, you must have the following on a Windows development machine:
+For Harmony Core development you will need the following components installed on a Windows development machine:
 
 * [Visual Studio](https://visualstudio.microsoft.com/downloads) 2019 or later with all updates applied.
 
