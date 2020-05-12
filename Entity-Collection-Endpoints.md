@@ -145,7 +145,15 @@ The method accepts no parameters and returns a collection of all customers. You 
 
 Once again you should see the console window appear, with the messages confirming that your service is running.
 
-9. Open your web browser and navigate to the "all customers" endpoint:
+9. Open your browser and go to the API documentation page:
+
+* https://localhost:8086/api-docs/index.html
+
+You should see that the entity collection endpoints are now documented:
+
+![API Docs Entity Collection Endpoints](images/ApiDocsWithGetAll.png)
+
+10. Now go to the "all customers" endpoint:
 
 * https://localhost:8086/odata/v1/Customers
 
@@ -158,7 +166,7 @@ You should see a JSON response that includes the full record for all 38 customer
 
 The data returned by the Orders and OrderItems endpoints is relatively large and might take a few seconds to render in your browser. REST assured (pun intended), the Harmony Core service returned the data very quickly, but it takes your web browser a few seconds to deal with all of that incoming data!
 
-10. When you are done with your testing, stop the self-hosting application.
+11. When you are done with your testing, stop the self-hosting application.
 
 ***
 > Next topic: [Single Entity Endpoints](Single-Entity-Endpoints)
