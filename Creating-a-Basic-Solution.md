@@ -8,26 +8,27 @@ Using the [harmonycore](Solution-Templates#the-harmonycore-template) template is
 
 In the following steps, you will create a new development solution from the `harmonycore` template. The template provides the overall solution and project infrastructure is needed to create a custom Harmony Core service and has all of the project and Nuget package references that you might need already in place, but the regen batch file is in a pristine state, and the solution does not contain any pre-generated code. When using this template you are responsible for specifying the data structures and features that your service will have.
 
+To use the template to create a new solution you use a command similar to this:
+
+```
+dotnet new harmonycore [-o <folderName>] [-n <solutionName>]
+```
+
+The optional `-o <folderName>` allows you to create a new subfolder for the solution, by default the solution will be created in the current folder. The name of the new solution will be the same as the name of the containing folder, but you can override it by specifying the `-n <solutionName>` option to provide a custom name for the solution.
+
 To create a new solution:
 
-1. Make sure the template is installed on your machine, and that you have the latest version available:
+1. Open a Windows command prompt and move to the location where you would like the solution to be created.
+
+2. Create a new solution with the following command:
 
    ```
-   dotnet new -i Harmony.Core.ProjectTemplates
+   dotnet new harmonycore -o MyApi
    ```
 
-2. Open a Windows command prompt and move to the location where you would like the solution to be created. In the next step, a subfolder will be created in this location, and files and folders for the new solution will be added to that subfolder.
-
-3. Enter a command like the one below to create a new solution. Specifying the `-o <folderName>` option allows you to create a new subfolder for the solution, otherwise the solution will be created in the current folder. By default, the name of the new solution will be based on the name of the containing folder, but you can specify the `-n <solutionName>` option to provide a custom name for the solution.
+You should see various messages scroll by as the solution is created, like this:
 
    ```
-   dotnet new harmonycore [-o <folderName>] [-n <solutionName>]
-   ```
-
-You should see various messages scroll by as the solution is created. Here is an example of the output when creating a new solution in a subfolder named MyApi:
-
-   ```
-   D:\> dotnet new harmonycore -o MyApi
    The template "Harmony Core Starter Solution" was created successfully.
 
    Processing post-creation actions...
@@ -80,9 +81,17 @@ Unlike when using the `harmonydemo` template, the code in the projects generated
 
 ## Opening the Solution in Visual Studio
 
-Having used the `dotnet` command-line tool to create your new development solution,  you can now work in Visual Studio from this point on. Although Visual Studio 2017 is theoretically supported, we find that .NET Core development in Visual Studio 2017 is not in great shape, and Microsoft is putting all of its resources into Visual Studio 2019, which we strongly recommend using.
+Having used the `dotnet` command-line tool to create your new development solution you can now work in Visual Studio. 
 
-Start Visual Studio and use the `Open a Project or Solution` option to open the new solution, then go to Solution Explorer. If you can't see Explorer, select `View -> Solution Explorer` from the menu. If the contents of the Solution Explorer are expanded, start by clicking the `Collapse All` button. Having done so you should see something like this:
+3. Start Visual Studio
+
+4. Use the `Open a Project or Solution` option to open the new solution.
+
+5. Go to Solution Explorer. If you can't see Explorer, select `View -> Solution Explorer` from the menu.
+
+6. If the contents of the Solution Explorer are expanded, start by clicking the `Collapse All` button.
+
+You should see something like this:
 
 ![Harmony Core Logo](images/CoreTemplateProjects.png)
 
