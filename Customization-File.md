@@ -130,7 +130,3 @@ For example, for a relation from CUSTOMERS.FAVORITE_ITEM (structure.key) to ITEM
 ```
 
 All of these names should be specified EXACTLY as defined in the repository and must be in uppercase.
-
-***
-> Next topic: [SSL Certificate](SSL-Certificate)
-***
