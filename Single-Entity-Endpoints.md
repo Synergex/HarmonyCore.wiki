@@ -101,20 +101,28 @@ You will find similar code in all of your other controller classes.
 
 Once again you should see the console window appear, with the messages confirming that your service is running.
 
-8. Open your web browser and navigate to the single customer endpoint, specifying the value for the primary key of an existing customer record:
+8. Open your browser and go to the API documentation page:
+
+* https://localhost:8086
+
+You should see that the entity collection endpoints are now documented:
+
+![API Docs with Get All Endpoints](images/ApiDocsWithGetAll.png)
+
+9. Open your web browser and navigate to the single customer endpoint, specifying the value for the primary key of an existing customer record:
 
 * https://localhost:8086/odata/v1/Customers(7)
 
 You should see a JSON response that includes the full record for the specified customer.
 
-9. You should also be able to do the same with the "single entity" endpoints for the other four entity types:
+10. You should also be able to do the same with the "single entity" endpoints for the other four entity types:
 
 * https://localhost:8086/odata/v1/Items(17)
 * https://localhost:8086/odata/v1/Orders(143)
 * https://localhost:8086/odata/v1/OrderItems(3,1)
 * https://localhost:8086/odata/v1/Vendors(40)
 
-10. When you are done with your testing, stop the self-hosting application.
+11. When you are done with your testing, stop the self-hosting application.
 
 ***
 > Next topic: [API Versioning and Documentation](API-Versioning-and-Documentation)
