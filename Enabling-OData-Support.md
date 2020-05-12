@@ -231,10 +231,13 @@ Startup class. A class that contains code to configure the ASP.NET, OData and EF
 
 The next step is to add the new source files that were just generated to the various Visual Studio projects:
 
-1. Right-click on the `Services` project and select `Add > Existing Item`
-2. Select the two source files (`EdmBuilder.dbl and Startup.dbl`) and click the `Add` button.
-3. Repeat the process for the Services.Controllers project, adding five new source files. If in doubt, select them all.
-4. Repeat the process for the Services.Models project, adding eleven new source files. If in doubt, select them all.
+9. Right-click on the `Services` project and select `Add > Existing Item`
+
+10. Select the two source files (`EdmBuilder.dbl and Startup.dbl`) and click the `Add` button.
+
+11. Repeat the process for the Services.Controllers project, adding five new source files. If in doubt, select them all.
+
+12. Repeat the process for the Services.Models project, adding eleven new source files. If in doubt, select them all.
 
 It would be a good idea to take a few minutes to review and start to become familiar with some of the code that was just added.
 
@@ -242,20 +245,21 @@ It would be a good idea to take a few minutes to review and start to become fami
 
 You don't have a fully working solution yet, but to check that things are in good shape you can attempt to build the service.
 
-From the menu, select `Build > Rebuild Solution`, then check the Output window, where you should see something like this:
+13. From the menu, select `Build > Rebuild Solution`, then check the Output window, where you should see something like this:
 
-```
-1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
-2>------ Rebuild All started: Project: Services.Models, Configuration: Debug Any CPU ------
-3>------ Rebuild All started: Project: Services.Controllers, Configuration: Debug Any CPU ------
-4>------ Rebuild All started: Project: Services.Isolated, Configuration: Debug Any CPU ------
-5>------ Rebuild All started: Project: Services, Configuration: Debug Any CPU ------
-6>------ Rebuild All started: Project: Services.Host, Configuration: Debug Any CPU ------
-6>	bin\Debug\netcoreapp3.1\(0,0): Error DBL-F-NULPR: %DBL-F-NULPR, No primary files specified
-6>Done building project "Services.Host.synproj" -- FAILED.
-StopBuild: Build canceled because project Services.Host failed to build.
-Build has been canceled.
-```
+    ```
+    1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
+    2>------ Rebuild All started: Project: Services.Models, Configuration: Debug Any CPU ------
+    3>------ Rebuild All started: Project: Services.Controllers, Configuration: Debug Any CPU ------
+    4>------ Rebuild All started: Project: Services.Isolated, Configuration: Debug Any CPU ------
+    5>------ Rebuild All started: Project: Services, Configuration: Debug Any CPU ------
+    6>------ Rebuild All started: Project: Services.Host, Configuration: Debug Any CPU ------
+    6>	bin\Debug\netcoreapp3.1\(0,0): Error DBL-F-NULPR: %DBL-F-NULPR, No primary files specified
+    6>Done building project "Services.Host.synproj" -- FAILED.
+    StopBuild: Build canceled because project Services.Host failed to build.
+    Build has been canceled.
+    ```
+
 All of the code that was just generated should compile, but the Services.Host project will currently fail. The reason for the failure is that the project does not currently contain any self-hosting code.
 
 ***
