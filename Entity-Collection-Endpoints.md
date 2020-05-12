@@ -169,5 +169,5 @@ The data returned by the Orders and OrderItems endpoints is relatively large and
 11. When you are done with your testing, stop the self-hosting application.
 
 ***
-> Next topic: [Single Entity Endpoints](Single-Entity-Endpoints)
+> Next topic: [API Documentation](Api-Documentation)
 ***
