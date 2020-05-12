@@ -26,56 +26,56 @@ To create a new solution:
 
 You should see various messages scroll by as the solution is created. Here is an example of the output when creating a new solution in a subfolder named MyApi:
 
-```
-D:\> dotnet new harmonycore -o MyApi
-The template "Harmony Core Starter Solution" was created successfully.
+   ```
+   D:\> dotnet new harmonycore -o MyApi
+   The template "Harmony Core Starter Solution" was created successfully.
 
-Processing post-creation actions...
-Running 'dotnet restore' on MyApi\MyApi.sln...
-  Restore completed in 458.49 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
-  Restore completed in 458.49 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
-  Restore completed in 458.49 ms for D:\MyApi\Services.Host\Services.Host.synproj.
-  Restore completed in 458.48 ms for D:\MyApi\Services\Services.synproj.
-  Restore completed in 458.49 ms for D:\MyApi\Services.Models\Services.Models.synproj.
+   Processing post-creation actions...
+   Running 'dotnet restore' on MyApi\MyApi.sln...
+     Restore completed in 458.49 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
+     Restore completed in 458.49 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
+     Restore completed in 458.49 ms for D:\MyApi\Services.Host\Services.Host.synproj.
+     Restore completed in 458.48 ms for D:\MyApi\Services\Services.synproj.
+     Restore completed in 458.49 ms for D:\MyApi\Services.Models\Services.Models.synproj.
 
-Restore succeeded.
-Running 'dotnet restore' on MyApi\Repository/Repository.synproj...
-  Nothing to do. None of the projects specified contain packages to restore.
+   Restore succeeded.
+   Running 'dotnet restore' on MyApi\Repository/Repository.synproj...
+     Nothing to do. None of the projects specified contain packages to restore.
 
-Restore succeeded.
-Running 'dotnet restore' on MyApi\Services/Services.synproj...
-  Restore completed in 32.96 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
-  Restore completed in 32.99 ms for D:\MyApi\Services\Services.synproj.
-  Restore completed in 32.94 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-  Restore completed in 32.93 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
+   Restore succeeded.
+   Running 'dotnet restore' on MyApi\Services/Services.synproj...
+     Restore completed in 32.96 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
+     Restore completed in 32.99 ms for D:\MyApi\Services\Services.synproj.
+     Restore completed in 32.94 ms for D:\MyApi\Services.Models\Services.Models.synproj.
+     Restore completed in 32.93 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
 
-Restore succeeded.
-Running 'dotnet restore' on MyApi\Services.Controllers/Services.Controllers.synproj...
-  Restore completed in 29.27 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-  Restore completed in 29.24 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
+   Restore succeeded.
+   Running 'dotnet restore' on MyApi\Services.Controllers/Services.Controllers.synproj...
+     Restore completed in 29.27 ms for D:\MyApi\Services.Models\Services.Models.synproj.
+     Restore completed in 29.24 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
 
-Restore succeeded.
-Running 'dotnet restore' on MyApi\Services.Host/Services.Host.synproj...
-  Restore completed in 28.72 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-  Restore completed in 28.72 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
-  Restore completed in 28.74 ms for D:\MyApi\Services\Services.synproj.
-  Restore completed in 28.72 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
-  Restore completed in 37.26 ms for D:\MyApi\Services.Host\Services.Host.synproj.
+   Restore succeeded.
+   Running 'dotnet restore' on MyApi\Services.Host/Services.Host.synproj...
+     Restore completed in 28.72 ms for D:\MyApi\Services.Models\Services.Models.synproj.
+     Restore completed in 28.72 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
+     Restore completed in 28.74 ms for D:\MyApi\Services\Services.synproj.
+     Restore completed in 28.72 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
+     Restore completed in 37.26 ms for D:\MyApi\Services.Host\Services.Host.synproj.
 
-Restore succeeded.
-Running 'dotnet restore' on MyApi\Services.Isolated/Services.Isolated.synproj...
-  Restore completed in 27.17 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
-  Restore completed in 27.2 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
-  Restore completed in 27.17 ms for D:\MyApi\Services.Models\Services.Models.synproj.
+   Restore succeeded.
+   Running 'dotnet restore' on MyApi\Services.Isolated/Services.Isolated.synproj...
+     Restore completed in 27.17 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
+     Restore completed in 27.2 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
+     Restore completed in 27.17 ms for D:\MyApi\Services.Models\Services.Models.synproj.
 
-Restore succeeded.
-Running 'dotnet restore' on MyApi\Services.Models/Services.Models.synproj...
-  Restore completed in 25.96 ms for D:\MyApi\Services.Models\Services.Models.synproj.
+   Restore succeeded.
+   Running 'dotnet restore' on MyApi\Services.Models/Services.Models.synproj...
+     Restore completed in 25.96 ms for D:\MyApi\Services.Models\Services.Models.synproj.
 
-Restore succeeded.
+   Restore succeeded.
 
-D:\>
-```
+   D:\>
+   ```
 Unlike when using the `harmonydemo` template, the code in the projects generated by the `harmonycore` template is not complete and is not in a buildable form until you have configured the environment, generated some code, and added that code to various projects. Typically you will proceed in Visual Studio from this point.
 
 ## Opening the Solution in Visual Studio
