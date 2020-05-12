@@ -24,7 +24,7 @@ To generate endpoints that expose a collection of all entities you must enable t
 
 ## Generating the Code
 
-2. Saved your changes to regen.bat.
+2. Save your changes to regen.bat.
 
 3. If you don't already have a command prompt open in the solution folder, use the Tools > Command Prompt (x64) menu option to open a Windows command prompt, and type the following command:
 
