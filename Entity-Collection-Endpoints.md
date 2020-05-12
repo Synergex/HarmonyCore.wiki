@@ -2,7 +2,9 @@
 
 # Entity Collection Endpoints
 
-Entity collection endpoints allow you to expose collections of all entities, for example, "all customers", "all orders", etc. Here is an example of an entity collection endpoint URL:
+Entity collection endpoints allow you to expose collections of all entities, for example, "all customers", "all orders", etc.
+
+Here is an example of an entity collection endpoint URL:
 
 ```
 https://localhost:8086/odata/v1/Customers
