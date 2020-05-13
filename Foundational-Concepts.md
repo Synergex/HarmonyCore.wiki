@@ -1,3 +1,5 @@
+![Harmony Core Logo](images/logo.png)
+
 # Foundational Concepts
 
 ## DataObject
@@ -24,4 +26,5 @@ proc
     mreturn Ok(DBContext.Orders)
 endmethod
 ```
+
 The above is also an example of how you can provide an explicit route path and enable (and control) the way the underlying framework can satisfy OData queries.
