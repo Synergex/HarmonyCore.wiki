@@ -79,20 +79,20 @@ The OData query options do not cause any additional files to be generated, but c
 
 For example, if you are using the Harmony Core sample data, and have the `ENABLE_GET_ALL` option enabled, you should be able to use the following URLs:
 
-* https://localhost:8086/odata/v1/customers(1)?$select=CustomerNumber,Name
-  * Get the customer number and name for customer 1
+* Get the customer number and name for customer 1
+  * https://localhost:8086/odata/v1/customers(1)?$select=CustomerNumber,Name
 
-* https://localhost:8086/odata/v1/customers?%24filter=State+eq+%27WA%27
-  * Get all csutomers in the state of Washington
+* Get all csutomers in the state of Washington
+  * https://localhost:8086/odata/v1/customers?%24filter=State+eq+%27WA%27
 
-* https://localhost:8086/odata/v1/customers?$orderby=CreditLimit+desc
-  * Get all customers ordered by highest credit limit
+* Get all customers ordered by highest credit limit
+  * https://localhost:8086/odata/v1/customers?$orderby=CreditLimit+desc
 
-* https://localhost:8086/odata/v1/customers?$top=2
-  * Get the first two customers
+* Get the first two customers
+  * https://localhost:8086/odata/v1/customers?$top=2
 
-* https://localhost:8086/odata/v1/customers?$skip=2
-  * Get all customers except the first two
+* Get all customers except the first two
+  * https://localhost:8086/odata/v1/customers?$skip=2
 
 10. When you are done with your testing, stop the self-hosting application.
 
