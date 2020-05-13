@@ -1,4 +1,4 @@
-# Interacting with OData Services from Microsoft Excel
+# OData Services and Microsoft Excel
 
 Coming soon
 
