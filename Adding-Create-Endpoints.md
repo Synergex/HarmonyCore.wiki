@@ -2,35 +2,55 @@
 
 # Adding Create Endpoints
 
-Create operations are invoked when a client sends an HTTP POST request to the main collection endpoint of an entity, and cause a new entity to be created. The primary key value for the new entity will be automatically assigned by custom code that you must provide.
+Create operations are invoked when a client sends an `HTTP POST` request to the main collection endpoint of an entity, and cause a new entity to be created. The primary key value for the new entity will be automatically assigned by [custom code](Primary-Key-Factory-Class) that you must provide.
 
-When performing an HTTP POST there are several requirements that the client must comply with in order for a new entity to be created:
+When performing an HTTP POST there are several requirements that the client must comply with in order for a new entity to be created. The client must:
 
-* Include the data representing the new entity, excluding primary key information, but including at least valid data any other required fields, must be provided in JSON format in the body of the HTTP request.
-* Include an HTTP request header named **Content-Type** that identifies the type of data being sent in the request body as being of type **application/json**.
-* Include an HTTP request header named **Content-Length** that specifies the length of the data (in bytes) being sent in the request body. Note that some client tools may add this header automatically.
+* Include in the body of the HTTP request the data representing the new entity, in JSON format, excluding primary key information, but including at least valid data any other required fields.
+
+* Include an HTTP request header named `Content-Type` that identifies the type of data being sent in the request body as being of type `application/json`.
+
+* Include an HTTP request header named `Content-Length` that specifies the length of the data (in bytes) being sent in the request body. Note that some client tools, including Postman, will add this header automatically based on the data you pass.
 
 If you need to create a new entity but have the primary key value for the new entity provided by the client, use an [Upsert operation](Adding-Upsert-Endpoints) instead.
 
 ## Enabling Create Endpoints
 
 ***
-**IMPORTANT**: Before enabling create endpoints you MUST have completed the [Adding a Primary Key Factory Class](Primary-Key-Factory-Class) step.
+**IMPORTANT**: Before enabling create endpoints you MUST have completed both the [Postman Tests](Postman-Tests) and [Adding a Primary Key Factory](Primary-Key-Factory-Class) topics.
 ***
 
-To generate endpoints that allow clients to create new entities via POST operations the `ENABLE_POST`option must be enabled in the regen batch file:
+To generate endpoints that allow clients to create new entities via `POST` operations you must enable the `ENABLE_POST` option:
 
-```
-set ENABLE_POST=-define ENABLE_POST
-```
+1. Edit `regen.bat` and remove the rem comment from the beginning of the line, like this:
+
+   ```
+   set ENABLE_POST=-define ENABLE_POST
+   ```
 
 ## Generating the Code
 
-Make sure that you have saved your changes to the regen batch file then execute the file. Remember to look for the word DONE to indicate that all code generation tasks completed successfully.
+2. Save your changes to `regen.bat`.
+
+3. If you don't already have a command prompt open in the solution folder, use the `Tools > Command Prompt (x64)` menu option to open a Windows command prompt, and type the following command:
+
+   ```
+   cd ..
+   ```
+
+4. Type the following command to regenerate your code:
+
+   ```
+   regen
+   ```
+
+As the batch file executes you will see various messages confirming which source files are being generated.
+
+5. Look for the word `DONE` to indicate that all code generation tasks completed successfully.
 
 ## What Changed
 
-Enabling this option simply causes an additional endpoint method to be added to each of the generated OData Controller classes. The new method, with most of the code removed from the procedure division, looks like this:
+Enabling the `ENABLE_POST` option causes an additional endpoint method to be added to each of the generated OData Controller classes. The new method, with most of the code removed from the procedure division, looks something like this:
 
 ```
 {ODataRoute}
@@ -53,87 +73,41 @@ proc
 endmethod
 ```
 
-As you can see the code accepts a single customer object containing the data for the new customer that is to be created. Notice that the aCustomer parameter is decorated with an attribute `{FromBody}`. This indicates that it is expected that the data for the new customer is expected to be passed in the body of the HTTP request (in JSON format).
+The sample code above was taken from `CustomersController.dbl`, and as you can see the code accepts a single customer object containing that contains the data for the customer to be created. Notice that the `aCustomer` parameter is decorated with an attribute `{FromBody}`, indicating that the data must be provided via the body of the HTTP request.
 
-The one line of code that we left in the procedure division is, in this sample code `ModelState.Remove("CustomerNumber")`. This code ensures that any primary key (CustomerNumber is the primary key field in this case) that is provided by the client is removed before being passed along to the back-end code. Remember that with POST operations the primary key will be provided by the custom [primary key factory class](Primary-Key-Factory-Class).
+The one line of code that we left in the procedure division is, in this example `ModelState.Remove("CustomerNumber")`. This code ensures that any primary key value provided by the client is removed. Remember that with POST operations the primary key will be provided by the custom [primary key factory class](Primary-Key-Factory-Class).
 
 You will find similar new code in all of your other controllers.
 
-## Building the Project
+If you are generating [Postman Tests](Postman-Tests) then a new POST request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. The instructions will walk you through doing this later.
 
-Rebuild the Visual Studio solution and check the Output window to ensure that there were no errors.
+## Building the Code
+
+6. Select `Build > Rebuild Solution` from the Visual Studio menu.
+
+7. Check the `Output` window, you should see something like this:
+
+   ```
+   1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
+   2>------ Rebuild All started: Project: Services.Models, Configuration: Debug Any CPU ------
+   3>------ Rebuild All started: Project: Services.Controllers, Configuration: Debug Any CPU ------
+   4>------ Rebuild All started: Project: Services.Isolated, Configuration: Debug Any CPU ------
+   5>------ Rebuild All started: Project: Services, Configuration: Debug Any CPU ------
+   6>------ Rebuild All started: Project: Services.Host, Configuration: Debug Any CPU ------
+   ========== Rebuild All: 6 succeeded, 0 failed, 0 skipped ==========
+   ```
 
 ## Testing the New Functionality
 
-1. In Visual Studio, press F5 (start debugging) to start the self-hosting application. Once again you should see the console window appear, with the messages confirming that your service is running.
+8. In Visual Studio, press `F5` (start debugging) to start the self-hosting application. Once again you should see the console window appear, with the messages confirming that your service is running.
 
 It is not possible to test the functionality of the new endpoints using a web browser, because the functionality to be tested involves issuing an HTTP POST request. Browsers can issue POST requests, but only via the use of an HTML form or some client-side JavaScript code. So you will need to use some other tool, and our tool of choice is Postman.
 
-As we explained earlier, you can [generate postman tests](Postman-Tests) for all of the generated OData endpoints that your services exposes, but to teach you a little more about Postman, we'll configure things from scratch on this occasion.
+9. Start `Postman` and close any request tabs that may be open.
 
-2. Start Postman.
+10. 
 
-3. Make sure you have disabled **SSL Certificate Verification**. This is necessary because you are currently using a "self-signed" SSL certificate that PostMan will not by default trust. To check this, go to `File > Settings` and look on the `General` tab. Check that the switch control next to `SSL Certificate Verification` is set of the `OFF` position.
 
-4. A Postman collection is simply a way of grouping tests together, think of it as a folder. If you already have a collection that you want to use, that's OK. If not, create a new one:
-    * In the top left corner, click the `New` button/drop-down and select `Collection`.
-    * Enter a name for the collection, maybe `My Custom Tests` then click the `Create` button.
-    * The new collection should appear on the left side of the UI.
-
-5. Right-click on the collection and select `Add Request` to display a dialog to create a new request.
-
-6. Set the `Request name` to `Create a Customer` and press the `Save to <CollectionName>` button.
-
-7. Below the collection, click on the new test, it will currently say `GET  Create a Customer`. You should see a new tab open in the main body of the utility that looks something like this:
-
-![New Postman Request](images/PostManNewRequest.png)
-
-8. The first thing you need to do is change the request from a `GET` request to a `POST` request. Do this via the drop-down immediately below where it says `Create a Customer`.
-
-9. To the right, where it says `Enter request URL`, enter the URL of the new POST operation to create a customer, like this:
-
-```
-https://localhost:8086/odata/v1/Customers
-```
-
-Next you need to add a `Content-Type` header to tell the service that you are sending `JSON` formatted data in the body of the request.
-
-10. Immediateley below where you entered the URL, click on the `Headers` tab, then click in the `Key` field and enter `Content-Type` (you should get IntelliSense style assistance), then click in the `Value` field in the same row and enter the MIME type `application/json` (again, you should get IntelliSense style assistance).
-
-Your window should now look something like this:
-
-![New Postman Request](images/PostManPartialRequest.png)
-
-The final thing you need to do is to provide the data for the new customer record that you want to create.
-
-11. Copy this JSON data to your clipboard:
-
-```
-{
-  "Name": "Abe's Supplies",
-  "Street": "Aberdeen Avenue",
-  "City": "Chicago",
-  "State": "IL",
-  "ZipCode": 60604,
-  "Contact": "Abe Smithson",
-  "Phone": "(555) 111-2222",
-  "Fax": "(555) 2222-3333",
-  "FavoriteItem": 29,
-  "PaymentTermsCode": "30",
-  "TaxId": 987654321,
-  "CreditLimit": 1000
-}
-```
-
-12. Back in Postman, click on the `Body` tab, just to the right of the `Headers` tab, click on the `Body` tab, then select the `raw` radio button that appears just below, and `paste` the JSON customer data into the text control below the radio buttons.
-
-Your window should now look something like this:
-
-![New Postman Request](images/PostManCompleteRequest.png)
-
-13. That's it, you're ready to issue the request. In the top-right corner of the UI, click the `Save` button, then click the `Send` button to issue the POST request.
-
-You should see a response that looks like this:
 
 
 
