@@ -124,6 +124,8 @@ You should see a JSON response that includes the full record for the specified c
 * https://localhost:8086/odata/v1/OrderItems(3,1)
 * https://localhost:8086/odata/v1/Vendors(40)
 
+## Stop the Service
+
 11. When you are done with your testing, stop the self-hosting application.
 
 ***
