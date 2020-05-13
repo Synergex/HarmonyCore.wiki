@@ -2,7 +2,7 @@
 
 # Creating a Demo Solution
 
-This tutorial uses a very fast "create it, build it, run it" approach that results in you creating a fully-built Harmony Core service in a matter of minutes, but does not walk you through the details of the process. If you prefer to build up a service step-by-step then you should follow the [Creating a Basic Solution](Creating-a-Basic-Solution) tutorial instead.
+This tutorial uses a very fast "create it, build it, run it" approach that results in you producing a fully-built Harmony Core service in a matter of minutes, but it does not walk you through the detailed process of doing so. If you want to get a service up and running fast then this is the tutorial for you. But if you prefer to be walked through the process of building up a service, step-by-step, then you should follow the [Creating a Basic Solution](Creating-a-Basic-Solution) tutorial instead.
 
 Using the [harmonydemo template](Solution-Templates#the-harmonydemo-template) is a quick way to create a fully configured and working Harmony Core development environment, and is a great way for a new Harmony Core developer to become familiar with how Harmony Core works. You can also use the resulting solution as the starting point for your own Harmony Core development, as it is easy to remove the code that is generated for the Harmony Core sample environment and start generating code for your own data structures and business logic instead.
 
