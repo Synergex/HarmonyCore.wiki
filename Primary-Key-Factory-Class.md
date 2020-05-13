@@ -227,58 +227,58 @@ endnamespace
 
 8. Change the statement that declares the name of the class by adding the `partial` keyword, and change the name of the class to `Startup` like this:
 
-```
-public partial class Startup
-```
+   ```
+   public partial class Startup
+   ```
 
 9. Add the following code between the class and endclass statements, to declare the partial method:
 
-```
-partial method ConfigureServicesCustom, void
-    services, @Microsoft.Extensions.DependencyInjection.IServiceCollection
-proc
+   ```
+   partial method ConfigureServicesCustom, void
+       services, @Microsoft.Extensions.DependencyInjection.IServiceCollection
+   proc
 
-endmethod
-```
+   endmethod
+   ```
 
 The final step is to tell Harmony Core about the existence of your custom primary key factory class so that it can start using it.
 
 10. Add two additional import statements near the top of the file:
 
-```
-import Harmony.Core.Interface
-import Microsoft.Extensions.DependencyInjection
-```
+    ```
+    import Harmony.Core.Interface
+    import Microsoft.Extensions.DependencyInjection
+    ```
 
 11. And finally, add the following code to the new partial method that you recently added:
 
-```
-services.AddScoped<IPrimaryKeyFactory,PrimaryKeyGenerator>()
-```
+    ```
+    services.AddScoped<IPrimaryKeyFactory,PrimaryKeyGenerator>()
+    ```
 
 The code in your source file should now look like this:
 
-```
-import System
-import System.Collections.Generic
-import System.Text
-import Harmony.Core.Interface
-import Microsoft.Extensions.DependencyInjection
+    ```
+    import System
+    import System.Collections.Generic
+    import System.Text
+    import Harmony.Core.Interface
+    import Microsoft.Extensions.DependencyInjection
 
-namespace Services
+    namespace Services
 
-    public partial class Startup
+        public partial class Startup
 	
-        partial method ConfigureServicesCustom, void
-            services, @IServiceCollection 
-        proc
-            services.AddScoped<IPrimaryKeyFactory,PrimaryKeyGenerator>()
-        endmethod
+            partial method ConfigureServicesCustom, void
+                services, @IServiceCollection 
+            proc
+                services.AddScoped<IPrimaryKeyFactory,PrimaryKeyGenerator>()
+            endmethod
         
-    endclass
+        endclass
 
-endnamespace
-```
+    endnamespace
+    ```
 
 12. Save the changes to the source file.
 
