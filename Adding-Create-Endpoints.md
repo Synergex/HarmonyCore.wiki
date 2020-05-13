@@ -105,9 +105,30 @@ It is not possible to test the functionality of the new endpoints using a web br
 
 9. Start `Postman` and close any request tabs that may be open.
 
-10. 
+10. Select `File > Import` from the Postman menu.
 
+11. In the `IMPORT` dialog, click the `Upload Files` button.
 
+12. Browse to your main solution folder, select the `PostManTests.postman_collection.json` file, then click the `Open` button.
+
+13. Back in the `IMPORT` dialog, click the `Import` button.
+
+14. In the `COLLECTION EXISTS` dialog, click the `Replace` button.
+
+Postman will now re-load the tests in the `Harmony Core Sample API` collection, and you will notice that the total number of tests increases.
+
+15. Open the `Customer Tests` folder and select the `POST Create Customer (auto assign key)` request.
+
+You will notice that:
+
+* The HTTP method is set to `POST`.
+* The URL is set to `{{ServerBaseUri}}/Customers`
+* Click on the `Headers` tab and you will see that the `Content-Type` header is set to `application/json`
+* Click on the `Body` tab and you will see that the request contains JSON data for a sample customer.
+
+The JSON data does include a `CustomerNumber` property, but as mentioned earlier, this value will be discarded and replaced with a server-generated value. Remove the property from the data if you wish.
+
+16. Click the big blue `Send` button.
 
 
 
