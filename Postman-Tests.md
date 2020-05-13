@@ -8,7 +8,7 @@ In Harmony Core development environments, if you have chosen to generate OData e
 
 Within Postman developers work within a `Workspaces`, and those workspaces contain `Collections`. Each collection is like a root folder within the workspace and is typically used to collect together the various `Requests` for a particular application or API. Within collections, you can optionally use folders to further organize your 'Requests' within the collection. Each `Request` represents a single HTTP operation. For example a request may define an HTTP GET operation to a specific URL, perhaps the URL of your "get all customers" endpoint.
 
-
+![Harmony Core Logo](images/PostmanOverview.png)
 
 
 When you enable the generation of 
