@@ -40,8 +40,8 @@
   * [Authorization](Authorization)
 
 * Using OData Aware Tools
-  * Microsoft Excel
-  * Microsoft PowerBI Desktop
+  * [Microsoft Excel](Microsoft-Excel)
+  * [Microsoft PowerBI Desktop](Microsoft-PowerBI-Desktop)
 
 * Advanced Topics
   * [Adapters](Adapters)
