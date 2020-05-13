@@ -99,10 +99,6 @@ endmethod
 
 As you can see from the sample code, the entity framework provider (represented by DBContext) is used to obtain the full entity requested, but only the value of a single property (Name in this case) is returned to the consumer of the REST API.
 
-Also, note the following possible changes:
-
-* The new individual property endpoints will appear in the [API documentation](Api=Documentation).
-
 ## Adding the new Source Files to your Projects
 
 6. Right-click on the `Services.Controllers` project and select `Add -> Existing Item`.
