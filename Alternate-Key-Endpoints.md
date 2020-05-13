@@ -42,8 +42,6 @@ No additional files will be generated as a result of  this change; the option en
 
 * New alternate key endpoints will appear in the [API documentation](Api-Documentation).
 
-* If [Postman Tests](Postman-Tests) are being generated (more on this later) then additional test operations will be generated into the Postman file. Note that these new tests will not be automatically imported into Postman, you will need to re-import the file in Postman.
-
 Here is an example of an alternate key endpoint method, taken from `CustomersController.dbl`:
 
 ```
