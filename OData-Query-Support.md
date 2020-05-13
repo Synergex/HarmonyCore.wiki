@@ -82,7 +82,7 @@ For example, if you are using the Harmony Core sample data, and have the `ENABLE
 * Get the customer number and name for customer 1
   * https://localhost:8086/odata/v1/customers(1)?$select=CustomerNumber,Name
 
-* Get all csutomers in the state of Washington
+* Get all customers in the state of Washington
   * https://localhost:8086/odata/v1/customers?%24filter=State+eq+%27WA%27
 
 * Get all customers ordered by highest credit limit
