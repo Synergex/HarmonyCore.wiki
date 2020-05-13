@@ -109,6 +109,8 @@ You should see that the entity collection endpoints are now documented:
 
 ![API Docs with Single Entity Endpoints](images/ApiDocsWithGetOne.png)
 
+If you want to, try opening up the API documentation and trying out one of the new operations directly from the documentation. Or, continue in the browser for now.
+
 9. Now go to the single customer endpoint, specifying the value for the primary key of an existing customer record:
 
 * https://localhost:8086/odata/v1/Customers(7)
