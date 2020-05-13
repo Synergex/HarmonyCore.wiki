@@ -210,7 +210,7 @@ Notice the text **No operations defined in spec!** This is because the API docum
 
 You will learn more about [API Documentation](API-Documentation) once you have added some useful endpoints to your web service.
 
-## Stopping the Self-Host Program
+## Stop the Service
 
 21. Either switch focus back to Visual Studio and type `Shift + F5` (stop debugging), or switch focus to the console window of the self-hosting application and type `Ctrl + C`.
 
