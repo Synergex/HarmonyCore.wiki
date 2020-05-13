@@ -130,6 +130,10 @@ The JSON data does include a `CustomerNumber` property, but as mentioned earlier
 
 16. Click the big blue `Send` button.
 
+![Post Response Body](images/PostmanPostResponseBody.png)
+
+
+![Post Response Headers](images/PostmanPostResponseHeaders.png)
 
 
 ***
