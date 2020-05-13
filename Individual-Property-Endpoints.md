@@ -105,6 +105,14 @@ As you can see from the sample code, the entity framework provider (represented 
 
 7. Select and add all of the new source files that end with 'PropertyEndpoints.dbl' (5 files) then click `Add`.
 
+   ```
+   CustomersControllerPropertyEndpoints.dbl
+   ItemsControllerPropertyEndpoints.dbl
+   OrderItemsControllerPropertyEndpoints.dbl
+   OrdersControllerPropertyEndpoints.dbl
+   VendorsControllerPropertyEndpoints.dbl
+   ```
+
 ## Building the Code
 
 8. Select `Build > Rebuild Solution` from the Visual Studio menu.
