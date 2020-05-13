@@ -100,22 +100,33 @@ You will notice that within the main tab that represents the entire request, the
 
 The first tab-set contains tabs for `Params`, `Authorization`, `Headers`, `Body`, `Pre-request Script`, `Tests`, and `Settings`. This represents the REQUEST to the service.
 
-The second tab-set contains tabs for `Body`, `Cookies`, `Headers`, and `Test Results`. This represents the RESPONSE from the service.
+The second tab-set contains tabs for `Body`, `Cookies`, `Headers`, and `Test Results`. This represents the RESPONSE from the service, and you will see that the body of the response contained the JSON data for all of the customers.
 
-To the right of the response tabs you will see a small section of UI that presents a summary of the status of the request.
-
-
-
-
-Also notice that slightly above and too the right of the result data you will see a display that shows the HTTP response code that was received from the service, as well as the elapsed time taken to execute the operation and the size of the data that was returned. For example:
+To the right of the response tabs, you will see a small section of UI that presents a summary of the status of the request.
 
 ```
-Status: 200 OK   Time: 54ms    Size: 676B
+Status: 200 OK   Time: 70 ms    Size: 13.95 KB
 ```
 
-## Changing Sample Key Values
+## Requests Requiring URL Parameters
 
 When we generate the Postman export file we insert sample values for the values of the various keys in some of the URLs, we use the value 123 for the value of numeric fields, and the value 'ABC' for the value of alpha fields. You will need to replace these values in the URL's of the various test operations before attempting to execute each test.
+
+15. Click on the request `Read Customer`.
+
+You will notice that this request requires that a value be passed to a `CustomerNumber` parameter, but the arbitrary value 123 has been inserted when the Postman tests were generated.
+
+   ```
+   {{ServerBaseUri}}/Customers(CustomerNumber=123)
+   ```
+
+16. Click the big blue `Send` button.
+
+You should find that the service will respond with an HTTP 404 (Not Found) response. This is because there is no customer with that customer number.
+
+17. Change the parameter value from `123` to a valid customer number (between 1 and 38), then click the big blue `Send` button again.
+
+This time you should once again see a `200 OK` response, and you should see the data for the customer that you requested.
 
 ## Learning Postman
 
