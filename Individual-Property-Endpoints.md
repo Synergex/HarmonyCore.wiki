@@ -145,6 +145,8 @@ If you are working with the Harmony Coree sample repository and data, these are 
 * Get the name for customer 1, raw data only
   * https://localhost:8086/odata/v1/customers(1)/Name/$value
 
+## Stop the Service
+
 11. When you are done with your testing, stop the self-hosting application.
 
 ***
