@@ -146,21 +146,27 @@ The method accepts no parameters and returns a collection of all customers. You 
 Once again you should see the console window appear, with the messages confirming that your service is running.
 
 9. Go to the "all customers" endpoint:
-
-* https://localhost:8086/odata/v1/Customers
+   * https://localhost:8086/odata/v1/Customers
 
 You should see a JSON response that includes the full record for all 38 customers in the sample customer data file. You should also be able to do the same with the "all entities" endpoints for the other four entity types:
 
-* https://localhost:8086/odata/v1/Items
-* https://localhost:8086/odata/v1/Orders
-* https://localhost:8086/odata/v1/OrderItems
-* https://localhost:8086/odata/v1/Vendors
+10. Retrieve all items
+    * https://localhost:8086/odata/v1/Items
+
+11. Retrieve all orders (large result set)
+    * https://localhost:8086/odata/v1/Orders
+
+12. Retrieve all order items (very large result set)
+    * https://localhost:8086/odata/v1/OrderItems
+
+13. Retrieve all vendors
+    * https://localhost:8086/odata/v1/Vendors
 
 The data returned by the Orders and OrderItems endpoints is relatively large and might take a few seconds to render in your browser. REST assured (pun intended), the Harmony Core service returned the data very quickly, but it takes your web browser a few seconds to deal with all of that incoming data!
 
 ## Stop the Service
 
-10. When you are done with your testing, stop the self-hosting application.
+14. When you are done with your testing, stop the self-hosting application.
 
 ***
 > Next topic: [API Documentation](Api-Documentation)
