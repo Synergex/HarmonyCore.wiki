@@ -10,6 +10,10 @@ Microsoft Excel has the ability to interact with data exposed by OData Services,
 
 3. Click the `Get Data` button then select `From Other Sources` and `From OData Feed`.
 
-4. Enter the base URL of your service, which will generally end with /odata/v1.
+4. In the OData Feed dialog, enter the base URL of your service, which will generally end with /odata/v1, and click OK.
+
+Excel will then download and parse the OData Metadata from your service and present you with 
+
+5. Exce
 
 ![OData in Microsoft Excel](MicrosoftExcelODataImport.gif)
