@@ -130,11 +130,29 @@ The JSON data does include a `CustomerNumber` property, but as mentioned earlier
 
 16. Click the big blue `Send` button.
 
+Postman will again execute the request, wait for a response, parse the response, and display the details of the response in the UI. You should see that the response body looks something like this:
+
 ![Post Response Body](images/PostmanPostResponseBody.png)
 
+Notice that the primary key of the entity that was created was set on the server side, likely to a value of `39`. Remember that the data in the sample environment is reset to a known state each time you start the service, which you just did.
+
+17. In the response tab-set, click on the `Headers` tab, you should see something like this:
 
 ![Post Response Headers](images/PostmanPostResponseHeaders.png)
 
+Notice that amongst the various HTTP headers that were returned by the service is a header named `Location`, the value of which is the URL that can be used to retrieve the newly created entity. This behavior is defined as part of the REST pattern.
+
+17. Click the big blue `Send` button again.
+
+You just created another new customer, and you should notice that the customer number was incremented again.
+
+18. Click on the `GET Read Customer` request and change the parameter value in the URL to a value of `39` before clicking the big blue `Send` button.
+
+You should see that the GET endpoint was able to retrieve the entity that you just created.
+
+## Stop the Service
+
+19. When you are done with your testing, stop the self-hosting application.
 
 ***
 > Next topic: [Adding Upsert Endpoints](Adding-Upsert-Endpoints)
