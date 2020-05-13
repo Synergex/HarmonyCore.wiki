@@ -14,8 +14,8 @@ Microsoft Excel has the ability to interact with data exposed by OData Services,
 
 Excel will then download and parse the OData Metadata from your service and present you with a Navigator dialog. You can use this dialog to select the data that you want to reference. We'll keep it really simple in this example.
 
-5. Select `Customers` then click the `` button
+5. Select `Customers` then click the `Load` button.
 
-5. Exce
+Excel will access the "Get All Customers" endpoint of your service and you will see the results displayed in the dialog.
 
 ![OData in Microsoft Excel](MicrosoftExcelODataImport.gif)
