@@ -123,19 +123,19 @@ As you can see from the sample code, the entity framework provider (represented 
 
 ## Testing the New Functionality
 
-and start the self-hosting application. you should be able to interact with the additional endpoints:
+10. In Visual Studio, press F5 (start debugging) to start the self-hosting application.
 
-1. By typing URLs into a web browser.
-2. By using the "Try it Out" functionality in your API Documentation (if in use).
-3. By using Postman, with or without the generated Postman tests.
+Once again you should see the console window appear, with the messages confirming that your service is running.
 
-For example, if you are working with the Harmony Coree sample repository and data, these are some of the additional operations that should now be available:
+If you are working with the Harmony Coree sample repository and data, these are some of the additional operations that should now be available:
 
-* https://localhost:8086/odata/v1/customers(1)/Name
-  * Get the name for customer 1
+* Get the name for customer 1
+  * https://localhost:8086/odata/v1/customers(1)/Name
 
-* https://localhost:8086/odata/v1/customers(1)/Name/$value
-  * Get the name for customer 1, raw data only
+* Get the name for customer 1, raw data only
+  * https://localhost:8086/odata/v1/customers(1)/Name/$value
+
+11. When you are done with your testing, stop the self-hosting application.
 
 ***
 > Next topic: [Expanding Relations](Expanding-Relations)
