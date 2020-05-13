@@ -135,6 +135,8 @@ As you can see from the sample code, the entity framework provider (represented 
 
 Once again you should see the console window appear, with the messages confirming that your service is running.
 
+First off, if you check the [API documentation](https://localhost:8086/api-docs/index.html) you should see a large number of new endpoints, one for each property of each entity type (except for primary key segments).
+
 If you are working with the Harmony Coree sample repository and data, these are some of the additional operations that should now be available:
 
 * Get the name for customer 1
