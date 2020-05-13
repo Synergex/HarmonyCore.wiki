@@ -78,7 +78,9 @@ The first time you start Postman you will need to allow communication with web s
 
 13. Select the `GET Read Customers` request. 
 
-This will open a new tab in the main body of the application, the title of the tab will be `GET Read Customers`.
+This will open a new tab in the main body of the application, the title of the tab will be `GET Read Customers` and it should look something like this:
+
+![Harmony Core Logo](images/PostmanReadCustomersRequest.png)
 
 Just below the requests tab, you will see the HTTP method that will be used for the request (`GET` in this case), as well as the URL of the request that will be executed. The URL will look something like this:
 
@@ -90,7 +92,20 @@ Just below the requests tab, you will see the HTTP method that will be used for 
 
 14. Click the big blue `Send` button that you will see to the right of the URL.
 
-Clicking the `Send` button makes Postman issue the HTTP request to your service, wait for and receive whatever response comes back from the service, parse that response, and display the details in the UI.
+Clicking the `Send` button makes Postman issue the HTTP request to your service, wait for and receive whatever response comes back from the service, parse that response, and display the details in the UI. The response should look something like this:
+
+![Harmony Core Logo](images/PostmanReadCustomersResponse.png)
+
+You will notice that within the main tab that represents the entire request, there are two embedded tab-sets.
+
+The first tab-set contains tabs for `Params`, `Authorization`, `Headers`, `Body`, `Pre-request Script`, `Tests`, and `Settings`. This represents the REQUEST to the service.
+
+The second tab-set contains tabs for `Body`, `Cookies`, `Headers`, and `Test Results`. This represents the RESPONSE from the service.
+
+To the right of the response tabs you will see a small section of UI that presents a summary of the status of the request.
+
+
+
 
 Also notice that slightly above and too the right of the result data you will see a display that shows the HTTP response code that was received from the service, as well as the elapsed time taken to execute the operation and the size of the data that was returned. For example:
 
