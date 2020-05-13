@@ -87,13 +87,15 @@ You will find similar code in all of your other controller classes.
 
 6. Check the Output window, you should see something like this:
 
-1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
-2>------ Rebuild All started: Project: Services.Models, Configuration: Debug Any CPU ------
-3>------ Rebuild All started: Project: Services.Controllers, Configuration: Debug Any CPU ------
-4>------ Rebuild All started: Project: Services.Isolated, Configuration: Debug Any CPU ------
-5>------ Rebuild All started: Project: Services, Configuration: Debug Any CPU ------
-6>------ Rebuild All started: Project: Services.Host, Configuration: Debug Any CPU ------
-========== Rebuild All: 6 succeeded, 0 failed, 0 skipped ==========
+   ```
+   1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
+   2>------ Rebuild All started: Project: Services.Models, Configuration: Debug Any CPU ------
+   3>------ Rebuild All started: Project: Services.Controllers, Configuration: Debug Any CPU ------
+   4>------ Rebuild All started: Project: Services.Isolated, Configuration: Debug Any CPU ------
+   5>------ Rebuild All started: Project: Services, Configuration: Debug Any CPU ------
+   6>------ Rebuild All started: Project: Services.Host, Configuration: Debug Any CPU ------
+   ========== Rebuild All: 6 succeeded, 0 failed, 0 skipped ==========
+   ```
 
 ## Testing the Feature
 
