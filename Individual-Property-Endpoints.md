@@ -33,15 +33,31 @@ Broadway Nursery
 
 ## Enabling Individual Property Endpoints
 
-To enable the generation of these additional endpoints, edit regen.bat then locate and remove the rem comment from the `ENABLE_PROPERTY_ENDPOINTS` option, like this:
+To generate endpoints that expose individual properties you must enable the ENABLE_PROPERTY_ENDPOINTS option:
 
-```
-set ENABLE_PROPERTY_ENDPOINTS=-define ENABLE_PROPERTY_ENDPOINTS
-```
+1. Edit `regen.bat` and remove the rem comment from the beginning of the line, like this:
+
+   ```
+   set ENABLE_PROPERTY_ENDPOINTS=-define ENABLE_PROPERTY_ENDPOINTS
+   ```
 
 ## Generating the Code
 
-Make sure you save changes to the batch file, then execute it to regenerate your code.
+2. Save your changes to regen.bat.
+
+3. If you don't already have a command prompt open in the solution folder, use the `Tools > Command Prompt (x64)` menu option to open a Windows command prompt, and type the following command:
+
+   ```
+   cd ..
+   ```
+
+4. Type the following command to regenerate your code:
+
+   ```
+   regen
+   ```
+
+5. As the batch file executes you will see various messages confirming which source files are being generated. Look for the word DONE to indicate that all code generation tasks completed successfully.
 
 ## What Changed
 
