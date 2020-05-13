@@ -18,19 +18,35 @@ Without the capabilities of OData queries a large-scale REST API might need to d
 
 ## Enabling OData Query Support
 
-In the Harmony Core environment, each of the query features mentioned above can be individually enabled as needed. This is achieved by editing the code generation batch file (`regen.bat`) and removing the `rem` comment from one or more of these options:
+In the Harmony Core environment, each of the query features mentioned above can be individually enabled as necessary. This is done by editing the `regen.bat` file and removing the `rem` comment from one or more options.
 
-```
-set ENABLE_SELECT=-define ENABLE_SELECT
-set ENABLE_FILTER=-define ENABLE_FILTER
-set ENABLE_ORDERBY=-define ENABLE_ORDERBY
-set ENABLE_TOP=-define ENABLE_TOP
-set ENABLE_SKIP=-define ENABLE_SKIP
-```
+1. Edit regen.bat and remove the rem comments from the beginning of several lines, like this:
+
+   ```
+   set ENABLE_SELECT=-define ENABLE_SELECT
+   set ENABLE_FILTER=-define ENABLE_FILTER
+   set ENABLE_ORDERBY=-define ENABLE_ORDERBY
+   set ENABLE_TOP=-define ENABLE_TOP
+   set ENABLE_SKIP=-define ENABLE_SKIP
+   ```
 
 ## Generating the Code
 
-Having enabled the options that you require, save the changes to the batch file and execute it to regenerate your code.
+2. Save your changes to `regen.bat`.
+
+3. If you don't already have a command prompt open in the solution folder, use the `Tools > Command Prompt (x64)` menu option to open a Windows command prompt, and type the following command:
+
+   ```
+   cd ..
+   ```
+
+4. Type the following command to regenerate your code:
+
+   ```
+   regen
+   ```
+
+5. As the batch file executes you will see various messages confirming which source files are being generated. Look for the word `DONE` to indicate that all code generation tasks completed successfully.
 
 ## What Changed
 
@@ -39,14 +55,29 @@ The OData query options do not cause any additional files to be generated, but c
 * Additional OData configuration options were specified in the code of the Startup class.
 * If you are generating API Documentation, or have API Versioning enabled, then you will see the additional capabilities documented in the Swagger documentation.
 
+## Building the Code
+
+6. Select `Build > Rebuild Solution` from the Visual Studio menu.
+
+7. Check the `Output` window, you should see something like this:
+
+   ```
+   1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
+   2>------ Rebuild All started: Project: Services.Models, Configuration: Debug Any CPU ------
+   3>------ Rebuild All started: Project: Services.Controllers, Configuration: Debug Any CPU ------
+   4>------ Rebuild All started: Project: Services.Isolated, Configuration: Debug Any CPU ------
+   5>------ Rebuild All started: Project: Services, Configuration: Debug Any CPU ------
+   6>------ Rebuild All started: Project: Services.Host, Configuration: Debug Any CPU ------
+   ========== Rebuild All: 6 succeeded, 0 failed, 0 skipped ==========
+   ```
+
 ## Testing the Changes
 
-If you build the new code and then run the self-hosting application, you should be able to test the OData query capabilities with your current endpoints.
+8. In Visual Studio, press F5 (start debugging) to start the self-hosting application.
 
-* Try using $select with any GET query.
-* Try using $filter, $orderby, $top and $skip with endpoints that return multiple entities
+9. Try using `$select` with any GET query, and try using `$filter`, `$orderby`, `$top` and `$skip` with any endpoint that returns multiple entities.
 
-For example, if you are using the Harmony Core sample data, and have the `ENABLE_GET_ALL` and `ENABLE_API_VERSIONING` options enabled, you should be able to use the following URLs:
+For example, if you are using the Harmony Core sample data, and have the `ENABLE_GET_ALL` option enabled, you should be able to use the following URLs:
 
 * https://localhost:8086/odata/v1/customers(1)?$select=CustomerNumber,Name
   * Get the customer number and name for customer 1
@@ -62,6 +93,8 @@ For example, if you are using the Harmony Core sample data, and have the `ENABLE
 
 * https://localhost:8086/odata/v1/customers?$skip=2
   * Get all customers except the first two
+
+10. When you are done with your testing, stop the self-hosting application.
 
 ***
 > Next topic: [Alternate Key Endpoints](Alternate-Key-Endpoints)
