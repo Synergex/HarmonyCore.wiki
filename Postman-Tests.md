@@ -122,9 +122,9 @@ You will notice that this request requires that a value be passed to a `Customer
 
 16. Click the big blue `Send` button.
 
-You should find that the service will respond with an HTTP 404 (Not Found) response. This is because there is no customer with that customer number.
+You should find that the service will respond with an HTTP `404 (Not Found)` response. This is because there is no customer with that customer number.
 
-17. Change the parameter value from `123` to a valid customer number (between 1 and 38), then click the big blue `Send` button again.
+17. Change the parameter value from `123` to a valid customer number (between `1` and `38`), then click the big blue `Send` button again.
 
 This time you should once again see a `200 OK` response, and you should see the data for the customer that you requested.
 
