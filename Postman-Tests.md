@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Generating Postman Tests
+# Generating and Using Postman Tests
 
 [Postman](https://www.getpostman.com) is an application that is frequently used by web service developers to test their APIs; it allows them to fully interact with their HTTP-based web services, using all of the required HTTP methods, and working with things like custom HTTP headers, without the need to write code.
 
