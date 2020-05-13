@@ -128,10 +128,13 @@ You should find that the service will respond with an HTTP `404 (Not Found)` res
 
 This time you should once again see a `200 OK` response, and you should see the data for the customer that you requested.
 
+## Stop the Service
+
+18. When you are done with your testing, stop the self-hosting application.
+
 ## Learning Postman
 
 This is only intended to be a very brief introduction to Postman, which is an extensive and powerful tool. We recommend that you learn all about the application and how to use it. Here is the [Postman Documentation](https://learning.postman.com/docs/postman/launching-postman/introduction).
-
 
 ***
 > Next topic: [Supporting CRUD Operations](Supporting-CRUD-Operations)
