@@ -135,19 +135,20 @@ As you can see from the sample code, the entity framework provider (represented 
 
 Once again you should see the console window appear, with the messages confirming that your service is running.
 
-First off, if you check the [API documentation](https://localhost:8086/api-docs/index.html) you should see a large number of new endpoints, one for each property of each entity type (except for primary key segments).
+11. First off, if you check the API documentation you will see a large number of new endpoints, one for each property of each entity type (except for primary key segments).
+    * https://localhost:8086/api-docs/index.html
 
 If you are working with the Harmony Coree sample repository and data, these are some of the additional operations that should now be available:
 
-* Get the name for customer 1
-  * https://localhost:8086/odata/v1/customers(1)/Name
+12. Get the name for customer 1
+    * https://localhost:8086/odata/v1/customers(1)/Name
 
-* Get the name for customer 1, raw data only
-  * https://localhost:8086/odata/v1/customers(1)/Name/$value
+13. Get the name for customer 1, raw data only
+    * https://localhost:8086/odata/v1/customers(1)/Name/$value
 
 ## Stop the Service
 
-11. When you are done with your testing, stop the self-hosting application.
+14. When you are done with your testing, stop the self-hosting application.
 
 ***
 > Next topic: [Expanding Relations](Expanding-Relations)
