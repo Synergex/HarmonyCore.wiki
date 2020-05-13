@@ -231,18 +231,18 @@ Once again you should see the console window appear, with the messages confirmin
 
 If you are working with the Harmony Core sample repository and data then these are some of the additional operations that should now be available:
 
-* Get customer 1 along with the name of their favorite item.
-  * https://localhost:8086/odata/v1/customers(1)?$expand=REL_Item($select=CommonName)
+9. Get customer 1 along with the name of their favorite item.
+    * https://localhost:8086/odata/v1/customers(1)?$expand=REL_Item($select=CommonName)
 
-* Get customer 1 along with all associated orders.
-  * https://localhost:8086/odata/v1/customers(1)?$expand=REL_Orders
+10. Get customer 1 along with all associated orders.
+    * https://localhost:8086/odata/v1/customers(1)?$expand=REL_Orders
 
-* Get customer 1 along with all of their orders, and all items for each order.
-  * https://localhost:8086/odata/v1/customers(1)?$expand=REL_Orders($expand=REL_OrderItems)
+11. Get customer 1 along with all of their orders, and all items for each order.
+    * https://localhost:8086/odata/v1/customers(1)?$expand=REL_Orders($expand=REL_OrderItems)
 
 ## Stop the Service
 
-9. When you are done with your testing, stop the self-hosting application.
+12. When you are done with your testing, stop the self-hosting application.
 
 ***
 > Next topic: [Postman Tests](Postman-Tests)
