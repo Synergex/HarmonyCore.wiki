@@ -57,6 +57,7 @@
   * [Environment Variables](Environment-Variables)
   * [Field Security](Field-Security)
   * [File I/O](FileIO)
+  * [Foundational Concepts](Foundational-Concepts)
   * [Logging](Logging)
   * [Optimistic Concurrency](Optimistic-Concurrency)
   * [Multi-Tenancy](Multi-Tenancy)
