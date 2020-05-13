@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Microsoft Excel OData Services
+# Microsoft Excel and OData Services
 
 Microsoft Excel has the ability to interact with data exposed by OData Services, including Harmony Core OData services. Here is a very basic example of doing so:
 
