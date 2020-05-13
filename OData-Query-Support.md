@@ -94,6 +94,8 @@ For example, if you are using the Harmony Core sample data, and have the `ENABLE
 * Get all customers except the first two
   * https://localhost:8086/odata/v1/customers?$skip=2
 
+## Stop the Service
+
 10. When you are done with your testing, stop the self-hosting application.
 
 ***
