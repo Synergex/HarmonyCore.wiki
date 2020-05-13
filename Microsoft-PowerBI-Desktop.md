@@ -1,3 +1,3 @@
-# OData Services and Microsoft PowerBI Desktop
+# Microsoft PowerBI Desktop and OData Services
 
 Coming soon
