@@ -188,7 +188,7 @@ To enable the ability to traverse data relationships you must enable the `ENABLE
    cd ..
    ```
 
-4 Type the following command to regenerate your code:
+4. Type the following command to regenerate your code:
 
    ```
    regen
