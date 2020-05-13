@@ -52,6 +52,8 @@ Below the data, you can also see all of the HTTP response headers that were retu
 
 This is all very useful information for a programmer who intends to write code to interact with the web service. If the programmer understands the HTTP protocol then this documentation presents them with everything they need to know to access your service.
 
+## Stop the Service
+
 5. When you are finished, stop the service by terminating the self-hosting program.
 
 ***
