@@ -2,11 +2,11 @@
 
 # Creating a Primary Key Factory
 
-A primary key factory class is a class that is responsible for providing appropriate primary key values for new entities created when a client initiates a create operation by performing an HTTP POST to the main collection endpoint of an entity.
+If you want your service to support creating entities via `POST` operations to your main collection endpoints, where the primary key values for new entities is generated on the server-side, you must add a custom `primary key factory` class, and tell Harmony Core about the class.
 
 It is your job as a developer to provide whatever custom code is necessary to determine the appropriate primary key value for the entity being created. Frequently, as in the example that we will follow here, those primary key values are determined by reading the "next available" value from some application configuration file, but that is not a requirement.
 
-The Harmony Core framework provides most of the "plumbing" code to make all of this happen, that code is provided in a class named `Harmony.Core.FileIO.RecordPrimaryKeyFactory`. Your primary key factory method will inherit from that class, and then provide custom code by overriding various methods in the parent class.
+The Harmony Core framework provides most of the "plumbing" code to make all of this happen, that code is provided in a class named `Harmony.Core.FileIO.RecordPrimaryKeyFactory`. Your primary key factory method must inherit from that class, and then provide a custom implementation for various methods.
 
 ## The Sample Environment
 
