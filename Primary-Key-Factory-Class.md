@@ -205,9 +205,9 @@ Harmony Core has many extensibility points and one of the patterns that we frequ
 
 If you were to edit the actual file, your changes would be lost the next time that code is re-generated for the project. By providing the custom code in a partial method in a partial class, you overcome that problem.
 
-1. In the Visual Studio Solution Explorer, right-click on the `Services` project and select `Add > Class`.
+6. In the Visual Studio Solution Explorer, right-click on the `Services` project and select `Add > Class`.
 
-2. In the `Add New Item - Services` dialog, set the name of the new file to `StartupCustom.dbl` then click the `Add` button.
+7. In the `Add New Item - Services` dialog, set the name of the new file to `StartupCustom.dbl` then click the `Add` button.
 
 The new class should look like this:
 
@@ -225,13 +225,13 @@ namespace Services
 endnamespace
 ```
 
-3. Change the statement that declares the name of the class by adding the `partial` keyword, and change the name of the class to `Startup` like this:
+8. Change the statement that declares the name of the class by adding the `partial` keyword, and change the name of the class to `Startup` like this:
 
 ```
 public partial class Startup
 ```
 
-4. Add the following code between the class and endclass statements, to declare the partial method:
+9. Add the following code between the class and endclass statements, to declare the partial method:
 
 ```
 partial method ConfigureServicesCustom, void
@@ -243,14 +243,14 @@ endmethod
 
 The final step is to tell Harmony Core about the existence of your custom primary key factory class so that it can start using it.
 
-5. Add two additional import statements near the top of the file:
+10. Add two additional import statements near the top of the file:
 
 ```
 import Harmony.Core.Interface
 import Microsoft.Extensions.DependencyInjection
 ```
 
-6. And finally, add the following code to the new partial method that you recently added:
+11. And finally, add the following code to the new partial method that you recently added:
 
 ```
 services.AddScoped<IPrimaryKeyFactory,PrimaryKeyGenerator>()
@@ -280,57 +280,57 @@ namespace Services
 endnamespace
 ```
 
-7. Save the changes to the source file.
+12. Save the changes to the source file.
 
-8. Right-click on the `Services` project and select `Build`. Check the `Output` window to ensure that the build was successful.
+13. Right-click on the `Services` project and select `Build`. Check the `Output` window to ensure that the build was successful.
 
-```
-1>------ Build started: Project: Services, Configuration: Debug Any CPU ------
-========== Build: 1 succeeded, 0 failed, 4 up-to-date, 0 skipped ==========
-```
+   ```
+   1>------ Build started: Project: Services, Configuration: Debug Any CPU ------
+   ========== Build: 1 succeeded, 0 failed, 4 up-to-date, 0 skipped ==========
+   ```
 
 ## Adding Custom Code to Provide the Relative File
 
 There is one final thing that you need to do before your Primary Key Factory is complete, but this only applies to this sample environment, you would not want to do this in a production environment. The remaining task is to copy in a fresh copy of the "next available" data file each time the service starts. Remember that the code in the sample hosting environment does a similar thing for the actual entity data files.
 
-1. Once again, open the `StartupCustom.dbl` source file that you recently added to the `Services` project.
+14. Once again, open the `StartupCustom.dbl` source file that you recently added to the `Services` project.
 
-2. Add the following code to the procedure division of the existing `ConfigureServicesCustom` partial method.
+15. Add the following code to the procedure division of the existing `ConfigureServicesCustom` partial method.
 
-```
-;;Create a new parameter file
-data parameterFile, string, "DAT:sysparams.ddf"
-data tmpChn = 0
-try
-begin
-    open(tmpChn,i:r,parameterFile)
-    close tmpChn
-    xcall delet(parameterFile)
-end
-catch (e, @NoFileFoundException)
-begin
-    nop
-end
-finally
-begin
-    data sourceFile = parameterFile.ToLower().Replace(".ddf",".txt")
-    xcall copy(sourceFile,parameterFile,1)
-end
-endtry
-```
+    ```
+    ;;Create a new parameter file
+    data parameterFile, string, "DAT:sysparams.ddf"
+    data tmpChn = 0
+    try
+    begin
+        open(tmpChn,i:r,parameterFile)
+        close tmpChn
+        xcall delet(parameterFile)
+    end
+    catch (e, @NoFileFoundException)
+    begin
+        nop
+    end
+    finally
+    begin
+        data sourceFile = parameterFile.ToLower().Replace(".ddf",".txt")
+        xcall copy(sourceFile,parameterFile,1)
+    end
+    endtry
+    ```
 
-3. Save the changes to the source file.
+15. Save the changes to the source file.
 
-3. Right-click on the `Services` project and select `Build`. Check the `Output` window to ensure that the build was successful.
+16. Right-click on the `Services` project and select `Build`. Check the `Output` window to ensure that the build was successful.
 
-```
-1>------ Build started: Project: Services, Configuration: Debug Any CPU ------
-========== Build: 1 succeeded, 0 failed, 4 up-to-date, 0 skipped ==========
-```
+    ```
+    1>------ Build started: Project: Services, Configuration: Debug Any CPU ------
+    ========== Build: 1 succeeded, 0 failed, 4 up-to-date, 0 skipped ==========
+    ```
 
 ## Review
 
-Your service now includes a custom primary key factory class that is capable of generating appropriate primary key values for the five data files that are exposed by your service.
+Your service now includes a custom primary key factory class that is capable of generating appropriate primary key values for the five data files that are exposed by your service, and it is plugged in and ready for use whenever `POST` requests are received.
 
 ***
 > Next topic: [Adding Create Endpoints](Adding-Create-Endpoints)
