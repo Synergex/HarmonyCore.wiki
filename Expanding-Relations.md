@@ -232,7 +232,7 @@ Once again you should see the console window appear, with the messages confirmin
 If you are working with the Harmony Core sample repository and data then these are some of the additional operations that should now be available:
 
 9. Get customer 1 along with the name of their favorite item.
-    * [https://localhost:8086/odata/v1/customers(1)?$expand=REL_Item($select=CommonName)](https://localhost:8086/odata/v1/customers(1)?$expand=REL_Item($select=CommonName))
+    * https://localhost:8086/odata/v1/customers(1)?$expand=REL_Item($select=CommonName)
 
 10. Get customer 1 along with all associated orders.
     * https://localhost:8086/odata/v1/customers(1)?$expand=REL_Orders
