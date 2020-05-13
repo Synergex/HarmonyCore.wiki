@@ -101,12 +101,29 @@ As you can see from the sample code, the entity framework provider (represented 
 
 Also, note the following possible changes:
 
-* If API documentation is being generated (either manually via [API Documentation](Api-Documentation) or automatically via [API Versioning](Api-Versioning) then the new alternate key endpoints will appear in the documentaiton.
-* If [Postman Tests](Postman-Tests) are being generated (more on this later) then additional test operations will be generated into the Postman file. Note that these new tests will not be automatically imported into Postman, you will need to re-import the file in Postman.
+* The new individual property endpoints will appear in the [API documentation](Api=Documentation).
 
-## Building the Project
+## Adding the new Source Files to your Projects
 
-Make sure that you have added the new source files into your `Services.Controllers` Visual Studio project, then rebuild the solution. 
+6. Right-click on the `Services.Controllers` project and select `Add -> Existing Item`.
+
+7. Select and add all of the new source files that end with 'PropertyEndpoints.dbl' (5 files) then click `Add`.
+
+## Building the Code
+
+8. Select `Build > Rebuild Solution` from the Visual Studio menu.
+
+9. Check the Output window, you should see something like this:
+
+   ```
+   1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
+   2>------ Rebuild All started: Project: Services.Models, Configuration: Debug Any CPU ------
+   3>------ Rebuild All started: Project: Services.Controllers, Configuration: Debug Any CPU ------
+   4>------ Rebuild All started: Project: Services.Isolated, Configuration: Debug Any CPU ------
+   5>------ Rebuild All started: Project: Services, Configuration: Debug Any CPU ------
+   6>------ Rebuild All started: Project: Services.Host, Configuration: Debug Any CPU ------
+   ========== Rebuild All: 6 succeeded, 0 failed, 0 skipped ==========
+   ```
 
 ## Testing the New Functionality
 
