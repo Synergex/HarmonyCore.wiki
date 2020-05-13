@@ -211,19 +211,19 @@ If you were to edit the actual file, your changes would be lost the next time th
 
 The new class should look like this:
 
-```
-import System
-import System.Collections.Generic
-import System.Text
+   ```
+   import System
+   import System.Collections.Generic
+   import System.Text
 
-namespace Services
+   namespace Services
 
-    public class StartupCustom
+       public class StartupCustom
 	
-    endclass
+       endclass
 
-endnamespace
-```
+   endnamespace
+   ```
 
 8. Change the statement that declares the name of the class by adding the `partial` keyword, and change the name of the class to `Startup` like this:
 
