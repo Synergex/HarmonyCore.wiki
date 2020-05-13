@@ -53,7 +53,7 @@ In the Harmony Core environment, each of the query features mentioned above can 
 The OData query options do not cause any additional files to be generated, but cause additional content to be generated into various files, specifically:
 
 * Additional OData configuration options were specified in the code of the Startup class.
-* If you are generating API Documentation, or have API Versioning enabled, then you will see the additional capabilities documented in the Swagger documentation.
+* Additional OData query capabilities will now be enabled and active in the [API documentation](Api-Documentation).
 
 ## Building the Code
 
