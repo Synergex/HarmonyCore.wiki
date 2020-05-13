@@ -1,3 +1,5 @@
+![Harmony Core Logo](images/logo.png)
+
 # Microsoft Excel OData Services
 
 Microsoft Excel has the ability to interact with data exposed by OData Services, including Harmony Core OData services. Here is a very basic example of doing so:
@@ -8,3 +10,5 @@ Microsoft Excel has the ability to interact with data exposed by OData Services,
 
 3. Click the `Get Data` button then select `From Other Sources` and `From OData Feed`.
 
+
+![OData in Microsoft Excel](images/MicrosoftExcelODataImport.gif)
