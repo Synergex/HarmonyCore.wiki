@@ -39,6 +39,10 @@
   * Authentication via OAuth 2.0
   * [Authorization](Authorization)
 
+* Using OData Aware Tools
+  * Microsoft Excel
+  * Microsoft PowerBI Desktop
+
 * Advanced Topics
   * [Adapters](Adapters)
   * [API Versioning](Api-Versioning)
