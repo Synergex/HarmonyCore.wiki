@@ -12,8 +12,6 @@ https://localhost:8086/odata/v1/Customers(1)
 
 ## Enabling Single Entity Endpoints
 
-To generate endpoints that expose a collection of all entities you must enable the ENABLE_GET_ALL option:
-
 To generate endpoints that expose a single entity, by primary key, you must enable the `ENABLE_GET_ONE` option:
 
 1. Edit regen.bat and remove the rem comment from the beginning of the line, like this:
