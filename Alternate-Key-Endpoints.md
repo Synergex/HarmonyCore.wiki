@@ -90,18 +90,18 @@ Once again you should see the console window appear, with the messages confirmin
 
 You should be able to interact with the additional endpoints. The new functionality comes in the form of additional GET methods in controllers. For example, if you are working with the Harmony Coree sample repository and data, these are some of the additional operations that should now be available:
 
-* Get all customers in the state of Washington.
-  * https://localhost:8086/odata/v1/customers(State='WA')
+9. Get all customers in the state of Washington.
+   * https://localhost:8086/odata/v1/customers(State='WA')
 
-* Get all items with white flowers.
-  * https://localhost:8086/odata/v1/items(FlowerColor='white')
+10. Get all items with white flowers.
+    * https://localhost:8086/odata/v1/items(FlowerColor='white')
 
-* Get all vendors with a payment terms code of '30'.
-  * https://localhost:8086/odata/v1/vendors(PaymentTermsCode='30')
+11. Get all vendors with a payment terms code of '30'.
+    * https://localhost:8086/odata/v1/vendors(PaymentTermsCode='30')
 
 ## Stop the Service
 
-9. When you are done with your testing, stop the self-hosting application.
+12. When you are done with your testing, stop the self-hosting application.
 
 ***
 > Next topic: [Individual Property Endpoints](Individual-Property-Endpoints)
