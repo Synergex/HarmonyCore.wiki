@@ -165,7 +165,7 @@ As with a `POST` operation, you will notice that the service returned header nam
 
 This time the response should look a little different:
 
-![Post Response Headers](images/PostmanPutUpdatedResponse.png)
+![Post Response Headers](images/PostmanPutUpdatedResponseBody.png)
 
 You just re-executed the `PUT` operation for the same customer, so this time the operation resulted in an existing entity (the one you just created) being `UPDATED`. Notice that the HTTP response this time is 
 
