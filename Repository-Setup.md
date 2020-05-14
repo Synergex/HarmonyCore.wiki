@@ -81,7 +81,7 @@ If you intend to enable user authentication or authorization for your API, you c
 
 See [Field Security](Field-Security) for details on Harmony Core's support for this.
 
-### Example Field Data Postman Tests
+### Example Field Data for Postman Tests
 
 You can add example data that will be used when generating Postman tests for your Harmony Core API. To do this, add the following to the field's long description.
 
