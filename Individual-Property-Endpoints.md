@@ -150,6 +150,11 @@ If you are working with the Harmony Coree sample repository and data, these are 
 
 14. When you are done with your testing, stop the self-hosting application.
 
+## Suppressing Individual Property Endpoints
+
+Enabling individual property endpoints adds endpoints to all of your code generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
+
+
 ***
 > Next topic: [Expanding Relations](Expanding-Relations)
 ***
