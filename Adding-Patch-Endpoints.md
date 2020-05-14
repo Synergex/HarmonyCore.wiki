@@ -238,6 +238,10 @@ Notice that the values of the `Street`, `City`, and `State` properties have been
 
 21. When you are done with your testing, stop the self-hosting application.
 
+## Suppressing Patch Endpoints
+
+Enabling patch endpoints adds endpoints to all of your code generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
+
 
 ***
 > Next topic: [Adding Delete Endpoints](Adding-Delete-Endpoints)
