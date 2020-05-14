@@ -63,11 +63,21 @@ For Harmony Core development you will need the following components installed on
 
 The following tools are also recommended, but not required:
 
-* [Postman](https://www.getpostman.com)
-  * A popular tool for developers to interact with and test HTTP-based services.
+### HTTP Testing Tool
 
-* [JSON Viewer](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh)
-  * A Chrome extension that formats and color-codes JSON data viewed in Chrome
+* A popular tool for developers to interact with and test HTTP-based services.
+  * [Postman](https://www.getpostman.com)
+
+### Browser JSON Formatting Tools
+
+* Google Chrome
+  * An extension that formats and color-codes JSON data viewed in Chrome
+    * [JSON Viewer](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh)
+
+Microsoft Edge (new Chromium Based)
+
+  * An extension that formats and color-codes JSON data viewed in Microsoft Edge
+    * [JSON Beauty Formatter](https://microsoftedge.microsoft.com/addons/detail/gnkhollmadkeccnogckigfedoomffpjd)
 
 ***
 > Next topic: [Solution Templates](Solution-Templates)
