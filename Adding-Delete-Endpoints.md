@@ -135,6 +135,9 @@ Now you should see a `404 Not Found` response because you are trying to delete a
 
 18. When you are done with your testing, stop the self-hosting application.
 
+## Suppressing Delete Endpoints
+
+Enabling delete endpoints adds endpoints to all of your code generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
 
 ***
 > Next topic: [Basic Service Tutorial Review](Basic-Service-Tutorial-Review)
