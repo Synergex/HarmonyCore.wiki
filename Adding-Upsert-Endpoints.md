@@ -6,7 +6,7 @@ The term `Upsert` is used to describe an operation where an entity is `UPdated` 
 
 In Harmony Core, as in many other RESTful web service implementations, an `HTTP PUT` operation is used to perform an upsert operation for an entity.
 
-When performing an HTTP PUT there are several requirements that the client must comply with in order for a new entity to be upserted. The client must:
+When performing an HTTP PUT there are several requirements that the client must comply with in order for an entity to be upserted. The client must:
 
 * Include in the body of the HTTP request the data representing the entity, in JSON format, including valid data for primary properties, and any required fields.
 
