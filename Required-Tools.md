@@ -74,8 +74,7 @@ The following tools are also recommended, but not required:
   * An extension that formats and color-codes JSON data viewed in Chrome
     * [JSON Viewer](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh)
 
-Microsoft Edge (new Chromium Based)
-
+* Microsoft Edge (new Chromium Based)
   * An extension that formats and color-codes JSON data viewed in Microsoft Edge
     * [JSON Beauty Formatter](https://microsoftedge.microsoft.com/addons/detail/gnkhollmadkeccnogckigfedoomffpjd)
 
