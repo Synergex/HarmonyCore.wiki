@@ -153,17 +153,21 @@ Postman will again execute the request, wait for a response, parse the response,
 
 ![Post Response Body](images/PostmanPutCreatedResponseBody.png)
 
-Notice that the primary key in the entity body was set to the value passed in the request URL. Also notice that the HTTP response was `201 (Created)`, indicating that on this occasion the `PUT` operation resulted in a new entity being created.
+Notice that the primary key in the entities' body was set to the value passed in the request URL. Also notice that the HTTP response was `201 (Created)`, indicating that on this occasion the `PUT` operation resulted in a new entity being created.
 
 17. In the response tab-set, click on the `Headers` tab, you should see something like this:
 
-![Post Response Headers](images/PostmanPutResponseHeaders.png)
+![Post Response Headers](images/PostmanPutCreatedResponseHeaders.png)
 
 As with a `POST` operation, you will notice that the service returned header named `Location`, the value of which is the URL that can be used to retrieve the newly created entity. This behavior is defined as part of the REST pattern, but only when new entities are created. If the `PUT` operation had resulted in an entity UPDATE then the `Location` header would not have been included in the response.
 
 18. Click the big blue `Send` button again.
 
-You just re-executed the `PUT` operation for the same customer, so this time the response is different, because the operation resulted in an existing entity (the one you just created) being `UPDATED`. Notice that the HTTP response this time is 
+This time the response should look a little different:
+
+![Post Response Headers](images/PostmanPutUpdatedResponse.png)
+
+You just re-executed the `PUT` operation for the same customer, so this time the operation resulted in an existing entity (the one you just created) being `UPDATED`. Notice that the HTTP response this time is 
 
 18. Click on the `GET Read Customer` request and change the parameter value in the URL to a value of `39` before clicking the big blue `Send` button.
 
