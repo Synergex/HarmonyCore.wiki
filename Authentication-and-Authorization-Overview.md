@@ -12,15 +12,19 @@ Briefly, a JWT is a compact and self-contained way for securely transmitting inf
 
 Once a client has obtained a JWT, it must return it to the server on each subsequent HTTP call. This is done by including a custom HTTP request header named `Authorization`. The JWT is returned as a `Bearer Token` within the Authorization header. You will learn more about this mechanism later in these tutorials. For now all you need to know is that once authorization is enabled in a service:
 
-1. The client must contact an unprotected authorization endpoint, present credentials and receive a JWT.
-2. To access protected endpoints within the service the client must present that JWT to the service during each request.
-3. When receiving a JWT the service will verify the authenticity of the JWT, and ensure that it has not expired.
-4. If the server does not receive a valid JWT for a request to a protected endpoint it will return an HTTP 401 (unauthorized) response.
+* The client must contact an unprotected authorization endpoint, present credentials and receive a JWT.
+
+* To access protected endpoints within the service the client must present that JWT to the service during each request.
+
+* When receiving a JWT the service will verify the authenticity of the JWT, and ensure that it has not expired.
+
+* If the server does not receive a valid JWT for a request to a protected endpoint it will return an HTTP 401 (unauthorized) response.
 
 Harmony Core supports implementing authentication via one of two mechanisms:
 
-1. [Authentication via custom code in your service](Authentication-via-Custom-Code)
-2. Authentication via integration with an OAuth 2.0 server (Microsoft AD with ADFS, Azure AD, IdentityServer, etc.) TUTORIAL COMING SOON.
+* [Authentication via custom code in your service](Authentication-via-Custom-Code)
+
+* Authentication via integration with an OAuth 2.0 server (Microsoft AD with ADFS, Azure AD, IdentityServer, etc.) TUTORIAL COMING SOON.
 
 # Authorization
 
