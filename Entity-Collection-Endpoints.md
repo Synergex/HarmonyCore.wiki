@@ -165,15 +165,7 @@ The data returned by the Orders and OrderItems endpoints is relatively large and
 
 ## Suppressing Entity Collection Endpoints
 
-Enabling entity collection endpoints causes endpoints to be created for in all OData Controllers, for all of the repository structures that you are exposing. But it is possible that you may want to exclude the endpoint for certain structures. As documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control) it is possible to disable the creation of these endpoints on a structure-by-structure basis.
-
-To do so, add the following text into the Long Description field of the structures that you do not wish ho have entity collection endpoints:
-
-```
-NO_GET_ALL_ENDPOINT
-```
-
-After making this change, regenerate your code to remove any existing endpoints from affected controllers.
+Enabling entity collection endpoints adds endpoints to all of your code generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
 
 ***
 > Next topic: [API Documentation](Api-Documentation)
