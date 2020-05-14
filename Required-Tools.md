@@ -16,7 +16,7 @@ For Harmony Core development you will need the following components installed on
 
 * [Synergy/DE](https://www.synergex.com/current-version) 11.1.1 or higher
   * Synergy/DE 32-bit and 64-bit
-  * [Synergy DBL Integration for Visual Studio](https://www.synergex.com/development-tools/) (SDI)
+  * Synergy DBL Integration for Visual Studio
   * We recommend using the very latest version of all Synergy products at all times.
 
 * [CodeGen](https://github.com/Synergex/CodeGen/releases).
@@ -26,17 +26,19 @@ For Harmony Core development you will need the following components installed on
     ```
     codegen -checkversion
     ```
+
 * [Harmony Core Solution Templates](Solution-Templates#installing-the-templates)
-  * These templates make it easy to get up and running quickly within a recommended pre-configured development environment.
+  * Templates to help you get up and running quickly within a recommended pre-configured development environment.
   * Ensure you have the latest templates installed by running this command:
     ```
     dotnet new -i Harmony.Core.ProjectTemplates
     ```
 
 * [Harmony Core Solution Upgrade Tool](Updating-Harmony-Core#obtaining-the-upgrade-tool)
-  * A command-line tool to make it easy to upgrade existing Harmony Core projects to the latest version of Harmony Core, as well as the latest version of other dependant assemblies.
-
-
+  * A command-line tool that upgrades projects created with earlier versions of Harmony Core.
+    * Updates NuGet package references for Harmony Core and dependencies.
+    * Updates CodeGen templates to the match your Harmony Core version.
+    * Updates your [TraditionalBridge](Traditional-Bridge) library code, if present.
   * To find out if you have the tool installed, use this command and look for harmony.core.clitool:
     ```
     dotnet tool list -g
