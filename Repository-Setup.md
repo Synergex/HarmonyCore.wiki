@@ -81,23 +81,15 @@ If you intend to enable user authentication or authorization for your API, you c
 
 See [Field Security](Field-Security) for details on Harmony Core's support for this.
 
-### Example Field Data for Swagger
+### Example Field Data Postman Tests
 
-You can add example data for Swagger doc produced for your Harmony Core API. To do this, add the following to the field's long description.
+You can add example data that will be used when generating Postman tests for your Harmony Core API. To do this, add the following to the field's long description.
 
 ```
 SAMLE_DATA=some_data;
 ```
 
-where some_data is the data you want Swagger to show as an example for the field. 
-
-When you first create a project from the HarmonyCore template, the example repository included in the project defines some sample Swagger data. For example, the long description (the Long Desc tab in Repository) for the NAME field in the CUSTOMERS structure has the following:
-
-```
-SAMPLE_DATA=Abe’s Nursery;
-```
-
-When you run the service and look at Swagger documentation, sample data will be displayed for the field.
+where some_data is the data you want to be used in Postman as example data for the field. 
 
 ## Defining Keys
 
