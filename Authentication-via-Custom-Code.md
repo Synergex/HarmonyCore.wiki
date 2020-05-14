@@ -8,36 +8,62 @@ Even though custom code authentication does not use an OAuth 2.0 server to issue
 
 ## Enabling Custom Authentication
 
-To enable custom authentication, activate the ENABLE_AUTHENTICATION and ENABLE_CUSTOM_AUTHENTICATION options in the regen batch file:
+To enable custom authentication you must enable the `ENABLE_AUTHENTICATION` and `ENABLE_CUSTOM_AUTHENTICATION` options: 
 
-```
-set ENABLE_AUTHENTICATION=-define ENABLE_AUTHENTICATION
-set ENABLE_CUSTOM_AUTHENTICATION=-define ENABLE_CUSTOM_AUTHENTICATION
-```
+1. Edit `regen.bat` and remove the rem comment from the beginning of the line, like this:
+
+   ```
+   set ENABLE_AUTHENTICATION=-define ENABLE_AUTHENTICATION
+   set ENABLE_CUSTOM_AUTHENTICATION=-define ENABLE_CUSTOM_AUTHENTICATION
+   ```
 
 ## Generating the Code
 
-Make sure you save changes to the batch file, then execute it to regenerate your code.
+2 Save your changes to `regen.bat`.
+
+3. If you don't already have a command prompt open in the solution folder, use the `Tools > Command Prompt (x64)` menu option to open a Windows command prompt, and type the following command:
+
+   ```
+   cd ..
+   ```
+
+4. Type the following command to regenerate your code:
+
+   ```
+   regen
+   ```
+
+As the batch file executes you will see various messages confirming which source files are being generated.
+
+5. Look for the word DONE to indicate that all code generation tasks completed successfully.
 
 ## What Changed
 
 Adding the `ENABLE_AUTHENTICATION` and `ENABLE_CUSTOM_AUTHENTICATION` options cause the following changes in the generated code:
 
 * A new source file named `AuthenticationModels.dbl` is generated into the root folder of the `Services.Models` project.
+
 * Two new source files named `AuthenticationController.dbl` and `AuthenticationTools.dbl` are generated into the root folder of the `Services.Controllers` project.
+
 * An additional namespace `Microsoft.AspNetCore.Authorization` is imported into all controller classes.
+
 * All controller classes are decorated with an `{Authorize}` attribute, meaning that the operations in the class can only be accessed by authenticated users.
+
 * If xfServerPlus Migration is enabled then similar changes are made in all `InterfaceController classes`.
+
 * If [Postman tests](Postman-Tests) are being generated, additional operations are added to the Postman tests file, providing examples of obtaining tokens.
+
 * Three additional namespaces `Microsoft.AspNetCore.Authorization`, `Microsoft.AspNetCore.Authentication.JwtBearer` and `Microsoft.IdentityModel.Tokens` are imported into the `Startup` class in the `Services` project.
+
 * Additional code is generated into the `ConfigureServices` and `Configure` methods in the `Services` class.
 
 ## Adding New Code to the Solution
 
 As previously mentioned, activating custom authentication causes three new files to be generated into two of your existing project directories. You need to add those files to your Visual Studio projects.
 
-1. Add the newly generated file `AuthenticationModels.dbl` to the `Services.Models` project.
-3. Add the two newly generated files `AuthenticationController` and `AuthenticationTools.dbl` to the `Services.Controllers` project.
+6. Add the newly generated file `AuthenticationModels.dbl` to the `Services.Models` project.
+
+7. Add the two newly generated files `AuthenticationController` and `AuthenticationTools.dbl` to the `Services.Controllers` project.
 
 Note that unlike with other areas in Harmony Core code generation, these three source files provide a basic working example of how to incorporate custom authentication in your environment, but it is likely that you will need to alter the code to meet your exact requirements. For that reason, the regen batch file generates these files only if they do not exist. If the files exist, they will not be overwritten when re-generating the code.
 
@@ -244,11 +270,11 @@ The code in the method includes some hard-coded logic to verify that the usernam
 
 ## Verifying that Authentication is Required
 
-Rebuild the solution, start the self-hosting application, and attempt to access any endpoint of the service, either using a browser or Postman. For example, try to retrieve all customers:
+8. Rebuild the solution, start the self-hosting application, and attempt to access any endpoint of the service, either using a browser or Postman. For example, try to retrieve all customers:
 
-```
-https://localhost:8086/odata/v1/Customers
-```
+   ```
+   https://localhost:8086/odata/v1/Customers
+   ```
 
 If you used a web browser you will most likely see a response that looks something like this:
 
@@ -275,35 +301,37 @@ From now on, whenever you need to interact with your service, you will need to f
 
 Here is the process for setting up a new "Get Token" request in Postman:
 
-1. In Visual Studio, start your Harmony Core service and check the console window to ensure that it is running.
+9. In Visual Studio, start your Harmony Core service and check the console window to ensure that it is running.
 
-2. Start Postman and make sure you have disabled **SSL Certificate Verification**. This is necessary because you are currently using a "self-signed" SSL certificate that PostMan will not by default trust. To check this, go to `File > Settings` and look on the `General` tab. Check that the switch control next to `SSL Certificate Verification` is set of the `OFF` position.
+10. Start Postman and make sure you have disabled **SSL Certificate Verification**. This is necessary because you are currently using a "self-signed" SSL certificate that PostMan will not by default trust. To check this, go to `File > Settings` and look on the `General` tab. Check that the switch control next to `SSL Certificate Verification` is set of the `OFF` position.
 
-3. A Postman collection is simply a way of grouping tests together, think of it as a folder. If you already have a collection that you want to use, that's OK. If not, create a new one:
-    * In the top left corner, click the `New` button/drop-down and select `Collection`.
-    * Enter a name for the collection, maybe `My Custom Tests` then click the `Create` button.
+A Postman collection is simply a way of grouping tests together, think of it as a folder. If you already have a collection that you want to use, that's OK. If not, create a new one:
+
+10. In the top left corner, click the `New` button/drop-down and select `Collection`.
+
+11. Enter a name for the collection, maybe `My Custom Tests` then click the `Create` button.
 
 You should see the new collection appear on the left side of the UI.
 
-4. Right-click on your chosen collection then select the `Add Request` option.
+12. Right-click on your chosen collection then select the `Add Request` option.
 
-5. Enter a name for the request, type `Get Token` and press the `Save to <CollectionName>` button.
+13. Enter a name for the request, type `Get Token` and press the `Save to <CollectionName>` button.
 
-6. Below the collection, click on the new test, it will currently say `GET  Get Token`. You should see a new tab open in the main body of the utility that looks something like this:
+14. Below the collection, click on the new test, it will currently say `GET  Get Token`. You should see a new tab open in the main body of the utility that looks something like this:
 
-![New Postman Request](images/PostManNewTokenRequest.png)
+    ![New Postman Request](images/PostManNewTokenRequest.png)
 
-7. The first thing you need to do is change the request from a `GET` request to a `POST` request. Do this via the drop-down immediately below where it says `Get Token`.
+15. The first thing you need to do is change the request from a `GET` request to a `POST` request. Do this via the drop-down immediately below where it says `Get Token`.
 
-8. To the right, where it says `Enter request URL`, enter the URL of the new POST operation to create a customer, like this:
+16. To the right, where it says `Enter request URL`, enter the URL of the new POST operation to create a customer, like this:
 
-```
-https://localhost:8086/Authentication/GetToken
-```
+    ```
+    https://localhost:8086/Authentication/GetToken
+    ```
 
 Next, you need to add a `Content-Type` header to tell the service that you are sending `JSON` formatted data in the body of the request.
 
-9. Immediately below where you entered the URL, click on the `Headers` tab, then click in the `Key` field and enter `Content-Type` (you should get IntelliSense style assistance), then click in the `Value` field in the same row and enter the MIME type `application/json` (again, you should get IntelliSense style assistance).
+17. Immediately below where you entered the URL, click on the `Headers` tab, then click in the `Key` field and enter `Content-Type` (you should get IntelliSense style assistance), then click in the `Value` field in the same row and enter the MIME type `application/json` (again, you should get IntelliSense style assistance).
 
 Your window should now look something like this:
 
@@ -311,7 +339,7 @@ Your window should now look something like this:
 
 The final thing you need to do is to provide the data for the new customer record that you want to create.
 
-10. Copy this JSON data to your clipboard:
+18. Copy this JSON data to your clipboard:
 
 ```
 {
@@ -320,19 +348,19 @@ The final thing you need to do is to provide the data for the new customer recor
 }
 ```
 
-11. Back in Postman, click on the `Body` tab, just to the right of the `Headers` tab, click on the `Body` tab, then select the `raw` radio button that appears just below, and `paste` the JSON customer data into the text control below the radio buttons.
+19. Back in Postman, click on the `Body` tab, just to the right of the `Headers` tab, click on the `Body` tab, then select the `raw` radio button that appears just below, and `paste` the JSON customer data into the text control below the radio buttons.
 
 Your window should now look something like this:
 
 ![New Postman Request](images/PostManCompleteTokenRequest.png)
 
-12. Click the `Send` button to issue the POST request to your service. You should see a response like this:
+20. Click the `Send` button to issue the POST request to your service. You should see a response like this:
 
 ![New Postman Request](images/PostManTokenResponse.png)
 
 Notice that the response status is a normal HTTP 200 (OK) response, and notice the data in the response body. It looks garbled, but that's because it is encoded, but that garbled data is your JSON Web Token.
 
-13. Click somewhere in the middle of the JSON Web Token data, then type `Ctrl + A` to select all of the token text, then `Ctrl + C` to copy the token to your clipboard.
+21. Click somewhere in the middle of the JSON Web Token data, then type `Ctrl + A` to select all of the token text, then `Ctrl + C` to copy the token to your clipboard.
 
 By default in the sample generated environment, the token that you just generated is valid for 24 hours and can be used over and over until that time period expires.
 
@@ -340,19 +368,19 @@ By default in the sample generated environment, the token that you just generate
 
 Now that you have a valid JSON Web Token you can use that token to access any protected endpoints within your service. To do so you must pass the token as a "Bearer Token"  via an HTTP XXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
-In the example below we assume that your service is using the Harmonmy Core Sample data, and has been configured to expose individual customers by primary key. If this is not the case then simply use any other protected endpoint below.
+In the example below, we assume that your service is using the Harmonmy Core Sample data, and has been configured to expose individual customers by primary key. If this is not the case then simply use any other protected endpoint below.
 
-1. Right-click on your chosen collection then select the `Add Request` option.
+22. Right-click on your chosen collection then select the `Add Request` option.
 
-2. Enter a name for the request. Type `Get Customer 1` and press the `Save to <CollectionName>` button.
+23. Enter a name for the request. Type `Get Customer 1` and press the `Save to <CollectionName>` button.
 
-3. Below the collection, click on the new test, it will currently say `GET  Get Customer 1`. You should see a new tab open in the main body of the utility that looks something like this:
+24. Below the collection, click on the new test, it will currently say `GET  Get Customer 1`. You should see a new tab open in the main body of the utility that looks something like this:
 
-4. To the right, where it says `Enter request URL`, enter the URL of the new operation to get a single customer, like this:
+25. To the right, where it says `Enter request URL`, enter the URL of the new operation to get a single customer, like this:
 
-```
-https://localhost:8086/odata/v1/Customers(1)
-```
+    ```
+    https://localhost:8086/odata/v1/Customers(1)
+    ```
 
 Your window should now look something like this:
 
@@ -360,15 +388,15 @@ Your window should now look something like this:
 
 The final thing you need to do is to provide the JSON Web Token. 
 
-5. Below where you entered the URL, select the `Authorization` tab then change the `TYPE` value to `Bearer Token` in the drop-down list.
+26. Below where you entered the URL, select the `Authorization` tab then change the `TYPE` value to `Bearer Token` in the drop-down list.
 
-6. To the right you will see a field with a `Token` prompt. Click in the field and type `Ctrl+V` to paste your JSON Web Token into the field.
+27. To the right, you will see a field with a `Token` prompt. Click in the field and type `Ctrl+V` to paste your JSON Web Token into the field.
 
 Your window should now look something like this, although your token data will be different:
 
 ![New Postman Request](images/PostManGetCustomer1RequestComplete.png)
 
-7. Click the blue `Send` button.
+28. Click the blue `Send` button.
 
 If all is well and your token was accepted by the server, you should see an HTTP 200 (OK) response, and you should see the data for customer 1 returned in the response body, like this:
 
@@ -382,10 +410,10 @@ When using Postman, rather than having to configure Bearer Token authentication 
 
 To configure authentication at the collection level:
 
-1. `Right-click` on the collection and in the `EDIT COLLECTION` dialog, select the `Authorization` tab.
+29. `Right-click` on the collection and in the `EDIT COLLECTION` dialog, select the `Authorization` tab.
 
-2. Just like you did in the individual test earlier, select `Bearer Token` under the `TYPE` field, then paste your current token into the `Token` field.
+30. Just like you did in the individual test earlier, select `Bearer Token` under the `TYPE` field, then paste your current token into the `Token` field.
 
-3. Click the `Update` button to save your changes and close the dialog.
+31. Click the `Update` button to save your changes and close the dialog.
 
 Having done this you can go to any individual tests for which you had manually configured the Authorization information and reset the `TYPE` to the default value of `Inherit auth from parent`.
