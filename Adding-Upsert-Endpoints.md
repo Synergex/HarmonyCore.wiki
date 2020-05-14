@@ -18,7 +18,7 @@ If you need to create a new entity but have the primary key value for the new en
 
 ## Enabling Upsert Endpoints
 
-To generate endpoints that allow clients to upsert entities via `PUT` operations you must enable the `ENABLE_PUT` option:
+To generate endpoints that allow clients to upsert entities via `HTTP PUT` operations you must enable the `ENABLE_PUT` option:
 
 1. Edit `regen.bat` and remove the rem comment from the beginning of the line, like this:
 
