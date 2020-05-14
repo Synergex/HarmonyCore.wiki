@@ -167,15 +167,15 @@ This time the response should look a little different:
 
 ![Post Response Headers](images/PostmanPutUpdatedResponseBody.png)
 
-You just re-executed the `PUT` operation for the same customer, so this time the operation resulted in an existing entity (the one you just created) being `UPDATED`. Notice that the HTTP response this time is 
+You just re-executed the `PUT` operation for the same customer, so this time the operation resulted in an existing entity (the one you just created) being `UPDATED`. Notice that the HTTP response this time is a `204 (No content)`. This response indicates a successful update to an existing entity. It is not necessary to return the data for the updated entity to the client, because the client just provided it to the server in the request!
 
-18. Click on the `GET Read Customer` request and change the parameter value in the URL to a value of `39` before clicking the big blue `Send` button.
+19. Click on the `GET Read Customer` request and change the parameter value in the URL to a value of `123` before clicking the big blue `Send` button.
 
-You should see that the GET endpoint was able to retrieve the entity that you just created.
+You should see that the GET endpoint was able to retrieve the entity that you just created and updated.
 
 ## Stop the Service
 
-19. When you are done with your testing, stop the self-hosting application.
+20. When you are done with your testing, stop the self-hosting application.
 
 ***
 > Next topic: [Adding Patch Endpoints](Adding-Patch-Endpoints)
