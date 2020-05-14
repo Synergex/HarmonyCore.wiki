@@ -370,9 +370,39 @@ Notice that the response status is a normal HTTP 200 (OK) response, and notice t
 
 By default in the sample generated environment, the token that you just generated is valid for 24 hours and can be used over and over until that time period expires.
 
-## Using the Token to Access the Service
+## Using your Token to Access your Service
 
-Now that you have a valid JSON Web Token you can use that token to access any protected endpoints within your service. To do so you must pass the token as a "Bearer Token"  via an HTTP XXXXXXXXXXXXXXXXXXXXXXXXXXXX
+Now that you have a valid JSON Web Token you can use that token to access any protected endpoints within your service. To do so you must pass the token as a "Bearer Token" via an HTTP `Authorization header`, that looks like this:
+
+```
+Authorization: Bearer <jwt_goes_here>
+```
+
+In Postman you can specify authorization details at the individual request level, by using the `Authorization` tab in the request tab-set, or a better solution is to specify the details once, at the collection level. By default, all operations in a collection will inherit authorization information from the collection.
+
+To configure authentication at the collection level:
+
+24. `Right-click` on your Postman collection and select `Edit`.
+
+25. In the `EDIT COLLECTION` dialog, select the `Authorization` tab.
+
+26. From the drop-down under the `TYPE` label, select `Bearer Token`.
+
+27. Paste your JWT data into the `Token` field opposite.
+
+28. Click the `Update` button to save your changes to the collection and close the dialog.
+
+You should now be able to access all of the protected endpoints of your service. Bear in mind that JSON Web Tokens have a limited lifetime that is determined by your own code; in the sample code used in this tutorial, JWT's are valid for a period of 24 hours. After that time you will once again be unable to access your service, until you re-visit the GetToken endpoint, obtain a new token, and update the Authorization data in your Postman collection with that new token.
+
+## Stop the Service
+
+29. When you are done with your testing, stop the self-hosting application.
+
+
+
+
+
+
 
 In the example below, we assume that your service is using the Harmonmy Core Sample data, and has been configured to expose individual customers by primary key. If this is not the case then simply use any other protected endpoint below.
 
@@ -410,16 +440,3 @@ If all is well and your token was accepted by the server, you should see an HTTP
 
 You should be able to use the same technique to interact with any other protected operations in your service.
 
-## Postman Collection Authentication
-
-When using Postman, rather than having to configure Bearer Token authentication for each individual request, you can provide the authentication at the collection level. This is preferable as you only need to configure the authentication and provide the token data once. This is particularly useful when the token expires, as it means that you have one place to go to update the token value, and all tests in the collection inherit and use that same authentication information.
-
-To configure authentication at the collection level:
-
-31. `Right-click` on the collection and in the `EDIT COLLECTION` dialog, select the `Authorization` tab.
-
-32. Just like you did in the individual test earlier, select `Bearer Token` under the `TYPE` field, then paste your current token into the `Token` field.
-
-33. Click the `Update` button to save your changes and close the dialog.
-
-Having done this you can go to any individual tests for which you had manually configured the Authorization information and reset the `TYPE` to the default value of `Inherit auth from parent`.
