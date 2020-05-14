@@ -103,6 +103,10 @@ You should be able to interact with the additional endpoints. The new functional
 
 12. When you are done with your testing, stop the self-hosting application.
 
+## Suppressing Alternate Key Endpoints
+
+Enabling alternate key endpoints adds endpoints to all of your code generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
+
 ***
 > Next topic: [Individual Property Endpoints](Individual-Property-Endpoints)
 ***
