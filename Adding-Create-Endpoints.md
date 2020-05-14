@@ -154,6 +154,11 @@ You should see that the GET endpoint was able to retrieve the entity that you ju
 
 19. When you are done with your testing, stop the self-hosting application.
 
+## Suppressing Create Endpoints
+
+Enabling create endpoints adds endpoints to all of your code generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
+
+
 ***
 > Next topic: [Adding Upsert Endpoints](Adding-Upsert-Endpoints)
 ***
