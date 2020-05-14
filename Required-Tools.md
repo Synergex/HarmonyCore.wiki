@@ -65,10 +65,10 @@ For Harmony Core development you will need the following components installed on
 
 The following tools are also recommended, but not required:
 
-### HTTP Testing Tool
+### HTTP Testing Tools
 
-* A popular tool for developers to interact with and test HTTP-based services.
-  * [Postman](https://www.getpostman.com)
+* [Postman](https://www.getpostman.com)
+  * A popular tool for developers to interact with and test HTTP-based services.
 
 ### Browser JSON Formatting Tools
 
