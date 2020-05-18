@@ -2,7 +2,9 @@
 
 # Traditional Bridge
 
-Traditional Bridge is a mechanism that allows traditional Synergy code (external subroutines and functions) to be incorporated into and exposed as part of a Harmony Core Web Service. The traditional Synergy code can execute either on the same system as the Harmony Core service, or on another networked Windows, Unix, Linux or OpenVMS system.
+Traditional Bridge is a mechanism that allows traditional Synergy code (external subroutines and functions) to be incorporated into and exposed as part of a Harmony Core Web Service. The traditional Synergy code can execute either on the same system as the Harmony Core service, or on another networked Windows, UNIX, Linux or OpenVMS system.
+
+The protocol used to interact between Jarmony Core and Traditional Synergy code is known as the [Dynamic Call Protocol](Dynamic-Call-Protocol).
 
 ## The Big Picture
 
