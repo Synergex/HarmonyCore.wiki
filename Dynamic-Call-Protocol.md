@@ -2,7 +2,9 @@
 
 # Dynamic Call Protocol
 
-The dynamic call protocol is the mechanism employed by Harmony Core to allow interaction between the .NET Core code in the Harmony Core service and traditional Synergy code, either on the same a different server. The actual network protocol that is used is a standard protocol called [JSON-RPC 2.0](https://www.jsonrpc.org/specification), with added Content-Length and optional Content-Type headers (the addition of these headers is compatible with the additions documented [here](https://microsoft.github.io/language-server-protocol/specification) in the base protocol section.
+The dynamic call protocol is the mechanism employed by Harmony Core to allow interaction between the .NET Core code in the Harmony Core service and traditional Synergy code, either on the same a different server, and is at the very heart of what Harmony Core calls it's [Traditional Bridge](Traditional-Bridge) mechanism.
+
+The actual network protocol that is used is a standard protocol called [JSON-RPC 2.0](https://www.jsonrpc.org/specification), with added Content-Length and optional Content-Type headers (the addition of these headers is compatible with the additions documented [here](https://microsoft.github.io/language-server-protocol/specification) in the base protocol section.
 
 ## Initial Handshake
 
