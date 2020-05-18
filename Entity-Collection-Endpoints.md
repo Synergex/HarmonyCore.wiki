@@ -4,6 +4,8 @@
 
 Entity collection endpoints allow you to expose collections of all entities, for example, "all customers", "all orders", etc.
 
+[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/89sSeAy-Vco/0.jpg)](https://youtu.be/89sSeAy-Vco)
+
 Here is an example of an entity collection endpoint URL:
 
 ```
