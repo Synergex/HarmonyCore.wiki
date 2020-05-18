@@ -6,7 +6,7 @@ Using the [harmonycore](Solution-Templates#the-harmonycore-template) template is
 
 <video src="VIDEO-CreateBasicSolution.mp4" width="640" height="400" controls preload />
 
-![VIDEO: Creating a Basic Solution](video/VIDEO-CreateBasicSolution.mp4)
+![VIDEO: Creating a Basic Solution](VIDEO-CreateBasicSolution.mp4)
 
 ## Creating the New Solution
 
