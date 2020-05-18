@@ -2,11 +2,11 @@
 
 # Traditional Bridge
 
-Traditional Bridge is a mechanism that allows traditional Synergy code (external subroutines and functions) to be incorporated into and exposed as part of a Harmony Core RESTful Web Service. That Traditional Synergy code can execute either on the same system as the Harmony Core service, or on some other (networked) system.
+Traditional Bridge is a mechanism that allows traditional Synergy code (external subroutines and functions) to be incorporated into and exposed as part of a Harmony Core Web Service. The traditional Synergy code can execute either on the same system as the Harmony Core service, or on another networked Windows, Unix, Linux or OpenVMS system.
 
 ## The Big Picture
 
-At a very high level, this is how a Harmony Core Traditional Bridge environment works:
+At a high level, this is how a Harmony Core Traditional Bridge environment works:
 
 * A traditional Synergy subroutine or function that implements some useful piece of functionality either already exists, or is created. For example, here is a simple routine that adds two numbers together. As you can see the routine has two input parameters to allow two numeric values to be provided, and a third output parameter to allow the sum of the two numbers to be returned.
 
