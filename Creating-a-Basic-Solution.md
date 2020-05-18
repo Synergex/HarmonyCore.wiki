@@ -4,6 +4,10 @@
 
 Using the [harmonycore](Solution-Templates#the-harmonycore-template) template is a quick way to create a basic development environment for a custom Harmony Core service that you can easily customize to meet your exact needs.
 
+<video src="video/VIDEO-CreateBasicSolution.mp4" width="640" height="400" controls preload></video>
+
+![VIDEO: Creating a Basic Solution](video/VIDEO-CreateBasicSolution.mp4)
+
 ## Creating the New Solution
 
 In the following steps, you will create a new development solution from the `harmonycore` template. The template provides the overall solution and project infrastructure is needed to create a custom Harmony Core service and has all of the project and Nuget package references that you might need already in place, but the regen batch file is in a pristine state, and the solution does not contain any pre-generated code. When using this template you are responsible for specifying the data structures and features that your service will have.
