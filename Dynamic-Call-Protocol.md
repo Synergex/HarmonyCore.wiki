@@ -2,12 +2,14 @@
 
 # Dynamic Call Protocol
 
-Traditional bridge uses the [JSON-RPC 2.0 Protocol](https://www.jsonrpc.org/specification) with an added Content-Length and optional Content-Type header. The addition of Content-Length and Content-Type are compatible with the additions documented [here](https://microsoft.github.io/language-server-protocol/specification) in the base protocol section.
+The dynamic call protocol is the mechanism employed by Harmony Core to allow interaction between the .NET Core code in the Harmony Core service and traditional Synergy code, either on the same a different server. The actual network protocol that is used is a standard protocol called [JSON-RPC 2.0](https://www.jsonrpc.org/specification), with added Content-Length and optional Content-Type headers (the addition of these headers is compatible with the additions documented [here](https://microsoft.github.io/language-server-protocol/specification) in the base protocol section.
 
 ## Initial Handshake
+
 In order to signal that the server process is ready and has opened the standard in/out channel, the server process writes `READY` followed by CRLF on all platforms.
 
 ## System Messages
+
 System methods are prefixed with `rpc.` and are called like other methods.
 
 ### Shutdown
@@ -120,7 +122,9 @@ Below is an example of the return JSON object for a method that returns a struct
 
 }
 ```
+
 Return parameter encoding for primitives is the same as it is on the way in. So if we had an alpha out parameter at position 1, the parameter JSON object would look like this.
+
 ```
 {
    "Position":1,
