@@ -4,6 +4,8 @@
 
 [Postman](https://www.getpostman.com) is an application that is frequently used by web service developers to test their APIs; it allows them to fully interact with their HTTP-based web services, using all of the required HTTP methods, and working with things like custom HTTP headers, without the need to write code.
 
+[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/T9Y5D4Grc9k/0.jpg)](https://youtu.be/T9Y5D4Grc9k)
+
 In Harmony Core development environments, if you have chosen to generate OData endpoints, then you also have the option of generating Postman tests for those endpoints that allow you to test them using Postman. This provides you with a quick and easy way of validating whether your APIs are behaving as expected.
 
 Within Postman developers work within a `Workspaces`, and those workspaces contain `Collections`. Each collection is like a root folder within the workspace and is typically used to collect together the various `Requests` for a particular application or API. Within collections, you can optionally use folders to further organize your 'Requests' within the collection. Each `Request` represents a single HTTP operation. For example, a request may define an HTTP GET operation to a specific URL, perhaps the URL of your "get all customers" endpoint.
