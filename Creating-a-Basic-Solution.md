@@ -4,6 +4,7 @@
 
 Using the [harmonycore](Solution-Templates#the-harmonycore-template) template is a quick way to create a basic development environment for a custom Harmony Core service that you can easily customize to meet your exact needs.
 
+<video src="VIDEO-CreateBasicSolution.mp4" width="320" height="200" controls preload></video>
 ![VIDEO: Creating a Basic Solution](VIDEO-CreateBasicSolution.mp4)
 
 ## Creating the New Solution
