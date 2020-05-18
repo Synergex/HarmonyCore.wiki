@@ -4,6 +4,8 @@
 
 In addition to generating OData endpoints that allow entities to be [accessed by their primary key](Single-Entity-Endpoints), usually resulting in a single entity being returned, it is also possible to generate endpoints that access data based on any alternate keys that may be defined for each entity type.
 
+[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/C1mHu48vrsM/0.jpg)](https://youtu.be/C1mHu48vrsM)
+
 Some of these endpoints may result in a single entity being returned, for example, you might access a customer entity via a key associated with their main office telephone number. Other endpoints may result in multiple entities being returned, for example via a key allowing you to access all customers in a particular city or state.
 
 ## Enabling Alternate Key Endpoints

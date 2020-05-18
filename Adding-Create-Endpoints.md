@@ -4,6 +4,8 @@
 
 Create operations are invoked when a client sends an `HTTP POST` request to the main collection endpoint of an entity, and cause a new entity to be created. The primary key value for the new entity will be automatically assigned by [custom code](Primary-Key-Factory-Class) that you must provide.
 
+[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/vdaKyp4nlLA/0.jpg)](https://youtu.be/vdaKyp4nlLA)
+
 When performing an HTTP POST there are several requirements that the client must comply with in order for a new entity to be created. The client must:
 
 * Include in the body of the HTTP request the data representing the new entity, in JSON format, excluding primary key information, but including at least valid data any other required fields.
