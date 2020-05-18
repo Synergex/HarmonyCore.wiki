@@ -55,6 +55,7 @@
   * [Custom Properties](Custom-Properties)
   * [Customizing Generated Code](Customizing-Generated-Code)
   * [Data Objects](DataObjects)
+  * [Dynamic Call Protocol](Dynamic-Call-Protocol)
   * [Environment Variables](Environment-Variables)
   * [Field Security](Field-Security)
   * [File I/O](FileIO)
@@ -66,14 +67,16 @@
   * [Repeatable Unit Tests](Repeatable-Unit-Tests)
   * [Stored Procedure Routing](Stored-Procedure-Routing)
   * [Suppressing OData Metadata](Suppressing-OData-Metadata)
+  * [Traditional Bridge](Traditional-Bridge)
   * [Unit Testing](Unit-Testing)
   * [Updating a Harmony Core Solution](Updating-Harmony-Core)
   * [Updating to 3.1.90](Updating-to-3.1.90-With-Custom-Authentication)
 
-* Traditional Bridge
-  * [Traditional Bridge](Traditional-Bridge)
-  * [Dynamic Call Protocol](Dynamic-Call-Protocol)
-  * [Implementing Traditional Bridge](Implementing-Traditional-Bridge)
+* [Tutorial 3: Incorporating Custom Code](Incorporating-Custom-Code)
+  * [X](X)
+
+* [Tutorial 4: Implementing Traditional Bridge](Implementing-Traditional-Bridge)
+  * [X](X)
 
 * Miscellaneous
   * [Documentation Roadmap](Harmony-Core-Documentation-Roadmap)
