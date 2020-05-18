@@ -10,11 +10,11 @@
   * [Repository Setup](Repository-Setup)
   * [SSL Certificate](SSL-Certificate)
 
-* Tutorial 1: Creating a Fully Configured Demo Service
+* [Tutorial 1: Creating a Fully Configured Demo Service](Tutorial-1-Building-a-Demo-Service)
   * [Creating a Demo Solution](Creating-a-Demo-Solution)
   * [Development Environment Tour](Development-Environment-Tour)
 
-* Tutorial 2: Building a Service Step-by-Step
+* [Tutorial 2: Building a Service Step-by-Step](Tutorial-1-Building-a-Basic-Service)
   * [Creating a Basic Solution](Creating-a-Basic-Solution)
   * [Enabling OData Support](Enabling-OData-Support)
   * [Configuring Self Hosting](Configuring-Self-Hosting)
