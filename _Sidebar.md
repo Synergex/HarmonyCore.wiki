@@ -42,6 +42,7 @@
 * Using OData Aware Tools
   * [Microsoft Excel](Microsoft-Excel)
   * [Microsoft PowerBI Desktop](Microsoft-PowerBI-Desktop)
+  * [LINQPad](LINQPad)
 
 * Advanced Topics
   * [Adapters](Adapters)
