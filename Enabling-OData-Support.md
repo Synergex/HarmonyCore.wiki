@@ -4,6 +4,8 @@
 
 Before you can start really implementing your RESTful API by choosing to add various types of endpoints, etc., you first need to get various pieces of "scaffolding" code in place to support a basic OData environment.
 
+[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/rF3rRiuhsmw/0.jpg)](https://youtu.be/rF3rRiuhsmw)
+
 As you probably already know, data-centric Harmony Core OData services rely heavily on the automatic generation of code, and that code generation is based on three things:
 
 * Information about your data structures and files, obtained from your repository.
