@@ -4,6 +4,8 @@
 
 The Microsoft library that we use to implement API versioning also has the ability to automatically produce Swagger API documentation for the web service, and this behavior is now enabled by default in all Harmony Core services.
 
+[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/H6HMag3UtG0/0.jpg)](https://www.youtube.com/watch?v=H6HMag3UtG0)
+
 You will notice that each time you start the self-hosting application, it displays the URL where the runtime-generated API documentation can be viewed. If you are working in a standard Harmony Core environment, this URL will be:
 
 * https://localhost:8086/api-docs
