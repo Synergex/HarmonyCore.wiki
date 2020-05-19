@@ -19,14 +19,14 @@ However, if you created your Harmony Core development environment by using the b
 Traditional Bridge is comprised of several component parts:
 
 * Traditional Synergy library code
-  * This code is primarily concerned with dealing with the sending and receiving of messages via the [X](X), dealing with the serialization and deserialization of JSON data, and providing you with useful helper methods to allow you to receive and return parameters and return values.
+  * This code is primarily concerned with dealing with the sending and receiving of messages via the [Dynamic Call Protocol](Dynamic-Call-Protocol), dealing with the serialization and deserialization of JSON data, and providing you with useful helper methods to allow you to receive and return parameters and return values on the traditional Synergy side.
 
 * .NET Core Library code
-  * This code is primarily concerned 
+  * This code is also primarily concerned with dealing with the sending and receiving of messages via the [Dynamic Call Protocol](Dynamic-Call-Protocol), dealing with the serialization and deserialization of JSON data, and providing you with useful helper methods to allow you to receive and return parameters and return values on the .NET Core side.
 
 * CodeGen templates
-
-
+  * Various templates that can be used to generate various kinds of useful content, both on the traditional Synergy and Synergy .NET sides.
+  * Most of these templates are related to xfServerPlus migration, but some may be useful when manually creating solutions, particularly if complex types (records) are being passed around between environments.
 
 ## Implementing Traditional Bridge
 
