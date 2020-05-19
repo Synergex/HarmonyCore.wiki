@@ -45,18 +45,19 @@ This tutorial uses the manual implementation method, but the [xfServerPlus Migra
 
 On the traditional Synergy side, the steps will be:
 
-* Add a Traditional Bridge Project
-* Add Traditional Bridge Library Code
-* Add Traditional Synergy Routines
-* Add Dispatcher Classes
-* Add Main Dispatcher Class
-* Add Traditional Bridge Host
+* [Add a Traditional Bridge Project](Tutorial-4-Add-Traditional-Bridge-Project)
+* [Add Traditional Bridge Library Code](Tutorial-4-Add-Traditional-Bridge-Library-Code)
+* [Add Traditional Bridge Routines](Tutorial-4-Add-Traditional-Bridge-Routines)
+* [Add Dispatcher Classes](Tutorial-4-Add-Dispatcher-Classes)
+* [Add Main Dispatcher Class](Tutorial-4-Add-Main-Dispatcher-Class)
+* [Add Traditional Bridge Host](Tutorial-4-Add-Traditional-Bridge-Host)
 
 And on the .NET Core side, the steps will be:
 
-* Add a Helper Service Class
-* Register Helper Service Class
-* Add Controller Class 
+* [Add Helper Service Class](Tutorial-4-Add-Helper-Service-Class)
+* [Add Controller Class](Tutorial-4-Add-Controller-Class)
+* [Configure Traditional Bridge Environment](Tutorial-4-Configure-Traditional-Bridge-Environment)
+* [Test Traditional Bridge](Tutorial-4-Test-Traditional-Bridge)
 
 ***
 > Next topic: [Add Traditional Bridge Project](Tutorial-4-Add-Traditional-Bridge-Project)
