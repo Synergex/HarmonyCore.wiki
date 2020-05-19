@@ -7,5 +7,5 @@ A Traditional Bridge implementation results in a simple configuration: a runnabl
 
 
 ***
-> Next topic: [Add Traditional Bridge Library Code](Tutorial-4-03-Add-Traditional-Bridge-Library-Code)
+> Next topic: [Add Traditional Bridge Library Code](Tutorial-04-03-Add-Traditional-Bridge-Library-Code)
 ***

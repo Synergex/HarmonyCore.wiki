@@ -98,5 +98,5 @@ endnamespace
 
 
 ***
-> Next topic: [Add Main Dispatcher Class](Tutorial-4-06-Add-Main-Dispatcher-Class)
+> Next topic: [Add Main Dispatcher Class](Tutorial-04-06-Add-Main-Dispatcher-Class)
 ***
