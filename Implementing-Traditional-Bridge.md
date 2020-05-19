@@ -46,7 +46,7 @@ This tutorial uses the manual implementation method, but the [xfServerPlus Migra
 On the traditional Synergy side, the steps will be:
 
 * [Add a Traditional Bridge Project](#add-a-traditional-bridge-project)
-* [Add Traditional Bridge Library Code]()
+* [Add Traditional Bridge Library Code](#add-traditional-bridge-library-code)
 * [Add Traditional Synergy Routines](#Add-traditional-synergy-routines)
 * [Implement Dispatchers](#Implement-dispatchers)
 * [Register Dispatchers](#Register-dispatchers)
