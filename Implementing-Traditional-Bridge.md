@@ -23,10 +23,11 @@ There are two ways to implement Traditional Bridge, and depending on your requir
 
 * Manual implementation
   * Building a Traditional Bridge environment based on hand-written code.
-* xfServerPlus Migration
+
+* [xfServerPlus Migration](xfServerPlus-Migration)
   * Using CodeGen to generate a Traditional Bridge environment based on xfServerPlus methods defined in a `Synergy Method Catalog`.
 
-This tutorial uses the manual implementation method, but the [xfServerPlus Migration]() method will be covered by an alternate tutorial.
+This tutorial uses the manual implementation method, but the [xfServerPlus Migration](xfServerPlus-Migration) method will be covered by an alternate tutorial.
 
 * [Add or Reference Traditional Synergy Routines](#Add-or-reference-traditional-synergy-routines)
 * [Add OData Resources (Controllers)](#Add-odata-resources-controllers) 
