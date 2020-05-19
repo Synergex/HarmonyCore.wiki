@@ -145,5 +145,5 @@ endclass
 
 
 ***
-> Next topic: []()
+> Next topic: [Add Controller Class](Tutorial-4-Add-Controller-Class)
 ***
