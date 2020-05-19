@@ -12,13 +12,15 @@ In the following steps, we’ll create a solution from the `harmonydemo` templat
 
 To create a new solution:
 
+1. Open a Windows command prompt and move to the location where you would like the solution to be created.
+
 1. Make sure the template is installed on your machine, and that you have the latest version available:
 
    ```
    dotnet new -i Harmony.Core.ProjectTemplates
    ```
 
-2. Open a Windows command prompt and move to the location where you would like the solution to be created.
+You should see a bunch of messages starting with `Restore completed in...`
 
 In the next step, a subfolder will be created in this location, and files and folders for the new solution will be added to that subfolder.
 
