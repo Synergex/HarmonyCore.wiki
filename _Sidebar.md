@@ -82,6 +82,7 @@
   * [Add Dispatcher Classes](Tutorial-4-Add-Dispatcher-Classes)
   * [Add Main Dispatcher Class](Tutorial-4-Add-Main-Dispatcher-Class)
   * [Add Traditional Bridge Host](Tutorial-4-Add-Traditional-Bridge-Host)
+  * [Add Helper Service Class](Tutorial-4-Add-Helper-Service-Class)
 
 * [Tutorial 5: Traditional Bridge xfServerPlus Migration](xfServerPlus-Migration)
   * [X](X)
