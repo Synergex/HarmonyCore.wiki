@@ -2,47 +2,31 @@
 
 # Development Environment Tour
 
-***
-
 ## publish.bat
 
 This batch file contains an example of how to publish a runtime instance of your Harmony Core web service to a folder named PUBLISH. Once published you could, for example, configure IIS to host the application.
-
-***
 
 ## regen.bat
 
 This batch file contains all of the settings and commands that are used to generate the source code for your Harmony Core web service, based on the repository structures that are listed in the `DATA_STRUCTURES` environment variable.
 
-***
-
 ## UserDefinedTokens.tkn
 
 This is a CodeGen user-defined tokens file; it contains values that are associated with several user-defined tokens that in turn are referenced in several of the CodeGen templates that are used to generate the code for your Harmony Core services.
-
-***
 
 ## Templates Folder
 
 This folder contains the main Harmony Core CodeGen templates that are used to generate data-centric OData services.
 
-***
-
 ## Templates\SignalR Folder
 
 This folder contains CodeGen templates that are used to generate a SignalR hub for the methods in a Synergy Method Catalog interface. The use of this template is related to [xfServerPlus Migration](Tutorial-05-01-xfServerPlus-Migration).
-
-***
 
 ## Templates\TraditionalBridge Folder
 
 This folder contains CodeGen templates that are primarily used to generate code to expose the methods in a Synergy Method Catalog interface via [Traditional Bridge](Traditional-Bridge). The use of this template is mainly related to [xfServerPlus Migration](Tutorial-05-01-xfServerPlus-Migration).
 
-***
-
 ## Repository Project
-
-***
 
 ## Services Project
 
@@ -94,8 +78,6 @@ Currently the code in the file:
 
 Once again additional code will be added to the Startup class as we progress through the workshop and enable additional features.
 
-***
-
 ## Services.Controllers Project
 
 **Examine a Controller Class**
@@ -108,11 +90,7 @@ Each of the controller classes has a constructor which receives an instance of t
 
 Currently, the controller classes don't actually expose any web service endpoints, but that will change as you enable various code generation options as you build out your REST API. Many of the options in regen.bat result in additional code being generated into the controller classes.
 
-***
-
 ## Services.HostServices.Isolated Project
-
-***
 
 ## Services.Models Project
 
@@ -167,8 +145,4 @@ An instance of the DbContext class provides the mechanism by which your code int
 
 ### TraditionalBridge Project
 
-***
-
 ## NuGet Package References
-
-***
