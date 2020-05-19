@@ -10,7 +10,7 @@
   * [Tutorials](Tutorials)
 
 * [Tutorial 1: Creating a Demo Service](Tutorial-01-01-Building-a-Demo-Service)
-  * [Creating a Demo Solution](Tutorial-01-02-Creating-a-Demo-Solution)
+  * [Creating a Demo Solution](Tutorial-01-02-Creating-a-Demo-Service)
   * [Development Environment Tour](Tutorial-01-03-Development-Environment-Tour)
 
 * [Tutorial 2: Building a Service From Scratch](Tutorial-02-01-Building-a-Service-From-Scratch)
