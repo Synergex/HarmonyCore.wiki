@@ -45,7 +45,7 @@ This tutorial uses the manual implementation method, but the [xfServerPlus Migra
 
 On the traditional Synergy side, the steps will be:
 
-* [Add a Traditional Bridge Project](#add-a-traditional-bridge-project)
+* Add a Traditional Bridge Project
 * [Add Traditional Bridge Library Code](#add-traditional-bridge-library-code)
 * [Add Traditional Synergy Routines](#add-traditional-synergy-routines)
 * [Implement Dispatchers](#implement-dispatchers)
@@ -58,9 +58,10 @@ And on the .NET Core side, the steps will be:
 * [Register Client-Callable Wrappers](#Register-client-callable-wrappers)
 * [Add OData Resources (Controllers)](#Add-odata-resources-controllers) 
 
-## Add a Traditional Bridge project
 
-A Traditional Bridge implementation results in a simple configuration: a runnable DBR (TraditionalBridgeHost.dbr) that listens on standard in/out using the [JSON RPC 2.0 protocol](https://www.jsonrpc.org/specification). 
+
+
+
 
 ## Add Traditional Bridge Library Code
 
