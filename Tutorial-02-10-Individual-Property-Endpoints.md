@@ -158,5 +158,5 @@ Enabling individual property endpoints adds endpoints to all of your code genera
 
 
 ***
-> Next topic: [Expanding Relations](Expanding-Relations)
+> Next topic: [Expanding Relations](Tutorial-02-11-Expanding-Relations)
 ***

@@ -59,5 +59,5 @@ This is all very useful information for a programmer who intends to write code t
 5. When you are finished, stop the service by terminating the self-hosting program.
 
 ***
-> Next topic: [Single Entity Endpoints](Single-Entity-Endpoints)
+> Next topic: [Single Entity Endpoints](Tutorial-02-07-Single-Entity-Endpoints)
 ***

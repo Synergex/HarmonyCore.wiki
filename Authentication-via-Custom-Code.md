@@ -51,7 +51,7 @@ Adding the `ENABLE_AUTHENTICATION` and `ENABLE_CUSTOM_AUTHENTICATION` options ca
 
 * If xfServerPlus Migration is enabled then similar changes are made in all `InterfaceController classes`.
 
-* If [Postman tests](Postman-Tests) are being generated, additional operations are added to the Postman tests file, providing examples of obtaining tokens.
+* If [Postman tests](Tutorial-02-12-Postman-Tests) are being generated, additional operations are added to the Postman tests file, providing examples of obtaining tokens.
 
 * Three additional namespaces `Microsoft.AspNetCore.Authorization`, `Microsoft.AspNetCore.Authentication.JwtBearer` and `Microsoft.IdentityModel.Tokens` are imported into the `Startup` class in the `Services` project.
 

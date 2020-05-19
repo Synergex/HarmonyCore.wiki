@@ -20,5 +20,5 @@ Creating, updating, patching, and deleting an entity is similar, except that a d
 | DELETE      | Deletes an entity. |
 
 ***
-> Next topic: [Adding a Primary Key Factory](Primary-Key-Factory-Class)
+> Next topic: [Adding a Primary Key Factory](Tutorial-02-14-Primary-Key-Factory-Class)
 ***

@@ -170,5 +170,5 @@ The data returned by the Orders and OrderItems endpoints is relatively large and
 Enabling entity collection endpoints adds endpoints to all of your code generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
 
 ***
-> Next topic: [API Documentation](Api-Documentation)
+> Next topic: [API Documentation](Tutorial-02-06-API-Documentation)
 ***

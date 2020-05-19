@@ -2,7 +2,7 @@
 
 # Adding Create Endpoints
 
-Create operations are invoked when a client sends an `HTTP POST` request to the main collection endpoint of an entity, and cause a new entity to be created. The primary key value for the new entity will be automatically assigned by [custom code](Primary-Key-Factory-Class) that you must provide.
+Create operations are invoked when a client sends an `HTTP POST` request to the main collection endpoint of an entity, and cause a new entity to be created. The primary key value for the new entity will be automatically assigned by [custom code](Tutorial-02-14-Primary-Key-Factory-Class) that you must provide.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/vdaKyp4nlLA/0.jpg)](https://youtu.be/vdaKyp4nlLA)
 
@@ -14,12 +14,12 @@ When performing an HTTP POST there are several requirements that the client must
 
 * Include an HTTP request header named `Content-Length` that specifies the length of the data (in bytes) being sent in the request body. Note that some client tools, including Postman, will add this header automatically based on the data you pass.
 
-If you need to create a new entity but have the primary key value for the new entity provided by the client, use an [Upsert operation](Adding-Upsert-Endpoints) instead.
+If you need to create a new entity but have the primary key value for the new entity provided by the client, use an [Upsert operation](Tutorial-02-16-Adding-Upsert-Endpoints) instead.
 
 ## Enabling Create Endpoints
 
 ***
-**IMPORTANT**: Before enabling create endpoints you MUST have completed both the [Postman Tests](Postman-Tests) and [Adding a Primary Key Factory](Primary-Key-Factory-Class) topics.
+**IMPORTANT**: Before enabling create endpoints you MUST have completed both the [Postman Tests](Tutorial-02-12-Postman-Tests) and [Adding a Primary Key Factory](Tutorial-02-14-Primary-Key-Factory-Class) topics.
 ***
 
 To generate endpoints that allow clients to create new entities via `POST` operations you must enable the `ENABLE_POST` option:
@@ -77,11 +77,11 @@ endmethod
 
 The sample code above was taken from `CustomersController.dbl`, and as you can see the code accepts a single customer object containing that contains the data for the customer to be created. Notice that the `aCustomer` parameter is decorated with an attribute `{FromBody}`, indicating that the data must be provided via the body of the HTTP request.
 
-The one line of code that we left in the procedure division is, in this example `ModelState.Remove("CustomerNumber")`. This code ensures that any primary key value provided by the client is removed. Remember that with POST operations the primary key will be provided by the custom [primary key factory class](Primary-Key-Factory-Class).
+The one line of code that we left in the procedure division is, in this example `ModelState.Remove("CustomerNumber")`. This code ensures that any primary key value provided by the client is removed. Remember that with POST operations the primary key will be provided by the custom [primary key factory class](Tutorial-02-14-Primary-Key-Factory-Class).
 
 You will find similar new code in all of your other controllers.
 
-If you are generating [Postman Tests](Postman-Tests) then a new POST request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. The instructions will walk you through doing this later.
+If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests) then a new POST request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. The instructions will walk you through doing this later.
 
 ## Building the Code
 
@@ -162,5 +162,5 @@ Enabling create endpoints adds endpoints to all of your code generated OData Con
 
 
 ***
-> Next topic: [Adding Upsert Endpoints](Adding-Upsert-Endpoints)
+> Next topic: [Adding Upsert Endpoints](Tutorial-02-16-Adding-Upsert-Endpoints)
 ***

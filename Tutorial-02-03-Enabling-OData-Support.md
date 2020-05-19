@@ -265,5 +265,5 @@ You don't have a fully working solution yet, but to check that things are in goo
 All of the code that was just generated should compile, but the Services.Host project will currently fail. The reason for the failure is that the project does not currently contain any self-hosting code.
 
 ***
-> Next topic: [Configuring Self Hosting](Configuring-Self-Hosting)
+> Next topic: [Configuring Self Hosting](Tutorial-02-04-Configuring-Self-Hosting)
 ***

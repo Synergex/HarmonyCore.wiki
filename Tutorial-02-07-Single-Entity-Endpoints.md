@@ -133,5 +133,5 @@ You should see a JSON response that includes the full record for the specified c
 Enabling single entity endpoints adds endpoints to all of your code generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
 
 ***
-> Next topic: [OData Query Support](OData-Query-Support)
+> Next topic: [OData Query Support](Tutorial-02-08-OData-Query-Support)
 ***

@@ -210,7 +210,7 @@ You should see the API documentation home page that looks something like this:
 
 Notice the text **No operations defined in spec!** This is because the API documentation for Harmony Core services is generated at runtime based on the web service endpoints exposed by the service, and your service does not currently expose any endpoints.
 
-You will learn more about [API Documentation](API-Documentation) once you have added some useful endpoints to your web service.
+You will learn more about [API Documentation](Tutorial-02-06-API-Documentation) once you have added some useful endpoints to your web service.
 
 ## Stop the Service
 
@@ -219,5 +219,5 @@ You will learn more about [API Documentation](API-Documentation) once you have a
 22. Check the `SampleData` folder, you should find that the five ISAM files have been deleted.
 
 ***
-> Next topic: [Entity Collection Endpoints](Entity-Collection-Endpoints)
+> Next topic: [Entity Collection Endpoints](Tutorial-02-05-Entity-Collection-Endpoints)
 ***

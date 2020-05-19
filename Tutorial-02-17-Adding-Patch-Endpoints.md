@@ -97,7 +97,7 @@ We left a little bit of code that we left in the procedure division does two thi
 
 You will find similar new code in all of your other controllers.
 
-If you are generating [Postman Tests](Postman-Tests) then a new PATCH request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. The instructions will walk you through doing this later.
+If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests) then a new PATCH request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. The instructions will walk you through doing this later.
 
 ## Building the Code
 
@@ -246,5 +246,5 @@ Enabling patch endpoints adds endpoints to all of your code generated OData Cont
 
 
 ***
-> Next topic: [Adding Delete Endpoints](Adding-Delete-Endpoints)
+> Next topic: [Adding Delete Endpoints](Tutorial-02-18-Adding-Delete-Endpoints)
 ***

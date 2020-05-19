@@ -55,7 +55,7 @@ In the Harmony Core environment, each of the query features mentioned above can 
 The OData query options do not cause any additional files to be generated, but cause additional content to be generated into various files, specifically:
 
 * Additional OData configuration options were specified in the code of the Startup class.
-* Additional OData query capabilities will now be enabled and active in the [API documentation](Api-Documentation).
+* Additional OData query capabilities will now be enabled and active in the [API documentation](Tutorial-02-06-API-Documentation).
 
 ## Building the Code
 
@@ -101,5 +101,5 @@ For example, if you are using the Harmony Core sample data, and have the `ENABLE
 10. When you are done with your testing, stop the self-hosting application.
 
 ***
-> Next topic: [Alternate Key Endpoints](Alternate-Key-Endpoints)
+> Next topic: [Alternate Key Endpoints](Tutorial-02-09-Alternate-Key-Endpoints)
 ***

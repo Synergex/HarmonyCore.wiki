@@ -80,7 +80,7 @@ Notice that on successful completion the code returns a value of `NoContent()`, 
 
 You will find similar new code in all of your other controllers.
 
-If you are generating [Postman Tests](Postman-Tests) then a new DELETE request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. The instructions will walk you through doing this later.
+If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests) then a new DELETE request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. The instructions will walk you through doing this later.
 
 ## Building the Code
 

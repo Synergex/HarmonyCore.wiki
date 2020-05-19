@@ -90,7 +90,7 @@ This URL would be used to return all of the information for customer 1, and in a
 
 In the example above, the customer only has two orders on file.
 
-Of course, you can combine the use of `$expand` with the other OData operations discussed in [OData Query Support](OData-Query-Support). For example, you could use `$select` to constrain the properties that are returned for the customer record, like this:
+Of course, you can combine the use of `$expand` with the other OData operations discussed in [OData Query Support](Tutorial-02-08-OData-Query-Support). For example, you could use `$select` to constrain the properties that are returned for the customer record, like this:
 
 ```
 https://localhost:8086/odata/v1/customers(1)?$select=CustomerNumber,Name&$expand=REL_Orders
@@ -208,7 +208,7 @@ Enabling this option does not cause any additional source files to be generated.
 
 * A new OData option (builder.Expand()) is added to the OData configuration code in the Startup class.
 
-* Additional parameter options (support for $expand) are added to the [API documentation](Api-Documentation) for various operations.
+* Additional parameter options (support for $expand) are added to the [API documentation](Tutorial-02-06-API-Documentation) for various operations.
 
 ## Building the Code
 
@@ -247,5 +247,5 @@ If you are working with the Harmony Core sample repository and data then these a
 12. When you are done with your testing, stop the self-hosting application.
 
 ***
-> Next topic: [Postman Tests](Postman-Tests)
+> Next topic: [Postman Tests](Tutorial-02-12-Postman-Tests)
 ***

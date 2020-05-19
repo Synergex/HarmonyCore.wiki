@@ -2,7 +2,7 @@
 
 # Alternate Key Endpoints
 
-In addition to generating OData endpoints that allow entities to be [accessed by their primary key](Single-Entity-Endpoints), usually resulting in a single entity being returned, it is also possible to generate endpoints that access data based on any alternate keys that may be defined for each entity type.
+In addition to generating OData endpoints that allow entities to be [accessed by their primary key](Tutorial-02-07-Single-Entity-Endpoints), usually resulting in a single entity being returned, it is also possible to generate endpoints that access data based on any alternate keys that may be defined for each entity type.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/C1mHu48vrsM/0.jpg)](https://youtu.be/C1mHu48vrsM)
 
@@ -42,7 +42,7 @@ No additional files will be generated as a result of  this change; the option en
 
 * A new get method (endpoint) will be added in the controller classes, one for each alternate key.
 
-* New alternate key endpoints will appear in the [API documentation](Api-Documentation).
+* New alternate key endpoints will appear in the [API documentation](Tutorial-02-06-API-Documentation).
 
 Here is an example of an alternate key endpoint method, taken from `CustomersController.dbl`:
 
@@ -110,5 +110,5 @@ You should be able to interact with the additional endpoints. The new functional
 Enabling alternate key endpoints adds endpoints to all of your code generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
 
 ***
-> Next topic: [Individual Property Endpoints](Individual-Property-Endpoints)
+> Next topic: [Individual Property Endpoints](Tutorial-02-10-Individual-Property-Endpoints)
 ***

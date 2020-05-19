@@ -335,5 +335,5 @@ There is one final thing that you need to do before your Primary Key Factory is 
 Your service now includes a custom primary key factory class that is capable of generating appropriate primary key values for the five data files that are exposed by your service, and it is plugged in and ready for use whenever `POST` requests are received.
 
 ***
-> Next topic: [Adding Create Endpoints](Adding-Create-Endpoints)
+> Next topic: [Adding Create Endpoints](Tutorial-02-15-Adding-Create-Endpoints)
 ***

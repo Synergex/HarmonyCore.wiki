@@ -16,7 +16,7 @@ When performing an HTTP PUT there are several requirements that the client must 
 
 * Include an HTTP request header named `Content-Length` that specifies the length of the data (in bytes) being sent in the request body. Note that some client tools, including Postman, will add this header automatically based on the data you pass.
 
-If you need to create a new entity but have the primary key value for the new entity generated on the server, use a [reate operation](Adding-Create-Endpoints) instead.
+If you need to create a new entity but have the primary key value for the new entity generated on the server, use a [reate operation](Tutorial-02-15-Adding-Create-Endpoints) instead.
 
 ## Enabling Upsert Endpoints
 
@@ -100,7 +100,7 @@ We left a little bit of code that we left at the top of the procedure division d
 
 You will find similar new code in all of your other controllers.
 
-If you are generating [Postman Tests](Postman-Tests) then a new PUT request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. The instructions will walk you through doing this later.
+If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests) then a new PUT request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. The instructions will walk you through doing this later.
 
 ## Building the Code
 
@@ -185,5 +185,5 @@ Enabling upsert endpoints adds endpoints to all of your code generated OData Con
 
 
 ***
-> Next topic: [Adding Patch Endpoints](Adding-Patch-Endpoints)
+> Next topic: [Adding Patch Endpoints](Tutorial-02-17-Adding-Patch-Endpoints)
 ***
