@@ -81,6 +81,7 @@
   * [Add Traditional Bridge Routines](Tutorial-4-Add-Traditional-Bridge-Routines)
   * [Add Dispatcher Classes](Tutorial-4-Add-Dispatcher-Classes)
   * [Add Main Dispatcher Class](Tutorial-4-Add-Main-Dispatcher-Class)
+  * [Add Traditional Bridge Host](Tutorial-4-Add-Traditional-Bridge-Host)
 
 * [Tutorial 5: Traditional Bridge xfServerPlus Migration](xfServerPlus-Migration)
   * [X](X)
