@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Implementing Traditional Bridge 
+# Tutorial 4: Implementing Traditional Bridge 
 
 Traditional Bridge enables you to expose traditional Synergy routines (external functions and subroutines) via OData endpoints as part of a Harmony Core web service.
 
