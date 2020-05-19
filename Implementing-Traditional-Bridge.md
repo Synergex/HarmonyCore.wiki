@@ -43,38 +43,34 @@ There are two ways to implement Traditional Bridge, and depending on your requir
 
 This tutorial uses the manual implementation method, but the [xfServerPlus Migration](xfServerPlus-Migration) method will be covered by an alternate tutorial.
 
-The basic steps will be:
+On the traditional Synergy side, the steps will be:
 
 * Add a Traditional Bridge project to the solution
 * Download and add the Traditional Bridge library code to the project
-* [Add or Reference Traditional Synergy Routines](#Add-or-reference-traditional-synergy-routines)
+* [Add Traditional Synergy Routines](#Add-traditional-synergy-routines)
 * [Implement Dispatchers](#Implement-dispatchers)
 * [Register Dispatchers](#Register-dispatchers)
 * Configure the Traditional Bridge hosting application
 
+And on the .NET Core side, the steps will be:
 
-* [Add OData Resources (Controllers)](#Add-odata-resources-controllers) 
 * [Create Client-Callable Wrappers](#Create-client-callable-wrappers)
 * [Register Client-Callable Wrappers](#Register-client-callable-wrappers)
+* [Add OData Resources (Controllers)](#Add-odata-resources-controllers) 
+
+## Add a Traditional Bridge project
 
 A Traditional Bridge implementation results in a simple configuration: a runnable DBR (TraditionalBridgeHost.dbr) that listens on standard in/out using the [JSON RPC 2.0 protocol](https://www.jsonrpc.org/specification). 
 
-To use the sample traditional Synergy routines with Traditional Bridge, remove "rem " from the following line in regen.bat, run regen.bat, and build the project. See [Code Generation](../Code-Generation) for information on using regen.bat.
+## Add Traditional Bridge Library Code
 
-```
-rem set ENABLE_BRIDGE_SAMPLE_DISPATCHERS=-define ENABLE_BRIDGE_SAMPLE_DISPATCHERS
-```
 
-## Add or Reference Traditional Synergy Routines
+## Add Traditional Synergy Routines
 
 Do one or both of the following:
 
 * Add external subroutines and functions to files in the Methods folder of the TraditionalBridge project. Projects created from the harmonycore project template will initially have three examples: AddTwoNumbers.dbl, GetEnvironment.dbl, and GetLogicalName.dbl
 * In the TraditionalBridge project, add references to ELBs or OLBs whose routines you want to expose via Harmony Core. You can add references to ELB and OLB projects and to compiled ELBs. See [Referencing ELBs and OLBs](https://www.synergex.com/docs/versions/v111/index.htm#vs/gsChap10Referencingelbolb.htm) in the Synergy/DE documentation for more information. 
-
-## Add OData Resources (Controllers)
-
-For each traditional Synergy routine, add an OData controller to the TraditionalBridgeController.dbl file in the Services.Controllers project. This exposes the traditional Synergy routines as OData resources. For example, `GetAddTwoNumbers`, `GetEnvironment`, and `GetLogicalName` in TraditionalBridgeController.dbl are the methods for the sample routines distributed with the harmonycore template. See [Controllers](../Controllers) for more information.
 
 ## Implement Dispatchers
 
@@ -184,6 +180,9 @@ mDispatchStubs.Add("AddTwoNumbers",  new AddTwoNumbersDispatcher())
 mDispatchStubs.Add("GetEnvironment", new GetEnvironmentDispatcher())
 mDispatchStubs.Add("GetLogicalName", new GetLogicalNameDispatcher())
 ```
+
+ON THE .NET SIDE
+
 
 ## Create Client-Callable Wrappers
 
@@ -344,6 +343,7 @@ endclass
 
 This code is called by generated code from Startup.dbl.
 
+## Add OData Resources (Controllers)
 
-## Updating library code and templates
-{{TODO}}
+For each traditional Synergy routine, add an OData controller to the TraditionalBridgeController.dbl file in the Services.Controllers project. This exposes the traditional Synergy routines as OData resources. For example, `GetAddTwoNumbers`, `GetEnvironment`, and `GetLogicalName` in TraditionalBridgeController.dbl are the methods for the sample routines distributed with the harmonycore template. See [Controllers](../Controllers) for more information.
+
