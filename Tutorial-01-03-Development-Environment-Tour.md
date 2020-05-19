@@ -36,43 +36,43 @@ This is a Synergy repository project. You will find that the project contains th
 
 ## Services Project
 
-**Examine the EdmBuilder Class**
+The `Services` project contains the main configuiration and startup code for your Harmony Core service.
 
-Look in your `Services` project and select and open the source file `EdmBuilder.dbl`.
+**EdmBuilder.dbl**
 
-EdmBuilder stands for “Enterprise Data Model Builder” and is an Entity Framework class that is responsible for describing the structure of the data being used.
+EdmBuilder stands for “Enterprise Data Model Builder” and is an Entity Framework class that is responsible for describing the structure of the data being used. You will see that the code declares all of the entity types that are declared in the environment, like this:
 
-In this case you will see that the code declares all of the entity types that you have declared in your environment. For example, in the Harmony Core sample data set the code that declares the entities looks like this:
+```
+;;Declare entities
+builder.EntitySet<Customer>("Customers")
+builder.EntitySet<Item>("Items")
+builder.EntitySet<Order>("Orders")
+builder.EntitySet<OrderItem>("OrderItems")
+builder.EntitySet<Vendor>("Vendors")
+```
 
-    ;;Declare entities
-    builder.EntitySet<Customer>("Customers")
-    builder.EntitySet<Item>("Items")
-    builder.EntitySet<Order>("Orders")
-    builder.EntitySet<OrderItem>("OrderItems")
-    builder.EntitySet<Vendor>("Vendors")
+If the environment includes structures with segmented primary keys, you will also see code that declares the individual properties that are involved with these segmented keys:
 
-If your environment includes any structures that have segmented primary keys then you will also see a section of code that declares the individual properties that are involved with declaring these segmented keys:
-
-    builder.EntityType<OrderItem>().HasKey<OrderItem,int>("OrderNumber")
-    builder.EntityType<OrderItem>().HasKey<OrderItem,int>("ItemNumber")
+```
+builder.EntityType<OrderItem>().HasKey<OrderItem,int>("OrderNumber")
+builder.EntityType<OrderItem>().HasKey<OrderItem,int>("ItemNumber")
+```
 
 You won't see any specific information relating to the properties associated with single segment primary keys, those are declared elsewhere using a different mechanism.
 
-You may also notice is code that declares any alternate keys that are present within each entity type. For example:
+The code also declares any alternate keys that are present within each entity type:
 
-    data itemType = (@EdmEntityType)tempModel.FindDeclaredType("Services.Models.Item")
-    tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmProperty>() {{"VendorNumber",itemType.FindProperty("VendorNumber")}})
-    tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmProperty>() {{"FlowerColor",itemType.FindProperty("FlowerColor")}})
-    tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmProperty>() {{"Size",itemType.FindProperty("Size")}})
-    tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmProperty>() {{"CommonName",itemType.FindProperty("CommonName")}})
+```
+data itemType = (@EdmEntityType)tempModel.FindDeclaredType("Services.Models.Item")
+tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmProperty>() {{"VendorNumber",itemType.FindProperty("VendorNumber")}})
+tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmProperty>() {{"FlowerColor",itemType.FindProperty("FlowerColor")}})
+tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmProperty>() {{"Size",itemType.FindProperty("Size")}})
+tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmProperty>() {{"CommonName",itemType.FindProperty("CommonName")}})
+```
 
-**Examine the Startup Class**
+**Startup.dbl**
 
-Edit Startup.dbl
-
-The final class that was generated was the Startup class, which is responsible for configuring the whole ASP.NET Core MVC, Web API and OData environments, as well as various other optional components.
-
-Currently the code in the file:
+This class is responsible for configuring the whole ASP.NET Core MVC, Web API and OData environments, as well as various other optional components. Amongst other things, the code in this file:
 
 * Configures and loads various Harmony Core services
 * Configures and loads OData services
@@ -82,7 +82,7 @@ Currently the code in the file:
 * Enables dependency injection
 * Configures the default route for the service to be “/odata”
 
-Once again additional code will be added to the Startup class as we progress through the workshop and enable additional features.
+Several of the options that are available via the regen.bat file cause different sections of code to be included in or excluded from the Startup class.
 
 ## Services.Controllers Project
 
