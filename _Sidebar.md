@@ -79,6 +79,7 @@
   * [Add Traditiona Bridge Project](Tutorial-4-Add-Traditional-Bridge-Project)
   * [Add Traditional Bridge Library Code](Tutorial-4-Add-Traditional-Bridge-Library-Code)
   * [Add Traditional Bridge Routines](Tutorial-4-Add-Traditional-Bridge-Routines)
+  * [Add Dispatcher Classes](Tutorial-4-Add-Dispatcher-Classes)
 
 * [Tutorial 5: Traditional Bridge xfServerPlus Migration](xfServerPlus-Migration)
   * [X](X)
