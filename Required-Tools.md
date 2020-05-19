@@ -69,6 +69,10 @@ The following tools are also recommended, but not required:
 
 * [Postman](https://www.getpostman.com)
   * A popular tool for developers to interact with and test HTTP-based services.
+  * Available on Windows, Linux and MacOS.
+
+* [Advanced REST Client](https://github.com/advanced-rest-client/arc-electron/releases)
+  * A multi-platform Postman alternative.
 
 ### Browser JSON Formatting Tools
 
