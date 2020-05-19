@@ -12,5 +12,5 @@ Do one or both of the following:
 
 
 ***
-> Next topic: []()
+> Next topic: [Add Dispatcher Classes](Tutorial-4-Add-Dispatcher-Classes)
 ***
