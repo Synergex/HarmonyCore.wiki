@@ -2,30 +2,37 @@
 
 # Development Environment Tour
 
+***
+
+## publish.bat
 
 ***
 
-## Solution Items
-
-### publish.bat
-
-### regen.bat
-
-### UserDefinedTokens.tkn
-
-### Templates Folder
-
-### Templates\SignalR Folder
-
-### Templates\TraditionalBridge Folder
+## regen.bat
 
 ***
 
-## Projects
+## UserDefinedTokens.tkn
 
-### Repository Project
+***
 
-### Services Project
+## Templates Folder
+
+***
+
+## Templates\SignalR Folder
+
+***
+
+## Templates\TraditionalBridge Folder
+
+***
+
+## Repository Project
+
+***
+
+## Services Project
 
 **Examine the EdmBuilder Class**
 
@@ -75,7 +82,9 @@ Currently the code in the file:
 
 Once again additional code will be added to the Startup class as we progress through the workshop and enable additional features.
 
-### Services.Controllers Project
+***
+
+## Services.Controllers Project
 
 **Examine a Controller Class**
 
@@ -87,9 +96,13 @@ Each of the controller classes has a constructor which receives an instance of t
 
 Currently, the controller classes don't actually expose any web service endpoints, but that will change as you enable various code generation options as you build out your REST API. Many of the options in regen.bat result in additional code being generated into the controller classes.
 
-### Services.HostServices.Isolated Project
+***
 
-### Services.Models Project
+## Services.HostServices.Isolated Project
+
+***
+
+## Services.Models Project
 
 **Examine a Model Class**
 
@@ -147,53 +160,3 @@ An instance of the DbContext class provides the mechanism by which your code int
 ## NuGet Package References
 
 ***
-
-## Generating Code
-
-
-
-
-
-
-
-
-
-
-## Specify Structures to Process
-
-The first step in building any Harmony Core REST API is to generate a base set of files that provide the environment in which your API will operate, and the Entity Framework data access code that will be used to interact with your data.
-
-To build a basic environment you simply need to list the repository structures related to the records that you wish to expose in the `DATA_STRUCTURES` environment variable in `regen.bat`, leave all of the various optional components disabled for the time being.
-
-When you execute the regen.bat batch file you will be generating the following files:
-
-* For each of the structures that you list
-    * A `model` class will be generated in the `Services.Models` folder.
-    * a `metadata` class will be generated in the `Services.Models` folder.
-    * A `controller` class will be generated in the `Services.Controllers` folder.
-* An entity framework `DbContext` class will be generated in the `Services.Models` folder.
-* An entity framework `EdmBuilder` class will be generated in the `Services` folder.
-* A `Startup` class will be generated in the `Services` folder.
-
-## Generating the Code
-
-You are now ready to generate the code for your basic environment, and you will do that by executing the regen.bat batch file.
-
-If you have added a custom `Generate Code` tool to your Visual Studio Tools menu then go ahead and execute that tool. If not then from the Visual Studio Tools menu, open a command promot, go to the main soluton folder and execute regen.bat.
-
-You should see messages as the code generation process completes, and if all is well the final message should say `DONE`.
-
-## Adding the Code to the Projects
-
-Having generated the code, your next step is to add the source files into the corresponfing Visual Studio projects.
-
-Richt-click on each of the projects that you need to add code to (refer to the list of files generated above) and use the "Add Existing Item" option.
-
-
-
-
-
-
-
-
-
