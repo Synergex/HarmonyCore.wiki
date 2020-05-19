@@ -57,3 +57,7 @@ And on the .NET Core side, the steps will be:
 * Add a Helper Service Class
 * Register Helper Service Class
 * Add Controller Class 
+
+***
+> Next topic: [Add Traditional Bridge Project](Tutorial-4-Add-Traditional-Bridge-Project)
+***
