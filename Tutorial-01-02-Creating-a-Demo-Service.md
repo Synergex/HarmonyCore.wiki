@@ -109,7 +109,7 @@ This warning is produced because the new solution includes a Traditional Synergy
 
 Once you’ve created a solution from the `harmonydemo` template, you can use .NET Core command-line tools (included in the .NET Core SDK) to build the solution and run the resulting Harmony Core web service.
 
-To build and run the simple web service, open a command prompt, make sure you are in the same folder as the new solution that was just created, then set the environment variable `SolutionDir` to point to that location, ensuring that the path specified ends with a trailing backslash character:
+To build and run the simple web service, make sure you are in the same folder as the new solution that was just created, then set the environment variable `SolutionDir` to point to that location, ensuring that the path specified ends with a trailing backslash character:
 
 4. Enter the following commands to switch into the solution folder and set the SolutionDir environment variable:
 
@@ -118,7 +118,7 @@ To build and run the simple web service, open a command prompt, make sure you ar
    set SolutionDir = %CD%\
    ```
 
-5. Next, move into the Services.Host directory, which contains the project that defines the self-hosting program. From here you can build the solution, like this:
+5. Next, move into the Services.Host directory, which contains the project that defines the self-hosting program for the Harmony Core service. From there you can build the solution, like this:
 
    ```
    cd Services.Host
@@ -128,7 +128,6 @@ To build and run the simple web service, open a command prompt, make sure you ar
 As the project builds, you will see various messages, like this:
 
 ```
-D:\MyApi\Services.Host> dotnet build
 Microsoft (R) Build Engine version 16.5.0+d4cbfca49 for .NET Core
 Copyright (C) Microsoft Corporation. All rights reserved.
 
@@ -165,10 +164,9 @@ Build succeeded.
 
 Time Elapsed 00:00:19.16
 
-D:\MyApi\Services.Host>
 ```
 
-If you see a “Build succeeded” message near to the end of the output, your Harmony Core application is ready to run.
+Near to the end of the output, you should see a “Build succeeded” message. If you do then your Harmony Core application is ready to run.
 
 6. Start the self-hosting program by entering the following command:
 
