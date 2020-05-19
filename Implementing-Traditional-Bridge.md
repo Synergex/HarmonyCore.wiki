@@ -48,8 +48,8 @@ On the traditional Synergy side, the steps will be:
 * Add a Traditional Bridge Project
 * Add Traditional Bridge Library Code
 * Add Traditional Synergy Routines
-* Add Dispatchers
-* Add Main Dispatcher
+* Add Dispatcher Classes
+* Add Main Dispatcher Class
 * Add Traditional Bridge Host
 
 And on the .NET Core side, the steps will be:
