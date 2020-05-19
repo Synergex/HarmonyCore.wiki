@@ -6,9 +6,13 @@
 
 This batch file contains an example of how to publish a runtime instance of your Harmony Core web service to a folder named PUBLISH. Once published you could, for example, configure IIS to host the application.
 
+To use this script, use the Tools menu to open a command prompt, cd to the main solution directory, then execute the batch file.
+
 ## regen.bat
 
 This batch file contains all of the settings and commands that are used to generate the source code for your Harmony Core web service, based on the repository structures that are listed in the `DATA_STRUCTURES` environment variable.
+
+To use this script, use the Tools menu to open a command prompt, cd to the main solution directory, then execute the batch file.
 
 ## UserDefinedTokens.tkn
 
@@ -27,6 +31,8 @@ This folder contains CodeGen templates that are used to generate a SignalR hub f
 This folder contains CodeGen templates that are primarily used to generate code to expose the methods in a Synergy Method Catalog interface via [Traditional Bridge](Traditional-Bridge). The use of this template is mainly related to [xfServerPlus Migration](Tutorial-05-01-xfServerPlus-Migration).
 
 ## Repository Project
+
+This is a Synergy repository project. You will find that the project contains the repository schema for the Harmony Core sample repository. When the project is built the schema file is loaded into the repository ISAM files. Several of the other projects in the solution have a `reference` to the repository project, providing access to the underlying repository data.
 
 ## Services Project
 
@@ -146,3 +152,7 @@ An instance of the DbContext class provides the mechanism by which your code int
 ### TraditionalBridge Project
 
 ## NuGet Package References
+
+## SampleData Folder
+
+
