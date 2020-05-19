@@ -76,7 +76,7 @@
   * [X](X)
 
 * [Tutorial 4: Implementing Traditional Bridge](Implementing-Traditional-Bridge)
-  * [X](X)
+  * [Adding a Traditiona Bridge Project](Tutorial-4:-Add-Traditional-Bridge-Project)
 
 * [Tutorial 5: Traditional Bridge xfServerPlus Migration](xfServerPlus-Migration)
   * [X](X)
