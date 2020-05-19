@@ -85,6 +85,7 @@
   * [Add Helper Service Class](Tutorial-4-Add-Helper-Service-Class)
   * [Add Controller Class](Tutorial-4-Add-Controller-Class)
   * [Configure Traditional Bridge Environment](Tutorial-4-Configure-Traditional-Bridge-Environment)
+  * [Test Traditional Bridge](Tutorial-4-Test-Traditional-Bridge)
 
 * [Tutorial 5: Traditional Bridge xfServerPlus Migration](xfServerPlus-Migration)
   * [X](X)
