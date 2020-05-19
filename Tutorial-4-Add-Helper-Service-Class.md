@@ -1,0 +1,140 @@
+
+# Add a Helper Service Class
+
+For each traditional Synergy routine that you expose through Traditional Bridge, you will need to write a client-callable wrapper in TraditionalBridgeService.dbl, which is in the Services.Controllers project. A client-callable wrapper is a public async method in the `ExternalCallContext` class. Client-callable wrappers return an @Task<T> value, call the traditional Synergy routine, and translate argument types (from the types used in the OData calls to the Synergy types used in the traditional Synergy routine). If a traditional Synergy routine has more than one argument type, the client-callable wrapper must translate each one. The following sections describe these translations:
+
+* Wrapper Code for Primitive Types
+* Wrapper Code for Structures
+* Wrapper Code for Collections
+* Wrapper Code for Optional Parameters
+
+### Wrapper Code for Primitive Data Types
+
+Integer, float, double, string, and decimal data types are translated into underlying Synergy data types on the server side. This means that client-callable wrapper code for these types is very simple. For example:
+
+```
+public class ExternalCallContext extends DynamicCallProvider
+	public method ExternalCallContext
+		connection, @IDynamicCallConnection
+	endparams
+		parent(connection)
+	proc
+        endmethod
+
+	public async method PassParameters, @Task<string>
+		intParam, int
+		stringParam, @string
+		decParam, decimal
+	proc
+		;;CallMethod takes the method name to call along with the parameters and a dummy value
+		;;used to determine the expected return type if there is a return value
+		data resultTpl = await CallMethod("PassParameters", intParam, stringParam, decParam, String.Empty)
+		;;resultTpl contains the result of the remote procedure call
+		;;Item1 is the return value if one exists
+		;;Item2 is an array of the returned parameter values for inout and out parameters
+		mreturn (@string)resultTpl.Item1
+	endmethod
+endclass
+```
+### Wrapper Code for Structures
+
+To support structure arguments in Traditional Bridge, you must have matching [data object](../DataObjects) classes (classes that extend `DataObjectBase`) on the server (traditional Synergy code) and the client (Synergy .NET code). Start by generating the client-side data object classes:
+
+1. Add the structure names to the `set BRIDGE_SRUCTURE=` line in regen.bat, and optionally specify aliases for the structures (see comments in regen.bat for details). For the client side, CodeGen uses the same data object templates used elsewhere in .NET code: ODataMetadata.tpl and ODataModel.tpl.
+2. Remove `rem` from the following line in regen.bat: `rem set ENABLE_TRADITIONAL_BRIDGE_GENERATION=YES`
+3. If your traditional Synergy routines have optional parameters (see [Wrapper Code for Optional Parameters](#Wrapper-code-for-optional-parameters) below), remove `rem` from the following line in regen.bat: `rem set ENABLE_BRIDGE_OPTIONAL_PARAMETERS=YES` 
+4. Run regen.bat to generate the code. 
+
+See [Code Generation](../Code-Generation) for more information. 
+
+Once client-side data object classes are generated, use these classes in the client-side wrapper (`ExternalCallContext` in the example below), in the same way you would pass a primitive argument type. For example, the following passes the Customer data object:
+
+```
+public class ExternalCallContext extends DynamicCallProvider
+	public method ExternalCallContext
+		connection, @IDynamicCallConnection
+	endparams
+		parent(connection)
+	proc
+        endmethod
+
+	public async method ProcessCustomerStructure, @Task<Customer>
+		customer, @Customer
+	proc
+		;;CallMethod takes the method name to call along with the parameters and a dummy value
+		;;used to determine the expected return type if there is a return value
+		data resultTpl = await CallMethod("ProcessCustomerStructure", customer)
+		;;resultTpl contains the result of the remote procedure call
+		;;Item1 is the return value if one exists
+		;;Item2 is an array of the returned parameter values for inout and out parameters
+		mreturn (@Customer)resultTpl.Item2[1]
+	endmethod
+endclass
+```
+
+### Wrapper Code for Collections
+
+Collection support on the server is currently limited to ArrayList, memory handles, dynamic arrays, and pseudo arrays. This support allows for element types of a collection to be primitives, Synergy structures, or data objects. For example: 
+
+```
+public class ExternalCallContext extends DynamicCallProvider
+	public method ExternalCallContext
+		connection, @IDynamicCallConnection
+	endparams
+		parent(connection)
+	proc
+        endmethod
+
+	public async method GetAllCustomers, @Task<List<Customer>>
+	proc
+		;;CallMethod takes the method name to call along with the parameters and a dummy value
+		;;used to determine the expected return type if there is a return value
+		data resultTpl = await CallMethod("GetAllCustomers", new List<Customer>())
+		;;resultTpl contains the result of the remote procedure call
+		;;Item1 is the return value if one exists
+		;;Item2 is an array of the returned parameter values for inout and out parameters
+		mreturn ((@IEnumerable<Customer>)resultTpl.Item2[1]).ToList()
+	endmethod
+endclass
+```
+
+### Wrapper Code for Optional Parameters
+
+For optional parameters, Traditional Bridge supports the primitive arguments a, d, i, and n. This approximates the type support for xfNetLink COM. Traditional Synergy code written for xfNetLink COM access frequently uses optional parameters, so if your code was originally written for xfNetLink COM, you may need to add code for optional parameters. The following example shows how this is done:
+
+```
+public class ExternalCallContext extends DynamicCallProvider
+	public method ExternalCallContext
+		connection, @IDynamicCallConnection
+	endparams
+		parent(connection)
+	proc
+        endmethod
+
+	public async method Arbitrario_Optional, @Task<ArbitrarioOptionalReturnType>
+        parm, @ArbitrarioOptionalParameter
+    proc
+        ;;calls to ArgumentHelper.MaybeOptional translate null's into not passed data types under the hood
+        data resultTpl = await CallMethod("arbitrario_optional", parm.p1, ArgumentHelper.MaybeOptional(parm.p2), ArgumentHelper.MaybeOptional(parm.p3), ArgumentHelper.MaybeOptional(parm.p4))
+        data resultArray = resultTpl.Item2.ToList()
+        data returnValue = new ArbitrarioOptionalReturnType()
+        returnValue.p3 = ^as(resultArray[2], @string)
+        ;;If a value type is optional, like the int below, you will need to define it as nullable to allow an un-passed value
+        returnValue.p4 = ^as(resultArray[3], Nullable<int>)
+        mreturn returnValue
+    endmethod
+
+    public class ArbitrarioOptionalParameter
+        public readwrite property p1, int
+        public readwrite property p2, @string
+        public readwrite property p3, @string
+        public readwrite property p4, int?
+    endclass
+
+    public class ArbitrarioOptionalReturnType
+        public readwrite property p3, @string
+        public readwrite property p4, int?
+    endclass
+endclass
+```
+
