@@ -8,5 +8,5 @@ For each traditional Synergy routine, add an OData controller to the Traditional
 
 
 ***
-> Next topic: [Configure Traditional Bridge Environment](Tutorial-4-Configure-Traditional-Bridge-Environment)
+> Next topic: [Configure Traditional Bridge Environment](Tutorial-4-10-Configure-Traditional-Bridge-Environment)
 ***
