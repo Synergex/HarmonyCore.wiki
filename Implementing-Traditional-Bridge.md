@@ -50,7 +50,7 @@ On the traditional Synergy side, the steps will be:
 * [Add Traditional Synergy Routines](#add-traditional-synergy-routines)
 * [Implement Dispatchers](#implement-dispatchers)
 * [Register Dispatchers](#register-dispatchers)
-* Configure the Traditional Bridge Host
+* [Implement a Traditional Bridge Host](#implement-traditional-bridge-host-program)
 
 And on the .NET Core side, the steps will be:
 
