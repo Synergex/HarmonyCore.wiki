@@ -23,5 +23,5 @@ mDispatchStubs.Add("GetLogicalName", new GetLogicalNameDispatcher())
 
 
 ***
-> Next topic: []()
+> Next topic: [Add Traditional Bridge Host](Tutorial-4-Add-Traditional-Bridge-Host)
 ***
