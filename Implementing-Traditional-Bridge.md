@@ -49,8 +49,8 @@ On the traditional Synergy side, the steps will be:
 * [Add Traditional Bridge Library Code](#add-traditional-bridge-library-code)
 * [Add Traditional Synergy Routines](#add-traditional-synergy-routines)
 * [Implement Dispatchers](#implement-dispatchers)
-* [Register Dispatchers](#Register-dispatchers)
-* Configure the Traditional Bridge hosting application
+* [Register Dispatchers](#register-dispatchers)
+* Configure the Traditional Bridge Host
 
 And on the .NET Core side, the steps will be:
 
