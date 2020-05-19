@@ -10,9 +10,9 @@
   * [Repository Setup](Repository-Setup)
   * [SSL Certificate](SSL-Certificate)
 
-* [Tutorial 1: Creating a Demo Service](Tutorial-1-Building-a-Demo-Service)
-  * [Creating a Demo Solution](Creating-a-Demo-Solution)
-  * [Development Environment Tour](Development-Environment-Tour)
+* [Tutorial 1: Creating a Demo Service](Tutorial-01-01-Building-a-Demo-Service)
+  * [Creating a Demo Solution](Tutorial-01-02-Creating-a-Demo-Solution)
+  * [Development Environment Tour](Tutorial-01-03-Development-Environment-Tour)
 
 * [Tutorial 2: Building a Service From Scratch](Tutorial-2-Building-a-Service-From-Scratch)
   * [Creating a Basic Solution](Creating-a-Basic-Solution)
