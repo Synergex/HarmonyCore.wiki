@@ -198,7 +198,7 @@ For each traditional Synergy routine that you expose through Traditional Bridge,
 * Wrapper Code for Collections
 * Wrapper Code for Optional Parameters
 
-## Wrapper Code for Primitive Data Types
+### Wrapper Code for Primitive Data Types
 
 Integer, float, double, string, and decimal data types are translated into underlying Synergy data types on the server side. This means that client-callable wrapper code for these types is very simple. For example:
 
@@ -226,7 +226,7 @@ public class ExternalCallContext extends DynamicCallProvider
 	endmethod
 endclass
 ```
-## Wrapper Code for Structures
+### Wrapper Code for Structures
 
 To support structure arguments in Traditional Bridge, you must have matching [data object](../DataObjects) classes (classes that extend `DataObjectBase`) on the server (traditional Synergy code) and the client (Synergy .NET code). Start by generating the client-side data object classes:
 
@@ -262,7 +262,7 @@ public class ExternalCallContext extends DynamicCallProvider
 endclass
 ```
 
-## Wrapper Code for Collections
+### Wrapper Code for Collections
 
 Collection support on the server is currently limited to ArrayList, memory handles, dynamic arrays, and pseudo arrays. This support allows for element types of a collection to be primitives, Synergy structures, or data objects. For example: 
 
@@ -288,7 +288,7 @@ public class ExternalCallContext extends DynamicCallProvider
 endclass
 ```
 
-## Wrapper Code for Optional Parameters
+### Wrapper Code for Optional Parameters
 
 For optional parameters, Traditional Bridge supports the primitive arguments a, d, i, and n. This approximates the type support for xfNetLink COM. Traditional Synergy code written for xfNetLink COM access frequently uses optional parameters, so if your code was originally written for xfNetLink COM, you may need to add code for optional parameters. The following example shows how this is done:
 
