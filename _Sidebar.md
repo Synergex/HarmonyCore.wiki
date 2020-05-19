@@ -80,6 +80,7 @@
   * [Add Traditional Bridge Library Code](Tutorial-4-Add-Traditional-Bridge-Library-Code)
   * [Add Traditional Bridge Routines](Tutorial-4-Add-Traditional-Bridge-Routines)
   * [Add Dispatcher Classes](Tutorial-4-Add-Dispatcher-Classes)
+  * [Add Main Dispatcher Class](Tutorial-4-Add-Main-Dispatcher-Class)
 
 * [Tutorial 5: Traditional Bridge xfServerPlus Migration](xfServerPlus-Migration)
   * [X](X)
