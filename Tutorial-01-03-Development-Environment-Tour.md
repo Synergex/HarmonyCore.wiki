@@ -6,25 +6,37 @@
 
 ## publish.bat
 
+This batch file contains an example of how to publish a runtime instance of your Harmony Core web service to a folder named PUBLISH. Once published you could, for example, configure IIS to host the application.
+
 ***
 
 ## regen.bat
+
+This batch file contains all of the settings and commands that are used to generate the source code for your Harmony Core web service, based on the repository structures that are listed in the `DATA_STRUCTURES` environment variable.
 
 ***
 
 ## UserDefinedTokens.tkn
 
+This is a CodeGen user-defined tokens file; it contains values that are associated with several user-defined tokens that in turn are referenced in several of the CodeGen templates that are used to generate the code for your Harmony Core services.
+
 ***
 
 ## Templates Folder
+
+This folder contains the main Harmony Core CodeGen templates that are used to generate data-centric OData services.
 
 ***
 
 ## Templates\SignalR Folder
 
+This folder contains CodeGen templates that are used to generate a SignalR hub for the methods in a Synergy Method Catalog interface. The use of this template is related to [xfServerPlus Migration](Tutorial-05-01-xfServerPlus-Migration).
+
 ***
 
 ## Templates\TraditionalBridge Folder
+
+This folder contains CodeGen templates that are primarily used to generate code to expose the methods in a Synergy Method Catalog interface via [Traditional Bridge](Traditional-Bridge). The use of this template is mainly related to [xfServerPlus Migration](Tutorial-05-01-xfServerPlus-Migration).
 
 ***
 
