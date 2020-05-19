@@ -1,3 +1,4 @@
+![Harmony Core Logo](images/logo.png)
 
 # Add a Helper Service Class
 
