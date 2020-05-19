@@ -72,7 +72,7 @@
   * [Updating a Harmony Core Solution](Updating-Harmony-Core)
   * [Updating to 3.1.90](Updating-to-3.1.90-With-Custom-Authentication)
 
-* [Tutorial 3: Incorporating Custom Code](Incorporating-Custom-Code)
+* [Tutorial 3: Incorporating Custom Code](Tutorial-03-01-Incorporating-Custom-Code)
   * [X](X)
 
 * [Tutorial 4: Implementing Traditional Bridge](Tutorial-04-01-Implementing-Traditional-Bridge)
