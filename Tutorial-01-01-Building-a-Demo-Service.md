@@ -6,7 +6,7 @@ This tutorial is very brief. You will use a solution template to create a fully 
 
 The basic steps in this tutorial are:
 
-* [Creating a Demo Solution](Tutorial-01-02-Creating-a-Demo-Solution)
+* [Creating a Demo Service](Tutorial-01-02-Creating-a-Demo-Solution)
 * [Development Environment Tour](Tutorial-01-03-Development-Environment-Tour)
 
 ***
