@@ -78,5 +78,8 @@
 * [Tutorial 4: Implementing Traditional Bridge](Implementing-Traditional-Bridge)
   * [X](X)
 
+* [Tutorial 5: xfServerPlus Migration with Traditional Bridge](xfServerPlus-Migration)
+  * [X](X)
+
 * Miscellaneous
   * [Documentation Roadmap](Harmony-Core-Documentation-Roadmap)
