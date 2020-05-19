@@ -2,11 +2,31 @@
 
 # Tutorial 4: Implementing Traditional Bridge 
 
-Traditional Bridge enables you to expose traditional Synergy routines (external functions and subroutines) via OData endpoints as part of a Harmony Core web service.
+Traditional Bridge enables you to expose traditional Synergy routines (external functions and subroutines) via endpoints that are part of a Harmony Core web service.
 
-When you [create a solution from the harmonycore template](../Development-Solution), the solution will contain a sample TraditionalBridge project. This topic describes how to use that project to expose your own traditional Synergy routines as part of your Harmony Code web service. To follow the steps in this topic, you must have a solution created from the harmonycore template.
+If you create a fully-configured demo project by using the [harmonydemo](Solution-Templates#the-harmonydemo-template), that solution will contain a fully configured and working `TraditionalBridge` project, as well as various other components in other areas of the service (for example additional controller classes, service classes, as well as custom code in the Startup classes to configure the Traditional Bridge environment). In this case you won't be able to follow this tutorial, although you could still read through it as a way of understanding the code that you already have in your solution.
 
-Traditional Bridge is made up of library code (in the TraditionalBridge project) and CodeGen templates (ODataMetaData.tpl, ODataModel.tpl, TraditionalMetaData.tpl, and TraditionalModel.tpl). To use Traditional Bridge to expose your traditional Synergy routines, follow the steps documented in the following sections of this topic:
+However, if you created your Harmony Core development environment by using the basic [harmonycore](Solution-Templates#the-harmonycore-template), then your solution will not contain any pre-configured environment or code relating to Traditional Bridge, and this tutorial will walk you through the process of adding a Traditional Bridge implementation into your solution.
+
+## Traditional Bridge Components
+
+Traditional Bridge is made up of several component parts:
+
+* Traditional Synergy library code 
+* CodeGen templates
+
+
+
+## Implementing Traditional Bridge
+
+There are two ways to implement Traditional Bridge, and depending on your requirements, you may need to use one, or the other, or both. These two ways are:
+
+* Manual implementation
+  * Building a Traditional Bridge environment based on hand-written code.
+* xfServerPlus Migration
+  * Using CodeGen to generate a Traditional Bridge environment based on xfServerPlus methods defined in a `Synergy Method Catalog`.
+
+This tutorial uses the manual implementation method, but the [xfServerPlus Migration]() method will be covered by an alternate tutorial.
 
 * [Add or Reference Traditional Synergy Routines](#Add-or-reference-traditional-synergy-routines)
 * [Add OData Resources (Controllers)](#Add-odata-resources-controllers) 
