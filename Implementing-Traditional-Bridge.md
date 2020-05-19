@@ -43,10 +43,17 @@ There are two ways to implement Traditional Bridge, and depending on your requir
 
 This tutorial uses the manual implementation method, but the [xfServerPlus Migration](xfServerPlus-Migration) method will be covered by an alternate tutorial.
 
+The basic steps will be:
+
+* Add a Traditional Bridge project to the solution
+* Download and add the Traditional Bridge library code to the project
 * [Add or Reference Traditional Synergy Routines](#Add-or-reference-traditional-synergy-routines)
-* [Add OData Resources (Controllers)](#Add-odata-resources-controllers) 
 * [Implement Dispatchers](#Implement-dispatchers)
 * [Register Dispatchers](#Register-dispatchers)
+* Configure the Traditional Bridge hosting application
+
+
+* [Add OData Resources (Controllers)](#Add-odata-resources-controllers) 
 * [Create Client-Callable Wrappers](#Create-client-callable-wrappers)
 * [Register Client-Callable Wrappers](#Register-client-callable-wrappers)
 
