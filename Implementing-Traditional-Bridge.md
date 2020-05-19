@@ -181,6 +181,11 @@ mDispatchStubs.Add("GetEnvironment", new GetEnvironmentDispatcher())
 mDispatchStubs.Add("GetLogicalName", new GetLogicalNameDispatcher())
 ```
 
+## Implement Traditional Bridge Host Program
+
+
+
+
 ON THE .NET SIDE
 
 
