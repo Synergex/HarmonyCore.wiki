@@ -1,3 +1,3 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Building a Demo Service
+# Tutorial 1: Building a Demo Service
