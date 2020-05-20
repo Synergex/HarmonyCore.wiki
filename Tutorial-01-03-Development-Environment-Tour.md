@@ -40,35 +40,7 @@ The `Services` project contains the main configuiration and startup code for you
 
 **EdmBuilder.dbl**
 
-EdmBuilder stands for “Enterprise Data Model Builder” and is an Entity Framework class that is responsible for describing the structure of the data being used. You will see that the code declares all of the entity types that are declared in the environment, like this:
-
-```
-;;Declare entities
-builder.EntitySet<Customer>("Customers")
-builder.EntitySet<Item>("Items")
-builder.EntitySet<Order>("Orders")
-builder.EntitySet<OrderItem>("OrderItems")
-builder.EntitySet<Vendor>("Vendors")
-```
-
-If the environment includes structures with segmented primary keys, you will also see code that declares the individual properties that are involved with these segmented keys:
-
-```
-builder.EntityType<OrderItem>().HasKey<OrderItem,int>("OrderNumber")
-builder.EntityType<OrderItem>().HasKey<OrderItem,int>("ItemNumber")
-```
-
-You won't see any specific information relating to the properties associated with single segment primary keys, those are declared elsewhere using a different mechanism.
-
-The code also declares any alternate keys that are present within each entity type:
-
-```
-data itemType = (@EdmEntityType)tempModel.FindDeclaredType("Services.Models.Item")
-tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmProperty>() {{"VendorNumber",itemType.FindProperty("VendorNumber")}})
-tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmProperty>() {{"FlowerColor",itemType.FindProperty("FlowerColor")}})
-tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmProperty>() {{"Size",itemType.FindProperty("Size")}})
-tempModel.AddAlternateKeyAnnotation(itemType, new Dictionary<string, IEdmProperty>() {{"CommonName",itemType.FindProperty("CommonName")}})
-```
+This is an “Enterprise Data Model Builder” class, an Entity Framework class that is responsible for describing the structure of the data being used within the Entity Framework environment. The code declares all of the entity types that are available within the environment.
 
 **Startup.dbl**
 
@@ -82,77 +54,85 @@ This class is responsible for configuring the whole ASP.NET Core MVC, Web API an
 * Enables dependency injection
 * Configures the default route for the service to be “/odata”
 
-Several of the options that are available via the regen.bat file cause different sections of code to be included in or excluded from the Startup class.
-
 ## Services.Controllers Project
 
-**Examine a Controller Class**
-
-Look in your `Services.Controllers` project and select and open one of the controller classes that you have generated. The controller classes have the same name as the structure they represent, suffixed with the word "Controller".
+The `Services.Controllers` project hosts the web service controller classes that in turn expose the individual endpoints of your web service. The controller classes are named after the entity types that they represent.
 
 If you have ever worked in an ASP.NET MVC or ASP.NET Web API environment then you will already be familiar with the concept of controller classes, which are the place where the individual operations (the URL’s or “endpoints”) of a web application or service are implemented. The same is true here.
 
 Each of the controller classes has a constructor which receives an instance of the DbContext object via dependency injection and stores the reference in a local instance variable for subsequent use by the various methods in the controller.
 
-Currently, the controller classes don't actually expose any web service endpoints, but that will change as you enable various code generation options as you build out your REST API. Many of the options in regen.bat result in additional code being generated into the controller classes.
+The endpoints that are exposed by methods in these controller classes are directly determined by various options that you can select in the regen.bat file before generating code.
 
-## Services.HostServices.Isolated Project
+## Services.Host Project
+
+The term self-hosting refers to the fact that in .NET Core environments, web applications are typically hosted within a custom application that you also write. In most cases, this will be a simple console application. Even if you ultimately plan to host your services in a web server such as Internet Information Server (IIS), you will still need to generate a self-hosting application, and that application will in-turn be hosted and managed by IIS.
+
+Of course, you are not expected to implement the functionality of a web server yourself, that functionality is provided by the ASP.NET Core environment in the form of a web server called Kestrel. You simply write an application that uses Kestrel to host an instance of your web site and/or services.
+
+The `Services.Host` project contains such generated self-hosting code.
+
+## Services.Isolated Project
+
+Harmony Core provides several mechanisms for isolating code if necessary, and the `Services.Isolated` project comes into play if some types of code isolation is required. It is not used by the current solution.
 
 ## Services.Models Project
 
-**Examine a Model Class**
+The `Services.Models` project contains various classes that define and describe the entity (data) types that are exposed by your Harmony Core services.
 
-Look in your `Services.Models` project and select and open one of the data model classes that you have generated. The data model classes have the same name as the structure they represent.
+Most of the code in the project is made up of model and metadata classes that represent the data entities being exposed, or provide additional internal information about those entities that is used by Harmony Core and the Synergy Entity Framework provider. Model classes primarily expose the fields of records as properties of a class, and instances of model classes are referred to as data objects.
 
-Model classes are data classes that represents the data of a particular record. Instances of data model classes are referred to as data objects.
-
-The main purpose of the data classes is to internally store the value of a record (in the private field mSynergyData) as well as a copy of the original record (in the private field mOriginalSynergyData) if the instance was originally constructed from an existing record.
-
-There are constructors to create blank and populated instances, and the main bulk of the code consists of properties that represent the fields in the underlying Synergy record, as .NET CLS types.
-
-There are properties that expose the current state of the full record, as well as the original state of the full record, and also a property that exposes a copy of the metadata related to the type. That will be discussed next.
-
-A data class is generated for each of the structures being processed.
-
-**Examine a MetaData Class**
-
-Look in your `Services.Models` project and select and open one of the metadata classes that you have generated. The metadata classes have the same name as the structure they represent, suffixed with the word "MetaData".
-
-As the name suggests, metadata classes expose additional metadata related to the structure being represented. This metadata is used by the internal code within Harmony Core.
-
-You will notice that code in the class declares information about the fields and keys in the structure, and provides information relates to things like underlying Synergy data type, length of field, position in the overall record, any decimal precision, and so on.
-
-The code also declares any and all fields that are involved with the structures keys.
-
-Other utility code is present to, for example, assist in preparing literal key values for the various keys present in the structure.
-
-A metadata class is generated for each of the structures being processed.
-
-**Examine the DbContext Class**
-
-Look in your `Services.Models` project and select and open the source file `DbContext.dbl`.
-
-A DB Context is an Entity Framework type that represents the overall database being used; it exposes members through which the underlying data can be accessed and manipulated.
-
-You will notice that its primary purpose is to expose properties that represent all of the various data types that are being exposed in the environment. For example, if your environment exposes a CUSTOMER structure then you will see a public property named Customers that looks like this:
-
-    ;;; <summary>
-    ;;; Exposes Customer data.
-    ;;; </summary>
-    public readwrite property Customers, @DbSet<Customer>
-
-You will see one such public property for each of the data structures that you expose.
-
-As you enable additiona options within the code generation environment, you will notice that additional code is often generated into the DbContext class.
+You will also see a file named `DbContext.dbl` which contains a class that is an Entity Framework type that represents the overall "database" being used; it exposes members through which the underlying data can be accessed and manipulated.
 
 The DbContext is declared as a “service” in the ASP.NET Web API environment, and instances of it are provided (via dependency injection) to the controller classes that make comprise the RESTful Web Services environment. This is all configured in the startup class, which you will see very soon.
 
-An instance of the DbContext class provides the mechanism by which your code interacts with the back-end data, via the Harmony Core Entity Framework provider.
+If you examine the code in any of the web service controller classes, you will notice the DBContext being used to access the actual data at runtime.
 
-### TraditionalBridge Project
+## TraditionalBridge Project
+
+The `TraditionalBridge` project is a traditional Synergy console application project what is used to expose the traditional Synergy side of a [Traditional Bridge](Traditional-Bridge) implementation. The content of this project will be described in detail in the [Implementing Traditional Bridge](Tutorial-04-01-Implementing-Traditional-Bridge) tutorial.
 
 ## NuGet Package References
 
+Remember that Harmony Core is a .NET Core application, and much of the functionality comes from various NuGet packages that are referenced by the various projects in the solution.
+
+At the time of writing (May 2020) these are the NuGet packages that are used to build a Harmony Core service:
+
+```
+Harmony.Core
+Harmony.Core.AspNetCore
+Harmony.Core.EF
+Harmony.Core.OData
+HarmonyCore.CodeDomProvider
+IdentityModel
+IdentityServer4.AccessTokenValidation
+Microsoft.AspNetCore.Cors
+Microsoft.AspNetCore.Http.Abstractions
+Microsoft.AspNetCore.HttpsPolicy
+Microsoft.AspNetCore.JsonPatch
+Microsoft.AspNetCore.Mvc.NewtonsoftJson
+Microsoft.AspNetCore.Mvc.Versioning
+Microsoft.AspNetCore.OData.Versioning.ApiExplorer
+Microsoft.AspNetCore.SignalR
+Microsoft.EntityFrameworkCore
+Microsoft.IdentityModel.Tokens
+Microsoft.NET.Test.SDK
+Microsoft.VisualStudio.Threading
+Nito.AsyncEx
+SSH.NET
+StreamJsonRpc
+Swahsbuckle.AspNetCore
+Synergex.SynergyDE.Build
+Synergex.SynergyDE.synrnt
+System.Linq.DynamicCore
+System.Text.Encoding.CodePages
+```
+
 ## SampleData Folder
 
+There is one folder that is not shown by looking at the Visual Studio solution, which is the `SampleData` folder, which contains sample data that matches the metadata defined in the Harmony Core sample repository.
+
+The sample data is shipped as sequential files (with a .txt file extension), and you will notice that XDL files are also present to describe the five main ISAM files that comprise the sample data. As currently configured, code in the self-hosting environment is used to create new instances of the data files each time the service starts, and delete those data files when the service terminates. This ensures that consistent data is exposed by the service, for testing purposes, each time the service starts.
+
+Clearly that behavior would not be desirable in a production environment, and the behavior can be controlled via the selection of options in the `regen.bat` file.
 
