@@ -499,6 +499,16 @@ The dispatcher for the `AddTwoNumbers` function is now complete.
 
 ## Build the Code
 
+Before we move on, let's make sure the project builds:
+
+26. Right-click on the `TraditionalBridge` project and select `Build`.
+
+27. Check the `Output` window and verify that the build was successful.
+
+   ```
+   1>------ Build started: Project: TraditionalBridge, Configuration: Debug x64 ------
+   ========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+   ```
 
 ***
 > Next topic: [Add Main Dispatcher Class](Tutorial-04-06-Add-Main-Dispatcher-Class)
