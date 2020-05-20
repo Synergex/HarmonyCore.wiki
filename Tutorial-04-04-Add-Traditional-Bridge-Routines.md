@@ -97,9 +97,11 @@ And finally we will add a third routine. This one is a subroutine with three par
     endsubroutine   
     ```
 
-    ![Harmony Core Logo](images/BridgeMethodCode.png)
-
 13. Save the file.
+
+Your `Methods` folder should now contain three files:
+
+  ![Harmony Core Logo](images/BridgeMethodCode.png)
 
 Before we move on, let's make sure the project builds:
 
