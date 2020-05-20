@@ -2,14 +2,37 @@
 
 # Tutorial 4: Add Traditional Bridge Routines
 
-Do one or both of the following:
+The next step in the process is to add the traditional Synergy routines that you want to expose to the TraditionalBridge project. In your actual environment, you may have existing routines in existing libraries, in which case you would add references to those libraries in the Traditional Bridge project so that the TraditionalBridgeHost program is linked against those libraries, but for the purpose of this tutorial, we will start by adding the code for a single routine directly in the TraditionalBridge project.
 
-* Add external subroutines and functions to files in the Methods folder of the TraditionalBridge project. Projects created from the harmonycore project template will initially have three examples: AddTwoNumbers.dbl, GetEnvironment.dbl, and GetLogicalName.dbl
+1. In `Solution Explorer` right-click on the `TraditionalBridge` project, select `Add > New Folder`, and name the folder `Methods`.
 
-* In the TraditionalBridge project, add references to ELBs or OLBs whose routines you want to expose via Harmony Core. You can add references to ELB and OLB projects and to compiled ELBs. See [Referencing ELBs and OLBs](https://www.synergex.com/docs/versions/v111/index.htm#vs/gsChap10Referencingelbolb.htm) in the Synergy/DE documentation for more information. 
+2. Right-click on the `Models` folder, select `Add > New Item...`.
 
+3. In the `Add New Item` dialog, select `Code File`, and set the name of the file to `AddTwoNumbers.dbl` before clicking `Add`.
 
+4. Copy and paste the following code into the new source file:
 
+   ```
+   ;;*****************************************************************************
+   ;;
+   ;; Title:       AddTwoNumbers.dbl
+   ;;
+   ;; Description: An example routine being exposed by Traditional Bridge.
+   ;;              Calculates and returns the sum of two numbers.
+   ;;
+   ;;*****************************************************************************
+
+   subroutine AddTwoNumbers
+       required in  number1, n
+       required in  number2, n
+       required out result,  n
+   proc
+       result = number1 + number2
+       xreturn
+   endsubroutine   
+   ```
+
+5. 
 
 ***
 > Next topic: [Add Dispatcher Classes](Tutorial-04-05-Add-Dispatcher-Classes)
