@@ -151,7 +151,78 @@ The routine being called has no parameters, but it is a function that returns an
    * The number of decimal places (for implied decimal fields).
    * A boolean value indicating whether the value contains any binary data.
 
+Your dispatcher should now look like this:
 
+```
+;;*****************************************************************************
+;;
+;; Title:       GetEnvironmentDispatcher.dbl
+;;
+;; Description: Dispatcher class for calls to GetEnvironment
+;;
+;;*****************************************************************************
+
+import Harmony.TraditionalBridge
+import Json
+import System
+import System.Collections
+
+.ifdef DBLV11
+import System.Text.Json
+.define JSON_ELEMENT @JsonElement
+.else
+.define JSON_ELEMENT @JsonValue
+.endc
+
+namespace TraditionalBridge.Dispatchers
+
+    ;;; <summary>
+    ;;; Dispatcher for GetEnvironment
+    ;;; </summary>
+    public class GetEnvironmentDispatcher extends RoutineStub
+
+        ;;; <summary>
+        ;;; Dispatch to GetEnvironment
+        ;;; </summary>
+        ;;; <param name="name">Name of routine to call.</param>
+        ;;; <param name="callFrame">Current JSON-RPC request.</param>
+        ;;; <param name="serializer">Outbound data serializer.</param>
+        ;;; <param name="dispatcher">Inbound routine dispatcher.</param>
+        protected override method DispatchInternal, void
+            required in name,       string
+            required in callFrame,  JSON_ELEMENT
+            required in serializer, @DispatchSerializer
+            required in dispatcher, @RoutineDispatcher
+
+            ;;Declare data for any parameters and/or return value
+            record
+                arguments,          JSON_ELEMENT
+                returnValue,        string
+            endrecord
+        proc
+            ;;------------------------------------------------------------
+            ;;Process inbound arguments
+
+            arguments = callFrame.GetProperty("params")
+
+            ;;------------------------------------------------------------
+            ;; Call the underlying routine
+
+            returnValue = %GetEnvironment
+
+            ;;------------------------------------------------------------
+            ;;Process any outbound return value and/or parameters
+
+            ;;Argument 0 is the return value
+            serializer.ArgumentData(0, returnValue,FieldDataType.AlphaField,returnValue.Length,0,true)
+
+        endmethod
+
+    endclass
+
+endnamespace
+
+```
    
 
 
