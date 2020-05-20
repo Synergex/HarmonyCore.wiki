@@ -60,14 +60,18 @@ If your solution was using an earlier version of Harmony Core then it will have 
 
    ![Harmony Core Logo](images/BridgeLibraryCode.png)
 
+## Build the Code
+
+Before we move on, let's make sure the project builds:
+
 10. Right-click on the `TraditionalBridge` project and select `Build`.
 
 11. Check the `Output` window and verify that the build was successful.
 
-    ```
-    1>------ Build started: Project: TraditionalBridge, Configuration: Debug x64 ------
-    ========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
-    ```
+   ```
+   1>------ Build started: Project: TraditionalBridge, Configuration: Debug x64 ------
+   ========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+   ```
 
 ***
 > Next topic: [Add Traditional Bridge Routines](Tutorial-04-04-Add-Traditional-Bridge-Routines)
