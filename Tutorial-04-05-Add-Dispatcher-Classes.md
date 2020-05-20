@@ -2,7 +2,18 @@
 
 # Tutorial 4: Add Dispatcher Classes
 
-For each traditional Synergy routine, you must add a dispatcher, which is a class that serializes and deserializes parameters. Dispatchers extend the `RoutineStub` class, which has helper routines for serializing and deserializing, exception handling, and logging (see [RoutineDispatcher.dbl](https://github.com/Synergex/HarmonyCore/blob/da120b82f639c13c984281ba9927ac33c86a6111/TraditionalBridge/RoutineDispatcher.dbl) for more information). Put each dispatcher class in a separate file in the Dispatchers folder in the TraditionalBridge project.
+For each traditional Synergy routine, you must add a dispatcher, which is a class that inherits from the `RoutineStub` class which is defined in the Traditional Bridge library code, and which has helper methods for serializing and deserializing, exception handling, and logging (see [RoutineDispatcher.dbl](https://github.com/Synergex/HarmonyCore/blob/da120b82f639c13c984281ba9927ac33c86a6111/TraditionalBridge/RoutineDispatcher.dbl) for more information).
+
+Each method dispatcher class does these things:
+
+* De-serializes any `in` or `inout` parameters from a JSON-RPC request message into suitable variables, and prepares variables for any `out` parameters and function `return values`.
+* Calls the underlying subroutine or function, passing the parameter variables.
+* Serializes any `inout` parameters, `out` parameters or function `return values` into a JSON-RPC response message.
+
+
+
+
+Put each dispatcher class in a separate file in the Dispatchers folder in the TraditionalBridge project.
 
 A dispatcher file must have the following, as illustrated in the example dispatcher code that follows this list:
 
