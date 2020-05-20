@@ -32,7 +32,7 @@ The next step in the process is to add the traditional Synergy routines that you
    endsubroutine   
    ```
 
-   ![Harmony Core Logo](images/BridgeLibraryCode.png)
+   ![Harmony Core Logo](images/BridgeMethodCode.png)
 
 5. Right-click on the `TraditionalBridge` project and select `Build`.
 
