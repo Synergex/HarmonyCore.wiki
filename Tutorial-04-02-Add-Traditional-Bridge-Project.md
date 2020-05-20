@@ -44,9 +44,22 @@ You will notice that a sample program named `Program.dbl` has been included in t
 
 Unless you have changed it, the .NET code in your solution is probably defaulting to being built for `Any CPU`, and the new TraditionalBridge project that you just added is probable defaulting to being built for x86 (32-bit). Again, not an absolute requirement, but we'll change the environment to build the code for x64 (64-bit).
 
-9. In `Solution Explorer`, right-click on the main solution and select `Configuration Manager...`.
+9. In `Solution Explorer`, right-click on the main solution and select `, Configuration Manager...`.
 
+   ![Configuration Manager](images/ConfigurationManager.png)
 
+10. Change the TraditionalBridge `Platform` to `x64` and `check` the option in the `Build` column.
+
+11. Click the `OK` button to save your changes and close the dialog.
+
+12. Right-click on the `TraditionalBridge` project and select `Build`.
+
+13. Check the `Output` window and make sure the build was successful.
+
+    ```
+    1>------ Build started: Project: TraditionalBridge, Configuration: Debug x64 ------
+    ========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+    ```
 
 ***
 > Next topic: [Add Traditional Bridge Library Code](Tutorial-04-03-Add-Traditional-Bridge-Library-Code)
