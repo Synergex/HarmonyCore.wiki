@@ -2,37 +2,31 @@
 
 # Development Environment Tour
 
-## publish.bat
-
-This batch file contains an example of how to publish a runtime instance of your Harmony Core web service to a folder named PUBLISH. Once published you could, for example, configure IIS to host the application.
-
-To use this script, use the Tools menu to open a command prompt, cd to the main solution directory, then execute the batch file.
-
-## regen.bat
-
-This batch file contains all of the settings and commands that are used to generate the source code for your Harmony Core web service, based on the repository structures that are listed in the `DATA_STRUCTURES` environment variable.
-
-To use this script, use the Tools menu to open a command prompt, cd to the main solution directory, then execute the batch file.
-
-## UserDefinedTokens.tkn
-
-This is a CodeGen user-defined tokens file; it contains values that are associated with several user-defined tokens that in turn are referenced in several of the CodeGen templates that are used to generate the code for your Harmony Core services.
-
-## Templates Folder
-
-This folder contains the main Harmony Core CodeGen templates that are used to generate data-centric OData services.
-
-## Templates\SignalR Folder
-
-This folder contains CodeGen templates that are used to generate a SignalR hub for the methods in a Synergy Method Catalog interface. The use of this template is related to [xfServerPlus Migration](Tutorial-05-01-xfServerPlus-Migration).
-
-## Templates\TraditionalBridge Folder
-
-This folder contains CodeGen templates that are primarily used to generate code to expose the methods in a Synergy Method Catalog interface via [Traditional Bridge](Traditional-Bridge). The use of this template is mainly related to [xfServerPlus Migration](Tutorial-05-01-xfServerPlus-Migration).
-
 ## Repository Project
 
 This is a Synergy repository project. You will find that the project contains the repository schema for the Harmony Core sample repository. When the project is built the schema file is loaded into the repository ISAM files. Several of the other projects in the solution have a `reference` to the repository project, providing access to the underlying repository data.
+
+## Services.Models Project
+
+The `Services.Models` project contains various classes that define and describe the entity (data) types that are exposed by your Harmony Core services.
+
+Most of the code in the project is made up of model and metadata classes that represent the data entities being exposed, or provide additional internal information about those entities that is used by Harmony Core and the Synergy Entity Framework provider. Model classes primarily expose the fields of records as properties of a class, and instances of model classes are referred to as data objects.
+
+You will also see a file named `DbContext.dbl` which contains a class that is an Entity Framework type that represents the overall "database" being used; it exposes members through which the underlying data can be accessed and manipulated.
+
+The DbContext is declared as a “service” in the ASP.NET Web API environment, and instances of it are provided (via dependency injection) to the controller classes that make comprise the RESTful Web Services environment. This is all configured in the startup class, which you will see very soon.
+
+If you examine the code in any of the web service controller classes, you will notice the DBContext being used to access the actual data at runtime.
+
+## Services.Controllers Project
+
+The `Services.Controllers` project hosts the web service controller classes that in turn expose the individual endpoints of your web service. The controller classes are named after the entity types that they represent.
+
+If you have ever worked in an ASP.NET MVC or ASP.NET Web API environment then you will already be familiar with the concept of controller classes, which are the place where the individual operations (the URL’s or “endpoints”) of a web application or service are implemented. The same is true here.
+
+Each of the controller classes has a constructor which receives an instance of the DbContext object via dependency injection and stores the reference in a local instance variable for subsequent use by the various methods in the controller.
+
+The endpoints that are exposed by methods in these controller classes are directly determined by various options that you can select in the regen.bat file before generating code.
 
 ## Services Project
 
@@ -54,16 +48,6 @@ This class is responsible for configuring the whole ASP.NET Core MVC, Web API an
 * Enables dependency injection
 * Configures the default route for the service to be “/odata”
 
-## Services.Controllers Project
-
-The `Services.Controllers` project hosts the web service controller classes that in turn expose the individual endpoints of your web service. The controller classes are named after the entity types that they represent.
-
-If you have ever worked in an ASP.NET MVC or ASP.NET Web API environment then you will already be familiar with the concept of controller classes, which are the place where the individual operations (the URL’s or “endpoints”) of a web application or service are implemented. The same is true here.
-
-Each of the controller classes has a constructor which receives an instance of the DbContext object via dependency injection and stores the reference in a local instance variable for subsequent use by the various methods in the controller.
-
-The endpoints that are exposed by methods in these controller classes are directly determined by various options that you can select in the regen.bat file before generating code.
-
 ## Services.Host Project
 
 The term self-hosting refers to the fact that in .NET Core environments, web applications are typically hosted within a custom application that you also write. In most cases, this will be a simple console application. Even if you ultimately plan to host your services in a web server such as Internet Information Server (IIS), you will still need to generate a self-hosting application, and that application will in-turn be hosted and managed by IIS.
@@ -75,18 +59,6 @@ The `Services.Host` project contains such generated self-hosting code.
 ## Services.Isolated Project
 
 Harmony Core provides several mechanisms for isolating code if necessary, and the `Services.Isolated` project comes into play if some types of code isolation is required. It is not used by the current solution.
-
-## Services.Models Project
-
-The `Services.Models` project contains various classes that define and describe the entity (data) types that are exposed by your Harmony Core services.
-
-Most of the code in the project is made up of model and metadata classes that represent the data entities being exposed, or provide additional internal information about those entities that is used by Harmony Core and the Synergy Entity Framework provider. Model classes primarily expose the fields of records as properties of a class, and instances of model classes are referred to as data objects.
-
-You will also see a file named `DbContext.dbl` which contains a class that is an Entity Framework type that represents the overall "database" being used; it exposes members through which the underlying data can be accessed and manipulated.
-
-The DbContext is declared as a “service” in the ASP.NET Web API environment, and instances of it are provided (via dependency injection) to the controller classes that make comprise the RESTful Web Services environment. This is all configured in the startup class, which you will see very soon.
-
-If you examine the code in any of the web service controller classes, you will notice the DBContext being used to access the actual data at runtime.
 
 ## TraditionalBridge Project
 
@@ -127,6 +99,34 @@ Synergex.SynergyDE.synrnt
 System.Linq.DynamicCore
 System.Text.Encoding.CodePages
 ```
+
+## publish.bat
+
+This batch file contains an example of how to publish a runtime instance of your Harmony Core web service to a folder named PUBLISH. Once published you could, for example, configure IIS to host the application.
+
+To use this script, use the Tools menu to open a command prompt, cd to the main solution directory, then execute the batch file.
+
+## regen.bat
+
+This batch file contains all of the settings and commands that are used to generate the source code for your Harmony Core web service, based on the repository structures that are listed in the `DATA_STRUCTURES` environment variable.
+
+To use this script, use the Tools menu to open a command prompt, cd to the main solution directory, then execute the batch file.
+
+## UserDefinedTokens.tkn
+
+This is a CodeGen user-defined tokens file; it contains values that are associated with several user-defined tokens that in turn are referenced in several of the CodeGen templates that are used to generate the code for your Harmony Core services.
+
+## Templates Folder
+
+This folder contains the main Harmony Core CodeGen templates that are used to generate data-centric OData services.
+
+## Templates\SignalR Folder
+
+This folder contains CodeGen templates that are used to generate a SignalR hub for the methods in a Synergy Method Catalog interface. The use of this template is related to [xfServerPlus Migration](Tutorial-05-01-xfServerPlus-Migration).
+
+## Templates\TraditionalBridge Folder
+
+This folder contains CodeGen templates that are primarily used to generate code to expose the methods in a Synergy Method Catalog interface via [Traditional Bridge](Traditional-Bridge). The use of this template is mainly related to [xfServerPlus Migration](Tutorial-05-01-xfServerPlus-Migration).
 
 ## SampleData Folder
 
