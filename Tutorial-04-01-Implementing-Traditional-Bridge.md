@@ -40,7 +40,10 @@ Traditional Bridge is comprised of several component parts:
 
 There are two ways to implement Traditional Bridge, and depending on your requirements, you may need to use one, or the other, or both. These two ways are:
 
-* Manual implementation
+* xfServerPlus Migration
+  * Use CodeGen to generate an entire Traditional Bridge environment based on xfServerPlus methods defined in a `Synergy Method Catalog`.
+
+* Custom implementation
   * On the traditional Synergy side, the steps will be:
     * [Add a Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project)
     * [Add Traditional Bridge Library Code](Tutorial-04-03-Add-Traditional-Bridge-Library-Code)
@@ -54,11 +57,7 @@ There are two ways to implement Traditional Bridge, and depending on your requir
     * [Configure Traditional Bridge Environment](Tutorial-04-10-Configure-Traditional-Bridge-Environment)
     * [Test Traditional Bridge](Tutorial-04-11-Test-Traditional-Bridge)
 
-* xfServerPlus Migration
-  * Use CodeGen to generate a Traditional Bridge environment based on xfServerPlus methods defined in a `Synergy Method Catalog`.
-
-This tutorial follows the manual implementation method, and the [xfServerPlus Migration](Tutorial-05-01-xfServerPlus-Migration) method will be covered by an alternate tutorial.
-
+This tutorial follows the custom implementation method, and the [xfServerPlus Migration Tutorial](Tutorial-05-01-xfServerPlus-Migration) is coming soon.
 
 ***
 > Next topic: [Add Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project)
