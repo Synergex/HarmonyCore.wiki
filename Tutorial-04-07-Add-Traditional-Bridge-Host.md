@@ -114,7 +114,73 @@ Although it is possible to debug both sides of a Traditional Bridge environment 
 
 ## Configure and Start the Dispatcher
 
+You're almost there, it's time to create an instance of the master dispatcher class and let it loose to do its work.
+
+6. Add the following code, in the TRY body, below the logging code you just added:
+
+   ```
+   ;;Create a new instance of the main "dispatcher" class
+   dispatcher = new MethodDispatcher()
+        
+   ;;Issue the "READY" message.
+   ;;Harmony Core looks for this and considers the connection active when it sees it
+   puts(ttChan, "READY" + %char(13)+ %char(10))
+
+   ;;Start dispatching requests
+   dispatcher.Dispatch(ttChan)
+   ```
+
+   As you can see, this is where the action happens. We create an instance of the `MethodDispatcher` class, we tell Harmony Core that we're ready to go, and we hand control over to the `Dispatch` method.
+
+   From this point, we're out of the picture. The Traditional Bridge library code will take care of receiving requests, dispatching to routines, and issuing responses.
+
 ## Log any unexpected exceptions
+
+If anything goes wrong we should deal with it gracefully. That's what the CATCH block of the TRY/CATCH statement is for:
+
+7. Add the following code to the `CATCH` block:
+
+   ```
+   ;;If anything failed, log an error if we can
+   if (Logger.Instance != ^null)
+   begin
+       Logger.Instance.Log("DISPATCHER EXITED with exception" + ex.ToString())
+   end
+   ```
+
+## Close the Log File
+
+There are two scenarios that can cause the program to terminate:
+
+* The master dispatcher decides to exit from the `Dispatch()` method.
+* An exception is trapped and logged.
+
+In both cases, we should close the log file and terminate the application.
+
+8. Add this code after the `TRY/CATCH` block, before the `endmain` compiler directive:
+
+   ```
+   ;;Close the log
+   if (Logger.Instance != ^null)
+   begin
+       Logger.Instance.CloseLog()
+   end
+
+   stop
+   ```
+
+## Build the Code
+
+Before we move on, let's make sure the project builds:
+
+9. Right-click on the `TraditionalBridge` project and select `Build`.
+
+10. Check the `Output` window and verify that the build was successful.
+
+    ```
+    1>------ Build started: Project: TraditionalBridge, Configuration: Debug x64 ------
+    ========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+    ```
 
 ***
 > Next topic: [Add Helper Service Class](Tutorial-04-08-Add-Helper-Service-Class)
