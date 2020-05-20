@@ -26,7 +26,28 @@ Now you can use the project upgrade tool, which will do three things:
    cd ..
    ```
 
-5. 
+5. Execute the following command to run the update tool:
+
+   ```
+   
+   ```
+
+   You will be required to enter `YES` to confirm the upgrade, and you should see output similar to this:
+
+   ```
+   Scanning 'D:\HC_WEBINAR_MyDemoApi' for HarmonyCore project files
+   This utility will make significant changes to projects and other source files in your Harmony Core development 
+   environment. Before running this tool we recommend checking the current state of your development environment into your 
+   source code repository, taking a backup copy of the environment if you don't use source code control.
+
+   Type YES to proceed:
+   YES
+   Updating template files in D:\HC_WEBINAR_MyDemoApi\Templates
+   Found template files in D:\HC_WEBINAR_MyDemoApi\Templates\SignalR
+   Found template files in D:\HC_WEBINAR_MyDemoApi\Templates\TraditionalBridge
+   Updating traditional bridge files in D:\HC_WEBINAR_MyDemoApi\TraditionalBridge\Bridge
+   ```
+
 
 ***
 > Next topic: [Add Traditional Bridge Routines](Tutorial-04-04-Add-Traditional-Bridge-Routines)
