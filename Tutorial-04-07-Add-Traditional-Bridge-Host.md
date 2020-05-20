@@ -88,6 +88,30 @@ Harmony Core will send us JSON-RPC request messages on STDIN, and expects us to 
 
 ## Configure and Initialize Logging
 
+Although it is possible to debug both sides of a Traditional Bridge environment using Visual Studio, logging is always a valuable debugging tool, particularly in client/server environments. Traditional Bridge incorporates a comprehensive logging subsystem that is configurable to operate at six levels. Normal logging is considered to be level 2, and full verbose logging is achieved at level 6.
+
+5. Add the following code, in the TRY body, below the code you just added:
+
+   ```
+   ;;Does the environment define the logging level?
+   getlog("HARMONY_LOG_LEVEL", tmpa, length)
+   if (length) then
+   begin
+       logLevel = %integer(tmpa)
+   end
+   else
+   begin
+       ;Levels are 1 to 6, 2 is normal logging, 6 is highest logging
+       logLevel = 2
+   end
+        
+   ;;Define the log file name
+   logFileName = "BRIDGE_" + %string(%jbno) + ".LOG"
+
+   ;;Initiate logging
+   Logger.Instance = new Logger(logFileName, logLevel, false)
+   ```
+
 ## Configure and Start the Dispatcher
 
 ## Log any unexpected exceptions
