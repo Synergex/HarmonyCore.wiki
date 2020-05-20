@@ -103,6 +103,8 @@ Your `Methods` folder should now contain three files:
 
 ![Harmony Core Logo](images/BridgeMethodCode.png)
 
+## Build the Code
+
 Before we move on, let's make sure the project builds:
 
 14. Right-click on the `TraditionalBridge` project and select `Build`.
