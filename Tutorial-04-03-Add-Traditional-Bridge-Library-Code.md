@@ -58,6 +58,8 @@ If your solution was using an earlier version of Harmony Core then it will have 
 
 9. Drill into the `Bridge` folder and select all of the DBL files, then click `Add` to add the files to the project.
 
+   ![Harmony Core Logo](images/BridgeLibraryCode.png)
+
 10. Right-click on the `TraditionalBridge` project and select `Build`.
 
 11. Check the `Output` window and verify that the build was successful.
