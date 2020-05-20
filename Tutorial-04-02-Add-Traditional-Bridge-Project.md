@@ -18,9 +18,34 @@ The Traditional Bridge host program will:
 
 The format of the request and response messages is defined by a standard protocol called [JSON RPC 2.0](https://www.jsonrpc.org/specification), and this mechanism is described in more detail in the [Dynamic Call Protocol](Dynamic-Call-Protocol) topic.
 
+In this tutorial, the Traditional Bridge environment will be implemented on Windows, in the same solution as the Harmony Core services, but remember that in some cases this will not be the case. The Traditional Bridge code could be built and run on Windows, UNIX, Linux, or OpenVMS.
+
 ## Open Your Solution
 
+1. Start Visual Studio and open the Harmony Core solution that you want to add a Traditional Bridge environment to.
+
 ## Add a TraditionalBridge Project
+
+2. In `Solution Explorer`, right-click on the main solution then select `Add > New Project...`.
+
+3. At the top of the `Add New Project` dialog, enter `Synergy DBR` in the search box, then locate and select the project template named `Traditional Application (DBR)`.
+
+4. Click the `Next` button.
+
+5. In the `Project name` field, enter `TraditionalBridge`.
+
+6. Press the `Create` button to create the new project and add it to the solution.
+
+You will notice that a sample program named `Program.dbl` has been included in the new project. There is no rule for what a Traditional Bridge host program should be named, but we suggest `TraditionalBridgeHost`.
+
+7. In `Solution Explorer`, in the new `TraditionalBridge` project, right-click on the `Program.dbl`, select `Rename`, and change the name of the file to `TraditionalBridgeHost.dbl`.
+
+8. Although not absolutely required, open the source file and add the name `TraditionalBridgeHost` to the `main` compiler directive also.
+
+Unless you have changed it, the .NET code in your solution is probably defaulting to being built for `Any CPU`, and the new TraditionalBridge project that you just added is probable defaulting to being built for x86 (32-bit). Again, not an absolute requirement, but we'll change the environment to build the code for x64 (64-bit).
+
+9. In `Solution Explorer`, right-click on the main solution and select `Configuration Manager...`.
+
 
 
 ***
