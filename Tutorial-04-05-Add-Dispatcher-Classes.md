@@ -10,30 +10,14 @@ Each method dispatcher class does these things:
 * Calls the underlying subroutine or function, passing the parameter variables.
 * Serializes any `inout` parameters, `out` parameters or function `return values` into a JSON-RPC response message.
 
-
-
-
-Put each dispatcher class in a separate file in the Dispatchers folder in the TraditionalBridge project.
-
-A dispatcher file must have the following, as illustrated in the example dispatcher code that follows this list:
-
-* The imports and compiler directives shown in the example dispatcher below.
-* A namespace that is used consistently for all dispatchers. For example, you could use `TraditionalBridge.Dispatchers` as shown in the example below.
-* A dispatcher class—i.e., a public class that extends `RoutineStub`.
-* A dispatcher class method with the signature shown in the example below and the following record/fields and calls: 
-    * A record with a field for each parameter for the traditional Synergy routine and a JSON_ELEMENT field for inbound arguments. (JSON_ELEMENT is defined as either a `System.Text.JsonElement` or `System.Json.JsonValue`; see compiler directives in the example below.) The record in the example below has four fields: three for the parameters for the `AddTwoNumbers` routine and one JSON_ELEMENT field.
-    * A `callFrame.GetProperty(“params”)` call to get inbound arguments from JSON-RPC 2.0 calls and assign them to the JSON_ELEMENT field in the record you defined for this method.
-    * A call to the traditional Synergy routine using the fields you created for inbound arguments.
-    * A `serializer.ArgumentData()` call for returned arguments. This method is in [Serializer.v11.dbl](https://github.com/Synergex/HarmonyCore/blob/07a822b63ca0b00f2736e2b493dc015115dbd5bf/TraditionalBridge/Serializer.V11.dbl) (for Synergy/DE 11) or [Serializer.dbl](https://github.com/Synergex/HarmonyCore/blob/07a822b63ca0b00f2736e2b493dc015115dbd5bf/TraditionalBridge/Serializer.dbl) for Synergy/DE 10.
-
-When you first create a solution from the harmonycore template, the sample TraditionalBridge project has three sample dispatchers (one for each of the sample traditional Synergy routines): AddTwoNumbers.dbl, GetEnvironment.dbl, and GetLogicalName.dbl. The following is for the `AddTwoNumbers` method:
+This is what the generic code for each dispatcher class looks like:
 
 ```
 ;;*****************************************************************************
 ;;
-;; Title:       AddTwoNumbersDispatcher.dbl
+;; Title:       <ROUTINE>Dispatcher.dbl
 ;;
-;; Description: Dispatcher class for calls to AddTwoNumbers
+;; Description: Dispatcher class for calls to <ROUTINE>
 ;;
 ;;*****************************************************************************
 
@@ -52,17 +36,17 @@ import System.Text.Json
 namespace TraditionalBridge.Dispatchers
 
     ;;; <summary>
-    ;;; Dispatcher for AddTwoNumbers
+    ;;; Dispatcher for <ROUTINE>
     ;;; </summary>
-    public class AddTwoNumbersDispatcher extends RoutineStub
+    public class <ROUTINE>Dispatcher extends RoutineStub
 
         ;;; <summary>
-        ;;; Dispatch to AddTwoNumbers
+        ;;; Dispatch to <ROUTINE>
         ;;; </summary>
-        ;;; <param name="name"></param>
-        ;;; <param name="callFrame"></param>
-        ;;; <param name="serializer">Outbound data serializer</param>
-        ;;; <param name="dispatcher"></param>
+        ;;; <param name="name">Name of routine to call.</param>
+        ;;; <param name="callFrame">Current JSON-RPC request.</param>
+        ;;; <param name="serializer">Outbound data serializer.</param>
+        ;;; <param name="dispatcher">Inbound routine dispatcher.</param>
         protected override method DispatchInternal, void
             required in name,       string
             required in callFrame,  JSON_ELEMENT
@@ -72,9 +56,6 @@ namespace TraditionalBridge.Dispatchers
             ;;Declare data for any parameters and/or return value
             record
                 arguments,          JSON_ELEMENT
-                arg1,               decimal
-                arg2,               decimal
-                arg3,               decimal
             endrecord
         proc
             ;;------------------------------------------------------------
@@ -82,20 +63,17 @@ namespace TraditionalBridge.Dispatchers
 
             arguments = callFrame.GetProperty("params")
 
-            ;;Arguiments 1 and 2 are passed
-            arg1 = dispatcher.GetImplied(arguments[1])
-            arg2 = dispatcher.GetImplied(arguments[2])
+            ;TODO: Add code for to de-serialize inbound parameters here
 
             ;;------------------------------------------------------------
             ;; Call the underlying routine
 
-            xcall AddTwoNumbers(arg1,arg2,arg3)
+            ;TODO: Call the underlying routine here
 
             ;;------------------------------------------------------------
-            ;;Process outbound return value and parameters
+            ;;Process any outbound return value and/or parameters
 
-            ;;Argument 3 is the returned
-            serializer.ArgumentData(3,arg3,FieldDataType.ImpliedDecimal,28,10,false)
+            ;TODO: Serialize any outbound return value and/or parameters here
 
         endmethod
 
@@ -104,7 +82,77 @@ namespace TraditionalBridge.Dispatchers
 endnamespace
 ```
 
+We recommend organizing all dispatcher classes in a project folder and namespace path.
 
+1. In `Solution Explorer`, right-click on the `TraditionalBridge`, select `Add > Folder`, and name the folder `Dispatchers`.
+
+Your next task is to create a dispatcher class for each of the three routines being exposed.
+
+2. Right-click on the `Dispatchers` folder, select `Add > Class`, and name the new file `GetEnvironmentDispatcher.dbl`.
+
+3. Replace the current code in the file with the sample scaffolding code shown above.
+
+4. Replace all instances of the token `<ROUTINE>` with the word `GetEnvironment`.
+
+   **TIP:** The Visual Studio shortcut key for "Find and Replace" is `Ctrl+H`.
+
+The routine being called has no parameters, but it is a function that returns an `alpha` value. This means we need to do the following:
+
+* Declare an appropriate variable to store the return value from the function.
+* Call the function and assign the return value to the variable.
+* Serialize the return value into the JSON-RPC response to the caller.
+
+5. In the data division of the `DispatchInternal` method, add a new `string` variable named `returnValue` to the existing record, like this:
+
+   ```
+   ;;Declare data for any parameters and/or return value
+   record
+       arguments,          JSON_ELEMENT
+       returnValue,        string
+   endrecord
+   ```
+6. As we have no inbound parameters, remove the `TODO` comment `Add code for to de-serialize inbound parameters here`.
+
+7. Locate the `TODO` comment `Call the underlying routine here` and replace it with a call to the synergy function:
+
+   ```
+   returnValue = %GetEnvironment
+   ```
+
+8. Locate the `TODO` comment `Serialize any outbound return value and/or parameters here` and replace it with the following code:
+
+   ```
+   ;;Argument 0 is the return value
+   serializer.ArgumentData(0, returnValue,FieldDataType.AlphaField,returnValue.Length,0,true)
+   ```
+
+   This code essentially adds the return value to the JSON-RPC response that will be returned to the caller. The parameters to the ArgumentData method are:
+
+   * The argument number, 0 representing the return value of a function.
+   * The actual value to be returned.
+   * The data type of the value being returned, using the ENUM FieldDataType. Possible values are:
+     * AlphaField
+     * DecimalField
+     * ImpliedDecimal
+     * ImpliedDecimalField
+     * IntegerField
+     * DataObjectField
+     * DataObjectCollectionField
+     * EnumField
+     * HandleField
+     * BinaryHandleField
+     * StringField
+     * AlphaArrayField
+     * DecimalArrayField
+     * ImpliedDecimalArrayField
+     * IntegerArrayField
+     * StringArrayField
+   * The length of the data being returned.
+   * The number of decimal places (for implied decimal fields).
+   * A boolean value indicating whether the value contains any binary data.
+
+
+   
 
 
 
