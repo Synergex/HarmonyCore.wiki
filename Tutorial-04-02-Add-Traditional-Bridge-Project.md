@@ -18,11 +18,9 @@ The Traditional Bridge host program will:
 
 The format of the request and response messages is defined by a standard protocol called [JSON RPC 2.0](https://www.jsonrpc.org/specification), and this mechanism is described in more detail in the [Dynamic Call Protocol](Dynamic-Call-Protocol) topic.
 
+## Open Your Solution
 
-
-
-
-
+## Add a TraditionalBridge Project
 
 
 ***
