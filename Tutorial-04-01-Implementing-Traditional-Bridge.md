@@ -41,30 +41,24 @@ Traditional Bridge is comprised of several component parts:
 There are two ways to implement Traditional Bridge, and depending on your requirements, you may need to use one, or the other, or both. These two ways are:
 
 * Manual implementation
-  * Manually create projects and add code to build up a Traditional Bridge environment.
-  * Pull in Traditional Bridge library code from GitHub
-  * Use hand-written code to create and expose traditional Synergy business logic.
+  * On the traditional Synergy side, the steps will be:
+    * [Add a Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project)
+    * [Add Traditional Bridge Library Code](Tutorial-04-03-Add-Traditional-Bridge-Library-Code)
+    * [Add Traditional Bridge Routines](Tutorial-04-04-Add-Traditional-Bridge-Routines)
+    * [Add Dispatcher Classes](Tutorial-04-05-Add-Dispatcher-Classes)
+    * [Add Main Dispatcher Class](Tutorial-04-06-Add-Main-Dispatcher-Class)
+    * [Add Traditional Bridge Host](Tutorial-04-07-Add-Traditional-Bridge-Host)
+  * On the .NET Core side, the steps will be:
+    * [Add Helper Service Class](Tutorial-04-08-Add-Helper-Service-Class)
+    * [Add Controller Class](Tutorial-04-09-Add-Controller-Class)
+    * [Configure Traditional Bridge Environment](Tutorial-04-10-Configure-Traditional-Bridge-Environment)
+    * [Test Traditional Bridge](Tutorial-04-11-Test-Traditional-Bridge)
 
-* [xfServerPlus Migration](Tutorial-05-01-xfServerPlus-Migration)
+* xfServerPlus Migration
   * Use CodeGen to generate a Traditional Bridge environment based on xfServerPlus methods defined in a `Synergy Method Catalog`.
 
 This tutorial follows the manual implementation method, and the [xfServerPlus Migration](Tutorial-05-01-xfServerPlus-Migration) method will be covered by an alternate tutorial.
 
-On the traditional Synergy side, the steps will be:
-
-* [Add a Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project)
-* [Add Traditional Bridge Library Code](Tutorial-04-03-Add-Traditional-Bridge-Library-Code)
-* [Add Traditional Bridge Routines](Tutorial-04-04-Add-Traditional-Bridge-Routines)
-* [Add Dispatcher Classes](Tutorial-04-05-Add-Dispatcher-Classes)
-* [Add Main Dispatcher Class](Tutorial-04-06-Add-Main-Dispatcher-Class)
-* [Add Traditional Bridge Host](Tutorial-04-07-Add-Traditional-Bridge-Host)
-
-And on the .NET Core side, the steps will be:
-
-* [Add Helper Service Class](Tutorial-04-08-Add-Helper-Service-Class)
-* [Add Controller Class](Tutorial-04-09-Add-Controller-Class)
-* [Configure Traditional Bridge Environment](Tutorial-04-10-Configure-Traditional-Bridge-Environment)
-* [Test Traditional Bridge](Tutorial-04-11-Test-Traditional-Bridge)
 
 ***
 > Next topic: [Add Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project)
