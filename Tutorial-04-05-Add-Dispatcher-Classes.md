@@ -421,9 +421,9 @@ Your dispatcher should now look like this:
 ```
 ;;*****************************************************************************
 ;;
-;; Title:       GetEnvironmentDispatcher.dbl
+;; Title:       AddTwoNumbersDispatcher.dbl
 ;;
-;; Description: Dispatcher class for calls to GetEnvironment
+;; Description: Dispatcher class for calls to AddTwoNumbers
 ;;
 ;;*****************************************************************************
 
@@ -442,12 +442,12 @@ import System.Text.Json
 namespace TraditionalBridge.Dispatchers
 
     ;;; <summary>
-    ;;; Dispatcher for GetEnvironment
+    ;;; Dispatcher for AddTwoNumbers
     ;;; </summary>
-    public class GetEnvironmentDispatcher extends RoutineStub
+    public class AddTwoNumbersDispatcher extends RoutineStub
 
         ;;; <summary>
-        ;;; Dispatch to GetEnvironment
+        ;;; Dispatch to AddTwoNumbers
         ;;; </summary>
         ;;; <param name="name">Name of routine to call.</param>
         ;;; <param name="callFrame">Current JSON-RPC request.</param>
@@ -462,7 +462,9 @@ namespace TraditionalBridge.Dispatchers
             ;;Declare data for any parameters and/or return value
             record
                 arguments,          JSON_ELEMENT
-                returnValue,        string
+                arg1,               decimal
+                arg2,               decimal
+                arg3,               decimal
             endrecord
         proc
             ;;------------------------------------------------------------
@@ -470,16 +472,20 @@ namespace TraditionalBridge.Dispatchers
 
             arguments = callFrame.GetProperty("params")
 
+            ;;Arguments 1 and 2 are passed in to the underlying routine
+            arg1 = dispatcher.GetImplied(arguments[1])
+            arg2 = dispatcher.GetImplied(arguments[2])
+
             ;;------------------------------------------------------------
             ;; Call the underlying routine
 
-            returnValue = %GetEnvironment
+            xcall AddTwoNumbers(arg1,arg2,arg3)
 
             ;;------------------------------------------------------------
             ;;Process any outbound return value and/or parameters
 
-            ;;Argument 0 is the return value
-            serializer.ArgumentData(0, returnValue,FieldDataType.AlphaField,returnValue.Length,0,true)
+            ;;Argument 3 is the returned value
+            serializer.ArgumentData(3,arg3,FieldDataType.ImpliedDecimal,28,10,false)
 
         endmethod
 
@@ -491,6 +497,7 @@ endnamespace
 
 The dispatcher for the `AddTwoNumbers` function is now complete.
 
+## Build the Code
 
 
 ***
