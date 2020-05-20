@@ -20,7 +20,9 @@ Traditional Bridge is comprised of several component parts:
 
 * Traditional Synergy library code
   * This code is primarily concerned with dealing with the sending and receiving of messages via the [Dynamic Call Protocol](Dynamic-Call-Protocol), dealing with the serialization and deserialization of JSON data, and providing you with useful helper methods to allow you to receive and return parameters and return values on the traditional Synergy side.
-  * You must initially obtain this code from GitHub when you first introduce Traditional Bridge into your environment, then the Harmony Core [Project Upgrade Tool](Updating-Harmony-Core) will help you to keep it up to date.
+  * You must initially obtain this code from GitHub when you first introduce Traditional Bridge into your environment.
+  * https://github.com/Synergex/HarmonyCore/tree/master/TraditionalBridge
+  * Once you have the code you can use the Harmony Core [Project Upgrade Tool](Updating-Harmony-Core) to help you ensure that you have the correct version of the code to match your Harmony Core version, and to keep the code up to date.
 
 * .NET Core Library code
   * This code is also primarily concerned with dealing with the sending and receiving of messages via the [Dynamic Call Protocol](Dynamic-Call-Protocol), dealing with the serialization and deserialization of JSON data, and providing you with useful helper methods to allow you to receive and return parameters and return values on the .NET Core side.
@@ -29,7 +31,10 @@ Traditional Bridge is comprised of several component parts:
 * CodeGen templates
   * Various templates that can be used to generate various kinds of useful content, both on the traditional Synergy and Synergy .NET sides.
   * Most of these templates are related to xfServerPlus migration, but some may be useful when manually creating solutions, particularly if complex types (records) are being passed around between environments.
-  * You must initially obtain these templates from GitHub when you first introduce Traditional Bridge into your environment, then the Harmony Core [Project Upgrade Tool](Updating-Harmony-Core) will help you to keep it up to date.
+  * You must initially obtain these templates from GitHub when you first introduce Traditional Bridge into your environment
+  * https://github.com/Synergex/HarmonyCore/tree/master/Templates/TraditionalBridge
+  * https://github.com/Synergex/HarmonyCore/tree/master/Templates/SignalR
+  * Once you have the templates you can use the Harmony Core [Project Upgrade Tool](Updating-Harmony-Core) to help you ensure that you have the correct version of the templates to match your Harmony Core version, and to keep the templates up to date.
 
 ## Implementing Traditional Bridge
 
