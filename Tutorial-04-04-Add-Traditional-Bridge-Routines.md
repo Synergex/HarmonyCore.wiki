@@ -97,7 +97,7 @@ And finally we will add a third routine. This one is a subroutine with three par
     endsubroutine   
     ```
 
-   ![Harmony Core Logo](images/BridgeMethodCode.png)
+    ![Harmony Core Logo](images/BridgeMethodCode.png)
 
 13. Save the file.
 
