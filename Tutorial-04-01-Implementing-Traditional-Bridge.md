@@ -59,6 +59,10 @@ There are two ways to implement Traditional Bridge, and depending on your requir
 
 This tutorial follows the custom implementation method, and the [xfServerPlus Migration Tutorial](Tutorial-05-01-xfServerPlus-Migration) is coming soon.
 
+## Before Getting Started
+
+Before you start this tutorial, please ensure that you have the latest version of the [Harmony Core Updgrade Tool](Updating-Harmony-Core#obtaining-the-upgrade-tool) installed.
+
 ***
 > Next topic: [Add Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project)
 ***
