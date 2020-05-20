@@ -2,6 +2,16 @@
 
 # Development Environment Tour
 
+In the [previous module](Tutorial-01-02-Creating-a-Demo-Service) of this tutorial, you used the [harmonydemo](Solution-Templates#the-harmonydemo-template) solution template to create a new yet fully configured Harmony Core development solution, which you then compiled, executed, and tested the web services exposed by that solution.
+
+In this module, you will explore the solution that was created in order to get an overall understanding of how a Harmony Core development environment is structured.
+
+1. Start Visual Studio and open the solution that you created in the previous module. IF you followed the instructions closely you are looking for a solution named `MyApi\MyApi.sln`.
+
+2. If you can't already see the `Solution Explorer` window, select `View > Solution Explorer` from the menu.
+
+In the solution explorer, you will find the following items. The items are discussed here in a logical order, not in the order that they appear within the IDE.
+
 ## Repository Project
 
 This is a Synergy repository project. You will find that the project contains the repository schema for the Harmony Core sample repository. When the project is built the schema file is loaded into the repository ISAM files. Several of the other projects in the solution have a `reference` to the repository project, providing access to the underlying repository data.
