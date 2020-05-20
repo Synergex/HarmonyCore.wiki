@@ -86,6 +86,8 @@ We recommend organizing all dispatcher classes in a project folder and namespace
 
 1. In `Solution Explorer`, right-click on the `TraditionalBridge`, select `Add > Folder`, and name the folder `Dispatchers`.
 
+## Add GetEnvironmentDispatcher
+
 Your next task is to create a dispatcher class for each of the three routines being exposed. First, you will create a dispatcher for the `GetEnvironment` function.
 
 2. Right-click on the `Dispatchers` folder, select `Add > Class`, and name the new file `GetEnvironmentDispatcher.dbl`.
@@ -226,7 +228,11 @@ endnamespace
 
 ```
 
-The dispatcher for the `GetEnvironment` function is now complete. Your next task is to develop a dispatcher for the `GetLogicalName` function.
+The dispatcher for the `GetEnvironment` function is now complete.
+
+## GetLogicalNameDispatcher
+
+Your next task is to develop a dispatcher for the `GetLogicalName` function.
 
 10. Right-click on the `Dispatchers` folder, select `Add > Class`, and name the new file `GetLogicalNameDispatcher.dbl`.
 
@@ -354,7 +360,11 @@ endnamespace
 
 ```
 
-Your dispatcher for the `GetLogicalName` routine is now complete. Your final task is to create a dispatcher class for the `AddTwoNumbers` function.
+Your dispatcher for the `GetLogicalName` routine is now complete.
+
+## AddTwoNumbersDispatcher
+
+Your final task is to create a dispatcher class for the `AddTwoNumbers` function.
 
 18. Right-click on the `Dispatchers` folder, select `Add > Class`, and name the new file `AddTwoNumbersDispatcher.dbl`.
 
