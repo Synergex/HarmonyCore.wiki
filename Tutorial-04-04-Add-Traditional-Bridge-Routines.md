@@ -32,7 +32,16 @@ The next step in the process is to add the traditional Synergy routines that you
    endsubroutine   
    ```
 
-5. 
+   ![Harmony Core Logo](images/BridgeLibraryCode.png)
+
+5. Right-click on the `TraditionalBridge` project and select `Build`.
+
+6. Check the `Output` window and verify that the build was successful.
+
+   ```
+   1>------ Build started: Project: TraditionalBridge, Configuration: Debug x64 ------
+   ========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+   ```
 
 ***
 > Next topic: [Add Dispatcher Classes](Tutorial-04-05-Add-Dispatcher-Classes)
