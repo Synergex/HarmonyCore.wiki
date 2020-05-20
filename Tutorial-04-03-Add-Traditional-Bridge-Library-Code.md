@@ -29,7 +29,7 @@ Now you can use the project upgrade tool, which will do three things:
 5. Execute the following command to run the update tool:
 
    ```
-   
+   harmonycore upgrade-latest
    ```
 
    You will be required to enter `YES` to confirm the upgrade, and you should see output similar to this:
