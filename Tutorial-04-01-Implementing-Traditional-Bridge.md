@@ -8,11 +8,11 @@
 **PLEASE DO NOT ATTEMPT TO FOLLOW THIS TUTORIAL UNTIL THIS BANNER IS REMOVED!**
 ***
 
-Traditional Bridge enables you to expose traditional Synergy routines (external functions and subroutines) via endpoints that are part of a Harmony Core web service.
+[Traditional Bridge](Traditional-Bridge) enables you to expose traditional Synergy external routines (subroutines and functions) via web service endpoints that are part of a Harmony Core service.
 
-If you create a fully-configured demo project by using the [harmonydemo](Solution-Templates#the-harmonydemo-template), that solution will contain a fully configured and working `TraditionalBridge` project, as well as various other components in other areas of the service (for example additional controller classes, service classes, as well as custom code in the Startup classes to configure the Traditional Bridge environment). In this case you won't be able to follow this tutorial, although you could still read through it as a way of understanding the code that you already have in your solution.
+If you used the [harmonydemo](Solution-Templates#the-harmonydemo-template) solution template to create a fully-configured demo solution, that solution will already contain a configured and working `TraditionalBridge` example. In this case, you won't be able to follow this tutorial, though you could still read through it as a way of understanding the code that you already have in your solution.
 
-However, if you created your Harmony Core development environment by using the basic [harmonycore](Solution-Templates#the-harmonycore-template), then your solution will not contain any pre-configured environment or code relating to Traditional Bridge, and this tutorial will walk you through the process of adding a Traditional Bridge implementation into your solution.
+But if you used the [harmonycore](Solution-Templates#the-harmonycore-template) solution template to create your Harmony Core solution, your solution will not contain any Traditional Bridge components, and this tutorial will walk you through adding a sample Traditional Bridge environment to the solution.
 
 ## Traditional Bridge Components
 
