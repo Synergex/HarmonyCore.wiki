@@ -26,7 +26,9 @@ Now you can use the project upgrade tool, which will do three things:
    cd ..
    ```
 
-5. Execute the following command to run the update tool:
+5. In Visual Studio, close the solution.
+
+6. Execute the following command to run the update tool:
 
    ```
    harmonycore upgrade-latest
@@ -48,6 +50,22 @@ Now you can use the project upgrade tool, which will do three things:
    Updating traditional bridge files in D:\HC_WEBINAR_MyDemoApi\TraditionalBridge\Bridge
    ```
 
+If your solution was using an earlier version of Harmony Core then it will have been updated to the latest version, and the upgrade tool should have provided the latest version of the Traditional Bridge library code into your new `Bridge` folder.
+
+7. In Visual Studio, re-open the solution.
+
+8. In `Solution Explorer`, right-click on the `Bridge` folder and select `Add > Existing Item...`
+
+9. Drill into the `Bridge` folder and select all of the DBL files, then click `Add` to add the files to the project.
+
+10. Right-click on the `TraditionalBridge` project and select `Build`.
+
+11. Check the `Output` window and verify that the build was successful.
+
+    ```
+    1>------ Build started: Project: TraditionalBridge, Configuration: Debug x64 ------
+    ========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+    ```
 
 ***
 > Next topic: [Add Traditional Bridge Routines](Tutorial-04-04-Add-Traditional-Bridge-Routines)
