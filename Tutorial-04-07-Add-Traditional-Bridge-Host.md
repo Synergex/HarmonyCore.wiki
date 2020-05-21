@@ -182,6 +182,19 @@ Before we move on, let's make sure the project builds:
     ========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
     ```
 
+## Run the Code
+
+Let's also make sure the project runs. We can't actually make any requests right now, but we can make sure the host program starts, initializes, and reports that it is ready:
+
+11. Right-click on the `TraditionalBridge` project and select ``.
+
+12. Check the `Output` window and verify that the build was successful.
+
+    ```
+    1>------ Build started: Project: TraditionalBridge, Configuration: Debug x64 ------
+    ========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+    ```
+
 ***
 > Next topic: [Add Helper Service Class](Tutorial-04-08-Add-Helper-Service-Class)
 ***
