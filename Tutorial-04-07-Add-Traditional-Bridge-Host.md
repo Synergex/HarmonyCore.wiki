@@ -192,6 +192,8 @@ You should see a DBR process start, and display the `READY` message:
 
 ![Traditional Bridge Host Ready](images/TraditionalBridgeHostReady.png)
 
+12. Close the host program.
+
 ***
 > Next topic: [Add Helper Service Class](Tutorial-04-08-Add-Helper-Service-Class)
 ***
