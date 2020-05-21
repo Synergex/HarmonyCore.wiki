@@ -29,6 +29,7 @@ namespace TraditionalBridge.Dispatchers
 
     endclass
 
+endnamespace
 ```
 
 We recommend placing the master dispatcher class in the same folder and namespace as your routine dispatcher classes.
