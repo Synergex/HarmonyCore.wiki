@@ -52,14 +52,18 @@ Unless you have changed it, the .NET code in your solution is probably defaultin
 
 11. Click the `OK` button to save your changes and close the dialog.
 
+## Build the Code
+
+Before we move on, let's make sure the project builds:
+
 12. Right-click on the `TraditionalBridge` project and select `Build`.
 
-13. Check the `Output` window and make sure the build was successful.
+13. Check the `Output` window and verify that the build was successful.
 
-    ```
-    1>------ Build started: Project: TraditionalBridge, Configuration: Debug x64 ------
-    ========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
-    ```
+   ```
+   1>------ Build started: Project: TraditionalBridge, Configuration: Debug x64 ------
+   ========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+   ```
 
 ***
 > Next topic: [Add Traditional Bridge Library Code](Tutorial-04-03-Add-Traditional-Bridge-Library-Code)
