@@ -192,6 +192,8 @@ You should see a DBR process start, and display the `READY` message:
 
 ![Traditional Bridge Host Ready](images/TraditionalBridgeHostReady.png)
 
+If you see the `READY` message then you are done with your traditional Synergy development, and it is now time to start plugging the new functionality into the Harmony Core service on the .NET side.
+
 12. Close the host program.
 
 ***
