@@ -148,7 +148,7 @@ If anything goes wrong we should deal with it gracefully. That's what the CATCH 
    end
    ```
 
-## Close the Log File
+## Close the Log File and STOP
 
 There are two scenarios that can cause the program to terminate:
 
