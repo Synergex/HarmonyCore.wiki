@@ -2,7 +2,15 @@
 
 # Add a Helper Service Class
 
-For each traditional Synergy routine that you expose through Traditional Bridge, you will need to write a client-callable wrapper in TraditionalBridgeService.dbl, which is in the Services.Controllers project. A client-callable wrapper is a public async method in the `ExternalCallContext` class. Client-callable wrappers return an @Task<T> value, call the traditional Synergy routine, and translate argument types (from the types used in the OData calls to the Synergy types used in the traditional Synergy routine). If a traditional Synergy routine has more than one argument type, the client-callable wrapper must translate each one. The following sections describe these translations:
+For each routine that you expose through Traditional Bridge on the traditional Synergy side, you will need to write a `client-callable wrapper` method back in Harmony Core on the .NET side. Ultimately you're going to be exposing your routines as endpoints of your web service. Or put another way, you're going to be exposing them as `Methods` in a `Controller` class in your `Services.Controllers` project. So that's where we'll be creating the wrappers.
+
+## Create the Service Class
+
+To get started you will need to create a class that inherits from the class `Harmony.Core.Context.DynamicCallProvider`. This class contains the types and code necessary to be a client to a Traditional Bridge host application, by marshalling method calls into JSON-RPC requests, sending the request, receiving and decoding the response, and then handing appropriate response data back to the calling routine. For the purposes of this tutorial, we will name this class `TraditionalBridgeService`.
+
+## Add the Helper Methods
+
+Each client-callable wrapper is a `public async method` in the `ExternalCallContext` class. Client-callable wrappers return an @Task<T> value, call the traditional Synergy routine, and translate argument types (from the types used in the OData calls to the Synergy types used in the traditional Synergy routine). If a traditional Synergy routine has more than one argument type, the client-callable wrapper must translate each one. The following sections describe these translations:
 
 * Wrapper Code for Primitive Types
 * Wrapper Code for Structures
