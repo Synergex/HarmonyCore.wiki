@@ -6,7 +6,67 @@ For each routine that you expose through Traditional Bridge on the traditional S
 
 ## Create the Service Class
 
-To get started you will need to create a class that inherits from the class `Harmony.Core.Context.DynamicCallProvider`. This class contains the types and code necessary to be a client to a Traditional Bridge host application, by marshalling method calls into JSON-RPC requests, sending the request, receiving and decoding the response, and then handing appropriate response data back to the calling routine. For the purposes of this tutorial, we will name this class `TraditionalBridgeService`.
+To get started you will need to create a class that inherits from the class `Harmony.Core.Context.DynamicCallProvider`. This class contains the types and code necessary to be a client to a Traditional Bridge host application, by marshaling method calls into JSON-RPC requests, sending the request, receiving and decoding the response, and then handing appropriate response data back to the calling routine. For the purposes of this tutorial, we will name this class `TraditionalBridgeService`.
+
+1. In `Solution Explorer`, richt-click on the `Services.Controllers` class and select `Add > Class`.
+
+2. Name the new class source file `TraditionalBridgeService.dbl` and click the `Add` button.
+
+3. Copy and paste the following code into the new class, replacing the default code:
+
+   ```
+   ;;*****************************************************************************
+   ;;
+   ;; Title:       TraditionalBridgeService.dbl
+   ;;
+   ;; Description: Exposes example traditional Synergy routines via Traditional
+   ;;              Bridge JSON-RPC calls.
+   ;;
+   ;;*****************************************************************************
+
+   import Harmony.Core
+   import Harmony.Core.Context
+   import Harmony.Core.Interface
+   import Harmony.Core.EF.Extensions
+   import Harmony.OData
+   import Harmony.OData.Adapter
+   import System.Threading.Tasks
+   import System
+   import System.Collections.Generic
+   import System.Text
+   import Services
+   import Services.Models
+   import Microsoft.AspNetCore.Mvc
+   import Microsoft.AspNet.OData
+   import Microsoft.AspNetCore.Authorization
+   import Newtonsoft.Json.Linq
+   import System.Linq
+
+   import Services.Controllers
+   import Services.Models
+
+   namespace Services.Controllers
+
+       public partial class TraditionalBridgeService extends DynamicCallProvider
+
+           ;;; <summary>
+           ;;; Constructor
+           ;;; </summary>
+           public method TraditionalBridgeService
+               connection, @IDynamicCallConnection
+               parent(connection)
+           proc
+            
+           endmethod
+
+
+
+       endclass
+
+   endnamespace
+
+   ```
+
 
 ## Add the Helper Methods
 
