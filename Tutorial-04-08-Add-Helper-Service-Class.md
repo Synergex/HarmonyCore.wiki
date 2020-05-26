@@ -98,10 +98,10 @@ Each client-callable wrapper is a `public async method` in the `ExternalCallCont
 
 The following sections describe these translations:
 
-* Wrapper Code for Primitive Types
-* Wrapper Code for Structures
-* Wrapper Code for Collections
-* Wrapper Code for Optional Parameters
+* [Wrapper Code for Primitive Types](#wrapper-code-for-primitive-data-types)
+* [Wrapper Code for Structures](#wrapper-code-for-structures)
+* [Wrapper Code for Collections](#wrapper-code-for-collections)
+* [Wrapper Code for Optional Parameters](#wrapper-code-for-optional-parameters)
 
 ### Wrapper Code for Primitive Data Types
 
