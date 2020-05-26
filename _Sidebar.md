@@ -90,6 +90,7 @@
   * [Updating to 3.1.90](Updating-to-3.1.90-With-Custom-Authentication)
 
 * Background Information
+  * [Data and MetaData Objects](Data-and-MetaData-Objects)
   * [Dependency Injection](Dependency-Injection)
 
 * Miscellaneous
