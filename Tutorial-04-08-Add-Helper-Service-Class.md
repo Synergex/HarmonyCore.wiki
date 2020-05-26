@@ -313,6 +313,8 @@ Check the `Output` window and verify that the build was successful.
 1>------ Build started: Project: Services.Controllers, Configuration: Any CPU ------
 ========== Build: 1 succeeded, 0 failed, 2 up-to-date, 0 skipped ==========
 
+That's all you can do for now because you don't yet have any code that attempts to call the helper methods. Later you will add some code to the `Startup` class to register your `TraditionalBridgeService` as a `Service` within the `Dependency Injection` container.
+
 ***
 > Next topic: [Add Controller Class](Tutorial-04-09-Add-Controller-Class)
 ***
