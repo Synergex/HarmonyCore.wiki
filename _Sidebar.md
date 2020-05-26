@@ -89,5 +89,8 @@
   * [Updating a Harmony Core Solution](Updating-Harmony-Core)
   * [Updating to 3.1.90](Updating-to-3.1.90-With-Custom-Authentication)
 
+* Background Information
+  * [Dependency Injection](Dependency-Injection)
+
 * Miscellaneous
   * [Documentation Roadmap](Harmony-Core-Documentation-Roadmap)
