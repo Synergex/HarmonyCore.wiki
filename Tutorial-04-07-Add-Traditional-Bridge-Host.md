@@ -233,7 +233,9 @@ For this reason we generally recommend having Harmony Core launch a batch file o
 
 Notice that the script in the file defaults to calling `dblvars64.bat`, which should be in line with the way that you configured your build environment earlier.
 
-Also notice that by default the file launches 
+Also notice that by default the file launches the TraditionalBridgeHost.dbr using the `dbs` runtime, but there is an alternate command that uses the `dbr` runtime, and also includes the `-dv -rd 4444:60` command-line options. This command can be used as an alternative if you want to start the host program in remote debugging mode and then attach to it using the Visual Studio debugger.
+
+You will see how this batch file comes into play later when you configure the Harmony Core environment.
 
 ***
 > Next topic: [Add Helper Service Class](Tutorial-04-08-Add-Helper-Service-Class)
