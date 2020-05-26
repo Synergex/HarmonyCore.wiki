@@ -66,6 +66,8 @@ To get started you will need to create a class that inherits from the class `Har
    endnamespace
 
    ```
+You will notice that the code includes a constructor method that is taking advantage of the Dependency Injection environment that is provided by Harmony Core. In this case the method is requesting that an instance of `IDynamicCallConnection`, which represents a connection from Harmony Core to a Traditional Bridge host application, which is passed directly into the base class via a constructor initializer.
+
 
 
 ## Add the Helper Methods
