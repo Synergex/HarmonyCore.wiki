@@ -92,9 +92,13 @@ Similar to when you built the `TraditionalBridgeService` class, the next task is
    endmethod
    ```
 
+As you can see, this endpoint is available at the URL `TraditionalBridge/GetEnvironment`, and simply makes a call to the appropriate service wrapper method, returning to the client whatever string value comes back, embedded in a `200 OK` response. In this case that's really all that is needed, there really are no other valid response codes, and if there is a serious failure of any kind, MVC will trap the exception and return an HTTP 500 Internal Server Error to the client.
+
+7. Save the code
+
 ### Adding the GetLogicalName Endpoint Method
 
-X. Copy and paste the following code into the `TraditionalBridgeController` class, between the endmethod and endclass statements:
+8. Copy and paste the following code into the `TraditionalBridgeController` class, between the endmethod and endclass statements:
 
    ```
    {Route("GetLogicalName/{aLogicalName}")}
@@ -106,9 +110,19 @@ X. Copy and paste the following code into the `TraditionalBridgeController` clas
    endmethod
    ```
 
+This endpoint method is very similar. The URL route is different of course, and there is now a parameter which is decorated with a `{FromQuery}` attribute. This means that requests to the service must look something like this:
+
+   ```
+   TraditionalBridge/GetLogicalName/DBLDIR
+   ```
+
+   Where `DBLDIR` is the name of the server-side logical name that we wish to retrieve the value for.
+
+9. Save the code
+
 ### Adding the AddTwoNumbers Endpoint Method
 
-X. Copy and paste the following code into the `TraditionalBridgeController` class, between the endmethod and endclass statements:
+10. Copy and paste the following code into the `TraditionalBridgeController` class, between the endmethod and endclass statements:
 
    ```
    {Route("AddTwoNumbers/{aNumber1}/{aNumber2}")}
@@ -122,7 +136,28 @@ X. Copy and paste the following code into the `TraditionalBridgeController` clas
    endmethod
    ```
 
+And again, this third endpoint method is similar. Again a different URL route, and this time two query string based parameters, meaning that requests need to look something like this:
 
+   ```
+   TraditionalBridge/AddTwoNumbers/1.1/2.2
+   ```
+
+   Where `1.1` and '2.2' are the numbers that we wish to add together.
+
+11. Save the code
+
+## Build the Code
+
+Before moving on, make sure the project builds:
+
+12. Right-click on the `Services.Controllers` project and select `Build`.
+
+13. Check the `Output` window and verify that the build was successful.
+
+    ```
+    1>------ Build started: Project: Services.Controllers, Configuration: Any CPU ------
+    ========== Build: 1 succeeded, 0 failed, 2 up-to-date, 0 skipped ==========
+    ```
 
 ***
 > Next topic: [Configure Traditional Bridge Environment](Tutorial-04-10-Configure-Traditional-Bridge-Environment)
