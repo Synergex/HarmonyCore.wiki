@@ -92,6 +92,8 @@
 * Background Information
   * [Data and MetaData Objects](Data-and-MetaData-Objects)
   * [Dependency Injection](Dependency-Injection)
+  * [Isolation Contexts](Isolation-Contexts)
+  * [Web Service Controllers](Web-Service-Controllers)
 
 * Miscellaneous
   * [Documentation Roadmap](Harmony-Core-Documentation-Roadmap)
