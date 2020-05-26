@@ -86,7 +86,7 @@ Because an async pattern is being used here, all helper methods must return a `T
 
 If the underlying traditional Synergy routine is a function then the return value of the helper method should be defined as `@Task<T>`, with the generic type T being based on the return value type of the function. Again, appropriate mappings between traditional Synergy and .NET need to be used.
 
-The actual call to the underlying traditional Synergy routine is done by calling an inherited method named `CallMethod`, and the return value of this method is a `Tuple`. A tuple is a data structure that has a specific number and sequence of elements, and those elements can be of different types. An example of a tuple is a data structure with three elements, item 1 might be an integer, item 2 a decimal, and item 3 a string.
+The actual call to the underlying traditional Synergy routine is done by calling an inherited method named `CallMethod`, and the return value of this method is a `Tuple`. A tuple is a data structure that has a specific number and sequence of elements, and those elements can be of different types. An example of a tuple is a data structure with three elements, item 1 might be an integer, item 2 a decimal, and item 3 a string. When dealing with a `Tuple` the items are always named `Item1`, `Item2`, and so on.
 
 ## Sample Wrapper Code
 
@@ -228,7 +228,7 @@ endclass
 
 ### Wrapper Code for GetEnvironment
 
-5. Paste the following code into the `TraditionalBridgeService` class, between the `endmethod` and `endclass` statements:
+5. Copy and paste the following code into the `TraditionalBridgeService` class, between the `endmethod` and `endclass` statements:
 
    ```
    public async method GetEnvironment, @Task<string>
@@ -246,9 +246,13 @@ endclass
 
 6. Save the file.
 
+The first statement calls the underlying traditional Synergy routine, assigning the information returned by the routine into a Tuple named `resultTuple`.
+
+The second statement extracts `Item1` (the return value) from the `Tuple`, casting it as a `string` type, because the underlying traditional Synergy routine returns an alpha, and that value is then returned to the calling routine.
+
 ### Wrapper Code for GetLogicalName
 
-7. Paste the following code into the `TraditionalBridgeService` class, between the `endmethod` and `endclass` statements:
+7. Copy and paste the following code into the `TraditionalBridgeService` class, between the `endmethod` and `endclass` statements:
 
    ```
    public async method GetLogicalName, @Task<string>
@@ -267,32 +271,47 @@ endclass
 
 8. Save the file.
 
+The code in this example is very similar to the preceding example, except for the addition of a single inbound parameter. In this case the parameter is already defined as a string, which is already an appropriate type to pass along to the underlying traditional Synergy routine (which expects an alpha), so the parameter value is passed directly to the `CallMethod` method.
+
 ### Wrapper Code for AddTwo numbers
 
-9. Paste the following code into the `TraditionalBridgeService` class, between the `endmethod` and `endclass` statements:
+9. Copy and paste the following code into the `TraditionalBridgeService` class, between the `endmethod` and `endclass` statements:
 
    ```
    public async method AddTwoNumbers, @Task<decimal>
        required in aNumber1, decimal
        required in aNumber2, decimal
    proc
-       ;;Prepare a variable indicating the type of the return value
+       ;;Prepare a variable indicating the type of the returned third parameter
        data sum, decimal
 
        ;;Call the method passing parameters and return value type
        data resultTuple = await CallMethod("AddTwoNumbers",aNumber1,aNumber2,sum)
 
-       ;;Item1 in the returned Tuple is the returen value (none in this case, we're calling a subroutine)
+       ;;Item1 in the returned Tuple is the return value (none in this case, we're calling a subroutine)
        ;;Item2 in the returned Tuple is an array of returned parameters
-       data returnToken = (decimal)(resultTuple.Item2[3])
+       sum = (decimal)(resultTuple.Item2[3])
 
-       mreturn returnToken
+       mreturn sum 
 
    endmethod
 
    ```
 
 10. Save the file.
+
+The code in this example is again similar, except that there are now two inbound parameters, and the underlying traditional Synergy routine exposes a third parameter, which is also an `out` parameter. In that scenario we must pass to `CallMethod` a variable that indicates the type of the additional parameter that we expect to be returned. Note that this variable is not updated with the actual returned value by `CallMethod`, as in previous examples `out` parameters are encoded into the returned tuple.
+
+## Build the Code
+
+11. Before moving on, make sure the project builds:
+
+12. Right-click on the `Services.Controllers` project and select `Build`.
+
+Check the `Output` window and verify that the build was successful.
+
+1>------ Build started: Project: Services.Controllers, Configuration: Any CPU ------
+========== Build: 1 succeeded, 0 failed, 2 up-to-date, 0 skipped ==========
 
 ***
 > Next topic: [Add Controller Class](Tutorial-04-09-Add-Controller-Class)
