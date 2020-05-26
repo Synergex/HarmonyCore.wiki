@@ -43,7 +43,7 @@ But it may be that your Traditional Bridge functions are not related to other co
 
    namespace Services.Controllers
 
-       {Authorize}
+       ;{Authorize}
        {Route("TraditionalBridge")}
        public partial class TraditionalBridgeController extends ControllerBase
 
@@ -67,6 +67,60 @@ But it may be that your Traditional Bridge functions are not related to other co
 As you can see, the new class inherits from a base class named ControllerBase (actually Microsoft.AspNetCore.Mvc.ControllerBase), which in a nutshell means that it is an MVC Controller (previously referred to as a WebAPI controller).
 
 Again, the [dependency injection](Dependency-Injection) pattern is being used, this time to get hold of an instance of a class named `TraditionalBridgeService`. Does that sound familiar? It should, it's the class that you wrote in the previous module of this tutorial, the one that exposes "wrapper" methods for your Traditional Bridge routines. Yes, it's all starting to come together!
+
+Notice also that the class is decorated with an `{Authorize}` attribute, but it is commented out. You should change this if authentication is enabled in your environment.
+
+4. If your environment uses authentication (or custom authentication) then remove the comment from the `{Authorize}` attribute.
+
+Notice also that the controller class is also decorated with a `{Route("TraditionalBridge")}`. This specifies that the endpoints in the controller will be available at the base address of the service, which on this occasion will NOT include the `/odata/v1` part, because this controller is an MVC controller, not am OData controller. 
+
+5. Save the code
+
+## Adding Endpoint Methods
+
+Similar to when you built the `TraditionalBridgeService` class, the next task is to add an endpoint method for each of the three Traditional Bridge routines being exposed:
+
+### Adding the GetEnvironment Endpoint Method
+
+6. Copy and paste the following code into the `TraditionalBridgeController` class, between the endmethod and endclass statements:
+
+   ```
+   {Route("GetEnvironment")}
+   public async method GetEnvironment, @Task<IActionResult>
+   proc
+       mreturn ok(await _TraditionalBridgeService.GetEnvironment())
+   endmethod
+   ```
+
+### Adding the GetLogicalName Endpoint Method
+
+X. Copy and paste the following code into the `TraditionalBridgeController` class, between the endmethod and endclass statements:
+
+   ```
+   {Route("GetLogicalName/{aLogicalName}")}
+   public async method GetLogicalName, @Task<IActionResult>
+       {FromQuery}
+       required in aLogicalName, string
+   proc
+       mreturn ok(await _TraditionalBridgeService.GetLogicalName(aLogicalName))
+   endmethod
+   ```
+
+### Adding the AddTwoNumbers Endpoint Method
+
+X. Copy and paste the following code into the `TraditionalBridgeController` class, between the endmethod and endclass statements:
+
+   ```
+   {Route("AddTwoNumbers/{aNumber1}/{aNumber2}")}
+   public async method GetAddTwoNumbers, @Task<IActionResult>
+       {FromQuery}
+       required in aNumber1, decimal
+       {FromQuery}
+       required in aNumber2, decimal
+   proc
+       mreturn ok(await _TraditionalBridgeService.AddTwoNumbers(aNumber1,aNumber2))
+   endmethod
+   ```
 
 
 
