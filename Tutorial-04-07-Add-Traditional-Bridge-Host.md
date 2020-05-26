@@ -196,6 +196,45 @@ If you see the `READY` message then you are done with your traditional Synergy d
 
 12. Close the host program.
 
+## Create Launch.bat
+
+If your Traditional Bridge host application will run on Windows, regardless of whether in a local or remote process, you will need to provide an appropriate environment for the program to be able to run. The Synergy environment on Windows is generally configured by calling `"%SYNERGYDE32%dbl\dblvars32.bat"` (for a 32-bit environment) or `"%SYNERGYDE64%dbl\dblvars64.bat"` for 64-bit. But you may also need to configure additional environment variables, or other things, based on the requirements of your code.
+
+For this reason we generally recommend having Harmony Core launch a batch file on Windows, and use that batch file to configure whatever runtime environment is necessary. This is generally not needed on other systems such as UNIX, Linux or OpenVMS, because in those cases you can generally use command shell login scripts to perform any necessary configuration.
+
+13. In `Solution Explorer`, right-click on the `TraditionalBridge` project and select `Add > New Item...`.
+
+14. Select the `Text File` item template and change the name of the new file to `launch.bat` before clicking the `Add` button.
+
+15. Copy and paste the following code into the new batch file:
+
+    ```
+    @echo off
+    pushd %~dp0
+    setlocal
+
+    rem Set any environment required by the underlying methods
+
+    rem Configure a Synergy environment
+    rem call "%SYNERGYDE32%dbl\dblvars32.bat"
+    call "%SYNERGYDE64%dbl\dblvars64.bat"
+
+    rem Launch the host program
+    dbs TraditionalBridgeHost.dbr
+
+    rem Launch the host program for remote debugging
+    rem dbr -dv -rd 4444:60 TraditionalBridgeHost.dbr
+
+    endlocal
+    popd
+    ```
+
+16. Save the file.
+
+Notice that the script in the file defaults to calling `dblvars64.bat`, which should be in line with the way that you configured your build environment earlier.
+
+Also notice that by default the file launches 
+
 ***
 > Next topic: [Add Helper Service Class](Tutorial-04-08-Add-Helper-Service-Class)
 ***
