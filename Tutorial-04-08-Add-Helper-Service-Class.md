@@ -8,7 +8,7 @@ For each routine that you expose through Traditional Bridge on the traditional S
 
 To get started you will need to create a class that inherits from the class `Harmony.Core.Context.DynamicCallProvider`. This class contains the types and code necessary to be a client to a Traditional Bridge host application, by marshaling method calls into JSON-RPC requests, sending the request, receiving and decoding the response, and then handing appropriate response data back to the calling routine. For the purposes of this tutorial, we will name this class `TraditionalBridgeService`.
 
-1. In `Solution Explorer`, richt-click on the `Services.Controllers` class and select `Add > Class`.
+1. In `Solution Explorer`, right-click on the `Services.Controllers` class and select `Add > Class`.
 
 2. Name the new class source file `TraditionalBridgeService.dbl` and click the `Add` button.
 
