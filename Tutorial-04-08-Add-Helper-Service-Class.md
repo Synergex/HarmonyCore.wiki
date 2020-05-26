@@ -107,7 +107,7 @@ endclass
 ```
 ### Wrapper Code for Structures
 
-To support structure arguments in Traditional Bridge, you must have matching [data object](../DataObjects) classes (classes that extend `DataObjectBase`) on the server (traditional Synergy code) and the client (Synergy .NET code). Start by generating the client-side data object classes:
+To support structure arguments in Traditional Bridge, you must have matching [data object](Data-and-MetaData-Objects#data-objects) classes (classes that extend `DataObjectBase`) on the server (traditional Synergy code) and the client (Synergy .NET code). Start by generating the client-side data object classes:
 
 1. Add the structure names to the `set BRIDGE_SRUCTURE=` line in regen.bat, and optionally specify aliases for the structures (see comments in regen.bat for details). For the client side, CodeGen uses the same data object templates used elsewhere in .NET code: ODataMetadata.tpl and ODataModel.tpl.
 2. Remove `rem` from the following line in regen.bat: `rem set ENABLE_TRADITIONAL_BRIDGE_GENERATION=YES`
