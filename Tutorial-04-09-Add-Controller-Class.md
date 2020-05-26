@@ -64,6 +64,12 @@ But it may be that your Traditional Bridge functions are not related to other co
 
    ```
 
+As you can see, the new class inherits from a base class named ControllerBase (actually Microsoft.AspNetCore.Mvc.ControllerBase), which in a nutshell means that it is an MVC Controller (previously referred to as a WebAPI controller).
+
+Again, the [dependency injection](Dependency-Injection) pattern is being used, this time to get hold of an instance of a class named `TraditionalBridgeService`. Does that sound familiar? It should, it's the class that you wrote in the previous module of this tutorial, the one that exposes "wrapper" methods for your Traditional Bridge routines. Yes, it's all starting to come together!
+
+
+
 ***
 > Next topic: [Configure Traditional Bridge Environment](Tutorial-04-10-Configure-Traditional-Bridge-Environment)
 ***
