@@ -42,28 +42,32 @@ You will notice that a sample program named `Program.dbl` has been included in t
 
 8. Although not absolutely required, open the source file and add the name `TraditionalBridgeHost` to the `main` compiler directive also.
 
+You also need to make sure that the Visual Studio build system produces a DBR with the same name, because by default the name of the project file will be used.
+
+9. In `Solution Explorer`, right-click on the `TraditionalBridge` project, then go to the `Application` tab, change the value of the `Output name` field to `TraditionalBrisgeHost`, then save and close the project properties dialog.
+
 Unless you have changed it, the .NET code in your solution is probably defaulting to being built for `Any CPU`, and the new TraditionalBridge project that you just added is probable defaulting to being built for x86 (32-bit). Again, not an absolute requirement, but we'll change the environment to build the code for x64 (64-bit).
 
-9. In `Solution Explorer`, right-click on the main solution and select `, Configuration Manager...`.
+10. In `Solution Explorer`, right-click on the main solution and select `, Configuration Manager...`.
 
-   ![Configuration Manager](images/ConfigurationManager.png)
+    ![Configuration Manager](images/ConfigurationManager.png)
 
-10. Change the TraditionalBridge `Platform` to `x64` and `check` the option in the `Build` column.
+11. Change the TraditionalBridge `Platform` to `x64` and `check` the option in the `Build` column.
 
-11. Click the `OK` button to save your changes and close the dialog.
+12. Click the `OK` button to save your changes and close the dialog.
 
 ## Build the Code
 
 Before we move on, let's make sure the project builds:
 
-12. Right-click on the `TraditionalBridge` project and select `Build`.
+13. Right-click on the `TraditionalBridge` project and select `Build`.
 
-13. Check the `Output` window and verify that the build was successful.
+14. Check the `Output` window and verify that the build was successful.
 
-   ```
-   1>------ Build started: Project: TraditionalBridge, Configuration: Debug x64 ------
-   ========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
-   ```
+    ```
+    1>------ Build started: Project: TraditionalBridge, Configuration: Debug x64 ------
+    ========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+    ```
 
 ***
 > Next topic: [Add Traditional Bridge Library Code](Tutorial-04-03-Add-Traditional-Bridge-Library-Code)
