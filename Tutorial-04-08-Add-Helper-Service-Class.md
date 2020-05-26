@@ -64,8 +64,10 @@ To get started you will need to create a class that inherits from the class `Har
        endclass
 
    endnamespace
-
    ```
+
+4. Save the code.
+
 You will notice that the code includes a constructor method that is taking advantage of the [Dependency Injection](Dependency-Injection) environment that is provided by Harmony Core. In this case the method is requesting that an instance of `IDynamicCallConnection`, which represents a connection from Harmony Core to a Traditional Bridge host application, which is passed directly into the base class via a constructor initializer.
 
 ## Helper Methods
@@ -222,10 +224,75 @@ proc
 endclass
 ```
 
+## Writing the Wrapper Code
 
+### Wrapper Code for GetEnvironment
 
+5. Paste the following code into the `TraditionalBridgeService` class, between the `endmethod` and `endclass` statements:
 
+   ```
+   public async method GetEnvironment, @Task<string>
+   proc
+       ;;No parameters to prepare, just call the method
+       data resultTuple = await CallMethod("GetEnvironment")
 
+       ;Item1 in the returned Tuple is the return value, a string in this case
+       data returnToken = (string)(resultTuple.Item1)
+
+       mreturn returnToken
+
+   endmethod
+   ```
+
+6. Save the file.
+
+### Wrapper Code for GetLogicalName
+
+7. Paste the following code into the `TraditionalBridgeService` class, between the `endmethod` and `endclass` statements:
+
+   ```
+   public async method GetLogicalName, @Task<string>
+       required in aLogicalName, string
+   proc
+       ;;Call the method and pass the parameter
+       data resultTuple = await CallMethod("GetLogicalName",aLogicalName)
+
+       ;Item1 in the returned Tuple is the return value, a string in this case
+       data returnToken = (string)(resultTuple.Item1)
+
+       mreturn returnToken
+
+   endmethod
+   ```
+
+8. Save the file.
+
+### Wrapper Code for AddTwo numbers
+
+9. Paste the following code into the `TraditionalBridgeService` class, between the `endmethod` and `endclass` statements:
+
+   ```
+   public async method AddTwoNumbers, @Task<decimal>
+       required in aNumber1, decimal
+       required in aNumber2, decimal
+   proc
+       ;;Prepare a variable indicating the type of the return value
+       data sum, decimal
+
+       ;;Call the method passing parameters and return value type
+       data resultTuple = await CallMethod("AddTwoNumbers",aNumber1,aNumber2,sum)
+
+       ;;Item1 in the returned Tuple is the returen value (none in this case, we're calling a subroutine)
+       ;;Item2 in the returned Tuple is an array of returned parameters
+       data returnToken = (decimal)(resultTuple.Item2[3])
+
+       mreturn returnToken
+
+   endmethod
+
+   ```
+
+10. Save the file.
 
 ***
 > Next topic: [Add Controller Class](Tutorial-04-09-Add-Controller-Class)
