@@ -12,8 +12,57 @@ But it may be that your Traditional Bridge functions are not related to other co
 
 ## Add a Custom Controller Class
 
+1. In `Solution Explorer`, right-click on the `Services.Controllers` class and select `Add > Class`.
+
+2. Name the new class source file `TraditionalBridgeController.dbl` and click the `Add` button.
+
+3. Copy and paste the following code into the new class, replacing the default code:
+
+   ```
+   ;;*****************************************************************************
+   ;;
+   ;; Title:       TraditionalBridgeController.dbl
+   ;;
+   ;; Description: WebAPI controller to expose example Traditional Bridge Routines
+   ;;
+   ;;*****************************************************************************
+
+   import Microsoft.AspNetCore.Authorization
+   import Microsoft.AspNetCore.Mvc
+   import Microsoft.Extensions.Configuration
+   import Microsoft.Extensions.Options
+   import Newtonsoft.Json
+   import System
+   import System.Collections.Generic
+   import System.Linq
+   import System.Text
+   import System.Threading.Tasks
+
+   import Services.Controllers
+   import Services.Models
+
+   namespace Services.Controllers
+
+       {Authorize}
+       {Route("TraditionalBridge")}
+       public partial class TraditionalBridgeController extends ControllerBase
+
+           ;; Services provided via dependency injection
+           private _TraditionalBridgeService, @TraditionalBridgeService
+
+           public method TraditionalBridgeController
+               aTraditionalBridgeService, @TraditionalBridgeService
+           proc
+               _TraditionalBridgeService = aTraditionalBridgeService
+           endmethod
 
 
+
+       endclass
+
+   endnamespace
+
+   ```
 
 ***
 > Next topic: [Configure Traditional Bridge Environment](Tutorial-04-10-Configure-Traditional-Bridge-Environment)
