@@ -68,9 +68,25 @@ To get started you will need to create a class that inherits from the class `Har
    ```
 You will notice that the code includes a constructor method that is taking advantage of the [Dependency Injection](Dependency-Injection) environment that is provided by Harmony Core. In this case the method is requesting that an instance of `IDynamicCallConnection`, which represents a connection from Harmony Core to a Traditional Bridge host application, which is passed directly into the base class via a constructor initializer.
 
+## Helper Methods
+
 The task now is to add a helper method for each of the routines exposed by your Traditional Bridge environment. The basic idea is that code in a controller class wants to call a Traditional Bridge routine, it will obtain a copy of this class via dependency injection, and call the appropriate wrapper method.
 
-## Add the Helper Methods
+All helper methods must be `public async` methods.
+
+### Parameters
+
+Helper methods should have parameters matching the underlying traditional Synergy routine being called. Remember that we're in .NET here, and we're ultimately calling a traditional Synergy routine, so the parameter data types are often not a direct match. For example, you would generally use a `string` parameter in .NET when interacting with an `alpha` field in traditional Synergy.
+
+### Return Value
+
+Because an async pattern is being used here, all helper methods must return a `Task` object. If the underlying traditional Synergy routine is a subroutine then the return value of the helper method should be defined as `@Task`.
+
+If the underlying traditional Synergy routine is a function then the return value of the helper method should be defined as `@Task<T>`, with the generic type T being based on the return value type of the function. Again, appropriate mappings between traditional Synergy and .NET need to be used.
+
+The actual call to the underlying traditional Synergy routine is done by calling an inherited method named `CallMethod`, and the return value of this method is a `Tuple`. A tuple is a data structure that has a specific number and sequence of elements, and those elements can be of different types. An example of a tuple is a data structure with three elements, item 1 might be an integer, item 2 a decimal, and item 3 a string.
+
+## Sample Wrapper Code
 
 Each client-callable wrapper is a `public async method` in the `ExternalCallContext` class. Client-callable wrappers return an @Task<T> value, call the traditional Synergy routine, and translate argument types (from the types used in the OData calls to the Synergy types used in the traditional Synergy routine). If a traditional Synergy routine has more than one argument type, the client-callable wrapper must translate each one. The following sections describe these translations:
 
