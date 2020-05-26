@@ -88,7 +88,15 @@ The actual call to the underlying traditional Synergy routine is done by calling
 
 ## Sample Wrapper Code
 
-Each client-callable wrapper is a `public async method` in the `ExternalCallContext` class. Client-callable wrappers return an @Task<T> value, call the traditional Synergy routine, and translate argument types (from the types used in the OData calls to the Synergy types used in the traditional Synergy routine). If a traditional Synergy routine has more than one argument type, the client-callable wrapper must translate each one. The following sections describe these translations:
+Each client-callable wrapper is a `public async method` in the `ExternalCallContext` class. Client-callable wrappers:
+
+* Return an @Task<T> value
+* Call the traditional Synergy routine
+* Translate argument types
+  * Trom the types used in the OData calls to the Synergy types used in the traditional Synergy routine.
+  * If a traditional Synergy routine has more than one argument type, the client-callable wrapper must translate each one.
+
+The following sections describe these translations:
 
 * Wrapper Code for Primitive Types
 * Wrapper Code for Structures
