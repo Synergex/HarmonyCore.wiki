@@ -216,6 +216,7 @@ The new class should look like this:
    ```
    import System
    import System.Collections.Generic
+   import System.IO
    import System.Text
 
    namespace Services
