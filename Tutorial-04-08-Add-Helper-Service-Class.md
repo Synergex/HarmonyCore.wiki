@@ -66,9 +66,9 @@ To get started you will need to create a class that inherits from the class `Har
    endnamespace
 
    ```
-You will notice that the code includes a constructor method that is taking advantage of the Dependency Injection environment that is provided by Harmony Core. In this case the method is requesting that an instance of `IDynamicCallConnection`, which represents a connection from Harmony Core to a Traditional Bridge host application, which is passed directly into the base class via a constructor initializer.
+You will notice that the code includes a constructor method that is taking advantage of the [Dependency Injection](Dependency-Injection) environment that is provided by Harmony Core. In this case the method is requesting that an instance of `IDynamicCallConnection`, which represents a connection from Harmony Core to a Traditional Bridge host application, which is passed directly into the base class via a constructor initializer.
 
-
+The task now is to add a helper method for each of the routines exposed by your Traditional Bridge environment. The basic idea is that code in a controller class wants to call a Traditional Bridge routine, it will obtain a copy of this class via dependency injection, and call the appropriate wrapper method.
 
 ## Add the Helper Methods
 
