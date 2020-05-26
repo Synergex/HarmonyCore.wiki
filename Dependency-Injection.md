@@ -1,0 +1,5 @@
+![Harmony Core Logo](images/logo.png)
+
+# Dependency Injection
+
+At its most basic level, dependency injection consists of three parts. The first is an `IServiceProvider`. If you have an instance of `IServiceProvider`, you can ask it to provide you with an instance of a `Type` that has previously been registered. The second part is the class that needs to be constructed. For example, if your constructor takes a `String` parameter, it will receive an instance of a `String` as registered in your `IServiceProvider` when an object is constructed. The third part, the part that glues it all together, is `ActivatorUtilities.CreateInstance<YourTypeGoesHere>(IServiceProvider)`. `CreateInstance` actually takes all the services provided by the passed-in provider and creates a new instance of the type you supplied using a type argument. For more information, see the [ASP.NET Core documentation](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection). See [Wikipedia](https://en.wikipedia.org/wiki/Dependency_injection) for a more general discussion.
