@@ -227,32 +227,31 @@ The new class should look like this:
    endnamespace
    ```
 
-8. Change the statement that declares the name of the class by adding the `partial` keyword, and change the name of the class to `Startup` like this:
+Depending on what you need to do in your custom startup code, you may need to use classes from many and varied namespaces, just like the code in the main `Startup` class does. Because of this, it is generally best to start with the same collection of `import` statements that are used in the main part of the class.
+
+8. Open `Startup.dbl` and copy all of the 'import' statements from near to the top of the file.
+
+9. Switch back to `StartupCustom.dbl`, select any existing import statements, and replace them with the statements copied from the main class.
+
+10. Change the statement that declares the name of the class by adding the `partial` keyword, and change the name of the class to `Startup` like this:
 
    ```
    public partial class Startup
    ```
 
-9. Add the following code between the class and endclass statements, to declare the partial method:
+11. Add the following code between the class and endclass statements, to declare the partial method:
 
-   ```
-   partial method ConfigureServicesCustom, void
-       services, @Microsoft.Extensions.DependencyInjection.IServiceCollection
-   proc
+    ```
+    partial method ConfigureServicesCustom, void
+        services, @Microsoft.Extensions.DependencyInjection.IServiceCollection
+    proc
 
-   endmethod
-   ```
+    endmethod
+    ```
 
 The final step is to tell Harmony Core about the existence of your custom primary key factory class so that it can start using it.
 
-10. Add two additional import statements near the top of the file:
-
-    ```
-    import Harmony.Core.Interface
-    import Microsoft.Extensions.DependencyInjection
-    ```
-
-11. And finally, add the following code to the new partial method that you recently added:
+12. And finally, add the following code to the new partial method that you recently added:
 
     ```
     services.AddScoped<IPrimaryKeyFactory,PrimaryKeyGenerator>()
@@ -261,12 +260,52 @@ The final step is to tell Harmony Core about the existence of your custom primar
 The code in your source file should now look like this:
 
     ```
-    import System
-    import System.Collections.Generic
-    import System.Text
+    import Harmony.AspNetCore
+    import Harmony.AspNetCore.Context
+    import Harmony.Core
+    import Harmony.Core.Context
+    import Harmony.Core.FileIO
     import Harmony.Core.Interface
+    import Harmony.Core.Utility
+    import Harmony.OData
+    import Harmony.OData.Adapter
+    import Microsoft.AspNetCore.Authorization
+    import Microsoft.AspNetCore.Authentication.JwtBearer
+    import Microsoft.AspNetCore.Builder
+    import Microsoft.AspNetCore.Hosting
+    import Microsoft.AspNetCore.Http
+    import Microsoft.AspNetCore.Mvc
+    import Microsoft.AspNetCore.Mvc.Abstractions
+    import Microsoft.AspNetCore.Mvc.ApiExplorer
+    import Microsoft.AspNetCore.StaticFiles
+    import Microsoft.AspNet.OData
+    import Microsoft.AspNet.OData.Extensions
+    import Microsoft.AspNet.OData.Builder
+    import Microsoft.AspNet.OData.Formatter
+    import Microsoft.AspNet.OData.Routing
+    import Microsoft.AspNet.OData.Routing.Conventions
+    import Microsoft.EntityFrameworkCore
+    import Microsoft.Extensions.Configuration
     import Microsoft.Extensions.DependencyInjection
-
+    import Microsoft.Extensions.DependencyInjection.Extensions
+    import Microsoft.Extensions.Logging
+    import Microsoft.Extensions.Options
+    import Microsoft.Extensions.Primitives
+    import Microsoft.IdentityModel.Tokens
+    import Microsoft.Net.Http.Headers
+    import Microsoft.OData
+    import Microsoft.OData.Edm
+    import Microsoft.OData.UriParser
+    import System.Collections.Generic
+    import System.IO
+    import System.Linq
+    import System.Text
+    import System.Threading.Tasks
+    import Services.Controllers
+    import Services.Models
+    import Swashbuckle.AspNetCore.Swagger
+    import Microsoft.OpenApi.Models
+    
     namespace Services
 
         public partial class Startup
@@ -282,9 +321,9 @@ The code in your source file should now look like this:
     endnamespace
     ```
 
-12. Save the changes to the source file.
+13. Save the changes to the source file.
 
-13. Right-click on the `Services` project and select `Build`. Check the `Output` window to ensure that the build was successful.
+14. Right-click on the `Services` project and select `Build`. Check the `Output` window to ensure that the build was successful.
 
    ```
    1>------ Build started: Project: Services, Configuration: Debug Any CPU ------
@@ -295,9 +334,9 @@ The code in your source file should now look like this:
 
 There is one final thing that you need to do before your Primary Key Factory is complete, but this only applies to this sample environment, you would not want to do this in a production environment. The remaining task is to copy in a fresh copy of the "next available" data file each time the service starts. Remember that the code in the sample hosting environment does a similar thing for the actual entity data files.
 
-14. Once again, open the `StartupCustom.dbl` source file that you recently added to the `Services` project.
+15. Once again, open the `StartupCustom.dbl` source file that you recently added to the `Services` project.
 
-15. Add the following code to the procedure division of the existing `ConfigureServicesCustom` partial method.
+16. Add the following code to the procedure division of the existing `ConfigureServicesCustom` partial method.
 
     ```
     ;;Create a new parameter file
@@ -321,9 +360,9 @@ There is one final thing that you need to do before your Primary Key Factory is 
     endtry
     ```
 
-15. Save the changes to the source file.
+17. Save the changes to the source file.
 
-16. Right-click on the `Services` project and select `Build`. Check the `Output` window to ensure that the build was successful.
+18. Right-click on the `Services` project and select `Build`. Check the `Output` window to ensure that the build was successful.
 
     ```
     1>------ Build started: Project: Services, Configuration: Debug Any CPU ------
