@@ -235,6 +235,16 @@ Notice that the script in the file defaults to calling `dblvars64.bat`, which sh
 
 Also notice that by default the file launches the TraditionalBridgeHost.dbr using the `dbs` runtime, but there is an alternate command that uses the `dbr` runtime, and also includes the `-dv -rd 4444:60` command-line options. This command can be used as an alternative if you want to start the host program in remote debugging mode and then attach to it using the Visual Studio debugger.
 
+## Deploy Launch.bat
+
+You need to make one final change. The Harmony Core environment that you create will expect to find the `launch.bat` file alongside the TraditionalBridgeHost.dbr file. To make this happen you need to change the value of a property of the batch file in Visual Studio.
+
+17. In `Solution Explorer`, right-click on the new `launch.bat` file and select `Properties`.
+
+18. In the `Properties` dialog, change the value of the `Copy to Output Directory` property to `Copy always`.
+
+This change ensures that the batch file is copied to the appropriate `Bin` folder when running in the Visual Studio development environment, and also that the file becomes part of the distribution when you `publish` your completed application.
+
 You will see how this batch file comes into play later when you configure the Harmony Core environment.
 
 ***
