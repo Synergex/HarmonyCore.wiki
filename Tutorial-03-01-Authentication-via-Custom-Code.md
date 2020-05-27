@@ -6,6 +6,8 @@ Custom authentication is useful when you need to completely control the user aut
 
 Even though custom code authentication does not use an OAuth 2.0 server to issue JSON Web Tokens, that is the only difference. JSON Web Tokens are issued by code that you write, are still passed around between the client and server, and used in the same way. Using custom authentication is no less secure than an OAuth 2.0 based solution (as long as you take appropriate steps to protect the user data in your back-end environment) and works well for many existing application infrastructures.
 
+> **IMPORTANT:** Before starting this tutorial you must have created a complete and working Harmony Core service by completing either the [Creating a Demo Service](Tutorial-01-01-Building-a-Demo-Service) or [Building a Service From Scratch](Tutorial-02-01-Building-a-Service-From-Scratch) tutorial.
+
 ## Enabling Custom Authentication
 
 To enable custom authentication you must enable the `ENABLE_AUTHENTICATION` and `ENABLE_CUSTOM_AUTHENTICATION` options: 
