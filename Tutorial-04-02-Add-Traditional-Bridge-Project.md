@@ -54,15 +54,17 @@ Unless you have changed it, the .NET code in your solution is probably defaultin
 
 11. Change the TraditionalBridge `Platform` to `x64` and `check` the option in the `Build` column.
 
-12. Click the `Close` button to save your changes and close the dialog.
+12. Change the `Active solution configuration` to `Release`, then once again change the TraditionalBridge `Platform` to `x64`.
+
+13. Click the `Close` button to save your changes and close the dialog.
 
 ## Build the Code
 
 Before we move on, let's make sure the project builds:
 
-13. Right-click on the `TraditionalBridge` project and select `Build`.
+14. Right-click on the `TraditionalBridge` project and select `Build`.
 
-14. Check the `Output` window and verify that the build was successful.
+15. Check the `Output` window and verify that the build was successful.
 
     ```
     1>------ Build started: Project: TraditionalBridge, Configuration: Debug x64 ------
