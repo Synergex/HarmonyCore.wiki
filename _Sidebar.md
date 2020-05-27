@@ -46,11 +46,9 @@
   * [Configure Traditional Bridge Environment](Tutorial-04-10-Configure-Traditional-Bridge-Environment)
   * [Test Traditional Bridge](Tutorial-04-11-Test-Traditional-Bridge)
 
-* [Tutorial 5: Incorporating Custom Code](Tutorial-05-01-Incorporating-Custom-Code)
-  * [X](X)
+* Tutorial 5: Incorporating Custom Code
 
-* [Tutorial 6: Traditional Bridge xfServerPlus Migration](Tutorial-06-01-xfServerPlus-Migration)
-  * [X](X)
+* Tutorial 6: Traditional Bridge xfServerPlus Migration
 
 * Authentication and Authorization
   * [Authentication and Authorization Overview](Authentication-and-Authorization-Overview)
