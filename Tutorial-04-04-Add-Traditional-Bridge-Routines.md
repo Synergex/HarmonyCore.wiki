@@ -14,7 +14,7 @@ The first routine we will add has no parameters but is a function that returns a
 
 Let's add the first routine that we will be exposing. It's a function that has no parameters:
 
-3. In the `Add New Item` dialog, select `Code File`, and set the name of the file to `GenEnvironment.dbl` before clicking `Add`.
+3. In the `Add New Item` dialog, select `Code File`, and set the name of the file to `GetEnvironment.dbl` before clicking `Add`.
 
 4. Copy and paste the following code into the new source file:
 
