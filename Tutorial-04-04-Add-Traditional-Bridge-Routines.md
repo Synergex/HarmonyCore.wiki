@@ -10,7 +10,7 @@ The first routine we will add has no parameters but is a function that returns a
 
 1. In `Solution Explorer` right-click on the `TraditionalBridge` project, select `Add > New Folder`, and name the folder `Methods`.
 
-2. Right-click on the `Models` folder, select `Add > New Item...`.
+2. Right-click on the `Methods` folder, select `Add > New Item...`.
 
 Let's add the first routine that we will be exposing. It's a function that has no parameters:
 
@@ -40,7 +40,7 @@ Let's add the first routine that we will be exposing. It's a function that has n
 
 Now let's add a second routine. This one will be a little more complicated because it is a function with a single `in` parameter that will be used to pass the name of a logical name. The return value of the function will be the translation of that logical name in the traditional Synergy environment.
 
-6. Right-click on the `Models` folder, select `Add > New Item...`.
+6. Right-click on the `Methods` folder, select `Add > New Item...`.
 
 7. In the `Add New Item` dialog, select `Code File`, and set the name of the file to `GetLogicalName.dbl` before clicking `Add`.
 
@@ -79,7 +79,7 @@ Now let's add a second routine. This one will be a little more complicated becau
 
 The third routine we will add will be a subroutine with three parameters. The first two in parameters will be `in` parameters and used to pass numeric values, and the third parameter will be an `out` parameter. The routine will add the values of the first two parameters, storing the resulting value in the third parameter.
 
-10. Right-click on the `Models` folder, select `Add > New Item...`.
+10. Right-click on the `Methods` folder, select `Add > New Item...`.
 
 11. In the `Add New Item` dialog, select `Code File`, and set the name of the file to `AddTwoNumbers.dbl` before clicking `Add`.
 
