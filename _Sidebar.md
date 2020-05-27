@@ -33,7 +33,6 @@
   * [Adding Delete Endpoints](Tutorial-02-18-Adding-Delete-Endpoints)
 
 * [Tutorial 3: Authentication via Custom Code](Tutorial-03-01-Authentication-via-Custom-Code)
-  * [X](X)
 
 * [Tutorial 4: Implementing Traditional Bridge](Tutorial-04-01-Implementing-Traditional-Bridge)
   * [Add a Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project)
