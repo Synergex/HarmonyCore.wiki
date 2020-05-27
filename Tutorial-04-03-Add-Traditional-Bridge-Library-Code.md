@@ -14,8 +14,6 @@ We're going to use the [Harmony Core Upgrade Tool](Updating-Harmony-Core) to pro
 
 3. In Visual Studio, select `File > Save All` or type `Ctrl+Shift+S`.
 
-4. Use `File > Close Solution` to close the Visual Studio solution.
-
 Now you can use the project upgrade tool, which will do three things:
 
 * Check all of your projects and make sure that you are using the latest released version of Harmony Core, and appropriate versions of all dependencies.
@@ -24,17 +22,14 @@ Now you can use the project upgrade tool, which will do three things:
 
 * Add the Traditional Bridge library code into your new `Bridge` folder.
 
-5. Use `Tools > Command Prompt (x64)` to open a command prompt window.
+4. Use `Tools > Command Prompt (x64)` to open a command prompt window.
 
-6. Move up one level to your main solution directory.
+5. In Visual Studio, use `File > Close Solution` to close the Visual Studio solution.
+
+6. Back in the command prompt window, move up one level to your main solution directory and execute the following command:
 
    ```
    cd ..
-   ```
-
-7. Execute the following command to run the update tool:
-
-   ```
    harmonycore upgrade-latest
    ```
 
@@ -56,11 +51,11 @@ Now you can use the project upgrade tool, which will do three things:
 
 If your solution was using an earlier version of Harmony Core then it will have been updated to the latest version, and the upgrade tool should have provided the latest version of the Traditional Bridge library code into your new `Bridge` folder.
 
-8. In Visual Studio, re-open the solution.
+7. In Visual Studio, re-open the solution.
 
-9. In `Solution Explorer`, right-click on the `Bridge` folder and select `Add > Existing Item...`
+8. In `Solution Explorer`, right-click on the `Bridge` folder and select `Add > Existing Item...`
 
-10. Drill into the `Bridge` folder and select all of the DBL files, then click `Add` to add the files to the project.
+9. Drill into the `Bridge` folder and select all of the DBL files, then click `Add` to add the files to the project.
 
    ![Harmony Core Logo](images/BridgeLibraryCode.png)
 
@@ -68,9 +63,9 @@ If your solution was using an earlier version of Harmony Core then it will have 
 
 Before we move on, let's make sure the project builds:
 
-11. Right-click on the `TraditionalBridge` project and select `Build`.
+10. Right-click on the `TraditionalBridge` project and select `Build`.
 
-12. Check the `Output` window and verify that the build was successful.
+11. Check the `Output` window and verify that the build was successful.
 
    ```
    1>------ Build started: Project: TraditionalBridge, Configuration: Debug x64 ------
