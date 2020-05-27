@@ -50,10 +50,7 @@
 
 * Tutorial 6: Traditional Bridge xfServerPlus Migration
 
-* Authentication and Authorization
-  * [Authentication and Authorization Overview](Authentication-and-Authorization-Overview)
-  * Authentication via OAuth 2.0
-  * [Authorization](Authorization)
+* Tutorial 7: Authentication with an OAuth 2 Server
 
 * Using OData Aware Tools
   * [Microsoft Excel](Microsoft-Excel)
@@ -63,6 +60,8 @@
 * Advanced Topics
   * [Adapters](Adapters)
   * [API Versioning](Api-Versioning)
+  * [Authentication](Authentication)
+  * [Authorization](Authorization)
   * [Collection Counts](Collection-Counts)
   * [Customization File](Customization-File)
   * [Custom Field Types](Custom-Field-Types)
