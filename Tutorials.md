@@ -2,6 +2,8 @@
 
 # Harmony Core Tutorials
 
+To help you learn how to build Harmony Core services, we have developed several self-paced tutorials that will teach you everything from basic concepts to advanced techniques.
+
 ## Available Tutorials
 
 * [Tutorial 1: Building a Demo Service](Tutorial-01-01-Building-a-Demo-Service)
