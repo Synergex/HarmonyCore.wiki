@@ -4,7 +4,7 @@
 
 Authentication is a process by which a specific user is granted or denied access to a service based on their identity.
 
-Harmony Core supports authentication through standards-based security mechanisms that require clients to initially presenting some kind of user credentials (frequently a username and password, or perhaps an API-key and secret value, really the same thing!), and if valid, receiving back a secure token. That token can then be presented back to the service during subsequent requests to prove that the user has previously been authenticated. 
+Harmony Core supports authentication through standards-based security mechanisms that require clients to initially present some kind of user credentials (perhaps a username and password pair, a unique API-key or some other secret value) and, if the credentials are determined to be valid, the client will receive back a secure token. That token can then be presented back to the service during subsequent requests to prove that the user has previously been authenticated.
 
 The actual tokens that are used in this scenario are called [JSON Web Token](https://jwt.io/introduction/), and are often referred to as "JWT's".
 
@@ -25,10 +25,3 @@ Harmony Core supports implementing authentication via one of two mechanisms:
 * [Authentication via custom code in your service](Authentication-via-Custom-Code)
 
 * Authentication via integration with an OAuth 2.0 server (Microsoft AD with ADFS, Azure AD, IdentityServer, etc.) TUTORIAL COMING SOON.
-
-# Authorization
-
-Authorization can be used in conjunction with authentication in order to customize the access that a user may or may not have to a service and it's data, based on more granular permissions, or claims.
-
-More information coming soon!
-
