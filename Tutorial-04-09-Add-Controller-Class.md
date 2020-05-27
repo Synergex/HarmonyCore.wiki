@@ -103,14 +103,13 @@ As you can see, this endpoint is available at the URL `TraditionalBridge/GetEnvi
    ```
    {Route("GetLogicalName/{aLogicalName}")}
    public async method GetLogicalName, @Task<IActionResult>
-       {FromQuery}
        required in aLogicalName, string
    proc
        mreturn ok(await _TraditionalBridgeService.GetLogicalName(aLogicalName))
    endmethod
    ```
 
-This endpoint method is very similar. The URL route is different of course, and there is now a parameter which is decorated with a `{FromQuery}` attribute. This means that requests to the service must look something like this:
+This endpoint method is very similar. The URL route is different of course, and there is now a parameter. This means that requests to the service must look something like this:
 
    ```
    TraditionalBridge/GetLogicalName/DBLDIR
@@ -127,9 +126,7 @@ This endpoint method is very similar. The URL route is different of course, and 
    ```
    {Route("AddTwoNumbers/{aNumber1}/{aNumber2}")}
    public async method GetAddTwoNumbers, @Task<IActionResult>
-       {FromQuery}
        required in aNumber1, decimal
-       {FromQuery}
        required in aNumber2, decimal
    proc
        mreturn ok(await _TraditionalBridgeService.AddTwoNumbers(aNumber1,aNumber2))
