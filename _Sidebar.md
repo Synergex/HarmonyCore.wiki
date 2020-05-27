@@ -52,7 +52,7 @@
 
 * Tutorial 7: Authentication with an OAuth 2 Server
 
-* Using OData Aware Tools
+* OData Aware Tools
   * [Microsoft Excel](Microsoft-Excel)
   * [Microsoft PowerBI Desktop](Microsoft-PowerBI-Desktop)
   * [LINQPad](LINQPad)
@@ -89,6 +89,3 @@
   * [Dependency Injection](Dependency-Injection)
   * [Isolation Contexts](Isolation-Contexts)
   * [Web Service Controllers](Web-Service-Controllers)
-
-* Miscellaneous
-  * [Documentation Roadmap](Harmony-Core-Documentation-Roadmap)
