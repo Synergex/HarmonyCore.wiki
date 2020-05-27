@@ -2,12 +2,6 @@
 
 # Tutorial 4: Implementing Traditional Bridge 
 
-
-***
-**IMPORTANT: THIS TUTORIAL IS AN INCOMPLETE WORK-IN-PROGRESS.**
-**PLEASE DO NOT ATTEMPT TO FOLLOW THIS TUTORIAL UNTIL THIS BANNER IS REMOVED!**
-***
-
 [Traditional Bridge](Traditional-Bridge) enables you to expose traditional Synergy external routines (subroutines and functions) via web service endpoints that are part of a Harmony Core service.
 
 If you used the [harmonydemo](Solution-Templates#the-harmonydemo-template) solution template to create a fully-configured demo solution, that solution will already contain a configured and working `TraditionalBridge` example. In this case, you won't be able to follow this tutorial, though you could still read through it as a way of understanding the code that you already have in your solution.
