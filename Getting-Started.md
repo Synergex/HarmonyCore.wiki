@@ -1,10 +1,26 @@
+![Harmony Core Logo](images/logo.png)
 
 # Getting Started
 
+If you are new to Harmony Core, the following topics will help you to become familiar with the basic requirements, tools, and techniques that you will need to know about in order to get started:
+
 * [Required Tools](Required-Tools)
+  * This topic discusses the various software tools, SDK's and other things that you will need to get started with Harmony Core development.
+
 * [Solution Templates](Solution-Templates)
+  * This topic provides an overview of the solution templates that we provide to allow you to create pre-configured Visual Studio development environments quickly and easily.
+
 * [Code Generation](Code-Generation)
+  * This topic provides you with a basic working knowledge of a software tool called CodeGen. Most Harmony Core development environments rely on CodeGen to automatically generate much of the of source code needed to build OData and other types of web service. You don't need to be a CodeGen expert to be successful with Harmony Core development, but it helps to have a basic understanding of it works.
+
 * [Repository Setup](Repository-Setup)
+  * Much of the code that is generated when building Harmony Core OData services is based on meta-data in a Synergy repository. This topic explains how to go about setting up a repository for use with Harmony Core.
+
 * [SSL Certificate](SSL-Certificate)
+  * Harmony Core web services are exposed via the secure HTTPS protocol, so an SSL certificate is required in order to facilitate the secure encryption of data. For development purposes, the .NET Core environment provides tools that allow "self-signed" development certificates to be created and used. This topic goes into more detail about this, and walks you through creating and trusting a self-signed SSL certificate. 
+
 * [Reference Material](Reference-Material)
+  * Harmony Core is built on top of several industry-standard open-source platforms and libraries. It's not necessary to know all of these technologies in detail, but if you want to get more involved, and start to really understand the internals of how everything fits together and works, then this topic provides links to the documentation for all of those core dependencies.
+
 * [Tutorials](Tutorials)
+  * To help you learn how to build Harmony Core services, we have developed several self-paced tutorials that will teach you everything from basic concepts to advanced techniques.
