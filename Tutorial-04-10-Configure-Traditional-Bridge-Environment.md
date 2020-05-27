@@ -23,7 +23,11 @@ We'll be providing the necessary custom startup code via a partial implementatio
 
    if (_env.IsDevelopment()) then
    begin
-       traditionalBridgeDirectory = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(^typeof(Startup).Assembly.Location),"..\..\..\..\TraditionalBridge\bin\Debug\x64"))
+       traditionalBridgeDirectory=Environment.GetEnvironmentVariable("EXEDIR")
+       if (String.IsNullOrWhiteSpace(traditionalBridgeDirectory))
+       begin
+           throw new ApplicationException("Logical name EXEDIR is not set. It must point to the TraditionalBridge host application.")
+       end
        logLevel = "6"
    end
    else
