@@ -46,12 +46,6 @@
   * [Configure Traditional Bridge Environment](Tutorial-04-10-Configure-Traditional-Bridge-Environment)
   * [Test Traditional Bridge](Tutorial-04-11-Test-Traditional-Bridge)
 
-* Tutorial 5: Incorporating Custom Code
-
-* Tutorial 6: Traditional Bridge xfServerPlus Migration
-
-* Tutorial 7: Authentication with an OAuth 2 Server
-
 * OData Aware Tools
   * [Microsoft Excel](Microsoft-Excel)
   * [Microsoft PowerBI Desktop](Microsoft-PowerBI-Desktop)
