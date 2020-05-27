@@ -51,7 +51,7 @@ Now you can use the project upgrade tool, which will do three things:
 
 If your solution was using an earlier version of Harmony Core then it will have been updated to the latest version, and the upgrade tool should have provided the latest version of the Traditional Bridge library code into your new `Bridge` folder.
 
-7. In Visual Studio, re-open the solution.
+7. Close the command prompt, then return to Visual Studio and re-open the solution.
 
 8. In `Solution Explorer`, right-click on the `Bridge` folder and select `Add > Existing Item...`
 
