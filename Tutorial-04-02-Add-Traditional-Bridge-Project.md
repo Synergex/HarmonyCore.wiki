@@ -54,7 +54,7 @@ Unless you have changed it, the .NET code in your solution is probably defaultin
 
 11. Change the TraditionalBridge `Platform` to `x64` and `check` the option in the `Build` column.
 
-12. Click the `OK` button to save your changes and close the dialog.
+12. Click the `Close` button to save your changes and close the dialog.
 
 ## Build the Code
 
