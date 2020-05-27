@@ -1,6 +1,6 @@
 * [Introduction](Home)
 
-* Basics
+* [Getting Started](Getting-Started)
   * [Required Tools](Required-Tools)
   * [Solution Templates](Solution-Templates)
   * [Code Generation](Code-Generation)
