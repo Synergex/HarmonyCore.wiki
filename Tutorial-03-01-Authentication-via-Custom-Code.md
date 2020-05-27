@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Authentication via Custom Code
+# Tutorial 3: Authentication via Custom Code
 
 Custom authentication is useful when you need to completely control the user authentication process within the context of your Harmony Core service. It is particularly appropriate if you already have user authentication information managed by custom code in your application.
 
