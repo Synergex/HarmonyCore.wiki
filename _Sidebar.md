@@ -32,7 +32,7 @@
   * [Adding Patch Endpoints](Tutorial-02-17-Adding-Patch-Endpoints)
   * [Adding Delete Endpoints](Tutorial-02-18-Adding-Delete-Endpoints)
 
-* [Tutorial 3: Incorporating Custom Code](Tutorial-03-01-Incorporating-Custom-Code)
+* [Tutorial 3: Authentication via Custom Code](Tutorial-03-01-Authentication-via-Custom-Code)
   * [X](X)
 
 * [Tutorial 4: Implementing Traditional Bridge](Tutorial-04-01-Implementing-Traditional-Bridge)
@@ -47,7 +47,10 @@
   * [Configure Traditional Bridge Environment](Tutorial-04-10-Configure-Traditional-Bridge-Environment)
   * [Test Traditional Bridge](Tutorial-04-11-Test-Traditional-Bridge)
 
-* [Tutorial 5: Traditional Bridge xfServerPlus Migration](Tutorial-05-01-xfServerPlus-Migration)
+* [Tutorial 5: Incorporating Custom Code](Tutorial-05-01-Incorporating-Custom-Code)
+  * [X](X)
+
+* [Tutorial 6: Traditional Bridge xfServerPlus Migration](Tutorial-06-01-xfServerPlus-Migration)
   * [X](X)
 
 * Authentication and Authorization

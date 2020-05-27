@@ -51,7 +51,7 @@ There are two ways to implement Traditional Bridge, and depending on your requir
     * [Configure Traditional Bridge Environment](Tutorial-04-10-Configure-Traditional-Bridge-Environment)
     * [Test Traditional Bridge](Tutorial-04-11-Test-Traditional-Bridge)
 
-This tutorial follows the custom implementation method, and the [xfServerPlus Migration Tutorial](Tutorial-05-01-xfServerPlus-Migration) is coming soon.
+This tutorial follows the custom implementation method, and the [xfServerPlus Migration Tutorial](Tutorial-06-01-xfServerPlus-Migration) is coming soon.
 
 ## Before Getting Started
 
