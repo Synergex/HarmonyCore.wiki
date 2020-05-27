@@ -20,8 +20,8 @@ Once a client has obtained a JWT, it must return it to the server on each subseq
 
 * If the server does not receive a valid JWT for a request to a protected endpoint it will return an HTTP 401 (unauthorized) response.
 
-Harmony Core supports implementing authentication via one of two mechanisms:
+These tutorials will help you to learn more about authentication in Harmony Core:
 
-* [Authentication via custom code in your service](Authentication-via-Custom-Code)
+* [Authentication via custom code](Tutorial-03-01-Authentication-via-Custom-Code)
 
-* Authentication via integration with an OAuth 2.0 server (Microsoft AD with ADFS, Azure AD, IdentityServer, etc.) TUTORIAL COMING SOON.
+* Authentication via OAuth 2 server
