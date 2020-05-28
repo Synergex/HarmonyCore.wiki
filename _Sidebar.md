@@ -1,6 +1,7 @@
 * [Introduction](Home)
 
 * [Getting Started](Getting-Started)
+  * [Demo Service](https://harmonycoreapp.azurewebsites.net)
   * [Required Tools](Required-Tools)
   * [Solution Templates](Solution-Templates)
   * [Code Generation](Code-Generation)
