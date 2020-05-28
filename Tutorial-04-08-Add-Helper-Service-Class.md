@@ -86,6 +86,8 @@ Because an async pattern is being used here, all helper methods must return a `T
 
 If the underlying traditional Synergy routine is a function then the return value of the helper method should be defined as `@Task<T>`, with the generic type T being based on the return value type of the function. Again, appropriate mappings between traditional Synergy and .NET need to be used.
 
+### CallMethod and Tuple
+
 The actual call to the underlying traditional Synergy routine is done by calling an inherited method named `CallMethod`, and the return value of this method is a `Tuple`. A tuple is a data structure that has a specific number and sequence of elements, and those elements can be of different types. An example of a tuple is a data structure with three elements, item 1 might be an integer, item 2 a decimal, and item 3 a string. When dealing with a `Tuple` the items are always named `Item1`, `Item2`, and so on.
 
 It's not important that you know how this particular Tuple is structured, because Harmony Core provides a static helper class named `ArgumentHelper` to assist you in decoding returned parameters and function return values. The helper class has a generic method named `Argument`, and accepts two parameters.
