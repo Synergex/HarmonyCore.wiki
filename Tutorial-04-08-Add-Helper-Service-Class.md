@@ -137,14 +137,9 @@ public async method PassParameters, @Task<string>
 proc
     ;;CallMethod takes the method name to call along with the parameters and a dummy value
     ;;used to determine the expected return type if there is a return value
-
     data resultTuple = await CallMethod("PassParameters", intParam, stringParam, decParam, String.Empty)
 
-    ;;resultTuple contains the result of the remote procedure call
-    ;;Item1 is the return value if one exists
-    ;;Item2 is an array of the returned parameter values for inout and out parameters
-
-    mreturn (string)resultTuple.Item1
+    mreturn ArgumentHelper.Argument<string>(0,resultTuple)
 
 endmethod
 ```
