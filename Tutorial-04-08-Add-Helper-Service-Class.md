@@ -135,10 +135,11 @@ public async method PassParameters, @Task<string>
     stringParam, string
     decParam,    decimal
 proc
-    ;;CallMethod takes the method name to call along with the parameters and a dummy value
-    ;;used to determine the expected return type if there is a return value
+    ;; CallMethod takes the method name to call along with the parameters and a dummy value
+    ;; used to determine the expected return type if there is a return value
     data resultTuple = await CallMethod("PassParameters", intParam, stringParam, decParam, String.Empty)
 
+    ;; Return the string from the return value
     mreturn ArgumentHelper.Argument<string>(0,resultTuple)
 
 endmethod
@@ -164,16 +165,12 @@ Once client-side data object classes are generated, use these classes in the cli
 public async method ProcessCustomerStructure, @Task<Customer>
     customer, @Customer
 proc
-    ;;CallMethod takes the method name to call along with the parameters and a dummy value
-    ;;used to determine the expected return type if there is a return value
-
+    ;; CallMethod takes the method name to call along with the parameters and a dummy value
+    ;; used to determine the expected return type if there is a return value
     data resultTuple = await CallMethod("ProcessCustomerStructure", customer)
 
-    ;;resultTuple contains the result of the remote procedure call
-    ;;Item1 is the return value if one exists
-    ;;Item2 is an array of the returned parameter values for inout and out parameters
-
-    mreturn (@Customer)resultTuple.Item2[1]
+    ;; Return the customer object from parameter 1
+    mreturn ArgumentHelper<Customer>(1,resultTuple)
 
 endmethod
 ```
@@ -188,14 +185,10 @@ public async method GetAllCustomers, @Task<List<Customer>>
 proc
     ;;CallMethod takes the method name to call along with the parameters and a dummy value
     ;;used to determine the expected return type if there is a return value
-
     data resultTuple = await CallMethod("GetAllCustomers", new List<Customer>())
 
-    ;;resultTuple contains the result of the remote procedure call
-    ;;Item1 is the return value if one exists
-    ;;Item2 is an array of the returned parameter values for inout and out parameters
-
-    mreturn ((@IEnumerable<Customer>)resultTuple.Item2[1]).ToList()
+    ;; Return the collection of customer objects from parameter 1
+    mreturn ArgumentHelper.Argument<IEnumerable<Customer>>(1,resultTuple)
 
 endmethod
 ```
