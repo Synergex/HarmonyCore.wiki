@@ -24,7 +24,7 @@ The steps to complete this tutorial are:
 * [Adding Patch Endpoints](Tutorial-02-17-Adding-Patch-Endpoints)
 * [Adding Delete Endpoints](Tutorial-02-18-Adding-Delete-Endpoints)
 
-Please note that throughout this tutorial, numbered lists (1., 2., 3., etc.) are used to indicate specific steps that you should complete.
+**Note:** Throughout this tutorial, numbered lists (1., 2., 3., etc.) are used to indicate specific steps that you should complete.
 
 ***
 > Next topic: [Creating a Basic Solution](Tutorial-02-02-Creating-a-Basic-Solution)
