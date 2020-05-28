@@ -6,7 +6,7 @@ If you are new to Harmony Core, the following topics will help you to become fam
 
 * [Demo Service](https://harmonycoreapp.azurewebsites.net)
   
-  This web site, which is hosted as a [Microsoft Azure Application Instance]() provides a public instance of the standard Harmony Core demo environment. The home page presents examples of various OData queries that can be performed against the service, but these are just examples. Feel free to try other OData queries.
+  This web site, which is hosted in the [Microsoft Azure Cloud](https://azure.microsoft.com/en-us/overview/what-is-azure) as a [Web App](https://azure.microsoft.com/en-us/services/app-service/web) provides a public instance of the standard Harmony Core demo environment. The home page presents examples of various OData queries that can be performed against the service, but these are just examples. Feel free to try other OData queries.
 
 * [Required Tools](Required-Tools)
 
