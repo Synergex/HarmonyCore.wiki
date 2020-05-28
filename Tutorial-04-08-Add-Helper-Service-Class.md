@@ -233,12 +233,13 @@ endclass
    ```
    public async method GetEnvironment, @Task<string>
    proc
-       ;;No parameters to prepare, just call the method
+       ;; Call the method
        data resultTuple = await CallMethod("GetEnvironment")
 
-       ;Item1 in the returned Tuple is the return value, a string in this case
-       data returnToken = (string)(resultTuple.Item1)
+       Extract the return value
+       data returnToken = ArgumentHelper.Argument<string>(0,resultTuple)
 
+       ;; And return it
        mreturn returnToken
 
    endmethod
@@ -258,12 +259,13 @@ The second statement extracts `Item1` (the return value) from the `Tuple`, casti
    public async method GetLogicalName, @Task<string>
        required in aLogicalName, string
    proc
-       ;;Call the method and pass the parameter
+       ;; Call the method
        data resultTuple = await CallMethod("GetLogicalName",aLogicalName)
 
-       ;Item1 in the returned Tuple is the return value, a string in this case
-       data returnToken = (string)(resultTuple.Item1)
+       ;; Extract the return value
+       data returnToken = ArgumentHelper.Argument<string>(0,resultTuple)
 
+       ;; And return it
        mreturn returnToken
 
    endmethod
@@ -282,16 +284,16 @@ The code in this example is very similar to the preceding example, except for th
        required in aNumber1, decimal
        required in aNumber2, decimal
    proc
-       ;;Prepare a variable indicating the type of the returned third parameter
+       ;; Prepare a variable indicating the type of the returned third parameter
        data sum, decimal
 
-       ;;Call the method passing parameters and return value type
+       ;; Call the method passing parameters and return value type
        data resultTuple = await CallMethod("AddTwoNumbers",aNumber1,aNumber2,sum)
 
-       ;;Item1 in the returned Tuple is the return value (none in this case, we're calling a subroutine)
-       ;;Item2 in the returned Tuple is an array of returned parameters
-       sum = (decimal)(resultTuple.Item2[3])
+       ;; Extract the result from parameter 3
+       sum = ArgumentHelper.Argument<decimal>(3,resultTuple)
 
+       ;; And return it
        mreturn sum 
 
    endmethod
