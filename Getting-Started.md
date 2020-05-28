@@ -11,7 +11,7 @@ If you are new to Harmony Core, the following topics will help you to become fam
   * This topic provides an overview of the solution templates that we provide to allow you to create pre-configured Visual Studio development environments quickly and easily.
 
 * [Code Generation](Code-Generation)
-  * This topic provides you with a basic working knowledge of a software tool called CodeGen. Most Harmony Core development environments rely on CodeGen to automatically generate much of the of source code needed to build OData and other types of web services. You don't need to be a CodeGen expert to be successful with Harmony Core development, but it helps to have a basic understanding of it works.
+  * This topic provides you with a basic working knowledge of a software tool called CodeGen. Most Harmony Core development environments rely on CodeGen to automatically generate much of the of source code needed to build OData and other types of web services. You don't need to be a CodeGen expert to be successful with Harmony Core development, but it helps to have a basic understanding of how it works.
 
 * [Repository Setup](Repository-Setup)
   * Much of the code that is generated when building Harmony Core OData services is based on meta-data in a Synergy repository. This topic explains how to go about setting up a repository for use with Harmony Core.
