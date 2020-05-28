@@ -24,7 +24,7 @@ To help you learn how to build Harmony Core services, we have developed several 
 
 ## Coming Soon
 
-We're just getting started, and we have several more ideas for future tutorials, some of which you will see listed below. But if you have an idea that you don't see listed here, [get in touch](https://github.com/Synergex/HarmonyCore/issues) by logging an issue.
+We're just getting started, and we have several more ideas for future tutorials, some of which you will see listed below. But if you have an idea that you don't see listed here, [get in touch](https://github.com/Synergex/HarmonyCore/issues/new?assignees=&labels=documentation&template=documentation.md&title=) by logging an issue.
 
 * Tutorial 5: Incorporating Custom Code
 * Tutorial 6: xfServerPlus Migration
