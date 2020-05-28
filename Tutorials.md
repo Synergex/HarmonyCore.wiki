@@ -12,11 +12,11 @@ To help you learn how to build Harmony Core services, we have developed several 
 
 * [Tutorial 2: Building a Service From Scratch](Tutorial-02-01-Building-a-Service-From-Scratch)
 
-  If you are looking for a lot more detail then this tutorial is for you. You will start by creating a bare-bones environment using the [harmonycore](Solution-Templates#the-harmonycore-template) solution template, and then you will build a comprehensive Harmony Core OData web service from scratch, step-by-step, in bite-sized pieces. Along the way we will explain the basic concepts, and how everything fits together. By the end of the tutorial you will have implemented much of the same functionality that the [demo tutorial](Tutorial-01-01-Building-a-Demo-Service) provided, but you will have the satisfaction of having built the service yourself! There won't be any [Traditional Bridge](Traditional-Bridge) functionality, but don't worry, you can learn how to implement that, step-by-step, by following the [Implementing Traditional Bridge](Tutorial-04-01-Implementing-Traditional-Bridge) tutorial.
+  If you are looking for a lot more detail then this tutorial is for you. You will start by creating a bare-bones environment using the [harmonycore](Solution-Templates#the-harmonycore-template) solution template, and then you will build a comprehensive Harmony Core OData web service from scratch, step-by-step, in bite-sized pieces. Along the way we will explain the basic concepts, and how everything fits together. By the end of the tutorial you will have implemented much of the same functionality that the [demo tutorial](Tutorial-01-01-Building-a-Demo-Service) provided, but you will have the satisfaction of having built the service yourself! There won't be any [Traditional Bridge](Traditional-Bridge) functionality, but don't worry, you can learn how to implement that by following the [Implementing Traditional Bridge](Tutorial-04-01-Implementing-Traditional-Bridge) tutorial.
 
 * [Tutorial 3: Authentication via Custom Code](Tutorial-03-01-Authentication-via-Custom-Code)
 
-  In this tutorial you will start with the Harmony Core service that you created by completing either one of the previous two tutorials, and you will add user authentication to the service.
+  In this tutorial you will start with the Harmony Core service that you created by completing either one of the previous two tutorials, and you will add code-based user authentication to the service. By code-based we mean that you will have the opportunity to provide custom code to determine which users can be authenticated, and which can not. 
 
 * [Tutorial 4: Implementing Traditional Bridge](Tutorial-04-01-Implementing-Traditional-Bridge)
 
