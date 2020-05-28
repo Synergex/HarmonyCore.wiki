@@ -17,7 +17,7 @@ If you are new to Harmony Core, the following topics will help you to become fam
   * Much of the code that is generated when building Harmony Core OData services is based on meta-data in a Synergy repository. This topic explains how to go about setting up your repository for use with Harmony Core.
 
 * [SSL Certificate](SSL-Certificate)
-  * Harmony Core web services are exposed via the secure HTTPS protocol, so an SSL certificate is required in order to facilitate the secure encryption of data. For development purposes, the .NET Core environment provides tools that allow "self-signed" development certificates to be created and used. This topic goes into more detail about this, and walks you through creating and trusting a self-signed SSL certificate. 
+  * Harmony Core web services are exposed via the secure HTTPS protocol, so an SSL certificate is required in order to facilitate the secure encryption of data. For development purposes, the .NET Core environment provides tools that make it easy to create and use "self-signed certificates". This topic explains this subject in more detail, and walks you through the process of creating and trusting a self-signed SSL certificate. 
 
 * [Reference Material](Reference-Material)
   * Harmony Core is built on top of several industry-standard open-source platforms and libraries. It's not necessary to know all of these technologies in detail, but if you want to get more involved, and start to really understand the internals of how everything fits together and works, then this topic provides links to the documentation for all of those core dependencies.
