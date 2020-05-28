@@ -4,13 +4,13 @@
 
 [Traditional Bridge](Traditional-Bridge) is a Harmony Core technology that allows you to execute traditional Synergy code (subroutines and functions) during the execution .NET based web service endpoints. In some cases, a traditional Synergy routine may provide all of the business logic necessary to service an entire web service endpoint, but in other cases, the traditional Synergy routine may simply provide supporting functionality, contributing towards some greater functionality.
 
-If you used the [harmonydemo](Solution-Templates#the-harmonydemo-template) solution template to create a fully-configured demo solution, that solution will already contain a configured and working `TraditionalBridge` example. In this case, you won't be able to follow this tutorial, though you could still read through it as a way of understanding the code that you already have in your solution.
+If you used the [harmonydemo](Solution-Templates#the-harmonydemo-template) solution template to create a fully-configured demo solution, that solution will already contain a configured and working `TraditionalBridge` example. In that case, you won't be able to follow this tutorial, though you could still read through it as a way of understanding the code that you already have in your solution.
 
 But if you used the [harmonycore](Solution-Templates#the-harmonycore-template) solution template to create your Harmony Core solution, your solution will not contain any Traditional Bridge components, and this tutorial will walk you through adding a sample Traditional Bridge environment to the solution.
 
 ## Traditional Bridge Components
 
-Traditional Bridge is comprised of several component parts:
+Traditional Bridge is made up of several parts:
 
 * Traditional Synergy library code
   * This code is primarily concerned with dealing with the sending and receiving of messages via the [Dynamic Call Protocol](Dynamic-Call-Protocol), dealing with the serialization and deserialization of JSON data, and providing you with useful helper methods to allow you to receive and return parameters and return values on the traditional Synergy side.
