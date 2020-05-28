@@ -5,6 +5,7 @@
 If you are new to Harmony Core, the following topics will help you to become familiar with the basic requirements, tools, and techniques that you will need to know about in order to get started:
 
 * [Demo Service](https://harmonycoreapp.azurewebsites.net)
+  
   This web site, which is hosted as a [Microsoft Azure Application Instance]() provides a public instance of the standard Harmony Core demo environment. The home page presents examples of various OData queries that can be performed against the service, but these are just examples. Feel free to try other OData queries.
 
 * [Required Tools](Required-Tools)
