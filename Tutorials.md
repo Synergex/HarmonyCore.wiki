@@ -26,7 +26,7 @@ To help you learn how to build Harmony Core services, we have developed several 
 
 We're just getting started, and we have several more ideas for future tutorials, some of which you will see listed below. But if you have an idea that you don't see listed here, please get in touch by [logging a new documentation issue](https://github.com/Synergex/HarmonyCore/issues/new?assignees=&labels=documentation&template=documentation.md&title=).
 
-* Tutorial 5: Incorporating Custom Code
-* Tutorial 6: xfServerPlus Migration
-* Tutorial 7: Authentication with an OAuth 2 Server
+* Incorporating Custom Code
+* xfServerPlus Migration
+* Authentication with an OAuth 2 Server
 
