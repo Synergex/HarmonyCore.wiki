@@ -16,7 +16,7 @@ To help you learn how to build Harmony Core services, we have developed several 
 
 * [Tutorial 3: Authentication via Custom Code](Tutorial-03-01-Authentication-via-Custom-Code)
 
-  In this tutorial you will start with the Harmony Core service that you created during [tutorial 1](Tutorial-01-01-Building-a-Demo-Service) or [tutorial 2](), and you will add code-based user authentication to the service. By code-based we mean that you will have the opportunity to provide custom code to determine which users can be authenticated, and which can not. 
+  In this tutorial you will start with the Harmony Core service that you created during [tutorial 1](Tutorial-01-01-Building-a-Demo-Service) or [tutorial 2](Tutorial-02-01-Building-a-Service-From-Scratch), and you will add code-based user authentication to the service. By code-based we mean that you will have the opportunity to provide custom code to determine which users can be authenticated, and which can not. 
 
 * [Tutorial 4: Implementing Traditional Bridge](Tutorial-04-01-Implementing-Traditional-Bridge)
 
