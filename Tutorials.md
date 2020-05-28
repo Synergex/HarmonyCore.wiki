@@ -10,7 +10,7 @@ To help you learn how to build Harmony Core services, we have developed several 
   * Get a Harmony Core OData service up and running really quickly with this short tutorial. You will learn how to use the `harmonydemo` solution template to create a pre-configured demo environment that you can examine and explore.
 
 * [Tutorial 2: Building a Service From Scratch](Tutorial-02-01-Building-a-Service-From-Scratch)
-  * If you are looking for a lot more detail then this tutorial is for you, as you will build a Harmony Core OData web service from scratch, in bite-sized pieces, and we'll explain how everything fits together as we go. The end result will be the exact same service as with the previous tutorial, but you will have the satisfaction of having built it yourself!
+  * If you are looking for a lot more detail then this tutorial is for you. Uou will build a Harmony Core OData web service from scratch, in bite-sized pieces, and along the way we'll explain how everything fits together. By the time you are done you will have much of the service that the [demo tutorial](Tutorial-01-01-Building-a-Demo-Service) provided, but you will have the satisfaction of having built the service yourself!
 
 * [Tutorial 3: Authentication via Custom Code](Tutorial-03-01-Authentication-via-Custom-Code)
   * In this tutorial you will start with the Harmony Core service that you created by completing either one of the previous two tutorials, and you will add user authentication to the service.
