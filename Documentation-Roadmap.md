@@ -22,13 +22,10 @@ Reference and procedure topics:
 
 * Changing generated code
 * Versioning with NuGet
-* Hosting in IIS
 * Understanding long description codes for Repository, including a list of all the codes, what they do, and where you should use them (e.g., SAMPLE_DATA, HARMONY_ROLES, HARMONY_AUTHENTICATE) 
 * Isolating code from other instances of the same code
 * Optimistic concurrency
 * API versions
-* Dependency injection (an overview of dependency injection along with a list of services that Harmony Core commonly offers and consumes when using dependency injection)
-* Adding controllers (i.e., creating new resources)
 
 "Deep dives" (topics that go beyond basic Harmony Core development tasks):
 
