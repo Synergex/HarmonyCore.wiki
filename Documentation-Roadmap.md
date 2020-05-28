@@ -2,7 +2,7 @@
 
 # Documentation Roadmap
 
-We have many improvements planned for the [Harmony Core documentation](https://github.com/Synergex/HarmonyCore/wiki), and we will continue to provide information about Harmony Core in other formats and forums. We plan to update existing wiki content, fill in gaps in the information presented in the wiki, add documentation for new features, publish case studies, and continue authoring [blog posts](https://www.synergex.com/blog/category/harmony-core/). The following sections in this document go into greater detail about these changes:
+We have many improvements planned for the Harmony Core documentation, and we will continue to provide information about Harmony Core in other formats and forums. We plan to update existing wiki content, fill in gaps in the information presented in the wiki, add documentation for new features, publish case studies, and continue authoring [blog posts](https://www.synergex.com/blog/category/harmony-core/). The following sections in this document go into greater detail about these changes:
 
 - [New Wiki Content](#new-wiki-content)
 - [Updates for Issues on GitHub](#updates-for-issues-on-github)
