@@ -13,10 +13,13 @@ But if you used the [harmonycore](Solution-Templates#the-harmonycore-template) s
 Traditional Bridge is made up of several parts:
 
 * Traditional Synergy library code
-  * This code is primarily concerned with dealing with the sending and receiving of messages via the [Dynamic Call Protocol](Dynamic-Call-Protocol), dealing with the serialization and deserialization of JSON data, and providing you with useful helper methods to allow you to receive and return parameters and return values on the traditional Synergy side.
-  * You must initially obtain this code from GitHub when you first introduce Traditional Bridge into your environment.
+
+  This code is primarily concerned with dealing with the sending and receiving of messages via the [Dynamic Call Protocol](Dynamic-Call-Protocol), dealing with the serialization and deserialization of JSON data, and providing you with useful helper methods to allow you to receive and return parameters and return values on the traditional Synergy side.
+
+  You must initially obtain this code from GitHub when you first introduce Traditional Bridge into your environment.
   * https://github.com/Synergex/HarmonyCore/tree/master/TraditionalBridge
-  * Once you have the code you can use the Harmony Core [Project Upgrade Tool](Updating-Harmony-Core) to help you ensure that you have the correct version of the code to match your Harmony Core version, and to keep the code up to date.
+
+Once you have the code you can use the Harmony Core [Project Upgrade Tool](Updating-Harmony-Core) to help you ensure that you have the correct version of the code to match your Harmony Core version, and to keep the code up to date.
 
 * .NET Core Library code
   * This code is also primarily concerned with dealing with the sending and receiving of messages via the [Dynamic Call Protocol](Dynamic-Call-Protocol), dealing with the serialization and deserialization of JSON data, and providing you with useful helper methods to allow you to receive and return parameters and return values on the .NET Core side.
