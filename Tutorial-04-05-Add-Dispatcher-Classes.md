@@ -84,9 +84,17 @@ endnamespace
 
 We recommend organizing all dispatcher classes in a project folder and namespace path.
 
+## Dealing with Inbound Parameters
+
+As you can see in the code sample above, the `arguments` variable is used to represent the arguments that were passed to the routine, and is populated by the code `arguments = callFrame.GetProperty("params")`. You can then use one of several helper methods that are provided by the `RoutineDispatcher` class, represented here by the `dispatcher` variable, to access the data associated with each parameter.
+
+TODO: Document all the helper methods and provide example code here.
+
+## Adding Dispatcher Classes
+
 1. In `Solution Explorer`, right-click on the `TraditionalBridge`, select `Add > Folder`, and name the folder `Dispatchers`.
 
-## Add GetEnvironmentDispatcher
+### Add GetEnvironmentDispatcher
 
 Your next task is to create a dispatcher class for each of the three routines being exposed. First, you will create a dispatcher for the `GetEnvironment` function.
 
@@ -230,7 +238,7 @@ endnamespace
 
 The dispatcher for the `GetEnvironment` function is now complete.
 
-## GetLogicalNameDispatcher
+### GetLogicalNameDispatcher
 
 Your next task is to develop a dispatcher for the `GetLogicalName` function.
 
@@ -362,7 +370,7 @@ endnamespace
 
 Your dispatcher for the `GetLogicalName` routine is now complete.
 
-## AddTwoNumbersDispatcher
+### AddTwoNumbersDispatcher
 
 Your final task is to create a dispatcher class for the `AddTwoNumbers` function.
 
