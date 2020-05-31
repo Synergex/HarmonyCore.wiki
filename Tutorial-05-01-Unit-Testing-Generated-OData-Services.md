@@ -18,7 +18,7 @@ The first step in the process of adding unit testing capabilities to your Harmon
 dotnet test
 ```
 
-So to facilitate this, the new project that you will add to your solution will be a Synergy .NET Core Console Application. The name of the project isn't important, but for consistency with the rest of your solution, we suggest naming the unit testing project `Services.Test`.
+So to facilitate this, the new project that you will add to your solution will be a Synergy .NET Core Console Application. Because of existing logic that is defined in your `regen.bat` file, the name of the new project should be `Services.Test`.
 
 1. Open Visual Studio and open your Harmony Core development solution.
 
@@ -155,24 +155,32 @@ The easiest way to validate the versions of NuGet packages being used is to run 
 
 In this case, the primary purpose of running the project upgrade tool was to ensure that appropriate versions of all dependent packages are being used, based on the version of Harmony Core being used. But, if your solution happened to be using an old version of Harmony Core then it will have been updated to the latest version, and appropriate CodeGen templates and Traditional Bridge library code (if in use) will have been provided also.
 
-24. Close the command prompt, then return to Visual Studio and re-open the solution.
+24. Leave the command prompt window open, and switch back to Visual Studio and re-open the solution.
 
-## Configure Code Generation
+## Enable Unit Test Code Generation
 
-25. Edit `regen.bat` and remove the `rem` comment from the `ENABLE_UNIT_TEST_GENERATION`, like this
+As with many features in Harmony Core, most of the code required to implement basic unit testing can be generated using CodeGen and templates provided by Harmony Core. And, as usual, the generation of this code is enabled via an `ENABLE_UNIT_TEST_GENERATION` option in `regen.bat`.
+
+25. Edit `regen.bat` then locate and remove the `rem` comment from the `ENABLE_UNIT_TEST_GENERATION` option, like this
 
     ```
     set ENABLE_UNIT_TEST_GENERATION=YES
     ```
 
+26. Save the changes to the file.
+
 ## Generate Code
 
-26. Save the file, open a command prompt, go to the solution folder and execute the batch file.
-27. Look for the `DONE` message to indicate that the code generation was successful.
+27. Switch back to your command prompt window and execute the `regen.bat` batch file.
+
+28. As always, check the `Output` window and look for the `DONE` message to indicate that code generation was successful.
 
 ## What Changed
 
-* Self-hosting code was generated into the `SelfHost.dbl` source file
+Enabling the `ENABLE_UNIT_TEST_GENERATION` option causes several new source files to be generated into your unit testing project:
+
+* Self-hosting code was generated into the existing `SelfHost.dbl` source file
+
 * Several new source files were created in the `Services.Test` project folder:
   - TestConstants.Properties.dbl
   - TestConstants.Values.dbl
@@ -200,19 +208,19 @@ In this case, the primary purpose of running the project upgrade tool was to ens
 
 Your next task is to add all of these new files to your `Services.Test` project:
 
-28. Right-click on the `Services.Test` project, select `Add > Existing Item…`, then select all of the `.dbl` files and click the `Add` button.
+29. Right-click on the `Services.Test` project, select `Add > Existing Item…`, then select all of the `.dbl` files and click the `Add` button.
 
-29. Right-click on the `Services.Test` project, select `Add > Existing Item…`, then drill into the `DataGenerators` folder, select all of the `.dbl` files and click the `Add` button.
+30. Right-click on the `Services.Test` project, select `Add > Existing Item…`, then drill into the `DataGenerators` folder, select all of the `.dbl` files and click the `Add` button.
 
-30. Repeat the process for the `Models` folder.
+31. Repeat the process for the `Models` folder.
 
-31. Repeat the process for the `UnitTests` folder.
+32. Repeat the process for the `UnitTests` folder.
 
 ## Set Test Values
 
-32. Edit `TestConstants.Testvalues.dbl`
+33. Edit `TestConstants.Testvalues.dbl`
 
-33. Replace the assignment statements for `Test data for Customer` with the following code:
+34. Replace the assignment statements for `Test data for Customer` with the following code:
 
     ```
     GetCustomer_CustomerNumber = 1
@@ -231,7 +239,7 @@ Your next task is to add all of these new files to your `Services.Test` project:
     UpdateCustomer_CustomerNumber = 3
     ```
 
-34. Replace the assignment statements for `Test data for Item` with the following code:
+35. Replace the assignment statements for `Test data for Item` with the following code:
 
     ```
     GetItem_ItemNumber = 1
@@ -252,7 +260,7 @@ Your next task is to add all of these new files to your `Services.Test` project:
     UpdateItem_ItemNumber = 22
     ```
 
-35. Replace the assignment statements for `Test data for Order` with the following code:
+36. Replace the assignment statements for `Test data for Order` with the following code:
 
     ```
     GetOrder_OrderNumber = 3
@@ -271,7 +279,7 @@ Your next task is to add all of these new files to your `Services.Test` project:
     UpdateOrder_OrderNumber = 10
     ```
 
-36. Replace the assignment statements for `Test data for OrderItem` with the following code:
+37. Replace the assignment statements for `Test data for OrderItem` with the following code:
 
     ```
     GetOrderItem_OrderNumber = 3
@@ -295,7 +303,7 @@ Your next task is to add all of these new files to your `Services.Test` project:
     UpdateOrderItem_ItemNumber = 20
     ```
 
-37. Replace the assignment statements for `Test data for Vendor` with the following code:
+38. Replace the assignment statements for `Test data for Vendor` with the following code:
 
     ```
     GetVendor_VendorNumber = 38
@@ -314,14 +322,14 @@ Your next task is to add all of these new files to your `Services.Test` project:
 
 ## Build the Code
 
-38. 
+39. 
 
 ## Run Tests
 
-39. Open Command prompt
-40. Set SolutionDir
-41. Move to Services.Test folder
-42. dotnet test
+40. Open Command prompt
+41. Set SolutionDir
+42. Move to Services.Test folder
+43. dotnet test
 
 Should see something like this:
 
