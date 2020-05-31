@@ -130,10 +130,11 @@ The easiest way to validate the versions of NuGet packages being used is to run 
 
 21. In Visual Studio, use `File > Close Solution` to close the Visual Studio solution.
 
-22. Back in the command prompt window, move up one level to your main solution directory, and execute the following command:
+22. Back in the command prompt window, move up one level to your main solution directory, set SolutionDir, and execute the `harmonycore upgrade-latest` command:
 
     ```
     cd ..
+    set SolutionDir="%CD%\"
     harmonycore upgrade-latest
     ```
 
@@ -357,18 +358,32 @@ Your next task is to add all of these new files to your `Services.Test` project:
     UpdateVendor_VendorNumber = 39
     ```
 
+39. Save changes to and close the source file.
+
 ## Build the Code
 
-39. 
+Before we move on, let's make sure the project builds:
+
+40. Right-click on the `Services.Test` project and select `Build`.
+
+41. Check the `Output` window and verify that the build was successful.
+
+    ```
+    ;TODO: Add build sample
+    ```
 
 ## Run Tests
 
-40. Open Command prompt
-41. Set SolutionDir
-42. Move to Services.Test folder
-43. dotnet test
+42. Switch back to your previously used command prompt window
 
-Should see something like this:
+43. Move to into the `Services.Test` folder and run the unit tests via a `dotnet test` command:
+
+    ```
+    cd Services.Test
+    dotnet test
+    ```
+
+You should see output that looks something like this:
 
 ```
 Starting test execution, please wait...
