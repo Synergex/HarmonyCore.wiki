@@ -12,15 +12,25 @@ The unit testing environment produced by this tutorial also supports custom auth
 
 ## Add and Configure a Unit Testing Project
 
+The first step in the process of adding unit testing capabilities to your Harmony Core development environment is to add a new project to your solution. In .NET Core unit tests are typically executed from the command line, using the command:
+
+```
+dotnet test
+```
+
+So to facilitate this, the new project that you will add to your solution will be a Synergy .NET Core Console Application. The name of the project isn't important, but for consistency with the rest of your solution, we suggest naming the unit testing project `Services.Test`.
+
 1. Open Visual Studio and open your Harmony Core development solution.
 
-2. In `Solution Explorer`, right-click on the main solution and select `Add > New Project…`.
+2. In `Solution Explorer`, right-click on the main solution and select `Add > New Project...`.
 
-3. Locate and select the project template for a ` Synergy DBL Console App (.NET Core)` and click the `Next` button.
+3. Locate and select the project template for a `Synergy DBL Console App (.NET Core)` and click the `Next` button.
 
 4. Set the `Project name` to `Services.Test` then click the `Create` button.
 
 5. The project will contain a default source file named `Program.dbl`, rename it to `SelfHost.dbl`.
+
+Next, you need to check a couple of project configuration items, making sure that your project is targeting .NET Core 3.1, and also making the project subscribe to the `Common Properties` that are already in use in the other projects in your solution.
 
 6. In `Solution Explorer`, right-click on the new project and select `Properties`.
 
@@ -33,7 +43,9 @@ location` is set to `$(SolutionDir)Common.props`, and that you can see various v
 
 ## Add Project References
 
-10. In `Solution Explorer`, within the `Services.Test` project. right click on the `References` folder and select `Add Reference…`
+Now that you have a basic project in place, you will need to add references to several of the other projects in your solution, so that your unit testing code can have access to your startup configuration, controllers and models, etc.
+
+10. In `Solution Explorer`, and within the `Services.Test` project, right-click on the `References` folder and select `Add Reference...`
 
 11. On the left side of the `Reference Manager` dialog, select the `Projects` node, then check the checkbox control next to the following projects:
     - Services
@@ -43,6 +55,10 @@ location` is set to `$(SolutionDir)Common.props`, and that you can see various v
 12. Click the `OK` button to close the dialog and add the references.
 
 ## Add Nuget Package References
+
+In addition to adding references to several local projects, you will also on this occasion need to add references to the various NuGet packages that will be required in order to implement unit testing.
+
+Adding references to NuGet packages is completely normal in .NET Core development, where pretty much everything comes from NuGet. But you probably haven't been exposed to this yet when performing Harmony Core development, because until now, pretty much everything you have done has been in the context of existing pre-configured projects that were provided by the [Harmony Core Solution Templates](Solution-Templates).
 
 13. In `Solution Explorer` right click on the main solution and select `Manage NuGet Packages for Solution…`.
 
