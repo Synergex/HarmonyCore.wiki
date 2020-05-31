@@ -173,7 +173,7 @@ As with many features in Harmony Core, most of the code required to implement ba
 
 27. Switch back to your command prompt window and execute the `regen.bat` batch file.
 
-28. As always, check the `Output` window and look for the `DONE` message to indicate that code generation was successful.
+28. As always, check the `Output` window and look for the `DONE` message to indicate that code generation was successful, then leave the command prompt window open.
 
 ## What Changed
 
@@ -181,23 +181,54 @@ Enabling the `ENABLE_UNIT_TEST_GENERATION` option causes several new source file
 
 * Self-hosting code was generated into the existing `SelfHost.dbl` source file
 
+  The code in the self hosting program is similar to the code in the main `Services.Host` project, except that it starts and configures a self-hosting instance specifically configured to support the execution of unit tests.
+
 * Several new source files were created in the `Services.Test` project folder:
+
   - TestConstants.Properties.dbl
+
+    This file defines various properties that are used by the unit tests to identify particular data entities during testing. All you will find here are the properties themselves. The values are defined in the next source file. An example of a property defined in the file is:
+
+    ```
+    TODO: Need code here
+    ```
+
   - TestConstants.Values.dbl
-  - UnitTestEnvironment.dbl
+
+    This is a partial class with the TestConstants.Properties file, and contains assignment statements to actually assign values for the various data entities to be referenced when running unit tests. An example of an assignment statement defined in this file is:
+
+    ```
+    ;TODO: Need code here
+    ```
+
+    The code in this file is only generated one time, and not then overwritten. The intention is that you edit this file and provide real values for the keys to be used for each of the unit test methods.
+ 
+ - UnitTestEnvironment.dbl
+
+   The code in this file is used to both establish a known consistent environment for the unit tests to run in at the beginning of each run, and also to tear down that environment after all tests have completed.
+
+   Similar to the main self-hosting program, what this code mainly does is create a fresh set of data files for each test run, and delete those files after all tests have completed.
+
 * A new folder named `DataGenerators` was created in the `Services.Test` project folder, and several source files were generated into the folder:
+
   - CustomerLoader.dbl
   - ItemLoader.dbl
   - OrderItemLoader.dbl
   - OrderLoader.dbl
   - VendorLoader.dbl
+
+    These data generator classes are used during the loading of data in the UnitTestEnvironment class described above.
+
 * A new folder named `Models` was created in the `Services.Test` project folder, and several source files were generated into the folder:
+
   - Customer.dbl
   - Item.dbl
   - Order.dbl
   - OrderItem.dbl
   - Vendor.dbl
+
 * A new folder named `UntTests` was created in the `Services.Test` project folder, and several source files were generated into the folder:
+
   - CustomerTests.dbl
   - ItemTests.dbl
   - OrderItemTests.dbl
