@@ -134,7 +134,7 @@ The easiest way to validate the versions of NuGet packages being used is to run 
 
     ```
     cd ..
-    set SolutionDir="%CD%\"
+    set SolutionDir=%CD%\
     harmonycore upgrade-latest
     ```
 
