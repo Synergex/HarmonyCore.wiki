@@ -72,7 +72,7 @@ As you proceed through the following steps, some packages that you add, regardle
 
 ### Adding Packages Already Used in the Solution
 
-15. In the `NuGet - Solution` window, if not already selected near the top-left corner, select the `Installed` tab.
+15. In the `NuGet - Solution` window, near the top-left corner, if not already selected, select the `Installed` tab.
 
 The list of packages that you will install from this UI is:
 
