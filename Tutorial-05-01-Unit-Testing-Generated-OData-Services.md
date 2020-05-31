@@ -2,8 +2,6 @@
 
 # Tutorial 5: Unit Testing Generated OData Services
 
-> **IMPORTANT: THIS TUTORIAL IS A WORK IN PROGRESS AND IS NOT YET COMPLETE. PLEASE DO NOT ATTEMPT TO USE THIS TUTORIAL UNTIL THIS ANNOUNCEMENT IS REMOVED.**
-
 In this tutorial, you will learn how to generate, configure, and run unit tests for the OData controllers and endpoints that you are generating.
 
 In order to complete this tutorial, you must have an existing Harmony Core solution that contains code-generated OData services, that you created by following either the [Creating a Demo Service](Tutorial-01-01-Building-a-Demo-Service) or [Building a Service From Scratch](Tutorial-02-01-Building-a-Service-From-Scratch) tutorials.
