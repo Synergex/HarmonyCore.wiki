@@ -227,6 +227,8 @@ Enabling the `ENABLE_UNIT_TEST_GENERATION` option causes several new source file
   - OrderItem.dbl
   - Vendor.dbl
 
+    These data model classes are simplified versions of the data model classes that are generated into the `Services.Models` project, they are used to define and represent data entities on the `client` side, as the various unit tests are essentially HTTP clients to your Harmony Core web services.
+
 * A new folder named `UntTests` was created in the `Services.Test` project folder, and several source files were generated into the folder:
 
   - CustomerTests.dbl
@@ -234,6 +236,10 @@ Enabling the `ENABLE_UNIT_TEST_GENERATION` option causes several new source file
   - OrderItemTests.dbl
   - OrderTests.dbl
   - VendorTests.dbl
+
+    These classes are special unit test classes, and there is a unit test method generated to test each of the operational endpoints on your generated OData controllers. Each of the test methods is coded to perform a specific function, based on the key values that are defined in the `TestConstants.Values.dbl` file. For example, the `Get a single customer` test is configured to retrieve a specific customer, by primary key, and to verify that the correct entity is returned.
+
+   The test methods each use an `HttpClient` object, so they interact with your Harmony Core service the exact same way that any HTTP client would.
 
 ## Add Code to Projects
 
