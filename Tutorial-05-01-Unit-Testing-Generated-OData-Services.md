@@ -78,12 +78,12 @@ The list of packages that you will install from this UI is:
 
 * Harmony.Core.AspNetCore
 * HarmonyCore.CodeDomProvider
-* IdentityModel (additional dialog to accept)
+* IdentityModel
 * Microsoft.EntityFrameworkCore
-* Microsoft.NET.Test.Sdk (two additional dialogs to accept)
+* Microsoft.NET.Test.Sdk
 * Nito.AsyncEx
 * System.Linq.DynamicCore
-* System.Text.Encoding.CodePages (additional dialog to accept)
+* System.Text.Encoding.CodePages
 
 16. For each of the packages in the list:
 
@@ -369,7 +369,8 @@ Before we move on, let's make sure the project builds:
 41. Check the `Output` window and verify that the build was successful.
 
     ```
-    ;TODO: Add build sample
+    1>------ Build started: Project: Services.Test, Configuration: Debug Any CPU ------
+    ========== Build: 1 succeeded, 0 failed, 5 up-to-date, 0 skipped ==========
     ```
 
 ## Run Tests
