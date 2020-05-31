@@ -22,13 +22,16 @@ To help you learn how to build Harmony Core services, we have developed several 
 
   So far it's all been about OData, but Harmony Core can do so much more!. In this tutorial, you will switch gears and start to consider code-centric services, where web service endpoints are backed not by generated data access code, but by custom business logic that you write. There are several ways to do this, but in this tutorial, we will focus on using [Traditional Bridge](Traditional-Bridge), which is a Harmony Core technology that allows you to leverage business logic written in traditional Synergy as part of your Harmony Core web service.
 
+*  [Tutorial 5: Unit Testing Generated OData Services](Tutorial-05-01-Unit-Testing-Generated-OData-Services)
+
+  Back to OData. The default Harmony Core environment also includes several CodeGen templates that allow you to generate repeatable unit tests for the OData controllers and endpoints that you generate. This tutorial will walk you through the process of adding a .NET Core unit testing project to your existing Harmony Core development environment. If you are working with our standard sample repository and data then almost everything you will need is already in place, but there will be some additional work required to get Unit testing up-and-running with your own custom data files and endpoints.
+
 ## Coming Soon
 
 We're just getting started, and we have several more ideas for future tutorials, some of which you will see listed below. But if you have an idea that you don't see listed here, please get in touch by [logging a new documentation issue](https://github.com/Synergex/HarmonyCore/issues/new?assignees=&labels=documentation&template=documentation.md&title=).
 
 * Incorporating Custom Code
 * xfServerPlus Migration
-* Unit Testing Harmony Core Services
 * Authentication with an OAuth 2 Server
 * Calling Harmony Core web services from traditional Synergy using the [Synergy HTTP API](https://www.synergex.com/docs/versions/v111/index.htm#lrm/14_HTTP_API.htm).
 * Calling Harmony Core web services from .NET using [System.Net.WebClient](https://docs.microsoft.com/en-us/dotnet/api/system.net.webclient?view=netcore-3.1)
