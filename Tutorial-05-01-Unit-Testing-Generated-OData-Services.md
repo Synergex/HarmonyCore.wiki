@@ -112,18 +112,21 @@ The list of packages that you will install from this UI is:
 18. For each of the packages in the list:
 
     - Type the package name into the `Search` control.
-    - Wait for the search to complete, and look for the package. It should be the top item but always check the name.
+    - Wait for the list of package to update.
+    - Look for the package; it should be the top item but always check the name.
     - Select the package.
     - Check that `Services.Test.synproj` is still checked in the projects list.
     - Click the `Install` button.
 
-19. When you are done with adding all of these package references, close the `Nuget - Solution` window.
+19. When you have added all of the packages, close the `Nuget - Solution` window.
 
 ## Run the Project Upgrade Tool
 
-The next step is to ensure that your new project is configured to use the correct versions of all of the NuGet packages, based on the latest version of Harmony Core. This can be done easily by running the [Harmony Core Project Upgrade Tool](Updating-Harmony-Core).
+The next step is to ensure that your new project is configured to use the correct versions of all of the NuGet packages, based on the latest version of Harmony Core. The versions of the packages that were already installed will be correct, but the versions of packages that were not already installed could potentially be higher than the versions currently used by the version of Harmony Core that you are using. This may or may not be a problem, but it's always safer to use versions of packages that match what Harmony Core was built against.
 
-20. Use Tools > Command Prompt (x64) to open a command prompt window.
+The easiest way to validate the versions of NuGet packages being used is to run the [Harmony Core Project Upgrade Tool](Updating-Harmony-Core) against your solution. To do so"
+
+20. Use `Tools > Command Prompt (x64)` to open a command prompt window.
 
 21. In Visual Studio, use `File > Close Solution` to close the Visual Studio solution.
 
@@ -150,26 +153,13 @@ The next step is to ensure that your new project is configured to use the correc
     Updating traditional bridge files in D:\HC_WEBINAR_MyDemoApi\TraditionalBridge\Bridge
     ```
 
-The primary purpose of running the project upgrade tool, in this case, was to ensure that appropriate versions of all dependent packages are being used, based on the version of Harmony Core being used.
-
-However, if your solution was using an earlier version of Harmony Core then it will have been updated to the latest version, and appropriate CodeGen templates and Traditional Bridge library code (if in use) will have been provided also.
+In this case, the primary purpose of running the project upgrade tool was to ensure that appropriate versions of all dependent packages are being used, based on the version of Harmony Core being used. But, if your solution happened to be using an old version of Harmony Core then it will have been updated to the latest version, and appropriate CodeGen templates and Traditional Bridge library code (if in use) will have been provided also.
 
 24. Close the command prompt, then return to Visual Studio and re-open the solution.
 
-## Build To Verify OK So Far
-
-25. Right click on the `Services.Test` project and select `Build`.
-26. Check the output window, you should see a successful build, something like this:
-
-    ```
-    1>------ Build started: Project: Services, Configuration: Debug Any CPU ------
-    2>------ Build started: Project: Services.Test, Configuration: Debug Any CPU ------
-    ========== Build: 2 succeeded, 0 failed, 4 up-to-date, 0 skipped ==========
-    ```
-
 ## Configure Code Generation
 
-27. Edit `regen.bat` and remove the `rem` comment from the `ENABLE_UNIT_TEST_GENERATION`, like this
+25. Edit `regen.bat` and remove the `rem` comment from the `ENABLE_UNIT_TEST_GENERATION`, like this
 
     ```
     set ENABLE_UNIT_TEST_GENERATION=YES
@@ -177,8 +167,8 @@ However, if your solution was using an earlier version of Harmony Core then it w
 
 ## Generate Code
 
-28. Save the file, open a command prompt, go to the solution folder and execute the batch file.
-29. Look for the `DONE` message to indicate that the code generation was successful.
+26. Save the file, open a command prompt, go to the solution folder and execute the batch file.
+27. Look for the `DONE` message to indicate that the code generation was successful.
 
 ## What Changed
 
@@ -210,19 +200,19 @@ However, if your solution was using an earlier version of Harmony Core then it w
 
 Your next task is to add all of these new files to your `Services.Test` project:
 
-30. Right-click on the `Services.Test` project, select `Add > Existing Item…`, then select all of the `.dbl` files and click the `Add` button.
+28. Right-click on the `Services.Test` project, select `Add > Existing Item…`, then select all of the `.dbl` files and click the `Add` button.
 
-31. Right-click on the `Services.Test` project, select `Add > Existing Item…`, then drill into the `DataGenerators` folder, select all of the `.dbl` files and click the `Add` button.
+29. Right-click on the `Services.Test` project, select `Add > Existing Item…`, then drill into the `DataGenerators` folder, select all of the `.dbl` files and click the `Add` button.
 
-32. Repeat the process for the `Models` folder.
+30. Repeat the process for the `Models` folder.
 
-33. Repeat the process for the `UnitTests` folder.
+31. Repeat the process for the `UnitTests` folder.
 
 ## Set Test Values
 
-34. Edit `TestConstants.Testvalues.dbl`
+32. Edit `TestConstants.Testvalues.dbl`
 
-35. Replace the assignment statements for `Test data for Customer` with the following code:
+33. Replace the assignment statements for `Test data for Customer` with the following code:
 
     ```
     GetCustomer_CustomerNumber = 1
@@ -241,7 +231,7 @@ Your next task is to add all of these new files to your `Services.Test` project:
     UpdateCustomer_CustomerNumber = 3
     ```
 
-36. Replace the assignment statements for `Test data for Item` with the following code:
+34. Replace the assignment statements for `Test data for Item` with the following code:
 
     ```
     GetItem_ItemNumber = 1
@@ -262,7 +252,7 @@ Your next task is to add all of these new files to your `Services.Test` project:
     UpdateItem_ItemNumber = 22
     ```
 
-37. Replace the assignment statements for `Test data for Order` with the following code:
+35. Replace the assignment statements for `Test data for Order` with the following code:
 
     ```
     GetOrder_OrderNumber = 3
@@ -281,7 +271,7 @@ Your next task is to add all of these new files to your `Services.Test` project:
     UpdateOrder_OrderNumber = 10
     ```
 
-38. Replace the assignment statements for `Test data for OrderItem` with the following code:
+36. Replace the assignment statements for `Test data for OrderItem` with the following code:
 
     ```
     GetOrderItem_OrderNumber = 3
@@ -305,7 +295,7 @@ Your next task is to add all of these new files to your `Services.Test` project:
     UpdateOrderItem_ItemNumber = 20
     ```
 
-39. Replace the assignment statements for `Test data for Vendor` with the following code:
+37. Replace the assignment statements for `Test data for Vendor` with the following code:
 
     ```
     GetVendor_VendorNumber = 38
@@ -324,14 +314,14 @@ Your next task is to add all of these new files to your `Services.Test` project:
 
 ## Build the Code
 
-40. 
+38. 
 
 ## Run Tests
 
-41. Open Command prompt
-42. Set SolutionDir
-43. Move to Services.Test folder
-44. dotnet test
+39. Open Command prompt
+40. Set SolutionDir
+41. Move to Services.Test folder
+42. dotnet test
 
 Should see something like this:
 
