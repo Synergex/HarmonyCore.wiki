@@ -30,6 +30,8 @@ So to facilitate this, the new project that you will add to your solution will b
 
 5. The project will contain a default source file named `Program.dbl`, rename it to `SelfHost.dbl`.
 
+## Configure the Project
+
 Next, you need to check a couple of project configuration items, making sure that your project is targeting .NET Core 3.1, and also making the project subscribe to the `Common Properties` that are already in use in the other projects in your solution.
 
 6. In `Solution Explorer`, right-click on the new project and select `Properties`.
