@@ -173,18 +173,118 @@ Your next task is to add all of these new files to your `Services.Test` project:
 
 ## Set Test Values
 
-40.	
+40. Edit `TestConstants.Testvalues.dbl`
+
+41. Replace the assignment statements for `Test data for Customer` with the following code:
+
+    ```
+    GetCustomer_CustomerNumber = 1
+
+    GetCustomer_Expand_REL_Orders_CustomerNumber = 1
+
+    GetCustomer_Expand_REL_Item_CustomerNumber = 1
+
+    GetCustomer_Expand_All_CustomerNumber = 1
+    
+    GetCustomer_ByAltKey_State_State = "CA"
+    
+    GetCustomer_ByAltKey_Zip_ZipCode = 94806
+    
+    GetCustomer_ByAltKey_PaymentTerms_PaymentTermsCode = "01"
+    UpdateCustomer_CustomerNumber = 3
+    ```
+
+42. Replace the assignment statements for `Test data for Item` with the following code:
+
+    ```
+    GetItem_ItemNumber = 1
+
+    GetItem_Expand_REL_Vendor_ItemNumber = 1
+
+    GetItem_Expand_REL_OrderItems_ItemNumber = 6
+
+    GetItem_Expand_All_ItemNumber = 6
+    
+    GetItem_ByAltKey_VendorNumber_VendorNumber = 38
+    
+    GetItem_ByAltKey_Color_FlowerColor = "white"
+    
+    GetItem_ByAltKey_Size_Size = 10
+    
+    GetItem_ByAltKey_Name_CommonName = "Paper Mulberry"
+    UpdateItem_ItemNumber = 22
+    ```
+
+43. Replace the assignment statements for `Test data for Order` with the following code:
+
+    ```
+    GetOrder_OrderNumber = 3
+
+    GetOrder_Expand_REL_OrderItems_OrderNumber = 3
+
+    GetOrder_Expand_REL_Customer_OrderNumber = 3
+
+    GetOrder_Expand_All_OrderNumber = 3
+    
+    GetOrder_ByAltKey_CustomerNumber_CustomerNumber = 1
+    
+    GetOrder_ByAltKey_DateOrdered_DateOrdered = new DateTime(2018,03,07)
+    
+    GetOrder_ByAltKey_DateCompleted_DateCompleted = new DateTime(2018,08,21)
+    UpdateOrder_OrderNumber = 10
+    ```
+
+44. Replace the assignment statements for `Test data for OrderItem` with the following code:
+
+    ```
+    GetOrderItem_OrderNumber = 3
+    GetOrderItem_ItemNumber = 1
+
+    GetOrderItem_Expand_REL_Order_OrderNumber = 3
+    GetOrderItem_Expand_REL_Order_ItemNumber = 1
+
+    GetOrderItem_Expand_REL_Item_OrderNumber = 3
+    GetOrderItem_Expand_REL_Item_ItemNumber = 1
+
+    GetOrderItem_Expand_All_OrderNumber = 3
+    GetOrderItem_Expand_All_ItemNumber = 1
+    
+    GetOrderItem_ByAltKey_ItemOrdered_ItemOrdered = 6
+    
+    GetOrderItem_ByAltKey_DateShipped_DateShipped = new DateTime(2018,08,21)
+    
+    GetOrderItem_ByAltKey_InvoiceNumber_InvoiceNumber = 930301
+    UpdateOrderItem_OrderNumber = 999999
+    UpdateOrderItem_ItemNumber = 20
+    ```
+
+45. Replace the assignment statements for `Test data for Vendor` with the following code:
+
+    ```
+    GetVendor_VendorNumber = 38
+
+    GetVendor_Expand_REL_Items_VendorNumber = 40
+
+    GetVendor_Expand_All_VendorNumber = 40
+    
+    GetVendor_ByAltKey_State_State = "MA"
+    
+    GetVendor_ByAltKey_Zip_ZipCode = 01000
+    
+    GetVendor_ByAltKey_PaymentTerms_PaymentTermsCode = ""
+    UpdateVendor_VendorNumber = 39
+    ```
 
 ## Build the Code
 
-41. 
+46. 
 
 ## Run Tests
 
-42. Open Command prompt
-43. Set SolutionDir
-44. Move to Services.Test folder
-45. dotnet test
+47. Open Command prompt
+48. Set SolutionDir
+49. Move to Services.Test folder
+50. dotnet test
 
 Should see something like this:
 
