@@ -62,75 +62,104 @@ In addition to adding references to several local projects, you will also on thi
 
 Adding references to NuGet packages is completely normal in .NET Core development, where pretty much everything comes from NuGet. But you probably haven't been exposed to this yet when performing Harmony Core development, because until now, pretty much everything you have done has been in the context of existing pre-configured projects that were provided by the [Harmony Core Solution Templates](Solution-Templates).
 
-13. In `Solution Explorer` right click on the main solution and select `Manage NuGet Packages for Solution…`.
+13. In `Solution Explorer` right click on the main solution and select `Manage NuGet Packages for Solution…`. This will open a window with the tab title `Nuget - Solution`
 
 14. In the upper-right corner of the dialog, check that the `Package source` dropdown is set to `nuget.org`.
 
+When considering the list of NuGet packages that will be required to implement the unit testing features that will be needed, those packages fall into two different categories. These categories are packages that are already used by other projects in the solution, and packages that are not. You will use a slightly different procedure to add those categories of packages.
+
+As you proceed through the following steps, some packages that you add, regardless of whether they are already used in the solution or not, will display a popup dialog asking you to accept the license terms for the package. and depending on your Visual Studio configuration, sometimes you may see two dialogs displayed when to add a package. It's OK to just dismiss these dialogs. In fact, some have a `don't show me this again` option, in case you want to suppress them from being displayed.
+
+### Adding Packages Already Used in the Solution
+
 15. In the `NuGet - Solution` window, if not already selected near the top-left corner, select the `Installed` tab.
 
-16. In the list of installed packages, locate and select the package `Harmony.Core.AspNetCore`.
+The list of packages that you will install from this UI is:
 
-17. In the list of projects near the top-right of the dialog, check the checkbox next to the `Services.Test.synproj` project, then click the `Install` button
+* Harmony.Core.AspNetCore
+* HarmonyCore.CodeDomProvider
+* IdentityModel (additional dialog to accept)
+* Microsoft.EntityFrameworkCore
+* Microsoft.NET.Test.Sdk (two additional dialogs to accept)
+* Nito.AsyncEx
+* System.Linq.DynamicCore
+* System.Text.Encoding.CodePages (additional dialog to accept)
 
-18. Repeat the previous two steps for these additional packages. Note that for some packages a dialog may popup requiring that you accept the license terms of that package:
+16. For each of the packages in the list:
 
-    - HarmonyCore.CodeDomProvider
-    - IdentityModel (additional dialog to accept)
-    - Microsoft.EntityFrameworkCore
-    - Microsoft.NET.Test.Sdk (two additional dialogs to accept)
-    - Nito.AsyncEx
-    - System.Linq.DynamicCore
-    - System.Text.Encoding.CodePages (additional dialog to accept)
+    - Locate and select the package in the list.
+    - In the list of projects near the top-right of the dialog, check the checkbox next to the `Services.Test.synproj` project. Once selected it should remain selected for subsequent package installations.
+    - Click the `Install` button
 
-Next you need to install some new packages that have not previously been used in the current solution, so they will be downloaded from NuGet.
+As you add each package, you should see the package appear in Solution Explorer, in the `Services.Test > References > Nuget` node.
 
-19. Switch from the `Installed` tab to the `Browse` tab, and in the `Search` control enter `Microsoft.AspNetCore.Mvc.Testing `
+### Adding Packages Not Already Used in the Solution
 
-20. Select the matching package in the packages list, it should be the top result, but double check.
+The process for adding packages that are not already installed is similar, except that you must search for each package by name and then install it for the project.
 
-21. Check that `Services.Test.synproj` is still checked in the projects list, then click the `Install` button (again, there may be two dialogs to accept).
+17. In the `Nuget - Solution` window, switch from the `Installed` tab to the `Browse` tab.
 
-22. Repeat the process for the following additional packages:
-    - Microsoft.AspNetCore.OData
-    - Microsoft.AspNetCore.SignalR.Client
-    - Microsoft.Extensions.Logging.Console
-    - MSTest.TestAdapter
-    - MSTest.TestFramework
-    - NewtonSoft.Json
+The list of packages that you will install from this UI is:
 
-Finally, you may need to update the version of two Synergy packages, the build package, and the runtime package. To check:
+* Microsoft.AspNetCore.Mvc.Testing
+* Microsoft.AspNetCore.OData
+* Microsoft.AspNetCore.SignalR.Client
+* Microsoft.Extensions.Logging.Console
+* MSTest.TestAdapter
+* MSTest.TestFramework
+* NewtonSoft.Json
 
-23. Switch from the `Browse` tab to the `Updates` tab then in the Search control enter `Synergex`
+18. For each of the packages in the list:
 
-You may see up to two packages in the list, `Synergex.SynergyDE.Build` and `Synergex.Synergyde.synrnt`.
-
-24. If you see either or both, check the `Select all` control just above the list.
-
-25. Look in the projects list to the top right, you should see that several of the projects in the list are checked.
-
-26. Expand the Version column so you can see the full version numbers.
-
-27. Look at the version numbers next to each project. If the `Services.Test` project is a different version than the other projects, then
-
-    - Uncheck all of the other projects, leaving only the `Services.Test` project checked
-    - In the `Version` drop-down below the list of projects, select the same version that the other projects are configured to. This may or may not be the highest version.
+    - Type the package name into the `Search` control.
+    - Wait for the search to complete, and look for the package. It should be the top item but always check the name.
+    - Select the package.
+    - Check that `Services.Test.synproj` is still checked in the projects list.
     - Click the `Install` button.
 
-All of the projects should now be listed as running the same version.
-
-28. Close the `Nuget - Solution` window.
+19. When you are done with adding all of these package references, close the `Nuget - Solution` window.
 
 ## Run the Project Upgrade Tool
 
-To ensure correct VERSIONS of the NuGet packages!!!
+The next step is to ensure that your new project is configured to use the correct versions of all of the NuGet packages, based on the latest version of Harmony Core. This can be done easily by running the [Harmony Core Project Upgrade Tool](Updating-Harmony-Core).
 
-29. harmonycore upgrade-latest
-30. YES
+20. Use Tools > Command Prompt (x64) to open a command prompt window.
+
+21. In Visual Studio, use `File > Close Solution` to close the Visual Studio solution.
+
+22. Back in the command prompt window, move up one level to your main solution directory, and execute the following command:
+
+    ```
+    cd ..
+    harmonycore upgrade-latest
+    ```
+
+23. You will be required to enter `YES` to confirm the upgrade, and you should see output similar to this:
+
+    ```
+    Scanning 'D:\HC_WEBINAR_MyDemoApi' for HarmonyCore project files
+    This utility will make significant changes to projects and other source files in your Harmony Core development 
+    environment. Before running this tool we recommend checking the current state of your development environment into your 
+    source code repository, taking a backup copy of the environment if you don't use source code control.
+
+    Type YES to proceed:
+    YES
+    Updating template files in D:\HC_WEBINAR_MyDemoApi\Templates
+    Found template files in D:\HC_WEBINAR_MyDemoApi\Templates\SignalR
+    Found template files in D:\HC_WEBINAR_MyDemoApi\Templates\TraditionalBridge
+    Updating traditional bridge files in D:\HC_WEBINAR_MyDemoApi\TraditionalBridge\Bridge
+    ```
+
+The primary purpose of running the project upgrade tool, in this case, was to ensure that appropriate versions of all dependent packages are being used, based on the version of Harmony Core being used.
+
+However, if your solution was using an earlier version of Harmony Core then it will have been updated to the latest version, and appropriate CodeGen templates and Traditional Bridge library code (if in use) will have been provided also.
+
+24. Close the command prompt, then return to Visual Studio and re-open the solution.
 
 ## Build To Verify OK So Far
 
-31. Right click on the `Services.Test` project and select `Build`.
-32. Check the output window, you should see a successful build, something like this:
+25. Right click on the `Services.Test` project and select `Build`.
+26. Check the output window, you should see a successful build, something like this:
 
     ```
     1>------ Build started: Project: Services, Configuration: Debug Any CPU ------
@@ -140,7 +169,7 @@ To ensure correct VERSIONS of the NuGet packages!!!
 
 ## Configure Code Generation
 
-33. Edit `regen.bat` and remove the `rem` comment from the `ENABLE_UNIT_TEST_GENERATION`, like this
+27. Edit `regen.bat` and remove the `rem` comment from the `ENABLE_UNIT_TEST_GENERATION`, like this
 
     ```
     set ENABLE_UNIT_TEST_GENERATION=YES
@@ -148,8 +177,8 @@ To ensure correct VERSIONS of the NuGet packages!!!
 
 ## Generate Code
 
-34. Save the file, open a command prompt, go to the solution folder and execute the batch file.
-35. Look for the `DONE` message to indicate that the code generation was successful.
+28. Save the file, open a command prompt, go to the solution folder and execute the batch file.
+29. Look for the `DONE` message to indicate that the code generation was successful.
 
 ## What Changed
 
@@ -181,19 +210,19 @@ To ensure correct VERSIONS of the NuGet packages!!!
 
 Your next task is to add all of these new files to your `Services.Test` project:
 
-36. Right-click on the `Services.Test` project, select `Add > Existing Item…`, then select all of the `.dbl` files and click the `Add` button.
+30. Right-click on the `Services.Test` project, select `Add > Existing Item…`, then select all of the `.dbl` files and click the `Add` button.
 
-37. Right-click on the `Services.Test` project, select `Add > Existing Item…`, then drill into the `DataGenerators` folder, select all of the `.dbl` files and click the `Add` button.
+31. Right-click on the `Services.Test` project, select `Add > Existing Item…`, then drill into the `DataGenerators` folder, select all of the `.dbl` files and click the `Add` button.
 
-38. Repeat the process for the `Models` folder.
+32. Repeat the process for the `Models` folder.
 
-39. Repeat the process for the `UnitTests` folder.
+33. Repeat the process for the `UnitTests` folder.
 
 ## Set Test Values
 
-40. Edit `TestConstants.Testvalues.dbl`
+34. Edit `TestConstants.Testvalues.dbl`
 
-41. Replace the assignment statements for `Test data for Customer` with the following code:
+35. Replace the assignment statements for `Test data for Customer` with the following code:
 
     ```
     GetCustomer_CustomerNumber = 1
@@ -212,7 +241,7 @@ Your next task is to add all of these new files to your `Services.Test` project:
     UpdateCustomer_CustomerNumber = 3
     ```
 
-42. Replace the assignment statements for `Test data for Item` with the following code:
+36. Replace the assignment statements for `Test data for Item` with the following code:
 
     ```
     GetItem_ItemNumber = 1
@@ -233,7 +262,7 @@ Your next task is to add all of these new files to your `Services.Test` project:
     UpdateItem_ItemNumber = 22
     ```
 
-43. Replace the assignment statements for `Test data for Order` with the following code:
+37. Replace the assignment statements for `Test data for Order` with the following code:
 
     ```
     GetOrder_OrderNumber = 3
@@ -252,7 +281,7 @@ Your next task is to add all of these new files to your `Services.Test` project:
     UpdateOrder_OrderNumber = 10
     ```
 
-44. Replace the assignment statements for `Test data for OrderItem` with the following code:
+38. Replace the assignment statements for `Test data for OrderItem` with the following code:
 
     ```
     GetOrderItem_OrderNumber = 3
@@ -276,7 +305,7 @@ Your next task is to add all of these new files to your `Services.Test` project:
     UpdateOrderItem_ItemNumber = 20
     ```
 
-45. Replace the assignment statements for `Test data for Vendor` with the following code:
+39. Replace the assignment statements for `Test data for Vendor` with the following code:
 
     ```
     GetVendor_VendorNumber = 38
@@ -295,14 +324,14 @@ Your next task is to add all of these new files to your `Services.Test` project:
 
 ## Build the Code
 
-46. 
+40. 
 
 ## Run Tests
 
-47. Open Command prompt
-48. Set SolutionDir
-49. Move to Services.Test folder
-50. dotnet test
+41. Open Command prompt
+42. Set SolutionDir
+43. Move to Services.Test folder
+44. dotnet test
 
 Should see something like this:
 
