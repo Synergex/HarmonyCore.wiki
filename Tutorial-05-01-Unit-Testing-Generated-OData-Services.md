@@ -88,7 +88,7 @@ The list of packages that you will install from this UI is:
 16. For each of the packages in the list:
 
     - Locate and select the package in the list.
-    - In the list of projects near the top-right of the dialog, check the checkbox next to the `Services.Test.synproj` project. Once selected it should remain selected for subsequent package installations.
+    - In the list of projects near the top-right of the dialog, check the checkbox next to the `Services.Test.synproj` project. Once selected it should remain selected.
     - Click the `Install` button
 
 As you add each package, you should see the package appear in Solution Explorer, in the `Services.Test > References > Nuget` node.
