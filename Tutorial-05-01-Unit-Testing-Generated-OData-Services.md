@@ -186,21 +186,188 @@ Enabling the `ENABLE_UNIT_TEST_GENERATION` option causes several new source file
 
   - TestConstants.Properties.dbl
 
-    This file defines various properties that are used by the unit tests to identify particular data entities during testing. All you will find here are the properties themselves. The values are defined in the next source file. An example of a property defined in the file is:
+    This file defines various properties that are used by the unit tests to identify particular data entities during testing. All you will find here are the properties themselves. The values are defined in the next source file. The content of the file should look like this:
 
     ```
-    TODO: Need code here
+    import Microsoft.VisualStudio.TestTools.UnitTesting
+    import Newtonsoft.Json
+    import System.Collections.Generic
+    import System.Net.Http
+
+    namespace Services.Test
+
+        public static partial class TestConstants
+
+            ;;------------------------------------------------------------
+            ;;Test data for Customer
+            ;;
+            public static readwrite property GetCustomers_Count, int
+            public static readwrite property GetCustomer_CustomerNumber, int
+            public static readwrite property GetCustomer_Expand_REL_Orders_CustomerNumber, int
+            public static readwrite property GetCustomer_Expand_REL_Item_CustomerNumber, int
+            public static readwrite property GetCustomer_Expand_All_CustomerNumber, int
+            public static readwrite property GetCustomer_ByAltKey_State_State, String
+            public static readwrite property GetCustomer_ByAltKey_Zip_ZipCode, int
+            public static readwrite property GetCustomer_ByAltKey_PaymentTerms_PaymentTermsCode, String
+            public static readwrite property UpdateCustomer_CustomerNumber, int
+
+            ;;------------------------------------------------------------
+            ;;Test data for Item
+            ;;
+            public static readwrite property GetItems_Count, int
+            public static readwrite property GetItem_ItemNumber, int
+            public static readwrite property GetItem_Expand_REL_Vendor_ItemNumber, int
+            public static readwrite property GetItem_Expand_REL_OrderItems_ItemNumber, int
+            public static readwrite property GetItem_Expand_All_ItemNumber, int
+            public static readwrite property GetItem_ByAltKey_VendorNumber_VendorNumber, int
+            public static readwrite property GetItem_ByAltKey_Color_FlowerColor, String
+            public static readwrite property GetItem_ByAltKey_Size_Size, int
+            public static readwrite property GetItem_ByAltKey_Name_CommonName, String
+            public static readwrite property UpdateItem_ItemNumber, int
+
+            ;;------------------------------------------------------------
+            ;;Test data for Order
+            ;;
+            public static readwrite property GetOrders_Count, int
+            public static readwrite property GetOrder_OrderNumber, int
+            public static readwrite property GetOrder_Expand_REL_OrderItems_OrderNumber, int
+            public static readwrite property GetOrder_Expand_REL_Customer_OrderNumber, int
+            public static readwrite property GetOrder_Expand_All_OrderNumber, int
+            public static readwrite property GetOrder_ByAltKey_CustomerNumber_CustomerNumber, int
+            public static readwrite property GetOrder_ByAltKey_DateOrdered_DateOrdered, DateTime
+            public static readwrite property GetOrder_ByAltKey_DateCompleted_DateCompleted, DateTime
+            public static readwrite property UpdateOrder_OrderNumber, int
+
+            ;;------------------------------------------------------------
+            ;;Test data for OrderItem
+            ;;
+            public static readwrite property GetOrderItems_Count, int
+            public static readwrite property GetOrderItem_OrderNumber, int
+            public static readwrite property GetOrderItem_ItemNumber, int
+            public static readwrite property GetOrderItem_Expand_REL_Order_OrderNumber, int
+            public static readwrite property GetOrderItem_Expand_REL_Order_ItemNumber, int
+            public static readwrite property GetOrderItem_Expand_REL_Item_OrderNumber, int
+            public static readwrite property GetOrderItem_Expand_REL_Item_ItemNumber, int
+            public static readwrite property GetOrderItem_Expand_All_OrderNumber, int
+            public static readwrite property GetOrderItem_Expand_All_ItemNumber, int
+            public static readwrite property GetOrderItem_ByAltKey_ItemOrdered_ItemOrdered, int
+            public static readwrite property GetOrderItem_ByAltKey_DateShipped_DateShipped, DateTime
+            public static readwrite property GetOrderItem_ByAltKey_InvoiceNumber_InvoiceNumber, int
+            public static readwrite property UpdateOrderItem_OrderNumber, int
+            public static readwrite property UpdateOrderItem_ItemNumber, int
+
+            ;;------------------------------------------------------------
+            ;;Test data for Vendor
+            ;;
+            public static readwrite property GetVendors_Count, int
+            public static readwrite property GetVendor_VendorNumber, int
+            public static readwrite property GetVendor_Expand_REL_Items_VendorNumber, int
+            public static readwrite property GetVendor_Expand_All_VendorNumber, int
+            public static readwrite property GetVendor_ByAltKey_State_State, String
+            public static readwrite property GetVendor_ByAltKey_Zip_ZipCode, int
+            public static readwrite property GetVendor_ByAltKey_PaymentTerms_PaymentTermsCode, String
+            public static readwrite property UpdateVendor_VendorNumber, int
+
+        endclass
+
+    endnamespace
     ```
 
   - TestConstants.Values.dbl
 
-    This is a partial class with the TestConstants.Properties file, and contains assignment statements to actually assign values for the various data entities to be referenced when running unit tests. An example of an assignment statement defined in this file is:
+    This is a partial class with the TestConstants.Properties file, and contains assignment statements to actually assign values for the various data entities to be referenced when running unit tests. The code in the file should look like this:
 
     ```
-    ;TODO: Need code here
+    import Microsoft.VisualStudio.TestTools.UnitTesting
+    import Newtonsoft.Json
+    import System.Collections.Generic
+    import System.Net.Http
+
+    namespace Services.Test
+
+        public static partial class TestConstants
+
+            static method TestConstants
+            proc
+
+                ;;------------------------------------------------------------
+                ;;Test data for Customer
+                ;;
+                GetCustomers_Count = 0
+                GetCustomer_CustomerNumber = 0
+                GetCustomer_Expand_REL_Orders_CustomerNumber = 0
+                GetCustomer_Expand_REL_Item_CustomerNumber = 0
+                GetCustomer_Expand_All_CustomerNumber = 0
+                GetCustomer_ByAltKey_State_State = ""
+                GetCustomer_ByAltKey_Zip_ZipCode = 0
+                GetCustomer_ByAltKey_PaymentTerms_PaymentTermsCode = ""
+                UpdateCustomer_CustomerNumber = 0
+
+                ;;------------------------------------------------------------
+                ;;Test data for Item
+                ;;
+                GetItems_Count = 0
+                GetItem_ItemNumber = 0
+                GetItem_Expand_REL_Vendor_ItemNumber = 0
+                GetItem_Expand_REL_OrderItems_ItemNumber = 0
+                GetItem_Expand_All_ItemNumber = 0
+                GetItem_ByAltKey_VendorNumber_VendorNumber = 0
+                GetItem_ByAltKey_Color_FlowerColor = ""
+                GetItem_ByAltKey_Size_Size = 0
+                GetItem_ByAltKey_Name_CommonName = ""
+                UpdateItem_ItemNumber = 0
+
+                ;;------------------------------------------------------------
+                ;;Test data for Order
+                ;;
+                GetOrders_Count = 0
+                GetOrder_OrderNumber = 0
+                GetOrder_Expand_REL_OrderItems_OrderNumber = 0
+                GetOrder_Expand_REL_Customer_OrderNumber = 0
+                GetOrder_Expand_All_OrderNumber = 0
+                GetOrder_ByAltKey_CustomerNumber_CustomerNumber = 0
+                GetOrder_ByAltKey_DateOrdered_DateOrdered = new DateTime()
+                GetOrder_ByAltKey_DateCompleted_DateCompleted = new DateTime()
+                UpdateOrder_OrderNumber = 0
+
+                ;;------------------------------------------------------------
+                ;;Test data for OrderItem
+                ;;
+                GetOrderItems_Count = 0
+                GetOrderItem_OrderNumber = 0
+                GetOrderItem_ItemNumber = 0
+                GetOrderItem_Expand_REL_Order_OrderNumber = 0
+                GetOrderItem_Expand_REL_Order_ItemNumber = 0
+                GetOrderItem_Expand_REL_Item_OrderNumber = 0
+                GetOrderItem_Expand_REL_Item_ItemNumber = 0
+                GetOrderItem_Expand_All_OrderNumber = 0
+                GetOrderItem_Expand_All_ItemNumber = 0
+                GetOrderItem_ByAltKey_ItemOrdered_ItemOrdered = 0
+                GetOrderItem_ByAltKey_DateShipped_DateShipped = new DateTime()
+                GetOrderItem_ByAltKey_InvoiceNumber_InvoiceNumber = 0
+                UpdateOrderItem_OrderNumber = 0
+                UpdateOrderItem_ItemNumber = 0
+
+                ;;------------------------------------------------------------
+                ;;Test data for Vendor
+                ;;
+                GetVendors_Count = 0
+                GetVendor_VendorNumber = 0
+                GetVendor_Expand_REL_Items_VendorNumber = 0
+                GetVendor_Expand_All_VendorNumber = 0
+                GetVendor_ByAltKey_State_State = ""
+                GetVendor_ByAltKey_Zip_ZipCode = 0
+                GetVendor_ByAltKey_PaymentTerms_PaymentTermsCode = ""
+                UpdateVendor_VendorNumber = 0
+
+            endmethod
+
+        endclass
+
+    endnamespace
     ```
 
-    The code in this file is only generated one time, and not then overwritten. The intention is that you edit this file and provide real values for the keys to be used for each of the unit test methods.
+    The code in this file is only generated one time, and not then overwritten. The intention is that you edit this file and provide real values for the collection counts and keys to be used for each of the unit test methods.
  
  - UnitTestEnvironment.dbl
 
@@ -254,7 +421,7 @@ Your next task is to add all of these new files to your `Services.Test` project:
 
 ## Set Test Values
 
-33. Edit `TestConstants.Testvalues.dbl`
+33. Edit `TestConstants.Values.dbl`
 
 34. Replace the assignment statements for `Test data for Customer` with the following code:
 
