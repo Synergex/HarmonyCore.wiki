@@ -32,8 +32,9 @@ We're just getting started, and we have several more ideas for future tutorials,
 
 * Incorporating Custom Code
 * xfServerPlus Migration
+* Debugging Traditional Bridge Methods
 * Authentication with an OAuth 2 Server
-* Calling Harmony Core web services from traditional Synergy using the [Synergy HTTP API](https://www.synergex.com/docs/versions/v111/index.htm#lrm/14_HTTP_API.htm).
+* Calling Harmony Core web services from traditional Synergy using the [Synergy HTTP API(https://www.synergex.com/docs/versions/v111/index.htm#lrm/14_HTTP_API.htm).
 * Calling Harmony Core web services from .NET using [System.Net.WebClient](https://docs.microsoft.com/en-us/dotnet/api/system.net.webclient?view=netcore-3.1)
 
 
