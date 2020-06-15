@@ -29,7 +29,7 @@ Once you have the code you can use the Harmony Core [Project Upgrade Tool](Updat
 
 * CodeGen templates
   * Various templates that can be used to generate various kinds of useful content, both on the traditional Synergy and Synergy .NET sides.
-  * Most of these templates are related to _xf_ServerPlus migration, but some may be useful when manually creating solutions, particularly if complex types (records) are being passed around between environments.
+  * Most of these templates are related to xfServerPlus migration, but some may be useful when manually creating solutions, particularly if complex types (records) are being passed around between environments.
   * You must initially obtain these templates from GitHub when you first introduce Traditional Bridge into your environment
   * https://github.com/Synergex/HarmonyCore/tree/master/Templates/TraditionalBridge
   * https://github.com/Synergex/HarmonyCore/tree/master/Templates/SignalR
@@ -56,7 +56,7 @@ There are two ways to implement Traditional Bridge, and depending on your requir
     * [Configure Traditional Bridge Environment](Tutorial-04-10-Configure-Traditional-Bridge-Environment)
     * [Test Traditional Bridge](Tutorial-04-11-Test-Traditional-Bridge)
 
-This tutorial follows the custom implementation method, and the [_xf_ServerPlus Migration Tutorial](Tutorial-06-01-xfServerPlus-Migration) is coming soon.
+This tutorial follows the custom implementation method, and the [xfServerPlus Migration Tutorial](Tutorial-06-01-xfServerPlus-Migration) is coming soon.
 
 ## Before Getting Started
 

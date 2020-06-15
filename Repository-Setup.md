@@ -11,7 +11,7 @@ Before code can be generated for a Harmony Core web service, you must have a Syn
 
 * **FILE definitions** for all data files to be exposed via your API. See [Defining Files](#defining-files) below, and note that each file definition must include a file specification (open filename), which generally includes a logical to determine the location of the file.
 
-If your repository is set up for _xf_ODBC access, it may be nearly ready for Harmony Core. See [Setting up a repository](https://www.synergex.com/docs/index.htm#odbc/odbcChap3Settinguparepository.htm) in the Synergy/DE documentation for basic setup information.
+If your repository is set up for xfODBC access, it may be nearly ready for Harmony Core. See [Setting up a repository](https://www.synergex.com/docs/index.htm#odbc/odbcChap3Settinguparepository.htm) in the Synergy/DE documentation for basic setup information.
 
 ## Defining Structures
 

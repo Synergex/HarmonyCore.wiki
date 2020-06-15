@@ -16,9 +16,9 @@ If you need these state objects to be created per user session, you should also 
 
 `ITimeoutContext` is needed because HTTP is a stateless protocol and a user can disappear at any time. With an `ITimeoutContext` you can control how long you want the session to stay alive between requests.
 
-## _xf_Server
+## xfServer
 
-If there isn't a significant load on your server it's possible to use _xf_Server with a simple file channel pool (described above). However, if you need additional scaling beyond a single connection to _xf_Server you will need to make a call to [s_server_thread_init](http://docs.synergyde.com/#lrm/lrmChap9SSERVERTHREADINIT.htm).
+If there isn't a significant load on your server it's possible to use xfServer with a simple file channel pool (described above). However, if you need additional scaling beyond a single connection to xfServer you will need to make a call to [s_server_thread_init](http://docs.synergyde.com/#lrm/lrmChap9SSERVERTHREADINIT.htm).
 
 Once you have called `s_server_thread_init` channel management becomes significantly more complex; channels opened on a certain thread must only be used from that same thread. This leads to the next evolution of the file channel pool: simply make a separate channel for each thread.
 
@@ -55,13 +55,13 @@ As with most of the other concepts in this library, we can pool these using eith
 
 For a local process the flow is relatively straightforward. The TraditionalBridge project offers all the generic support functionality that is needed. This includes logging, JSON parsing, JSON writing, and basic routine dispatching. The code you want to run can be exposed in one of two ways:
 
-* If your code was designed for use with _xf_ServerPlus and has [xfMethod and xfParameter attributes](http://docs.synergyde.com/index.htm#xfnl/xfnlChap2Usingattributestodefinesynergymethods.htm), or if your routines are described in a [method catalog](http://docs.synergyde.com/index.htm#xfnl/xfnlChap2Smcoverview.htm), then you can use CodeGen to generate strongly-typed dispatch stubs for the code you wish to call. This is the most performant, feature rich, and ultimately reliable method of dispatching routines.
+* If your code was designed for use with xfServerPlus and has [xfMethod and xfParameter attributes](http://docs.synergyde.com/index.htm#xfnl/xfnlChap2Usingattributestodefinesynergymethods.htm), or if your routines are described in a [method catalog](http://docs.synergyde.com/index.htm#xfnl/xfnlChap2Smcoverview.htm), then you can use CodeGen to generate strongly-typed dispatch stubs for the code you wish to call. This is the most performant, feature rich, and ultimately reliable method of dispatching routines.
 
-* If you want to expose non-_xf_ServerPlus code, then the generic routine dispatcher will do its best to map the arguments you pass to a function, subroutine or method with the following caveats:
+* If you want to expose non-xfServerPlus code, then the generic routine dispatcher will do its best to map the arguments you pass to a function, subroutine or method with the following caveats:
   * Structures and class arguments must be wrapped by or derived from [DataObjectBase](DataObject.md).
   * Arrays can only be passed as an [ArrayList](http://docs.synergyde.com/index.htm#lrm/lrmChap10SYSTEMCOLLECTIONSARRAYLIST.htm) that can contain only classes derived from `DataObjectBase` or primitives like string, a, d, and i. 
 
-You'll need to compile your code into a DBR and add a reference to the TraditionalBridge library. The mainline of your DBR needs to look something like the following, where `MyDispatcher` is a class that you've code-generated from a combination of repository structures and potentially _xf_ServerPlus method catalog data:
+You'll need to compile your code into a DBR and add a reference to the TraditionalBridge library. The mainline of your DBR needs to look something like the following, where `MyDispatcher` is a class that you've code-generated from a combination of repository structures and potentially xfServerPlus method catalog data:
 
 ```
 main
