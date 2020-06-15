@@ -41,7 +41,7 @@ We also plan to add Harmony Core class and interface documentation.
 
 We plan to update the documentation wiki for the following GitHub Issues:
 
-* [Issue #139](https://github.com/Synergex/HarmonyCore/issues/139) – Add information on integrating Synergy DBL code formerly used with *xf*ServerPlus.
+* [Issue #139](https://github.com/Synergex/HarmonyCore/issues/139) – Add information on integrating Synergy DBL code formerly used with _xf_ServerPlus.
 * [Issue #130](https://github.com/Synergex/HarmonyCore/issues/130) – Provide guidance for validating data relationships when using PUT, PATCH, and POST operations. 
 * [Issue #62](https://github.com/Synergex/HarmonyCore/issues/62) – Provide guidance for setting up relations for data with tag fields.
 * [Issue #18](https://github.com/Synergex/HarmonyCore/issues/18) – Provide documentation and a sample project for a web service secured with WS-Federation. 

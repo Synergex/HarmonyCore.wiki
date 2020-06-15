@@ -132,11 +132,11 @@ This folder contains the main Harmony Core CodeGen templates that are used to ge
 
 ## Templates\SignalR Folder
 
-This folder contains CodeGen templates that are used to generate a SignalR hub for the methods in a Synergy Method Catalog interface. The use of this template is related to [xfServerPlus Migration](Tutorial-06-01-xfServerPlus-Migration).
+This folder contains CodeGen templates that are used to generate a SignalR hub for the methods in a Synergy Method Catalog interface. The use of this template is related to [_xf_ServerPlus Migration](Tutorial-06-01-xfServerPlus-Migration).
 
 ## Templates\TraditionalBridge Folder
 
-This folder contains CodeGen templates that are primarily used to generate code to expose the methods in a Synergy Method Catalog interface via [Traditional Bridge](Traditional-Bridge). The use of this template is mainly related to [xfServerPlus Migration](Tutorial-06-01-xfServerPlus-Migration).
+This folder contains CodeGen templates that are primarily used to generate code to expose the methods in a Synergy Method Catalog interface via [Traditional Bridge](Traditional-Bridge). The use of this template is mainly related to [_xf_ServerPlus Migration](Tutorial-06-01-xfServerPlus-Migration).
 
 ## SampleData Folder
 

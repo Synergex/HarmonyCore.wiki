@@ -51,7 +51,7 @@ Adding the `ENABLE_AUTHENTICATION` and `ENABLE_CUSTOM_AUTHENTICATION` options ca
 
 * All controller classes are decorated with an `{Authorize}` attribute, meaning that the operations in the class can only be accessed by authenticated users.
 
-* If xfServerPlus Migration is enabled then similar changes are made in all `InterfaceController classes`.
+* If _xf_ServerPlus Migration is enabled then similar changes are made in all `InterfaceController classes`.
 
 * If [Postman tests](Tutorial-02-12-Postman-Tests) are being generated, additional operations are added to the Postman tests file, providing examples of obtaining tokens.
 

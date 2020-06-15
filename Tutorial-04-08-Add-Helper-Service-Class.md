@@ -195,7 +195,7 @@ endmethod
 
 ### Wrapper Code for Optional Parameters
 
-For optional parameters, Traditional Bridge supports the primitive arguments a, d, i, and n. This approximates the type support for xfNetLink COM. Traditional Synergy code written for xfNetLink COM access frequently uses optional parameters, so if your code was originally written for xfNetLink COM, you may need to add code for optional parameters. The following example shows how this is done:
+For optional parameters, Traditional Bridge supports the primitive arguments a, d, i, and n. This approximates the type support for _xf_NetLink COM. Traditional Synergy code written for _xf_NetLink COM access frequently uses optional parameters, so if your code was originally written for _xf_NetLink COM, you may need to add code for optional parameters. The following example shows how this is done:
 
 ```
 public partial class TraditionalBridgeService extends DynamicCallProvider

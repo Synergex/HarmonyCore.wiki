@@ -32,7 +32,7 @@ We're just getting started, and we have several more ideas for future tutorials,
 
 * Incorporating Custom Code
 
-* xfServerPlus Migration
+* _xf_ServerPlus Migration
 
 * Debugging Traditional Bridge Methods
 

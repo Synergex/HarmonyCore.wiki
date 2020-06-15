@@ -8,7 +8,7 @@ if you followed this tutorial all the way through, you should now have a good un
 * Adding code-centric services by writing custom business logic in .NET.
 * Adding code-centric services by writing custom business logic in Traditional Synergy.
 * Adding code-centric services by writing custom business logic in other languages.
-* Using code generation to expose controllers based on existing xfServerPlus environments.
+* Using code generation to expose controllers based on existing _xf_ServerPlus environments.
 * Leveraging two-way persistent connections between clients and your services using SignalR.
 
 Some of these topics are already documented under `Advanced Topics`, others are yet to be documented. Please let us know if you are looking for information on anything specific that we have not yet already covered, and we'll do our best to prioritize those subjects.
