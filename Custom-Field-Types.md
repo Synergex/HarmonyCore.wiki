@@ -35,7 +35,7 @@ In order to actually add support for a custom field type to Harmony Core you mus
 
 Furthermore the converter must be a member of the **Harmony.Core.Converters** namespace.
 
-Typically you should code your converters in a **.NET Standard Class Library** and then reference that library from the **Services.Models** project in your Harmony Core development solution.
+Typically you should code your converters in a **.NET Standard Class Library** that has its **Target Framework** set to **.NET Standard 2.1**, and you will need to add a NuGet package reference to the same version of the **Harmony.Core** library that is being used in the rest of your solution. Then reference the library from the **Services.Models** project in your Harmony Core development solution.
 
 Here is an example of the actual code for YnBooleanConverter:
 
