@@ -520,16 +520,86 @@ Before we move on, let's make sure the project builds:
 
     ```
     cd Services.Test
-    dotnet test
+    dotnet test --no-build --verbosity detailed
     ```
 
 You should see output that looks something like this:
 
 ```
 Starting test execution, please wait...
+
 A total of 1 test files matched the specified pattern.
+  √ GetCustomers [709ms]
+  √ GetCustomers_Expand_REL_Orders [774ms]
+  √ GetCustomers_Expand_REL_Item [36ms]
+  √ GetCustomers_Expand_All [442ms]
+  √ GetCustomer [37ms]
+  √ GetCustomer_Expand_REL_Orders [17ms]
+  √ GetCustomer_Expand_REL_Item [4ms]
+  √ GetCustomer_Expand_All [13ms]
+  √ GetCustomer_ByAltKey_State [6ms]
+  √ GetCustomer_ByAltKey_Zip [3ms]
+  √ GetCustomer_ByAltKey_PaymentTerms [3ms]
+  √ UpdateCustomer [166ms]
+  √ GetItems [31ms]
+  √ GetItems_Expand_REL_Vendor [49ms]
+  √ GetItems_Expand_REL_OrderItems [1s 281ms]
+  √ GetItems_Expand_All [1s 275ms]
+  √ GetItem [9ms]
+  √ GetItem_Expand_REL_Vendor [4ms]
+  √ GetItem_Expand_REL_OrderItems [12ms]
+  √ GetItem_Expand_All [29ms]
+  √ GetItem_ByAltKey_VendorNumber [3ms]
+  √ GetItem_ByAltKey_Color [7ms]
+  √ GetItem_ByAltKey_Size [5ms]
+  √ GetItem_ByAltKey_Name [5ms]
+  √ UpdateItem [43ms]
+  √ GetOrderItems [1s 135ms]
+  √ GetOrderItems_Expand_REL_Order [2s 701ms]
+  √ GetOrderItems_Expand_REL_Item [3s 370ms]
+  √ GetOrderItems_Expand_All [4s 645ms]
+  √ GetOrderItem [9ms]
+  √ GetOrderItem_Expand_REL_Order [4ms]
+  √ GetOrderItem_Expand_REL_Item [5ms]
+  √ GetOrderItem_Expand_All [3ms]
+  √ GetOrderItem_ByAltKey_ItemOrdered [10ms]
+  √ GetOrderItem_ByAltKey_DateShipped [9ms]
+  √ GetOrderItem_ByAltKey_InvoiceNumber [3ms]
+  √ UpdateOrderItem [50ms]
+  √ GetOrders [355ms]
+  √ GetOrders_Expand_REL_OrderItems [4s 905ms]
+  √ GetOrders_Expand_REL_Customer [945ms]
+  √ GetOrders_Expand_All [5s 477ms]
+  √ GetOrder [7ms]
+  √ GetOrder_Expand_REL_OrderItems [5ms]
+  √ GetOrder_Expand_REL_Customer [3ms]
+  √ GetOrder_Expand_All [4ms]
+  √ GetOrder_ByAltKey_CustomerNumber [12ms]
+  √ GetOrder_ByAltKey_DateOrdered [3ms]
+  √ GetOrder_ByAltKey_DateCompleted [3ms]
+  √ UpdateOrder [33ms]
+  √ GetVendors [16ms]
+  √ GetVendors_Expand_REL_Items [28ms]
+  √ GetVendors_Expand_All [30ms]
+  √ GetVendor [4ms]
+  √ GetVendor_Expand_REL_Items [5ms]
+  √ GetVendor_Expand_All [3ms]
+  √ GetVendor_ByAltKey_State [3ms]
+  √ GetVendor_ByAltKey_Zip [3ms]
+  √ GetVendor_ByAltKey_PaymentTerms [3ms]
+  √ UpdateVendor [33ms]
+
 Test Run Successful.
 Total tests: 59
      Passed: 59
- Total time: 30.8590 Seconds
+ Total time: 30.9206 Seconds
+       Done executing task "Microsoft.TestPlatform.Build.Tasks.VSTestTask".
+     1>Done building target "VSTest" in project "Services.Test.synproj".
+     1>Done Building Project "D:\HC_WEBINAR_MyDemoApi\Services.Test\Services.Test.synproj" (VSTest target(s)).
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:31.37
 ```
