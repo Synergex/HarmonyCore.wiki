@@ -26,7 +26,7 @@ To help you learn how to build Harmony Core services, we have developed several 
 
 We're just getting started, and we have several more ideas for future tutorials, some of which you will see listed below. But if you have an idea that you don't see listed here, please get in touch by [logging a new documentation issue](https://github.com/Synergex/HarmonyCore/issues/new?assignees=&labels=documentation&template=documentation.md&title=).
 
-* Unit Testing Generated OData Services
+* Implementing Unit Testing for Harmony Core OData Services
 
   Back to OData. The default Harmony Core environment also includes several CodeGen templates that allow you to generate repeatable unit tests for the OData controllers and endpoints that you generate. This tutorial will walk you through the process of adding a .NET Core unit testing project to your existing Harmony Core development environment. If you are working with our standard sample repository and data then almost everything you will need is already in place, but there will be some additional work required to get Unit testing up-and-running with your own custom data files and endpoints.
 
