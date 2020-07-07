@@ -12,3 +12,6 @@ The goal in implementing logging within Harmony Core has been to ensure that log
 * **Console** - This very simple mechanism for logging makes development easier. The debugger doesn't need to be attached, it is fast, and you don't need to reload the log file constantly.
 * **Event Log** - This log type should only be used for very important errors. Not only is this the most expensive log entry type, it can quickly overwhelm an IT admin with Event Viewer entries.
 * **Debug View** - These log messages are only visible when a debugger or Debug Viewer is attached to the process.
+
+## Log Levels
+Setting the environment variable ASPNETCORE_LOG_LEVEL to a number between 0 and 6 will result in increasing levels of logging being printed to stdout. These logs will come from asp.net core internals. Setting HARMONY_CORE_LOG_LEVEL to a number between 0 and 6 will result in increasing log levels for harmony core specific logs. When reporting diagnostic logs for a bug report, please set both of these environment variables to 6.
