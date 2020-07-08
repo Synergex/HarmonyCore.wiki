@@ -9,22 +9,22 @@ RESTful web services are becoming an increasingly key focus for many business ap
 [![VIDEO: Incorporating Web Services in your Development Strategy](https://img.youtube.com/vi/SPrUv2Wo88o/0.jpg)](https://www.youtube.com/watch?v=SPrUv2Wo88o)
 
 Chapters:
-[00:10](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=10s) – Introduction
-[02:40](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=160s) – Overview and Learning Goals
-04:00 – What is a Web Service?
-06:50 – Why Incorporate Web Services?
-09:00 – What is Harmony Core?
-13:10 – Features and Components
-17:45 – Why .Net Core?
-19:25 – Why Rest?
-19:59 – Why OData?
-22:14 – Harmony Core Supports…
-23:40 – Benefits of Harmony Core
-25:21 – Getting Started with Harmony Core
-26:19 – Common Reasons to Incorporate Harmony Core
-27:14 – How We Can Help You Get Started
-28:40 – Upcoming Webinars
-30:17 – Question: What is the licensing involved in implementing Harmony Core?
+* [00:10](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=10s) – Introduction
+* [02:40](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=160s) – Overview and Learning Goals
+* [04:00]() – What is a Web Service?
+* [06:50]() – Why Incorporate Web Services?
+* [09:00]() – What is Harmony Core?
+* [13:10]() – Features and Components
+* [17:45]() – Why .Net Core?
+* [19:25]() – Why Rest?
+* [19:59]() – Why OData?
+* [22:14]() – Harmony Core Supports…
+* [23:40]() – Benefits of Harmony Core
+* [25:21]() – Getting Started with Harmony Core
+* [26:19]() – Common Reasons to Incorporate Harmony Core
+* [27:14]() – How We Can Help You Get Started
+* [28:40]() – Upcoming Webinars
+* [30:17]() – Question: What is the licensing involved in implementing Harmony Core?
 
 ## Building and Running a Harmony Core Web Service
 
