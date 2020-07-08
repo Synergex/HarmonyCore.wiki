@@ -39,3 +39,19 @@ RESTful web services are becoming an increasingly key focus for many business ap
 * [21:19](https://www.youtube.com/watch?v=bozskQxoUF8&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=2&t=1279s) – OData Query Support
 * [28:35](https://www.youtube.com/watch?v=bozskQxoUF8&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=2&t=1715s) – Question 1: What’s OData?
 * [29:35](https://www.youtube.com/watch?v=bozskQxoUF8&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=2&t=1775s) – Question 2: How do I access data on an OpenVMS system?
+
+## Harnessing the Power of Harmony Core Web Services
+
+RESTful web services are becoming an increasingly key focus for many business application developers. Using powerful tools like ODATA within the Harmony Core framework you can have full CRUD (create, read, update, and delete) capabilities for your Synergy data from the client of your choice. Watch a demonstration of these powerful features and learn how to implement user authentication.
+
+[![VIDEO: Harnessing the Power of Harmony Core Web Services](https://img.youtube.com/vi/2oSRdftj0xI/0.jpg)](https://www.youtube.com/watch?v=2oSRdftj0xI)
+
+* [00:00](https://www.youtube.com/watch?v=2oSRdftj0xI&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=3&t=0s) - Introduction
+* [02:23](https://www.youtube.com/watch?v=2oSRdftj0xI&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=3&t=143s) - Review of Previous Webinar
+* [06:00](https://www.youtube.com/watch?v=2oSRdftj0xI&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=3&t=360s) - Postman Introduction 
+* [17:30](https://www.youtube.com/watch?v=2oSRdftj0xI&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=3&t=1050s) - Creating a Customer (with primary key specified)
+* [23:25](https://www.youtube.com/watch?v=2oSRdftj0xI&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=3&t=1405s) - Updating a Customer (with primary key specified)
+* [25:10](https://www.youtube.com/watch?v=2oSRdftj0xI&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=3&t=1510s) - Deleting a Customer (with primary key specified)
+* [26:20](https://www.youtube.com/watch?v=2oSRdftj0xI&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=3&t=1580s) - Creating a Primary Key Factory/Supporting Post Operations
+* [37:20](https://www.youtube.com/watch?v=2oSRdftj0xI&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=3&t=2240s) - Custom Authentication
+* [1:00:35](https://www.youtube.com/watch?v=2oSRdftj0xI&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=3&t=3635s) - Closing
