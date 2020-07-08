@@ -4,7 +4,7 @@
 
 Up to this point, everything that has been discussed so far has been related to endpoints that allow data to be queried in a variety of ways by issuing HTTP GET requests. But many web services also allow data to be created, updated, and deleted. The tutorial will continue by extending your OData service to support those types of operations.
 
-[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/fNKWaO_gAXk/0.jpg)](https://youtu.be/fNKWaO_gAXk)
+[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/pK8H_LNtUHQ/0.jpg)](https://youtu.be/pK8H_LNtUHQ)
 
 Once again this will be achieved by enabling various options in the code generation batch file, and in each case, those options will result in the generation of additional endpoint methods into the web service controller classes.
 

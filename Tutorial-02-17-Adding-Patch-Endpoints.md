@@ -4,7 +4,7 @@
 
 The term `Patch` is used to describe an operation where an entity is partially updated.
 
-[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/8kMTq404tMY/0.jpg)](https://youtu.be/8kMTq404tMY)
+[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/uR1G1txnYf4/0.jpg)](https://youtu.be/uR1G1txnYf4)
 
 In Harmony Core, as in many other RESTful web service implementations, an `HTTP PATCH` operation is used to perform a patch operation for an entity.
 

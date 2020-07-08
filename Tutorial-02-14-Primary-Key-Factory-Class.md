@@ -4,7 +4,7 @@
 
 If you want your service to support creating entities via `POST` operations to your main collection endpoints, where the primary key values for new entities is generated on the server-side, you must add a custom `primary key factory` class, and tell Harmony Core about the class.
 
-[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/MbFSj3l7geY/0.jpg)](https://youtu.be/MbFSj3l7geY)
+[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/eEPO5-BSRgM/0.jpg)](https://youtu.be/eEPO5-BSRgM)
 
 It is your job as a developer to provide whatever custom code is necessary to determine the appropriate primary key value for the entity being created. Frequently, as in the example that we will follow here, those primary key values are determined by reading the "next available" value from some application configuration file, but that is not a requirement.
 

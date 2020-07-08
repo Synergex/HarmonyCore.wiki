@@ -4,7 +4,7 @@
 
 One of the most powerful features of OData services is the ability for consumers to supply query expressions in the URL and for the OData, and in the case of Harmony Core the underlying Entity Framework provider, to respond to and leverage those queries when accessing the underlying data.
 
-[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/WHFFySjJnbo/0.jpg)](https://youtu.be/WHFFySjJnbo)
+[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/LGz9AeSiZkM/0.jpg)](https://youtu.be/LGz9AeSiZkM)
 
 OData queries allow the consumers of the REST API to:
 

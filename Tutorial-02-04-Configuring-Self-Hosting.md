@@ -4,7 +4,7 @@
 
 To run an instance of your web service you will need to generate a "self-hosting" application.
 
-[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/ibNov9R0iAQ/0.jpg)](https://youtu.be/ibNov9R0iAQ)
+[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/T1WWV_vB_1o/0.jpg)](https://youtu.be/T1WWV_vB_1o)
 
 The term self-hosting refers to the fact that in .NET Core environments, web applications are typically hosted within a custom application that you also write. In most cases, this will be a simple console application. Even if you ultimately plan to host your services in a web server such as Internet Information Server (IIS), you will still need to generate a self-hosting application, and that application will in-turn be hosted and managed by IIS.
 

@@ -4,7 +4,7 @@
 
 The term `Upsert` is used to describe an operation where an entity is `UPdated` if it already exists, but is `inSERTed` if it does not already exist.
 
-[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/rvpxOatNLII/0.jpg)](https://youtu.be/rvpxOatNLII)
+[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/YVKzxxkHXQw/0.jpg)](https://youtu.be/YVKzxxkHXQw)
 
 In Harmony Core, as in many other RESTful web service implementations, an `HTTP PUT` operation is used to perform an upsert operation for an entity.
 

@@ -4,7 +4,7 @@
 
 An extremely powerful feature of OData services, if your repository metadata supports it by including information about relations between structures, is the ability to expose and follow relations between entities when querying.
 
-[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/RGfHN0nbc9c/0.jpg)](https://youtu.be/RGfHN0nbc9c)
+[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/FQ15h0yn6aM/0.jpg)](https://youtu.be/FQ15h0yn6aM)
 
 For example, in the Harmony Core sample repository and data, we have customers. Each customer may have associated orders, and each order has one or more order line items. Each of those line items refers to an inventory item, and each inventory item is associated with a specific vendor.
 

@@ -4,7 +4,7 @@
 
 Single entity endpoints allow you to a single instance of an entity at a time, via its primary key. For example, "one customer", "one order", etc.
 
-[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/G40g7s2m7hQ/0.jpg)](https://youtu.be/G40g7s2m7hQ)
+[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/xS1x-QaUp7Q/0.jpg)](https://youtu.be/xS1x-QaUp7Q)
 
 Here is an example of a single entity endpoint URL:
 

@@ -4,7 +4,7 @@
 
 When enabled, deleting an entity is one of the most simple operations, because all that is required is an `HTTP DELETE` method to be executed against a specific entity endpoint; no data is required in the request body, and no additional HTTP headers are required.
 
-[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/YCzDMlyMXNo/0.jpg)](https://youtu.be/YCzDMlyMXNo)
+[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/1bOlb5h1t_I/0.jpg)](https://youtu.be/1bOlb5h1t_I)
 
 ## Enabling Delete Endpoints
 

@@ -4,7 +4,7 @@
 
 In addition to returning entire entities, for example, a customer entity, the generated OData controllers can be configured to expose endpoints that return the individual properties of an entity. For example, a developer could retrieve only the Name of a customer, or only the price of an inventory item.
 
-[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/c4tuftIFEn4/0.jpg)](https://youtu.be/c4tuftIFEn4)
+[![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/YWWff0Ksoig/0.jpg)](https://youtu.be/YWWff0Ksoig)
 
 Individual property endpoints always operate using the primary key of an entity, and even when enabled, will only be generated for structures with unique primary keys.
 
