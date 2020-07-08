@@ -55,3 +55,33 @@ RESTful web services are becoming an increasingly key focus for many business ap
 * [26:20](https://www.youtube.com/watch?v=2oSRdftj0xI&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=3&t=1580s) - Creating a Primary Key Factory/Supporting Post Operations
 * [37:20](https://www.youtube.com/watch?v=2oSRdftj0xI&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=3&t=2240s) - Custom Authentication
 * [1:00:35](https://www.youtube.com/watch?v=2oSRdftj0xI&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=3&t=3635s) - Closing
+
+## Integrating Traditional Synergy Logic with Harmony Core Web Services
+
+RESTful web services are becoming an increasingly key focus for many business application developers. Did you know that you can now integrate your traditional Synergy business logic with our Harmony Core framework to be exposed as part of a RESTful web service? No matter what supported platform your logic is on (OpenVMS, Unix/Linux, or Windows), we have you covered with Harmony Core Traditional Bridge. In this webinar, Steve Ives provides an explanation of what Traditional Bridge can do for you as well as a demonstration of implementing this open-source feature.
+
+[![VIDEO: Integrating Traditional Synergy Logic with Harmony Core Web Services](https://img.youtube.com/vi/3kItegDDxik/0.jpg)](https://www.youtube.com/watch?v=3kItegDDxik)
+
+* [00:00](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=0s) - Introduction
+* [02:32](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=152s) - Overview of Traditional Bridge/Tutorial Goals and Setup
+* [09:54](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=594s) - Add a Traditional Bridge Project
+* [11:43](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=703s) - Add Traditional Bridge Library Code
+* [15:55](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=955s) - Add Traditional Bridge Routines
+* [18:55](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=1135s) - Add Dispatcher Classes
+* [31:30](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=1890s) - Add Main Dispatcher Class
+* [33:30](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=2010s) - Add Traditional Bridge Host
+* [42:56](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=2576s) - Add Helper Service Class
+* [48:27](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=2907s) - Add Controller Class
+* [51:57](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=3117s) - Configure Traditional Bridge Environment
+* [55:52](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=3352s) - Test Traditional Bridge
+* [1:01:33](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=3693s) - Question 1: What are the minimum Synergy/Visual Studio version requirements for Harmony Core/Traditional Bridge?
+* [1:04:09](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=3849s) - Question 2: Can you please provide a high-level flow of the process?
+* [1:08:13](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=4093s) - Question 3: Double-check with Steve?
+* [1:12:00](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=4320s) - Question 4: Are you contemplating using CodeGen in this part of Harmony Core?
+* [1:13:41](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=4421s) - Question 5: The examples provided were pretty simple. What if you needed to communicate complex data via Traditional Bridge?
+* [1:16:58](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=4618s) - Question 6: Will every request spin up a separate instance of the Traditional Bridge host?
+* [1:18:23](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=4703s) - Question 7: Please discuss how Traditional Bridge is multithreaded.
+* [1:19:31](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=4771s) - Question 8: How do we go about debugging our exposed Synergy methods, if the code is not in the Traditional Bridge project, using Visual Studio?
+* [1:22:00](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=4920s) - Question 9: Is there any PaaS offering for the Synergex platform now or in the future with these features?
+* [1:25:25](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=5125s) - Question 10: I don’t get the prompt to open the source when I add the source code, and at a breakpoint, it is never reached if I send the request via Postman?
+* [1:28:16](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=5296s) - Wrap-up
