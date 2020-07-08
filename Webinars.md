@@ -11,20 +11,20 @@ RESTful web services are becoming an increasingly key focus for many business ap
 Chapters:
 * [00:10](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=10s) – Introduction
 * [02:40](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=160s) – Overview and Learning Goals
-* [04:00]() – What is a Web Service?
-* [06:50]() – Why Incorporate Web Services?
-* [09:00]() – What is Harmony Core?
-* [13:10]() – Features and Components
-* [17:45]() – Why .Net Core?
-* [19:25]() – Why Rest?
-* [19:59]() – Why OData?
-* [22:14]() – Harmony Core Supports…
-* [23:40]() – Benefits of Harmony Core
-* [25:21]() – Getting Started with Harmony Core
-* [26:19]() – Common Reasons to Incorporate Harmony Core
-* [27:14]() – How We Can Help You Get Started
-* [28:40]() – Upcoming Webinars
-* [30:17]() – Question: What is the licensing involved in implementing Harmony Core?
+* [04:00](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=240s) – What is a Web Service?
+* [06:50](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=410s) – Why Incorporate Web Services?
+* [09:00](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=540s) – What is Harmony Core?
+* [13:10](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=790s) – Features and Components
+* [17:45](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=1065s) – Why .Net Core?
+* [19:25](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=1165s) – Why Rest?
+* [19:59](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=1199s) – Why OData?
+* [22:14](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=1334s) – Harmony Core Supports…
+* [23:40](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=1420s) – Benefits of Harmony Core
+* [25:21](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=1521s) – Getting Started with Harmony Core
+* [26:19](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=1579s) – Common Reasons to Incorporate Harmony Core
+* [27:14](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=1634s) – How We Can Help You Get Started
+* [28:40](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=1720s) – Upcoming Webinars
+* [30:17](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=1817s) – Question: What is the licensing involved in implementing Harmony Core?
 
 ## Building and Running a Harmony Core Web Service
 
