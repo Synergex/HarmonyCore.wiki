@@ -9,6 +9,7 @@
   * [SSL Certificate](SSL-Certificate)
   * [Reference Material](Reference-Material)
   * [Tutorials](Tutorials)
+  * [Webinars](Webinars)
 
 * [Tutorial 1: Creating a Demo Service](Tutorial-01-01-Building-a-Demo-Service)
   * [Creating a Demo Solution](Tutorial-01-02-Creating-a-Demo-Service)
