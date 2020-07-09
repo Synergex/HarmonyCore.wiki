@@ -8,6 +8,8 @@ RESTful web services are becoming an increasingly key focus for many business ap
 
 [![VIDEO: Incorporating Web Services in your Development Strategy](https://img.youtube.com/vi/SPrUv2Wo88o/0.jpg)](https://www.youtube.com/watch?v=SPrUv2Wo88o)
 
+Topics:
+
 * [00:10](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=10s) – Introduction
 * [02:40](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=160s) – Overview and Learning Goals
 * [04:00](https://www.youtube.com/watch?v=SPrUv2Wo88o&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=1&t=240s) – What is a Web Service?
@@ -31,6 +33,8 @@ RESTful web services are becoming an increasingly key focus for many business ap
 
 [![VIDEO: Building and Running a Harmony Core Web Service](https://img.youtube.com/vi/bozskQxoUF8/0.jpg)](https://www.youtube.com/watch?v=bozskQxoUF8)
 
+Topics:
+
 * [00:08](https://www.youtube.com/watch?v=bozskQxoUF8&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=2&t=8s) – Introduction
 * [01:25](https://www.youtube.com/watch?v=bozskQxoUF8&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=2&t=85s) – Overview and Learning Goals
 * [02:15](https://www.youtube.com/watch?v=bozskQxoUF8&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=2&t=135s) – Creating a Basic Solution
@@ -45,6 +49,8 @@ RESTful web services are becoming an increasingly key focus for many business ap
 RESTful web services are becoming an increasingly key focus for many business application developers. Using powerful tools like ODATA within the Harmony Core framework you can have full CRUD (create, read, update, and delete) capabilities for your Synergy data from the client of your choice. Watch a demonstration of these powerful features and learn how to implement user authentication.
 
 [![VIDEO: Harnessing the Power of Harmony Core Web Services](https://img.youtube.com/vi/2oSRdftj0xI/0.jpg)](https://www.youtube.com/watch?v=2oSRdftj0xI)
+
+Topics:
 
 * [00:00](https://www.youtube.com/watch?v=2oSRdftj0xI&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=3&t=0s) - Introduction
 * [02:23](https://www.youtube.com/watch?v=2oSRdftj0xI&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=3&t=143s) - Review of Previous Webinar
@@ -61,6 +67,8 @@ RESTful web services are becoming an increasingly key focus for many business ap
 RESTful web services are becoming an increasingly key focus for many business application developers. Did you know that you can now integrate your traditional Synergy business logic with our Harmony Core framework to be exposed as part of a RESTful web service? No matter what supported platform your logic is on (OpenVMS, Unix/Linux, or Windows), we have you covered with Harmony Core Traditional Bridge. In this webinar, Steve Ives provides an explanation of what Traditional Bridge can do for you as well as a demonstration of implementing this open-source feature.
 
 [![VIDEO: Integrating Traditional Synergy Logic with Harmony Core Web Services](https://img.youtube.com/vi/3kItegDDxik/0.jpg)](https://www.youtube.com/watch?v=3kItegDDxik)
+
+Topics:
 
 * [00:00](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=0s) - Introduction
 * [02:32](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=152s) - Overview of Traditional Bridge/Tutorial Goals and Setup
@@ -93,10 +101,12 @@ This four-part webinar series features Synergex software engineer Johnson Luong 
 [![VIDEO: Building an End-to-End Browser-Based Application: Part 1](https://img.youtube.com/vi/AkfApG4aS0o/0.jpg)](https://www.youtube.com/watch?v=AkfApG4aS0o)
 
 Supporting materials:
+
 * Link to xfBBQ project on Github: https://github.com/Synergex/xfBBQ 
 * Link to xfBBQ demo on Github: https://github.com/theplasmastorm/xfbbqDemo
 
-Chapters:
+Topics:
+
 * [00:00](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=0s) - Roll-in
 * [00:03](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=3s) - Introduction
 * [03:10](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=190s) - Agenda review
