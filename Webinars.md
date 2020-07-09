@@ -128,6 +128,8 @@ Topics:
 
 This four-part webinar series features Synergex software engineer Johnson Luong demoing the “official” Synergex barbeque-organizing app, xfBBQ, that was built through incorporating a Synergy back-end, a React and Redux front-end, and Harmony Core web services. This series of webinars will allow you to better understand how you can leverage Harmony Core to make your Synergy data available for use with modern front-end technologies. We’ll discuss how to grow a repository with structures, structure relations, keys, and ISAM files. Then we’ll grill the fruits of our labor by exposing that data with Harmony Core through data access to ISAM files, calculated properties, and Harmony Core’s own Traditional Bridge. Lastly, we’ll top it off by hooking it up with a React and Redux web app. 
 
+[![VIDEO: Building an End-to-End Browser-Based Application: Part 2](https://img.youtube.com/vi/K1ma6TL0S_Q/0.jpg)](https://www.youtube.com/watch?v=K1ma6TL0S_Q)
+
 Supporting materials:
 
 * Link to xfBBQ project on Github: https://github.com/Synergex/xfBBQ 
