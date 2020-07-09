@@ -92,11 +92,13 @@ This four-part webinar series features Synergex software engineer Johnson Luong 
 
 [![VIDEO: Building an End-to-End Browser-Based Application: Part 1](https://img.youtube.com/vi/AkfApG4aS0o/0.jpg)](https://www.youtube.com/watch?v=AkfApG4aS0o)
 
-Link to xfBBQ project on Github: https://github.com/Synergex/xfBBQ 
-Link to xfBBQ demo on Github: https://github.com/theplasmastorm/xfbbqDemo
+Supporting materials:
+* Link to xfBBQ project on Github: https://github.com/Synergex/xfBBQ 
+* Link to xfBBQ demo on Github: https://github.com/theplasmastorm/xfbbqDemo
 
+Chapters:
 * [00:00](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=0s) - Roll-in
-* [00:03]https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=3s() - Introduction
+* [00:03](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=3s) - Introduction
 * [03:10](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=190s) - Agenda review
 * [04:03](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=243s) - xfBBQ overview
 * [05:40](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=340s) - Prerequisites
