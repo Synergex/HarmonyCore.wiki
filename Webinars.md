@@ -126,6 +126,31 @@ Topics:
 
 ## Building an End-to-End Browser-Based Application: Part 2
 
+This four-part webinar series features Synergex software engineer Johnson Luong demoing the “official” Synergex barbeque-organizing app, xfBBQ, that was built through incorporating a Synergy back-end, a React and Redux front-end, and Harmony Core web services. This series of webinars will allow you to better understand how you can leverage Harmony Core to make your Synergy data available for use with modern front-end technologies. We’ll discuss how to grow a repository with structures, structure relations, keys, and ISAM files. Then we’ll grill the fruits of our labor by exposing that data with Harmony Core through data access to ISAM files, calculated properties, and Harmony Core’s own Traditional Bridge. Lastly, we’ll top it off by hooking it up with a React and Redux web app. 
+
+Supporting materials:
+
+* Link to xfBBQ project on Github: https://github.com/Synergex/xfBBQ 
+* Link to xfBBQ demo on Github: https://github.com/theplasmastorm/xfbbqDemo
+
+Topics:
+
+* [00:00](https://www.youtube.com/watch?v=K1ma6TL0S_Q&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=10&t=0s) - Introduction
+* [01:45](https://www.youtube.com/watch?v=K1ma6TL0S_Q&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=10&t=105s) – Agenda review
+* [02:45](https://www.youtube.com/watch?v=K1ma6TL0S_Q&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=10&t=165s) – Step 1: Update regen.bat and regenerate files
+* [07:10](https://www.youtube.com/watch?v=K1ma6TL0S_Q&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=10&t=430s) – Step 2: Create primary key generator 
+* [09:39](https://www.youtube.com/watch?v=K1ma6TL0S_Q&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=10&t=579s) – Step 3: Create UsersController.Custom.dbl file 
+* [12:10](https://www.youtube.com/watch?v=K1ma6TL0S_Q&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=10&t=730s) – Step 4: Add a user registration form (UserRegistrationForm.jsx) to React project
+* [25:00](https://www.youtube.com/watch?v=K1ma6TL0S_Q&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=10&t=1500s) – Step 5: Add a login form (UserLogin.jsx) to React project
+* [30:18](https://www.youtube.com/watch?v=K1ma6TL0S_Q&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=10&t=1818s) – Redux overview
+* [31:53](https://www.youtube.com/watch?v=K1ma6TL0S_Q&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=10&t=1913s) – Step 6: Add Redux to React project
+* [42:40](https://www.youtube.com/watch?v=K1ma6TL0S_Q&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=10&t=2560s) – Step 7: Add a logout form (UserLogout.jsx) to React project
+* [44:45](https://www.youtube.com/watch?v=K1ma6TL0S_Q&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=10&t=2685s) – Step 8: Add user restrictions
+* [47:00](https://www.youtube.com/watch?v=K1ma6TL0S_Q&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=10&t=2820s) – Session recap
+* [47:24](https://www.youtube.com/watch?v=K1ma6TL0S_Q&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=10&t=2844s) – Session 3 preview
+* [48:05](https://www.youtube.com/watch?v=K1ma6TL0S_Q&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=10&t=2885s) – Question 1: Why not use Synergy’s built-in autosequence keys  for primary key generation?
+* [51:45](https://www.youtube.com/watch?v=K1ma6TL0S_Q&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=10&t=3105s) – Question 2: Can you explain UTC date format?
+
 ## Building an End-to-End Browser-Based Application: Part 3
 
 ## Building an End-to-End Browser-Based Application: Part 4
