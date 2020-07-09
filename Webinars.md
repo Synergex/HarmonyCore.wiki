@@ -155,5 +155,32 @@ Topics:
 
 ## Building an End-to-End Browser-Based Application: Part 3
 
+This four-part webinar series features Synergex software engineer Johnson Luong demoing the “official” Synergex barbeque-organizing app, xfBBQ, that was built through incorporating a Synergy back-end, a React and Redux front-end, and Harmony Core web services. This series of webinars will allow you to better understand how you can leverage Harmony Core to make your Synergy data available for use with modern front-end technologies. We’ll discuss how to grow a repository with structures, structure relations, keys, and ISAM files. Then we’ll grill the fruits of our labor by exposing that data with Harmony Core through data access to ISAM files, calculated properties, and Harmony Core’s own Traditional Bridge. Lastly, we’ll top it off by hooking it up with a React and Redux web app. 
+
+[![VIDEO: Building an End-to-End Browser-Based Application: Part 3](https://img.youtube.com/vi/qI7iGLvj8XU/0.jpg)](https://www.youtube.com/watch?v=qI7iGLvj8XU)
+
+Supporting materials:
+
+* Link to xfBBQ project on Github: https://github.com/Synergex/xfBBQ 
+* Link to xfBBQ demo on Github: https://github.com/theplasmastorm/xfbbqDemo
+
+Topics:
+
+* [00:00](https://www.youtube.com/watch?v=qI7iGLvj8XU&t=0s) - Introduction
+* [01:36](https://www.youtube.com/watch?v=qI7iGLvj8XU&t=96s) – Agenda review
+* [02:00](https://www.youtube.com/watch?v=qI7iGLvj8XU&t=120s) – Session 2 recap
+* [02:36](https://www.youtube.com/watch?v=qI7iGLvj8XU&t=156s) – Step 1: protect front-end from bot attacks with reCAPTCHA
+* [07:15](https://www.youtube.com/watch?v=qI7iGLvj8XU&t=435s) – Step 2: protect back-end from bot attacks with reCAPTCHA
+* [13:39](https://www.youtube.com/watch?v=qI7iGLvj8XU&t=819s) – Step 3: add batch order processing and form
+* [26:00](https://www.youtube.com/watch?v=qI7iGLvj8XU&t=1560s) – Step 4: update UI of Orders, Favorites
+* [30:22](https://www.youtube.com/watch?v=qI7iGLvj8XU&t=1822s) – Step 5: add CRUD operations, form, and table UI for BBQ scheduling
+* [36:00](https://www.youtube.com/watch?v=qI7iGLvj8XU&t=2160s) – Step 6: add additional CRUD operations and table UI for user management
+* [41:16](https://www.youtube.com/watch?v=qI7iGLvj8XU&t=2476s) – Recap 
+* [41:53](https://www.youtube.com/watch?v=qI7iGLvj8XU&t=2513s) – Session 4 preview
+* [42:31](https://www.youtube.com/watch?v=qI7iGLvj8XU&t=2551s) – Question #1: Can you explain EdmBuilder.custom.dbl?
+* [43:23](https://www.youtube.com/watch?v=qI7iGLvj8XU&t=2603s) – Question #2: Can you explain the logout process in more detail?
+* [45:18](https://www.youtube.com/watch?v=qI7iGLvj8XU&t=2718s) – Additional information on EdmBuilder.dbl
+
 ## Building an End-to-End Browser-Based Application: Part 4
 
+Coming soon!
