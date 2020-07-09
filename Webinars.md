@@ -85,3 +85,36 @@ RESTful web services are becoming an increasingly key focus for many business ap
 * [1:22:00](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=4920s) - Question 9: Is there any PaaS offering for the Synergex platform now or in the future with these features?
 * [1:25:25](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=5125s) - Question 10: I don’t get the prompt to open the source when I add the source code, and at a breakpoint, it is never reached if I send the request via Postman?
 * [1:28:16](https://www.youtube.com/watch?v=3kItegDDxik&list=PLP_Ryl6KlCA1EpBCYa4_WW2SRXWZ7tVYE&index=4&t=5296s) - Wrap-up
+
+## Building an End-to-End Browser-Based Application: Part 1
+
+This four-part webinar series features Synergex software engineer Johnson Luong demoing the “official” Synergex barbeque-organizing app, xfBBQ, that was built through incorporating a Synergy back-end, a React and Redux front-end, and Harmony Core web services. This series of webinars will allow you to better understand how you can leverage Harmony Core to make your Synergy data available for use with modern front-end technologies. We’ll discuss how to grow a repository with structures, structure relations, keys, and ISAM files. Then we’ll grill the fruits of our labor by exposing that data with Harmony Core through data access to ISAM files, calculated properties, and Harmony Core’s own Traditional Bridge. Lastly, we’ll top it off by hooking it up with a React and Redux web app. 
+
+[![VIDEO: Building an End-to-End Browser-Based Application: Part 1](https://img.youtube.com/vi/AkfApG4aS0o/0.jpg)](https://www.youtube.com/watch?v=AkfApG4aS0o)
+
+Link to xfBBQ project on Github: https://github.com/Synergex/xfBBQ 
+Link to xfBBQ demo on Github: https://github.com/theplasmastorm/xfbbqDemo
+
+* [00:00](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=0s) - Roll-in
+* [00:03]https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=3s() - Introduction
+* [03:10](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=190s) - Agenda review
+* [04:03](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=243s) - xfBBQ overview
+* [05:40](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=340s) - Prerequisites
+* [06:34](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=394s) - Step 1: Create new React project with create react app/React overview 
+* [09:40](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=580s) – Step 2:  Add initial configuration files, test default Create React App loading screen
+* [13:06](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=786s) – Step 3: Generate new Harmony Core solution from template
+* [17:59](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=1079s) – Step 4: Edit regen.bat and generate files
+* [21:35](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=1295s) – Step 5: Show back-end data via Postman
+* [23:58](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=1438s) – Step 6: Add React components and routing
+* [30:30](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=1830s) – Step 7: View Synergy data from front end using Harmony Core and React API calls
+* [34:30](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=2070s) – Recap
+* [35:00](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=2100s) – Session 2 preview
+* [36:44](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=2204s) – Question 1: Why choose React as a front-end framework?
+* [41:00](https://www.youtube.com/watch?v=AkfApG4aS0o&list=PLP_Ryl6KlCA02BXUGdtMRe62c-XbTuqTW&index=9&t=2460s) – Wrap-up
+
+## Building an End-to-End Browser-Based Application: Part 2
+
+## Building an End-to-End Browser-Based Application: Part 3
+
+## Building an End-to-End Browser-Based Application: Part 4
+
