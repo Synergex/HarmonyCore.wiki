@@ -110,7 +110,7 @@ Because it was necessary to download the latest version of the Harmony Core Solu
 
 13. Switch back to Visual Studio. If the project upgrade tool did make any changes to your projects then you will see a dialog similar to this:
 
-    ![Harmony Core Logo](images/logo.png)
+    ![External Project Changes](images/VisualStudioExternalProjectChanges.png)
 
     If you do see this dialog, click the `Reload All` button to reload the projects that were externally altered.
 
