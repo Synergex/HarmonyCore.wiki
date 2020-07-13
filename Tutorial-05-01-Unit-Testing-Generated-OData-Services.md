@@ -10,30 +10,28 @@ The unit testing environment produced by this tutorial also supports custom auth
 
 ## Add and Configure a Unit Testing Project
 
-The first step in the process of adding unit testing capabilities to your Harmony Core development environment is to add a new project to your solution. In .NET Core unit tests are typically defined in a console application, which is then executed from the command line using a command like this:
+The first step in the process of adding unit testing capabilities to your Harmony Core development environment is to add a new project to your solution. In .NET Core unit tests are typically defined in a console application, which is then executed from the command line.
 
-```
-dotnet test
-```
+To simplify this process we provide a project template that can be used to create the new console application to host your unit tests. The advantage of this approach is that all of the necessary project references and NuGet package references will already be in place.
 
-To simplify the process of adding a unit test project to your existing Harmony Core solution we provide a project template that can be used to create the new console application to host your unit tests. The advantage of doing it this way is that all of the necessary project and NuGet package references will already be in place. As with many things in Harmony Core, we rely on various naming conventions, and adding a unit test project is no different, the name of the unit testing project should be `Services.Test`.
+As with many things in Harmony Core, we rely on various naming conventions, and adding a unit test project is no different. For everything to come together and work optimally, the name of the unit testing project should be `Services.Test`.
 
-1. Open your exisating Harmony Core solution in Visual Studio.
+1. Open your existing Harmony Core solution in Visual Studio.
 
-2. From the `Tools` menu, select `Command Propmt (x64)`, then switch back to and close Visual Studio.
+2. From the main menu, select `Tools > Command Prompt (x64)` top open a command prompt window.
 
-3. Change directory into your main solution directory (the one that contains your `.sln` file and the `Common.props` file, and set the value of the environment variable `SolutionDir` to the current folder by typing the following commands:
+3. In the command prompt window, change directory into your main solution directory (the one that contains your `.sln` file and the `Common.props` file), and set the value of the environment variable `SolutionDir` to the current folder by typing the following commands:
 
    ```
    cd ..
    set SolutionDir=%CD%\
    ```
 
-   Note the trailing back-slash, which is important. Now, before continuing, make sure that you have the latest Harmony Core project templates installed:
+   Note the trailing back-slash, which is important.
 
-The next step is to make sure that you have the latest Harmony Core Solution Templates installed:
+The next step is to make sure that you have the latest Harmony Core [Solution Templates](Solution-Templates) installed:
 
-4. In the command prompt window, type the following command:
+4. Type the following command:
 
    ```
    dotnet new -i Harmony.Core.ProjectTemplates
@@ -43,9 +41,11 @@ The next step is to make sure that you have the latest Harmony Core Solution Tem
 
 5. Check that you have a `Synergy` template named `harmonytest`.
 
+The `harmonytest` template is a project template that creates a Synergy Console application that is pre-configured for use as a unit testing environment. The template can only be used in the context of an existing Harmony Core development solution that was previously created from either the `harmonycore` or `harmonydemo` solution templates. This is because the new unit testing project will have various project references in place based on existing projects in your solution. The new project will also have all of the required NuGet package references already in place.
+
 Now you can create the new `Services.Test` project:
 
-6. Type the following command to add a new unit testing project.
+6. In the same command prompt window, still in the main solution folder, type the following command to add a new unit testing project:
 
    ```
    dotnet new harmonytest -o Services.Test
@@ -57,36 +57,38 @@ Now you can create the new `Services.Test` project:
    The template "Harmony Core Unit Test Project" was created successfully.
    ```
 
-Now you can open Visual Studio and add the newly created project to your solution.
+Now you can add the newly created project to your solution.
 
-7. Type the name of your solution file (e.g. `MyDemoApi.sln`) and press `ENTER` to open the solution in Visual Studio.
+7. Leave the command prompt window open, and switch back to Visual Studio.
 
-8. In Solution Explorer, right-click on the main solution and select `Add > Existing Project...`.
+8. In `Solution Explorer`, right-click on the main solution and select `Add > Existing Project...`.
 
-9. In the `Add Existing Project` dialog, browse to your main solution folder, then into the `Services.Test` folder, then select the file `Services.Test.synproj` and click the `Open` button.
+9. In the `Add Existing Project` dialog, browse to your main solution folder, then into the `Services.Test` folder, select the `Services.Test.synproj` file, and click the `Open` button.
 
-If you examine the new project you will see that it already has various project and NuGet package references in place, as well as some project folders and a sample main-line program named `SelfHost.dbl`, which is there simply to make sure the project builds out of the box. The content of this file will be replaced later when you generate your unit testing code.
+10. To ensure that the changes to the solution file are saved, select `File > Save All` from the main menu.
+
+If you examine the new project you will see that it already the project references and NuGet package references that were mentioned earlier, as well as several project folders and a sample main-line program named `SelfHost.dbl`. This source file doesn't actually contain any useful code, it is there simply to make sure the project builds out of the box. The content of this file will be replaced later when you generate your unit testing code.
 
 ## Run the Project Upgrade Tool
 
-Because it was necessary to download the latest version of the Harmony Core Solution Templates in order to install the `harmonytest` template, it is possible that the `Services.Test` project might be configured to use a more recent version of Harmony Core than your other projects. To avoid this, the next step is to run the [Harmony Core Project Upgrade Tool](Updating-Harmony-Core) against your solution. To do so:
+Because it was necessary to download the latest version of the Harmony Core Solution Templates in order to install the `harmonytest` template, it is possible that the `Services.Test` project might be configured to use a more recent version of Harmony Core than the other projects in your solution. To ensure that everything is in sync, the next step will be to run the Harmony Core [Project Upgrade Tool](Updating-Harmony-Core) on your solution. To do so:
 
-10. Close Visual Studio, switch back to the command prompt window, and execute the Harmony Core upgrade tool command:
+11. Switch back to the command prompt window and execute the Harmony Core upgrade tool command:
 
     ```
     dotnet tool update -g Harmony.Core.CliTool
     harmonycore upgrade-latest
     ```
 
-   The first command ensures that you have the latest version of the upgrade tool installed. You will see output something like this:
+    The first command ensures that you have the latest version of the upgrade tool installed. If the project upgrade tool was already up to date you will see a message similar to this:
    
-   ```
-   Tool 'harmony.core.clitool' was successfully updated from version '3.1.27' to version '3.1.28'.
-   ```
-   
-    The second command upgrades your solution to the latest version of Harmony Core.
+    ```
+    Tool 'harmony.core.clitool' was reinstalled with the latest stable version (version '3.1.33').
+    ```
 
-11. You will be required to enter `YES` to confirm the upgrade, and you should see output similar to this:
+    If not, you will see a message confirming the before and after version numbers.
+   
+    The second command upgrades your solution to the latest version of Harmony Core. As it starts to run you will see output similar to this:
 
     ```
     Scanning 'D:\HC_WEBINAR_MyDemoApi' for HarmonyCore project files
@@ -95,32 +97,41 @@ Because it was necessary to download the latest version of the Harmony Core Solu
     source code repository, taking a backup copy of the environment if you don't use source code control.
 
     Type YES to proceed:
-    YES
+    ```
+
+12. Enter `YES` to confirm that you are aware that your project and other files may be updated. You should then see output similar to this:
+
+    ```
     Updating template files in D:\HC_WEBINAR_MyDemoApi\Templates
     Found template files in D:\HC_WEBINAR_MyDemoApi\Templates\SignalR
     Found template files in D:\HC_WEBINAR_MyDemoApi\Templates\TraditionalBridge
     Updating traditional bridge files in D:\HC_WEBINAR_MyDemoApi\TraditionalBridge\Bridge
     ```
 
-12. Type the name of your solution file (e.g. `MyDemoApi.sln`) and press `ENTER` to open the updated solution in Visual Studio.
+13. Switch back to Visual Studio. If the project upgrade tool did make any changes to your projects then you will see a dialog similar to this:
+
+    ![Harmony Core Logo](images/logo.png)
+
+    If you do see this dialog, click the `Reload All` button to reload the projects that were externally altered.
+
 
 ## Enable Unit Test Code Generation
 
 As with many features in Harmony Core, most of the code required to implement basic unit testing can be generated using CodeGen and templates provided by Harmony Core. And, as usual, the generation of this code is enabled via an `ENABLE_UNIT_TEST_GENERATION` option in `regen.bat`.
 
-13. Edit `regen.bat` then locate and remove the `rem` comment from the `ENABLE_UNIT_TEST_GENERATION` option, like this
+14. Edit `regen.bat` then locate and remove the `rem` comment from the `ENABLE_UNIT_TEST_GENERATION` option, like this
 
     ```
     set ENABLE_UNIT_TEST_GENERATION=YES
     ```
 
-14. Save the changes to the file.
+15. Save the changes to the file.
 
 ## Generate Code
 
-15. Switch back to your command prompt window and execute the `regen.bat` batch file.
+16. Switch back to your command prompt window and execute the `regen.bat` batch file.
 
-16. As always, check the `Output` window and look for the `DONE` message to indicate that code generation was successful, then leave the command prompt window open.
+17. As always, check the `Output` window and look for the `DONE` message to indicate that code generation was successful, then leave the command prompt window open.
 
 ## What Changed
 
@@ -359,17 +370,17 @@ Enabling the `ENABLE_UNIT_TEST_GENERATION` option causes several new source file
 
 Your next task is to add all of these new files to your `Services.Test` project:
 
-17. Right-click on the `Services.Test` project, select `Add > Existing Item…`, then select all of the `.dbl` files and click the `Add` button.
+18. Right-click on the `Services.Test` project, select `Add > Existing Item…`, then select all of the `.dbl` files and click the `Add` button.
 
-18. Right-click on the `DataGenerators` folder, select `Add > Existing Item…`, then drill into the `DataGenerators` folder, select all of the `.dbl` files and click the `Add` button.
+19. Right-click on the `DataGenerators` folder, select `Add > Existing Item…`, then drill into the `DataGenerators` folder, select all of the `.dbl` files and click the `Add` button.
 
-19. Repeat the process for the `Models` and `UnitTests` folders.
+20. Repeat the process for the `Models` and `UnitTests` folders.
 
 ## Set Test Values
 
-20. Edit `TestConstants.Values.dbl`
+21. Edit `TestConstants.Values.dbl`
 
-21. Replace the assignment statements in the code with the following, which you will notice includes actual values:
+22. Replace the assignment statements in the code with the following, which you will notice includes actual values:
 
     ```
     ;;------------------------------------------------------------
@@ -443,15 +454,15 @@ Your next task is to add all of these new files to your `Services.Test` project:
     UpdateVendor_VendorNumber = 39
     ```
 
-22. Save changes to and close the source file.
+23. Save changes to and close the source file.
 
 ## Build the Code
 
 Before we move on, let's make sure the project builds:
 
-23. Right-click on the `Services.Test` project and select `Build`.
+24. Right-click on the `Services.Test` project and select `Build`.
 
-24. Check the `Output` window and verify that the build was successful.
+25. Check the `Output` window and verify that the build was successful.
 
     ```
     1>------ Build started: Project: Services.Test, Configuration: Debug Any CPU ------
@@ -460,13 +471,13 @@ Before we move on, let's make sure the project builds:
 
 ## Run Tests
 
-25. Switch back to your command prompt window and move to into the `Services.Test` folder.
+26. Switch back to your command prompt window and move to into the `Services.Test` folder.
 
     ```
     cd Services.Test
     ```
 
-26.  Now run the unit tests via a `dotnet test` command:
+27.  Now run the unit tests via a `dotnet test` command:
 
     ```
     dotnet test --no-build --verbosity detailed
