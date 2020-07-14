@@ -36,7 +36,7 @@ We're just getting started, and we have several more ideas for future tutorials,
 
 * Debugging Traditional Bridge Methods
 
-* Authentication with an OAuth 2 Server
+* Authentication with an OAuth 2 Server (Azure AD has been requested as an example).
 
 * Calling Harmony Core web services from traditional Synergy using the [Synergy HTTP API(https://www.synergex.com/docs/versions/v111/index.htm#lrm/14_HTTP_API.htm).
 
