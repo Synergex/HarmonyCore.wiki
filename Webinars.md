@@ -183,4 +183,41 @@ Topics:
 
 ## Building an End-to-End Browser-Based Application: Part 4
 
-Coming soon!
+This four-part webinar series features Synergex software engineer Johnson Luong demoing the “official” Synergex barbeque-organizing app, xfBBQ, that was built through incorporating a Synergy back-end, a React and Redux front-end, and Harmony Core web services. This series of webinars will allow you to better understand how you can leverage Harmony Core to make your Synergy data available for use with modern front-end technologies. We’ll discuss how to grow a repository with structures, structure relations, keys, and ISAM files. Then we’ll grill the fruits of our labor by exposing that data with Harmony Core through data access to ISAM files, calculated properties, and Harmony Core’s own Traditional Bridge. Lastly, we’ll top it off by hooking it up with a React and Redux web app.
+
+[![VIDEO: Building an End-to-End Browser-Based Application: Part 4](https://img.youtube.com/vi/nHJb0CjkIQ0/0.jpg)](https://www.youtube.com/watch?v=nHJb0CjkIQ0)
+
+Supporting materials:
+
+* Link to xfBBQ project on Github: https://github.com/Synergex/xfBBQ 
+* Link to xfBBQ demo on Github: https://github.com/theplasmastorm/xfbbqDemo
+
+Topics:
+
+* [00:00](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=0s) - Introduction
+* [01:43](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=103s) – Agenda review
+* [02:15](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=135s) – Session 3 recap
+* [02:51](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=171s) – Server-side authentication step 1: enable authentication (and custom authentication) in regen.bat
+* [06:53](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=413s) – Server-side authentication step 2: swap hard coded username and password for user table data in AuthenticationController.dbl
+* [10:07](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=607s) – Server-side authentication step 3: update UserController.Custom.dbl to allow new users to be posted without a token
+* [12:00](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=720s) – React JWT authentication step 1: add tokenActions.js file to Redux actions folder
+* [13:04](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=784s) – React JWT authentication step 2: add tokenReducer.js file to Redux reducers folder
+* [13:40](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=820s) – React JWT authentication step 3: update actionTypes.js file in Redux actions folder
+* [14:20](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=860s) – React JWT authentication step 4: modify initialState.js file in Redux reducers folder
+* [14:35](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=875s) – React JWT authentication step 5: modify rootReducer.js file in Redux reducers folder
+* [14:58](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=898s) – React JWT authentication step 5: add tokenApi.js file to api folder
+* [16:18](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=978s) – React JWT authentication step 6: add tokenMiddleware.js file to Redux reducers folder
+* [17:15](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=1035s) – React JWT authentication step 7: add redux-persist-expire package and update configureStore.js file to force tokens to expire after one day
+* [19:13](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=1153s) – React JWT authentication step 8: modify apiUtils.js file to send appropriate error when token expires
+* [20:00](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=1200s) – React JWT authentication step 9: add token information to functions inside bbqApi.js, orderApi.js, favoriteApi.js, and userApi.js
+* [21:20](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=1280s) – React JWT authentication step 10: add remove/get token functionality to login and logout components
+* [25:54](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=1554s) – Bootstrap styling step 1: install bootstrap, react-bootstrap, react-router-bootstrap, and bootswatch packages
+* [27:37](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=1657s) – Bootstrap styling step 2: update app title to “xfBBQ” in index.html file
+* [28:00](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=1680s) – Bootstrap styling step 3: modify App.css and index.css files
+* [28:35](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=1715s) – Bootstrap styling step 4: modify App.jsx, import bootswatch and Container component from react-bootstrap
+* [29:28](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=1768s) – Bootstrap styling step 5: modify Header.jsx to include Navbar, LinkContainer, and Nav components
+* [30:24](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=1824s) – Bootstrap styling step 6: incorporate Bootstrap components into the rest of the app pages and forms, create additional CSS files to support form updates.
+* [37:01](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=2221s) – React bundling step 1: create optimized production build of React app with npm
+* [38:28](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=2308s) – React bundling step 2: rename and add build folder to Harmony Core solution
+* [39:57](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=2397s) – React bundling step 3: add Microsoft.AspNetCore.SpaServices NuGet package and modify Startup.Custom.dbl 
+* [42:21](https://www.youtube.com/watch?v=nHJb0CjkIQ0&t=2541s) - Recap and wrap-up
