@@ -48,7 +48,7 @@
   * [Configure Traditional Bridge Environment](Tutorial-04-10-Configure-Traditional-Bridge-Environment)
   * [Test Traditional Bridge](Tutorial-04-11-Test-Traditional-Bridge)
 
-* Tutorial 5: Unit Testing Generated OData Services
+* [Tutorial 5: Unit Testing Generated OData Services](Tutorial-05-01-Unit-Testing-Generated-OData-Services)
 
 * OData Aware Tools
   * [Microsoft Excel](Microsoft-Excel)
