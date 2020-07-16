@@ -22,6 +22,10 @@ To help you learn how to build Harmony Core services, we have developed several 
 
   So far it's all been about OData, but Harmony Core can do so much more!. In this tutorial, you will switch gears and start to consider code-centric services, where web service endpoints are backed not by generated data access code, but by custom business logic that you write. There are several ways to do this, but in this tutorial, we will focus on using [Traditional Bridge](Traditional-Bridge), which is a Harmony Core technology that allows you to leverage business logic written in traditional Synergy as part of your Harmony Core web service.
 
+* [Tutorial 5: Unit Testing Generated OData Services](Tutorial-05-01-Unit-Testing-Generated-OData-Services)
+
+  In this tutorial, you will add a new unit testing project to your existing Harmony Core environment, and then alter your code generation settings to cause unit tests to be generated for all of your code-generated OData endpoints.
+
 ## Coming Soon
 
 We're just getting started, and we have several more ideas for future tutorials, some of which you will see listed below. But if you have an idea that you don't see listed here, please get in touch by [logging a new documentation issue](https://github.com/Synergex/HarmonyCore/issues/new?assignees=&labels=documentation&template=documentation.md&title=).
