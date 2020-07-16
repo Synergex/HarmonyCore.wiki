@@ -2,6 +2,20 @@
 
 # Harmony Core Webinars
 
+## Harmony Core Series
+
+* [Incorporating Web Services in your Development Strategy](#incorporating-web-services-in-your-development-strategy)
+* [Building and Running a Harmony Core Web Service](#building-and-running-a-harmony-core-web-service)
+* [Harnessing the Power of Harmony Core Web Services](#harnessing-the-power-of-harmony-core-web-services)
+* [Integrating Traditional Synergy Logic with Harmony Core Web Services](#integrating-traditional-synergy-logic-with-harmony-core-web-services)
+
+## xfBBQ Series
+
+* [Part 1]()
+* [Part 2]()
+* [Part 3]()
+* [Part 4]()
+
 ## Incorporating Web Services in your Development Strategy
 
 RESTful web services are becoming an increasingly key focus for many business application developers. Watch this previously recorded event to learn more about how our open source framework, Harmony Core, helps Synergy developers easily build RESTful web services to expose Synergy data and business logic. Here we provide a high-level overview of the basic principles of REST and RESTful web services, explain why adopting REST is so important, and present information about how to get started with REST in your Synergy/DE environment, and help you understand some of the extensive benefits that Harmony Core has to offer.
