@@ -11,10 +11,10 @@
 
 ## xfBBQ Series
 
-* [Part 1]()
-* [Part 2]()
-* [Part 3]()
-* [Part 4]()
+* [Part 1](#building-an-end-to-end-browser-based-application-part-1)
+* [Part 2](#building-an-end-to-end-browser-based-application-part-2)
+* [Part 3](#building-an-end-to-end-browser-based-application-part-3)
+* [Part 4](#building-an-end-to-end-browser-based-application-part-4)
 
 ## Incorporating Web Services in your Development Strategy
 
