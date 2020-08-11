@@ -1,5 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
+NOTE: This feature appears to be broken right now, and it's not us!
+
 # Suppressing OData Metadata
 
 OData services typically serve up some amount of metadata; information about the service and about the data entities exposed by the service. For starters, if you navigate to the base address of an OData service you will usually see a list of the entities that are being exposed.
