@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-NOTE: This feature appears to be broken right now, and it's not us!
+> **NOTE:** This feature appears to be broken right now, and it's not us! We are investigating possible changes in the OData libraries.
 
 # Suppressing OData Metadata
 
