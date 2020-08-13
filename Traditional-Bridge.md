@@ -111,3 +111,23 @@ As you can see, the values to be added (1 and 2 in this case) are passed via the
 }
 ```
 As already mentioned, when you're implementing a Traditional Bridge environment you won't be dealing with JSON data at a low level like this. Harmony Core Traditional Bridge provides a library of routines that take care of the actual sending and receiving of messages, and serialization and deserialization of data and parameters to and from JSON.
+
+## Traditional Bridge Example
+
+### Method to be Exposed
+
+### Method Dispatcher Class
+
+### Master Dispatcher Class
+
+### Service Class
+
+### Controller Class
+
+## Special Processing
+
+## BeforeCall and AfterCall Methods on the .NET Side
+
+## BeforeCall and AfterCall Methods on the Traditional Side
+
+
