@@ -133,9 +133,9 @@ For this example we will use the simple `AddTwoNumbers` subroutine that was show
     endsubroutine
     ```
 
-### Method Dispatcher Class
+### Routine Dispatcher Class
 
-The next step in exposing a routine via Traditional Bridge is to create a `routine dispatcher` class for the routine. This may sound complicated, ut actually it is not. The dispatcher class simply needs to inherit from a parent class called `DynamicCallProvider` that is provided by the Traditional Bridge library code, and contain a single method called 'DispatchInternal'.
+The next step in exposing a routine via Traditional Bridge is to create a `routine dispatcher` class for the routine. This may sound complicated, but actually it is not. The dispatcher class simply needs to inherit from a parent class called `DynamicCallProvider` that is provided by the Traditional Bridge library code, and contain a single method called 'DispatchInternal'.
 
 The `DispatchInternal` method has the following signature:
 
@@ -152,15 +152,28 @@ The `DispatchInternal` method has the following signature:
 
 These parameters essentially give the code in the method access to the inbound parameters from Harmony Core, via the `callFrame` property, access to the outbound parameters, via the `serializer` parameter, and access to various helper methods to assist in dealing with parameters of various data types, via the `dispatcher` parameter. The method also receives the name of the routine to be called, making it possible to write a single method dispatcher class to deal with calls to several different traditional Synergy routines, if required.
 
-A method dispatcher is responsible for doing three things:
+A routine dispatcher is usually responsible for doing four things:
 
-1. Extracting any INBOUND parameters from `callFrame` object.
-2. Calling the traditional Synergy routine.
-3. Packaging up any OUTBOUND parameters, or return value, via the `serializer` object.
+1. Declaring appropriate local variables that can be used to pass any inbound parameters on to the routine, and populating them with values that are passed by Harmony Core via the `callFrame` object.
+2. Declaring appropriate variables that can be used to capture any outbound parameters or return value returned by the routine.
+3. Calling the traditional Synergy routine, passing and receiving parameters, and any return value via the local variables.
+4. Passing any outbound parameters, or return value, back to Harmony Core via the `serializer` object.
 
 Here is an example of the method dispatcher needed to call the AddTwoNumbers subroutine:
 
     ```
+    import Harmony.TraditionalBridge
+    import Json
+    import System
+    import System.Collections
+
+    .ifdef DBLV11
+    import System.Text.Json
+    .define JSON_ELEMENT @JsonElement
+    .else
+    .define JSON_ELEMENT @JsonValue
+    .endc
+
     namespace TraditionalBridge.Dispatchers
 
         ;;; <summary>
@@ -217,6 +230,29 @@ Here is an example of the method dispatcher needed to call the AddTwoNumbers sub
     ```
 
 ### Master Dispatcher Class
+
+Once you have a routine dispatcher class for each of your exposed routines, you must create a `master dispatcher class` that registers and hosts instances of each of your routine dispatchers. A master dispatcher class is very simple, here is an example of a master dispatcher that registers three routine dispatchers:
+
+    ```
+    import Harmony.TraditionalBridge
+
+    namespace TraditionalBridge.Dispatchers
+
+        public partial class MethodDispatcher extends RoutineDispatcher
+
+            public method MethodDispatcher
+            proc
+                ;;Register routine dispatcher classes 
+                mDispatchStubs.Add("AddTwoNumbers",  new AddTwoNumbersDispatcher())
+                mDispatchStubs.Add("GetEnvironment", new GetEnvironmentDispatcher())
+                mDispatchStubs.Add("GetLogicalName", new GetLogicalNameDispatcher())
+
+            endmethod
+
+        endclass
+
+    endnamespace
+    ```
 
 ### Service Class
 
