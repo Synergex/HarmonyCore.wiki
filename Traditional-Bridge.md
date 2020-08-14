@@ -228,6 +228,16 @@ Here is an example of the method dispatcher needed to call the AddTwoNumbers sub
 
     endnamespace
     ```
+### Parameter Helper Methods
+
+An instance of the `RoutineDispatcher` class (discussed below) which is passed to your routine dispatcher classes via the `RoutineDispatcher` parameter (see above) provides the following helper methods to assist you in extracting inbound parameter information from the passed `callFrame`.
+
+* GetText
+* GetInt
+* GetDecimal
+* GetImplied
+* DeserializeObject
+* DeserializeObjectCollection
 
 ### Master Dispatcher Class
 
