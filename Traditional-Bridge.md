@@ -489,11 +489,11 @@ namespace Services.Controllers
         endmethod
 
         ;;; <summary>
-        ;;; Called before each bridge call, before returning to your code
+        ;;; Called before each bridge call. You can alter or add parameters here.
         ;;; </summary>
-        ;;; <param name="name">name of the method being called</param>
-        ;;; <param name="args">Arguments being passed to the method, which you could change!</param>
-        ;;; <returns></returns>
+        ;;; <param name="name">Name of the method being called</param>
+        ;;; <param name="args">Arguments being passed to the method, which you can alter!</param>
+        ;;; <returns>The arguments to be passed to the Traditional Bridge call</returns>
         protected internal override method BeforeCall, [#]@Object
             name, @string
             args, [#]@Object
