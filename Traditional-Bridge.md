@@ -469,7 +469,7 @@ In Harmony Core V??.?? we added support for extensibility points that allow you 
 
 An example use case is to pass context or authorization information over the wire from Harmony Core to Traditional Bridge. For example, you could use a `BeforeCall` method on the .NET side to embed user identification or authorization information into the Traditional Bridge call, as one or more additional parameters, and you could then use a `BeforeCall` method on the traditional Synergy side to extract that information and action it in some way, perhaps validating that the user has access, or setting some custom context based on the additional information passed along with the call.
 
-## BeforeCall and AfterCall Methods on the .NET Side
+### BeforeCall and AfterCall Methods on the .NET Side
 
 On the .NET side, the `BeforeCall` and `AfterCall` methods are added to your service class, the class that inherits from `DynamicCallProvider`. Here is an example:
 
@@ -551,6 +551,6 @@ namespace Services.Controllers
 endnamespace
 ```
 
-## BeforeCall and AfterCall Methods on the Traditional Side
+### BeforeCall and AfterCall Methods on the Traditional Side
 
 > Coming soon!
