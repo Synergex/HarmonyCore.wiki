@@ -332,6 +332,24 @@ Each call to the `mDispatchStubs.Add` method provides the name of the traditiona
 
 ### Registering the Service Class (.NET)
 
+    ````
+    namespace Services
+
+        public partial class Startup
+	
+            partial method ConfigureServicesCustom, void
+                services, @Microsoft.Extensions.DependencyInjection.IServiceCollection
+            proc
+                ;; Make 'TraditionalBridgeService' available as a DI service
+                services.AddSingleton<IContextFactory<TraditionalBridgeService>>(contextPool)
+                services.AddContextPool<TraditionalBridgeService>()
+            endmethod
+
+        endclass
+
+    endnamespace
+    ````
+
 ### Controller Class (.NET)
 
 ### Starting the Traditional Bridge Service
