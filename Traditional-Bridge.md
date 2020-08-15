@@ -122,7 +122,7 @@ The first thing to do is to identify or create the traditional Synergy routine t
 
 For this example we will use the simple `AddTwoNumbers` subroutine that was shown earlier:
 
-    ```
+```
     subroutine AddTwoNumbers
         required in  number1, n
         required in  number2, n
@@ -131,7 +131,7 @@ For this example we will use the simple `AddTwoNumbers` subroutine that was show
         result = number1 + number2
         xreturn
     endsubroutine
-    ```
+```
 
 ### Routine Dispatcher Class (Traditional Synergy)
 
@@ -139,7 +139,7 @@ The next step in exposing a routine via Traditional Bridge is to create a `routi
 
 The `DispatchInternal` method has the following signature:
 
-    ```
+```
     protected override method DispatchInternal, void
         required in name,       string
         required in callFrame,  JSON_ELEMENT
@@ -148,7 +148,7 @@ The `DispatchInternal` method has the following signature:
     proc
 
     endmethod
-    ```
+```
 
 These parameters essentially give the code in the method access to the inbound parameters from Harmony Core, via the `callFrame` property, access to the outbound parameters, via the `serializer` parameter, and access to various helper methods to assist in dealing with parameters of various data types, via the `dispatcher` parameter. The method also receives the name of the routine to be called, making it possible to write a single method dispatcher class to deal with calls to several different traditional Synergy routines, if required.
 
@@ -161,7 +161,7 @@ A routine dispatcher is usually responsible for doing four things:
 
 Here is an example of the method dispatcher needed to call the AddTwoNumbers subroutine:
 
-    ```
+```
     import Harmony.TraditionalBridge
     import Json
     import System
@@ -227,7 +227,7 @@ Here is an example of the method dispatcher needed to call the AddTwoNumbers sub
         endclass
 
     endnamespace
-    ```
+```
 ### Parameter Helper Methods (Traditional Synergy)
 
 An instance of the `RoutineDispatcher` class (discussed below) which is passed to your routine dispatcher classes via the `RoutineDispatcher` parameter (see above) provides the following helper methods to assist you in extracting inbound parameter information from the passed `callFrame`.
@@ -243,7 +243,7 @@ An instance of the `RoutineDispatcher` class (discussed below) which is passed t
 
 Once you have a routine dispatcher class for each of your exposed routines, you must create a `master dispatcher class` that registers and hosts instances of each of your routine dispatchers. A master dispatcher class is very simple, here is an example of a master dispatcher that registers the routine dispatcher for the `AddTwoNumbers` routine:
 
-    ```
+```
     import Harmony.TraditionalBridge
 
     namespace TraditionalBridge.Dispatchers
@@ -259,13 +259,13 @@ Once you have a routine dispatcher class for each of your exposed routines, you 
         endclass
 
     endnamespace
-    ```
+```
 
 Each call to the `mDispatchStubs.Add` method provides the name of the traditional Synergy routine being exposed, and an instance of the `routine dispatcher` class to be used to call the routine; one such line of code would be added for each traditional Synergy routine being exposed.
 
 ### Service Class (.NET)
 
-    ```
+```
     import Harmony.Core
     import Harmony.Core.Context
     import Harmony.Core.Interface
@@ -328,11 +328,11 @@ Each call to the `mDispatchStubs.Add` method provides the name of the traditiona
         endclass
 
     endnamespace
-    ````
+```
 
 ### Registering the Service Class (.NET)
 
-    ````
+```
     namespace Services
 
         public partial class Startup
@@ -349,11 +349,11 @@ Each call to the `mDispatchStubs.Add` method provides the name of the traditiona
         endclass
 
     endnamespace
-    ````
+```
 
 ### Controller Class (.NET)
 
-    ```
+```
     import Microsoft.AspNetCore.Authorization
     import Microsoft.AspNetCore.Mvc
     import Microsoft.Extensions.Configuration
@@ -394,11 +394,11 @@ Each call to the `mDispatchStubs.Add` method provides the name of the traditiona
         endclass
 
     endnamespace
-    ```
+```
 
 ### Starting the Traditional Bridge Service (Local Windows Process)
 
-    ```
+```
     namespace Services
 
         public partial class Startup
@@ -449,7 +449,7 @@ Each call to the `mDispatchStubs.Add` method provides the name of the traditiona
         endclass
 
     endnamespace
-    ```
+```
 
 ### Starting the Traditional Bridge Service (Remote Windows Process)
 
@@ -463,9 +463,93 @@ Each call to the `mDispatchStubs.Add` method provides the name of the traditiona
 
 > Coming soon!
 
-## Special Processing Hooks
+## Special Processing Extensibility Points
+
+In Harmony Core V??.?? we added support for extensibility points that allow you to execute custom code before or after your .NET `service` class calls over to a Traditional Bridge method, or before or after your traditional Synergy `master dispatcher` class calls into a specific `routine dispatcher` class. In both cases we refer to these extensibility points as `BeforeCall` and `AfterCall`.
+
+An example use case is to pass context or authorization information over the wire from Harmony Core to Traditional Bridge. For example, you could use a `BeforeCall` method on the .NET side to embed user identification or authorization information into the Traditional Bridge call, as one or more additional parameters, and you could then use a `BeforeCall` method on the traditional Synergy side to extract that information and action it in some way, perhaps validating that the user has access, or setting some custom context based on the additional information passed along with the call.
 
 ## BeforeCall and AfterCall Methods on the .NET Side
+
+On the .NET side, the `BeforeCall` and `AfterCall` methods are added to your service class, the class that inherits from `DynamicCallProvider`. Here is an example:
+
+```
+    namespace Services.Controllers
+
+        public partial class TraditionalBridgeService extends DynamicCallProvider
+
+            ;;; <summary>
+            ;;; Constructor
+            ;;; </summary>
+            public method TraditionalBridgeService
+                connection, @IDynamicCallConnection
+                parent(connection)
+            proc
+         
+            endmethod
+
+            ;;; <summary>
+            ;;; Called before each bridge call, before returning to your code
+            ;;; </summary>
+            ;;; <param name="name">name of the method being called</param>
+            ;;; <param name="args">Arguments being passed to the method, which you could change!</param>
+            ;;; <returns></returns>
+            protected internal override method BeforeCall, [#]@Object
+                name, @string
+                args, [#]@Object
+            proc
+                ;;This example could be used to access current user info and artificially
+                ;;add an additional parameter to the bridge call to pass user or auth info.
+                data authedArgs = args
+                Array.Resize(authedArgs, args.Length + 1)
+                ;contextAccessor.ActionContext.HttpContext.User.Identity.Name ??? 
+                authedArgs[args.Length + 1] = "claimed!"
+                mreturn authedArgs
+            endmethod
+
+    ;        ;;; <summary>
+    ;        ;;; Called after each bridge call, before returning to your code
+    ;        ;;; </summary>
+    ;        ;;; <param name="name">Name of the method that was called</param>
+    ;        ;;; <param name="result">Results from the method that yoo could change!</param>
+    ;        ;;; <returns></returns>
+    ;        protected internal virtual method AfterCall<T>, @Tuple<T, [#]@Object>
+    ;            name, @string
+    ;            result, @Tuple<T, [#]@Object>
+    ;        proc
+    ;            ;;Not sure of a use case, but you can override AfterCall and it will be called
+    ;            ;;after each bridge call, before control returns to your code.
+    ;            mreturn result
+    ;        endmethod
+
+            ;;; <summary>
+            ;;; Routine wrapper method for xcall AddTwoNumbers
+            ;;; </summary>
+            ;;; <parameter name="aNumber1">First number</param>
+            ;;; <parameter name="aNumber2">Second number</param>
+            ;;; <returns>The sum of the two numbers</returns>
+            public async method AddTwoNumbers, @Task<decimal>
+                required in aNumber1, decimal
+                required in aNumber2, decimal
+            proc
+                ;; Prepare a variable indicating the type of the returned third parameter
+                data sum, decimal
+
+                ;; Call the method passing parameters and return value type
+                data resultTuple = await CallMethod("AddTwoNumbers",aNumber1,aNumber2,sum)
+
+                ;; Extract the result from parameter 3
+                sum = ArgumentHelper.Argument<decimal>(3,resultTuple)
+
+                ;; And return it
+                mreturn sum 
+
+            endmethod
+
+        endclass
+
+    endnamespace
+```
 
 ## BeforeCall and AfterCall Methods on the Traditional Side
 
