@@ -340,6 +340,7 @@ Each call to the `mDispatchStubs.Add` method provides the name of the traditiona
             partial method ConfigureServicesCustom, void
                 services, @Microsoft.Extensions.DependencyInjection.IServiceCollection
             proc
+                ;;----------------------------------------------------------
                 ;; Make 'TraditionalBridgeService' available as a DI service
                 services.AddSingleton<IContextFactory<TraditionalBridgeService>>(contextPool)
                 services.AddContextPool<TraditionalBridgeService>()
@@ -397,7 +398,58 @@ Each call to the `mDispatchStubs.Add` method provides the name of the traditiona
 
 ### Starting the Traditional Bridge Service
 
+    ```
+    namespace Services
 
+        public partial class Startup
+	
+            partial method ConfigureServicesCustom, void
+                services, @Microsoft.Extensions.DependencyInjection.IServiceCollection
+            proc
+                ;;----------------------------------------------------------
+                ;; Make 'TraditionalBridgeService' available as a DI service
+                services.AddSingleton<IContextFactory<TraditionalBridgeService>>(contextPool)
+                services.AddContextPool<TraditionalBridgeService>()
+
+                ;;----------------------------------------------------------
+                ;; Configure the Traditional Bridge environment.
+
+                data traditionalBridgeDirectory, string
+                data logLevel, string
+
+                if (_env.IsDevelopment()) then
+                begin
+                    traditionalBridgeDirectory=Environment.GetEnvironmentVariable("EXEDIR")
+                    if (String.IsNullOrWhiteSpace(traditionalBridgeDirectory))
+                    begin
+                        throw new ApplicationException("Logical name EXEDIR is not set. It must point to the TraditionalBridge host application.")
+                    end
+                    logLevel = "6"
+                end
+                else
+                begin
+                    traditionalBridgeDirectory = Path.GetFullPath(Path.GetDirectoryName(^typeof(Startup).Assembly.Location))
+                    logLevel = "2"
+                end
+
+                data launchCommand, string, Path.Combine(traditionalBridgeDirectory,"launch.bat")
+                data environmentVariables, @Dictionary<string,string>,new Dictionary<string,string>(){{"HARMONY_LOG_LEVEL",logLevel}}
+
+                data contextPool, @ExternalContextPool<TraditionalBridgeService>, new ExternalContextPool<TraditionalBridgeService>
+                &    (
+                &    launchCommand,
+                &    "optional_command_parameters",
+                &    traditionalBridgeDirectory,
+                &    environmentVariables,
+                &    4
+                &    )
+
+            endmethod
+
+        endclass
+
+    endnamespace
+    ```
 
 ## Special Processing Hooks
 
