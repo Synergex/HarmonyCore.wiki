@@ -12,22 +12,22 @@ At a high level, this is how a Harmony Core Traditional Bridge environment works
 
 * A traditional Synergy subroutine or function that implements some useful piece of functionality either already exists, or is created. For example, here is a simple routine that adds two numbers together. As you can see the routine has two input parameters to allow two numeric values to be provided, and a third output parameter to allow the sum of the two numbers to be returned.
 
-    ```
-    subroutine AddTwoNumbers
-        required in  number1, n
-        required in  number2, n
-        required out result,  n
-    proc
-        result = number1 + number2
-        xreturn
-    endsubroutine
-    ```
+```
+subroutine AddTwoNumbers
+    required in  number1, n
+    required in  number2, n
+    required out result,  n
+proc
+    result = number1 + number2
+    xreturn
+endsubroutine
+```
 
 * To expose the routine you start by adding a custom endpoint to some controller class in your RESTful web service. For the routine we just looked at you might add an endpoint that is accessed via a URL something like this:
 
-  ```
-  https://my.server.com/functions/AddTwoNumbers/1/2
-  ```
+```
+https://my.server.com/functions/AddTwoNumbers/1/2
+```
 
 * When a client accesses the endpoint, code runs in the web service that utilizes functionality provided by Harmony Core to:
   * Generate a request message that identifies the function to be called and includes the data provided (1 and 2 in this case).
@@ -123,14 +123,14 @@ The first thing to do is to identify or create the traditional Synergy routine t
 For this example we will use the simple `AddTwoNumbers` subroutine that was shown earlier:
 
 ```
-    subroutine AddTwoNumbers
-        required in  number1, n
-        required in  number2, n
-        required out result,  n
-    proc
-        result = number1 + number2
-        xreturn
-    endsubroutine
+subroutine AddTwoNumbers
+    required in  number1, n
+    required in  number2, n
+    required out result,  n
+proc
+    result = number1 + number2
+    xreturn
+endsubroutine
 ```
 
 ### Routine Dispatcher Class (Traditional Synergy)
@@ -140,14 +140,14 @@ The next step in exposing a routine via Traditional Bridge is to create a `routi
 The `DispatchInternal` method has the following signature:
 
 ```
-    protected override method DispatchInternal, void
-        required in name,       string
-        required in callFrame,  JSON_ELEMENT
-        required in serializer, @DispatchSerializer
-        required in dispatcher, @RoutineDispatcher
-    proc
+protected override method DispatchInternal, void
+    required in name,       string
+    required in callFrame,  JSON_ELEMENT
+    required in serializer, @DispatchSerializer
+    required in dispatcher, @RoutineDispatcher
+proc
 
-    endmethod
+endmethod
 ```
 
 These parameters essentially give the code in the method access to the inbound parameters from Harmony Core, via the `callFrame` property, access to the outbound parameters, via the `serializer` parameter, and access to various helper methods to assist in dealing with parameters of various data types, via the `dispatcher` parameter. The method also receives the name of the routine to be called, making it possible to write a single method dispatcher class to deal with calls to several different traditional Synergy routines, if required.
@@ -162,71 +162,71 @@ A routine dispatcher is usually responsible for doing four things:
 Here is an example of the method dispatcher needed to call the AddTwoNumbers subroutine:
 
 ```
-    import Harmony.TraditionalBridge
-    import Json
-    import System
-    import System.Collections
+import Harmony.TraditionalBridge
+import Json
+import System
+import System.Collections
 
-    .ifdef DBLV11
-    import System.Text.Json
-    .define JSON_ELEMENT @JsonElement
-    .else
-    .define JSON_ELEMENT @JsonValue
-    .endc
+.ifdef DBLV11
+import System.Text.Json
+.define JSON_ELEMENT @JsonElement
+.else
+.define JSON_ELEMENT @JsonValue
+.endc
 
-    namespace TraditionalBridge.Dispatchers
+namespace TraditionalBridge.Dispatchers
+
+    ;;; <summary>
+    ;;; Dispatcher for AddTwoNumbers
+    ;;; </summary>
+    public class AddTwoNumbersDispatcher extends RoutineStub
 
         ;;; <summary>
-        ;;; Dispatcher for AddTwoNumbers
+        ;;; Dispatch to AddTwoNumbers
         ;;; </summary>
-        public class AddTwoNumbersDispatcher extends RoutineStub
+        ;;; <param name="name">Name of routine to call.</param>
+        ;;; <param name="callFrame">Current JSON-RPC request.</param>
+        ;;; <param name="serializer">Outbound data serializer.</param>
+        ;;; <param name="dispatcher">Inbound routine dispatcher.</param>
+        protected override method DispatchInternal, void
+            required in name,       string
+            required in callFrame,  JSON_ELEMENT
+            required in serializer, @DispatchSerializer
+            required in dispatcher, @RoutineDispatcher
 
-            ;;; <summary>
-            ;;; Dispatch to AddTwoNumbers
-            ;;; </summary>
-            ;;; <param name="name">Name of routine to call.</param>
-            ;;; <param name="callFrame">Current JSON-RPC request.</param>
-            ;;; <param name="serializer">Outbound data serializer.</param>
-            ;;; <param name="dispatcher">Inbound routine dispatcher.</param>
-            protected override method DispatchInternal, void
-                required in name,       string
-                required in callFrame,  JSON_ELEMENT
-                required in serializer, @DispatchSerializer
-                required in dispatcher, @RoutineDispatcher
+            ;;Declare data for any parameters and/or return value
+            record
+                arguments,          JSON_ELEMENT
+                arg1,               decimal
+                arg2,               decimal
+                arg3,               decimal
+            endrecord
+        proc
+            ;;------------------------------------------------------------
+            ;;Process inbound arguments
 
-                ;;Declare data for any parameters and/or return value
-                record
-                    arguments,          JSON_ELEMENT
-                    arg1,               decimal
-                    arg2,               decimal
-                    arg3,               decimal
-                endrecord
-            proc
-                ;;------------------------------------------------------------
-                ;;Process inbound arguments
+            arguments = callFrame.GetProperty("params")
 
-                arguments = callFrame.GetProperty("params")
+            ;;Arguments 1 and 2 are passed in to the underlying routine
+            arg1 = dispatcher.GetImplied(arguments[1])
+            arg2 = dispatcher.GetImplied(arguments[2])
 
-                ;;Arguments 1 and 2 are passed in to the underlying routine
-                arg1 = dispatcher.GetImplied(arguments[1])
-                arg2 = dispatcher.GetImplied(arguments[2])
+            ;;------------------------------------------------------------
+            ;; Call the underlying routine
 
-                ;;------------------------------------------------------------
-                ;; Call the underlying routine
+            xcall AddTwoNumbers(arg1,arg2,arg3)
 
-                xcall AddTwoNumbers(arg1,arg2,arg3)
+            ;;------------------------------------------------------------
+            ;;Process any outbound return value and/or parameters
 
-                ;;------------------------------------------------------------
-                ;;Process any outbound return value and/or parameters
+            ;;Argument 3 is the returned value
+            serializer.ArgumentData(3,arg3,FieldDataType.ImpliedDecimal,28,10,false)
 
-                ;;Argument 3 is the returned value
-                serializer.ArgumentData(3,arg3,FieldDataType.ImpliedDecimal,28,10,false)
+        endmethod
 
-            endmethod
+    endclass
 
-        endclass
-
-    endnamespace
+endnamespace
 ```
 ### Parameter Helper Methods (Traditional Synergy)
 
@@ -244,21 +244,21 @@ An instance of the `RoutineDispatcher` class (discussed below) which is passed t
 Once you have a routine dispatcher class for each of your exposed routines, you must create a `master dispatcher class` that registers and hosts instances of each of your routine dispatchers. A master dispatcher class is very simple, here is an example of a master dispatcher that registers the routine dispatcher for the `AddTwoNumbers` routine:
 
 ```
-    import Harmony.TraditionalBridge
+import Harmony.TraditionalBridge
 
-    namespace TraditionalBridge.Dispatchers
+namespace TraditionalBridge.Dispatchers
 
-        public partial class MethodDispatcher extends RoutineDispatcher
+    public partial class MethodDispatcher extends RoutineDispatcher
 
-            public method MethodDispatcher
-            proc
-                ;;Register routine dispatcher classes 
-                mDispatchStubs.Add("AddTwoNumbers",  new AddTwoNumbersDispatcher())
-            endmethod
+        public method MethodDispatcher
+        proc
+            ;;Register routine dispatcher classes 
+            mDispatchStubs.Add("AddTwoNumbers",  new AddTwoNumbersDispatcher())
+        endmethod
 
-        endclass
+    endclass
 
-    endnamespace
+endnamespace
 ```
 
 Each call to the `mDispatchStubs.Add` method provides the name of the traditional Synergy routine being exposed, and an instance of the `routine dispatcher` class to be used to call the routine; one such line of code would be added for each traditional Synergy routine being exposed.
@@ -266,189 +266,189 @@ Each call to the `mDispatchStubs.Add` method provides the name of the traditiona
 ### Service Class (.NET)
 
 ```
-    import Harmony.Core
-    import Harmony.Core.Context
-    import Harmony.Core.Interface
-    import Harmony.Core.EF.Extensions
-    import Harmony.OData
-    import Harmony.OData.Adapter
-    import System.Threading.Tasks
-    import System
-    import System.Collections.Generic
-    import System.Text
-    import Services
-    import Services.Models
-    import Microsoft.AspNetCore.Mvc
-    import Microsoft.AspNet.OData
-    import Microsoft.AspNetCore.Authorization
-    import Newtonsoft.Json.Linq
-    import System.Linq
+import Harmony.Core
+import Harmony.Core.Context
+import Harmony.Core.Interface
+import Harmony.Core.EF.Extensions
+import Harmony.OData
+import Harmony.OData.Adapter
+import System.Threading.Tasks
+import System
+import System.Collections.Generic
+import System.Text
+import Services
+import Services.Models
+import Microsoft.AspNetCore.Mvc
+import Microsoft.AspNet.OData
+import Microsoft.AspNetCore.Authorization
+import Newtonsoft.Json.Linq
+import System.Linq
 
-    import Services.Controllers
-    import Services.Models
+import Services.Controllers
+import Services.Models
 
-    namespace Services.Controllers
+namespace Services.Controllers
 
-        public partial class TraditionalBridgeService extends DynamicCallProvider
+    public partial class TraditionalBridgeService extends DynamicCallProvider
 
-            ;;; <summary>
-            ;;; Constructor
-            ;;; </summary>
-            public method TraditionalBridgeService
-                connection, @IDynamicCallConnection
-                parent(connection)
-            proc
+        ;;; <summary>
+        ;;; Constructor
+        ;;; </summary>
+        public method TraditionalBridgeService
+            connection, @IDynamicCallConnection
+            parent(connection)
+        proc
          
-            endmethod
+        endmethod
 
-            ;;; <summary>
-            ;;; Routine wrapper method for xcall AddTwoNumbers
-            ;;; </summary>
-            ;;; <parameter name="aNumber1">First number</param>
-            ;;; <parameter name="aNumber2">Second number</param>
-            ;;; <returns>The sum of the two numbers</returns>
-            public async method AddTwoNumbers, @Task<decimal>
-                required in aNumber1, decimal
-                required in aNumber2, decimal
-            proc
-                ;; Prepare a variable indicating the type of the returned third parameter
-                data sum, decimal
+        ;;; <summary>
+        ;;; Routine wrapper method for xcall AddTwoNumbers
+        ;;; </summary>
+        ;;; <parameter name="aNumber1">First number</param>
+        ;;; <parameter name="aNumber2">Second number</param>
+        ;;; <returns>The sum of the two numbers</returns>
+        public async method AddTwoNumbers, @Task<decimal>
+            required in aNumber1, decimal
+            required in aNumber2, decimal
+        proc
+            ;; Prepare a variable indicating the type of the returned third parameter
+            data sum, decimal
 
-                ;; Call the method passing parameters and return value type
-                data resultTuple = await CallMethod("AddTwoNumbers",aNumber1,aNumber2,sum)
+            ;; Call the method passing parameters and return value type
+            data resultTuple = await CallMethod("AddTwoNumbers",aNumber1,aNumber2,sum)
 
-                ;; Extract the result from parameter 3
-                sum = ArgumentHelper.Argument<decimal>(3,resultTuple)
+            ;; Extract the result from parameter 3
+            sum = ArgumentHelper.Argument<decimal>(3,resultTuple)
 
-                ;; And return it
-                mreturn sum 
+            ;; And return it
+            mreturn sum 
 
-            endmethod
+        endmethod
 
-        endclass
+    endclass
 
-    endnamespace
+endnamespace
 ```
 
 ### Registering the Service Class (.NET)
 
 ```
-    namespace Services
+namespace Services
 
-        public partial class Startup
+    public partial class Startup
 	
-            partial method ConfigureServicesCustom, void
-                services, @Microsoft.Extensions.DependencyInjection.IServiceCollection
-            proc
-                ;;----------------------------------------------------------
-                ;; Make 'TraditionalBridgeService' available as a DI service
-                services.AddSingleton<IContextFactory<TraditionalBridgeService>>(contextPool)
-                services.AddContextPool<TraditionalBridgeService>()
-            endmethod
+        partial method ConfigureServicesCustom, void
+            services, @Microsoft.Extensions.DependencyInjection.IServiceCollection
+        proc
+            ;;----------------------------------------------------------
+            ;; Make 'TraditionalBridgeService' available as a DI service
+            services.AddSingleton<IContextFactory<TraditionalBridgeService>>(contextPool)
+            services.AddContextPool<TraditionalBridgeService>()
+        endmethod
 
-        endclass
+    endclass
 
-    endnamespace
+endnamespace
 ```
 
 ### Controller Class (.NET)
 
 ```
-    import Microsoft.AspNetCore.Authorization
-    import Microsoft.AspNetCore.Mvc
-    import Microsoft.Extensions.Configuration
-    import Microsoft.Extensions.Options
-    import Newtonsoft.Json
-    import System
-    import System.Collections.Generic
-    import System.Linq
-    import System.Text
-    import System.Threading.Tasks
+import Microsoft.AspNetCore.Authorization
+import Microsoft.AspNetCore.Mvc
+import Microsoft.Extensions.Configuration
+import Microsoft.Extensions.Options
+import Newtonsoft.Json
+import System
+import System.Collections.Generic
+import System.Linq
+import System.Text
+import System.Threading.Tasks
 
-    import Services.Controllers
-    import Services.Models
+import Services.Controllers
+import Services.Models
 
-    namespace Services.Controllers
+namespace Services.Controllers
 
-        {Authorize}
-        {Route("TraditionalBridge")}
-        public partial class TraditionalBridgeController extends ControllerBase
+    {Authorize}
+    {Route("TraditionalBridge")}
+    public partial class TraditionalBridgeController extends ControllerBase
 
-            ;; Services provided via dependency injection
-            private _TraditionalBridgeService, @TraditionalBridgeService
+        ;; Services provided via dependency injection
+        private _TraditionalBridgeService, @TraditionalBridgeService
 
-            public method TraditionalBridgeController
-                aTraditionalBridgeService, @TraditionalBridgeService
-            proc
-                _TraditionalBridgeService = aTraditionalBridgeService
-            endmethod
+        public method TraditionalBridgeController
+            aTraditionalBridgeService, @TraditionalBridgeService
+        proc
+            _TraditionalBridgeService = aTraditionalBridgeService
+        endmethod
 
-            {Route("AddTwoNumbers/{aNumber1}/{aNumber2}")}
-            public async method GetAddTwoNumbers, @Task<IActionResult>
-                required in aNumber1, decimal
-                required in aNumber2, decimal
-            proc
-                mreturn ok(await _TraditionalBridgeService.AddTwoNumbers(aNumber1,aNumber2))
-            endmethod
+        {Route("AddTwoNumbers/{aNumber1}/{aNumber2}")}
+        public async method GetAddTwoNumbers, @Task<IActionResult>
+            required in aNumber1, decimal
+            required in aNumber2, decimal
+        proc
+            mreturn ok(await _TraditionalBridgeService.AddTwoNumbers(aNumber1,aNumber2))
+        endmethod
 
-        endclass
+    endclass
 
-    endnamespace
+endnamespace
 ```
 
 ### Starting the Traditional Bridge Service (Local Windows Process)
 
 ```
-    namespace Services
+namespace Services
 
-        public partial class Startup
-	
-            partial method ConfigureServicesCustom, void
-                services, @Microsoft.Extensions.DependencyInjection.IServiceCollection
-            proc
-                ;;----------------------------------------------------------
-                ;; Make 'TraditionalBridgeService' available as a DI service
-                services.AddSingleton<IContextFactory<TraditionalBridgeService>>(contextPool)
-                services.AddContextPool<TraditionalBridgeService>()
+    public partial class Startup
 
-                ;;----------------------------------------------------------
-                ;; Configure the Traditional Bridge environment.
+        partial method ConfigureServicesCustom, void
+            services, @Microsoft.Extensions.DependencyInjection.IServiceCollection
+        proc
+            ;;----------------------------------------------------------
+            ;; Make 'TraditionalBridgeService' available as a DI service
+            services.AddSingleton<IContextFactory<TraditionalBridgeService>>(contextPool)
+            services.AddContextPool<TraditionalBridgeService>()
 
-                data traditionalBridgeDirectory, string
-                data logLevel, string
+            ;;----------------------------------------------------------
+            ;; Configure the Traditional Bridge environment.
 
-                if (_env.IsDevelopment()) then
+            data traditionalBridgeDirectory, string
+            data logLevel, string
+
+            if (_env.IsDevelopment()) then
+            begin
+                traditionalBridgeDirectory=Environment.GetEnvironmentVariable("EXEDIR")
+                if (String.IsNullOrWhiteSpace(traditionalBridgeDirectory))
                 begin
-                    traditionalBridgeDirectory=Environment.GetEnvironmentVariable("EXEDIR")
-                    if (String.IsNullOrWhiteSpace(traditionalBridgeDirectory))
-                    begin
-                        throw new ApplicationException("Logical name EXEDIR is not set. It must point to the TraditionalBridge host application.")
-                    end
-                    logLevel = "6"
+                    throw new ApplicationException("Logical name EXEDIR is not set. It must point to the TraditionalBridge host application.")
                 end
-                else
-                begin
-                    traditionalBridgeDirectory = Path.GetFullPath(Path.GetDirectoryName(^typeof(Startup).Assembly.Location))
-                    logLevel = "2"
-                end
+                logLevel = "6"
+            end
+            else
+            begin
+                traditionalBridgeDirectory = Path.GetFullPath(Path.GetDirectoryName(^typeof(Startup).Assembly.Location))
+                logLevel = "2"
+            end
 
-                data launchCommand, string, Path.Combine(traditionalBridgeDirectory,"launch.bat")
-                data environmentVariables, @Dictionary<string,string>,new Dictionary<string,string>(){{"HARMONY_LOG_LEVEL",logLevel}}
+            data launchCommand, string, Path.Combine(traditionalBridgeDirectory,"launch.bat")
+            data environmentVariables, @Dictionary<string,string>,new Dictionary<string,string>(){{"HARMONY_LOG_LEVEL",logLevel}}
 
-                data contextPool, @ExternalContextPool<TraditionalBridgeService>, new ExternalContextPool<TraditionalBridgeService>
-                &    (
-                &    launchCommand,
-                &    "optional_command_parameters",
-                &    traditionalBridgeDirectory,
-                &    environmentVariables,
-                &    4
-                &    )
+            data contextPool, @ExternalContextPool<TraditionalBridgeService>, new ExternalContextPool<TraditionalBridgeService>
+            &    (
+            &    launchCommand,
+            &    "optional_command_parameters",
+            &    traditionalBridgeDirectory,
+            &    environmentVariables,
+            &    4
+            &    )
 
-            endmethod
+        endmethod
 
-        endclass
+    endclass
 
-    endnamespace
+endnamespace
 ```
 
 ### Starting the Traditional Bridge Service (Remote Windows Process)
@@ -474,81 +474,81 @@ An example use case is to pass context or authorization information over the wir
 On the .NET side, the `BeforeCall` and `AfterCall` methods are added to your service class, the class that inherits from `DynamicCallProvider`. Here is an example:
 
 ```
-    namespace Services.Controllers
+namespace Services.Controllers
 
-        public partial class TraditionalBridgeService extends DynamicCallProvider
+    public partial class TraditionalBridgeService extends DynamicCallProvider
 
-            ;;; <summary>
-            ;;; Constructor
-            ;;; </summary>
-            public method TraditionalBridgeService
-                connection, @IDynamicCallConnection
-                parent(connection)
-            proc
+        ;;; <summary>
+        ;;; Constructor
+        ;;; </summary>
+        public method TraditionalBridgeService
+            connection, @IDynamicCallConnection
+            parent(connection)
+        proc
          
-            endmethod
+        endmethod
 
-            ;;; <summary>
-            ;;; Called before each bridge call, before returning to your code
-            ;;; </summary>
-            ;;; <param name="name">name of the method being called</param>
-            ;;; <param name="args">Arguments being passed to the method, which you could change!</param>
-            ;;; <returns></returns>
-            protected internal override method BeforeCall, [#]@Object
-                name, @string
-                args, [#]@Object
-            proc
-                ;;This example could be used to access current user info and artificially
-                ;;add an additional parameter to the bridge call to pass user or auth info.
-                data authedArgs = args
-                Array.Resize(authedArgs, args.Length + 1)
-                ;contextAccessor.ActionContext.HttpContext.User.Identity.Name ??? 
-                authedArgs[args.Length + 1] = "claimed!"
-                mreturn authedArgs
-            endmethod
+        ;;; <summary>
+        ;;; Called before each bridge call, before returning to your code
+        ;;; </summary>
+        ;;; <param name="name">name of the method being called</param>
+        ;;; <param name="args">Arguments being passed to the method, which you could change!</param>
+        ;;; <returns></returns>
+        protected internal override method BeforeCall, [#]@Object
+            name, @string
+            args, [#]@Object
+        proc
+            ;;This example could be used to access current user info and artificially
+            ;;add an additional parameter to the bridge call to pass user or auth info.
+            data authedArgs = args
+            Array.Resize(authedArgs, args.Length + 1)
+            ;contextAccessor.ActionContext.HttpContext.User.Identity.Name ??? 
+            authedArgs[args.Length + 1] = "claimed!"
+            mreturn authedArgs
+        endmethod
 
-    ;        ;;; <summary>
-    ;        ;;; Called after each bridge call, before returning to your code
-    ;        ;;; </summary>
-    ;        ;;; <param name="name">Name of the method that was called</param>
-    ;        ;;; <param name="result">Results from the method that yoo could change!</param>
-    ;        ;;; <returns></returns>
-    ;        protected internal virtual method AfterCall<T>, @Tuple<T, [#]@Object>
-    ;            name, @string
-    ;            result, @Tuple<T, [#]@Object>
-    ;        proc
-    ;            ;;Not sure of a use case, but you can override AfterCall and it will be called
-    ;            ;;after each bridge call, before control returns to your code.
-    ;            mreturn result
-    ;        endmethod
+;        ;;; <summary>
+;        ;;; Called after each bridge call, before returning to your code
+;        ;;; </summary>
+;        ;;; <param name="name">Name of the method that was called</param>
+;        ;;; <param name="result">Results from the method that yoo could change!</param>
+;        ;;; <returns></returns>
+;        protected internal virtual method AfterCall<T>, @Tuple<T, [#]@Object>
+;            name, @string
+;            result, @Tuple<T, [#]@Object>
+;        proc
+;            ;;Not sure of a use case, but you can override AfterCall and it will be called
+;            ;;after each bridge call, before control returns to your code.
+;            mreturn result
+;        endmethod
 
-            ;;; <summary>
-            ;;; Routine wrapper method for xcall AddTwoNumbers
-            ;;; </summary>
-            ;;; <parameter name="aNumber1">First number</param>
-            ;;; <parameter name="aNumber2">Second number</param>
-            ;;; <returns>The sum of the two numbers</returns>
-            public async method AddTwoNumbers, @Task<decimal>
-                required in aNumber1, decimal
-                required in aNumber2, decimal
-            proc
-                ;; Prepare a variable indicating the type of the returned third parameter
-                data sum, decimal
+        ;;; <summary>
+        ;;; Routine wrapper method for xcall AddTwoNumbers
+        ;;; </summary>
+        ;;; <parameter name="aNumber1">First number</param>
+        ;;; <parameter name="aNumber2">Second number</param>
+        ;;; <returns>The sum of the two numbers</returns>
+        public async method AddTwoNumbers, @Task<decimal>
+            required in aNumber1, decimal
+            required in aNumber2, decimal
+        proc
+            ;; Prepare a variable indicating the type of the returned third parameter
+            data sum, decimal
 
-                ;; Call the method passing parameters and return value type
-                data resultTuple = await CallMethod("AddTwoNumbers",aNumber1,aNumber2,sum)
+            ;; Call the method passing parameters and return value type
+            data resultTuple = await CallMethod("AddTwoNumbers",aNumber1,aNumber2,sum)
 
-                ;; Extract the result from parameter 3
-                sum = ArgumentHelper.Argument<decimal>(3,resultTuple)
+            ;; Extract the result from parameter 3
+            sum = ArgumentHelper.Argument<decimal>(3,resultTuple)
 
-                ;; And return it
-                mreturn sum 
+            ;; And return it
+            mreturn sum 
 
-            endmethod
+        endmethod
 
-        endclass
+    endclass
 
-    endnamespace
+endnamespace
 ```
 
 ## BeforeCall and AfterCall Methods on the Traditional Side
