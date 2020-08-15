@@ -553,4 +553,49 @@ endnamespace
 
 ### BeforeCall and AfterCall Methods on the Traditional Side
 
-> Coming soon!
+```
+import Harmony.TraditionalBridge
+
+namespace TraditionalBridge.Dispatchers
+
+    public partial class MethodDispatcher extends RoutineDispatcher
+
+        public method MethodDispatcher
+        proc
+            ;;Register routine dispatcher classes 
+            mDispatchStubs.Add("AddTwoNumbers",  new AddTwoNumbersDispatcher())
+        endmethod
+
+        ;;; <summary>
+        ;;; Called before each bridge call. You can alter or add parameters here.
+        ;;; </summary>
+        ;;; <param name="name">The name of the method being called</param>
+        ;;; <param name="callFrame">Contains the arguments being passed to the method, which you can alter!</param>
+        ;;; <param name="serializer">The @DispatchSerializer used to return information to the caller</param>
+        public override method BeforeDispatch, void
+            name, @string
+            callFrame, JSON_ELEMENT
+            serializer, @DispatchSerializer
+        proc
+
+        endmethod
+
+        ;;; <summary>
+        ;;; Called before each bridge call. You can alter or add return parameters here.
+        ;;; </summary>
+        ;;; <param name="name">The name of the method being called</param>
+        ;;; <param name="callFrame">Contains the arguments being passed to the method, which you can alter!</param>
+        ;;; <param name="serializer">The @DispatchSerializer used to return information to the caller</param>
+        public override method AfterDispatch, void
+            name, @string
+            callFrame, JSON_ELEMENT
+            serializer, @DispatchSerializer
+        proc
+
+        endmethod
+
+    endclass
+
+endnamespace
+```
+
