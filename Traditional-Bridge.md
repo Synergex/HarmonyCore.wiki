@@ -116,7 +116,7 @@ As already mentioned, when you're implementing a Traditional Bridge environment 
 
 Let's walk through a simple example of exposing a traditional Synergy subroutine via Traditional Bridge.
 
-### Method to be Exposed
+### Method to be Exposed (Traditional Synergy)
 
 The first thing to do is to identify or create the traditional Synergy routine that is to be exposed. Traditional Bridge is essentially implemented as a standalone DBR that is executed by Harmony Core, which then sends instructions to the running program via the terminal channel (i.e. via stdin and stdout) to ask the program to execute the subroutine. That means that the subroutine needs to be either linked in to the DBR program, or in an ELB that the DBR program is linked against.
 
@@ -133,7 +133,7 @@ For this example we will use the simple `AddTwoNumbers` subroutine that was show
     endsubroutine
     ```
 
-### Routine Dispatcher Class
+### Routine Dispatcher Class (Traditional Synergy)
 
 The next step in exposing a routine via Traditional Bridge is to create a `routine dispatcher` class for the routine. This may sound complicated, but actually it is not. The dispatcher class simply needs to inherit from a parent class called `DynamicCallProvider` that is provided by the Traditional Bridge library code, and contain a single method called 'DispatchInternal'.
 
@@ -228,7 +228,7 @@ Here is an example of the method dispatcher needed to call the AddTwoNumbers sub
 
     endnamespace
     ```
-### Parameter Helper Methods
+### Parameter Helper Methods (Traditional Synergy)
 
 An instance of the `RoutineDispatcher` class (discussed below) which is passed to your routine dispatcher classes via the `RoutineDispatcher` parameter (see above) provides the following helper methods to assist you in extracting inbound parameter information from the passed `callFrame`.
 
@@ -239,9 +239,9 @@ An instance of the `RoutineDispatcher` class (discussed below) which is passed t
 * DeserializeObject
 * DeserializeObjectCollection
 
-### Master Dispatcher Class
+### Master Dispatcher Class (Traditional Synergy)
 
-Once you have a routine dispatcher class for each of your exposed routines, you must create a `master dispatcher class` that registers and hosts instances of each of your routine dispatchers. A master dispatcher class is very simple, here is an example of a master dispatcher that registers three routine dispatchers:
+Once you have a routine dispatcher class for each of your exposed routines, you must create a `master dispatcher class` that registers and hosts instances of each of your routine dispatchers. A master dispatcher class is very simple, here is an example of a master dispatcher that registers the routine dispatcher for the `AddTwoNumbers` routine:
 
     ```
     import Harmony.TraditionalBridge
@@ -254,9 +254,6 @@ Once you have a routine dispatcher class for each of your exposed routines, you 
             proc
                 ;;Register routine dispatcher classes 
                 mDispatchStubs.Add("AddTwoNumbers",  new AddTwoNumbersDispatcher())
-                mDispatchStubs.Add("GetEnvironment", new GetEnvironmentDispatcher())
-                mDispatchStubs.Add("GetLogicalName", new GetLogicalNameDispatcher())
-
             endmethod
 
         endclass
@@ -264,11 +261,84 @@ Once you have a routine dispatcher class for each of your exposed routines, you 
     endnamespace
     ```
 
-### Service Class
+Each call to the `mDispatchStubs.Add` method provides the name of the traditional Synergy routine being exposed, and an instance of the `routine dispatcher` class to be used to call the routine; one such line of code would be added for each traditional Synergy routine being exposed.
 
-### Controller Class
+### Service Class (.NET)
 
-## Special Processing
+    ```
+    import Harmony.Core
+    import Harmony.Core.Context
+    import Harmony.Core.Interface
+    import Harmony.Core.EF.Extensions
+    import Harmony.OData
+    import Harmony.OData.Adapter
+    import System.Threading.Tasks
+    import System
+    import System.Collections.Generic
+    import System.Text
+    import Services
+    import Services.Models
+    import Microsoft.AspNetCore.Mvc
+    import Microsoft.AspNet.OData
+    import Microsoft.AspNetCore.Authorization
+    import Newtonsoft.Json.Linq
+    import System.Linq
+
+    import Services.Controllers
+    import Services.Models
+
+    namespace Services.Controllers
+
+        public partial class TraditionalBridgeService extends DynamicCallProvider
+
+            ;;; <summary>
+            ;;; Constructor
+            ;;; </summary>
+            public method TraditionalBridgeService
+                connection, @IDynamicCallConnection
+                parent(connection)
+            proc
+         
+            endmethod
+
+            ;;; <summary>
+            ;;; Routine wrapper method for xcall AddTwoNumbers
+            ;;; </summary>
+            ;;; <parameter name="aNumber1">First number</param>
+            ;;; <parameter name="aNumber2">Second number</param>
+            ;;; <returns>The sum of the two numbers</returns>
+            public async method AddTwoNumbers, @Task<decimal>
+                required in aNumber1, decimal
+                required in aNumber2, decimal
+            proc
+                ;; Prepare a variable indicating the type of the returned third parameter
+                data sum, decimal
+
+                ;; Call the method passing parameters and return value type
+                data resultTuple = await CallMethod("AddTwoNumbers",aNumber1,aNumber2,sum)
+
+                ;; Extract the result from parameter 3
+                sum = ArgumentHelper.Argument<decimal>(3,resultTuple)
+
+                ;; And return it
+                mreturn sum 
+
+            endmethod
+
+        endclass
+
+    endnamespace
+    ````
+
+### Registering the Service Class (.NET)
+
+### Controller Class (.NET)
+
+### Starting the Traditional Bridge Service
+
+
+
+## Special Processing Hooks
 
 ## BeforeCall and AfterCall Methods on the .NET Side
 
