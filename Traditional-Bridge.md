@@ -326,6 +326,14 @@ An instance of the `RoutineDispatcher` class (discussed below) which is passed t
 Once you have a routine dispatcher class for each of your exposed routines, you must create a `master dispatcher class` that registers and hosts instances of each of your routine dispatchers. A master dispatcher class is very simple, here is an example of a master dispatcher that registers the routine dispatcher for the `AddTwoNumbers` routine:
 
 ```
+;;*****************************************************************************
+;;
+;; Title:       MethodDispatcher.dbl
+;;
+;; Description: Declares dispacher classes for exposed routines
+;;
+;;*****************************************************************************
+
 import Harmony.TraditionalBridge
 
 namespace TraditionalBridge.Dispatchers
@@ -334,8 +342,9 @@ namespace TraditionalBridge.Dispatchers
 
         public method MethodDispatcher
         proc
-            ;;Register routine dispatcher classes 
+            ;; Register routine dispatcher classes 
             mDispatchStubs.Add("AddTwoNumbers",  new AddTwoNumbersDispatcher())
+
         endmethod
 
     endclass
