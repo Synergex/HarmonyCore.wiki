@@ -116,13 +116,22 @@ As already mentioned, when you're implementing a Traditional Bridge environment 
 
 Let's walk through a simple example of exposing a traditional Synergy subroutine via Traditional Bridge.
 
-### Method to be Exposed (Traditional Synergy)
+### Routine to be Exposed (Traditional Synergy)
 
 The first thing to do is to identify or create the traditional Synergy routine that is to be exposed. Traditional Bridge is essentially implemented as a standalone DBR that is executed by Harmony Core, which then sends instructions to the running program via the terminal channel (i.e. via stdin and stdout) to ask the program to execute the subroutine. That means that the subroutine needs to be either linked in to the DBR program, or in an ELB that the DBR program is linked against.
 
 For this example we will use the simple `AddTwoNumbers` subroutine that was shown earlier:
 
 ```
+;;*****************************************************************************
+;;
+;; Title:       AddTwoNumbers.dbl
+;;
+;; Description: An example routine being exposed by Traditional Bridge.
+;;              Calculates and returns the sum of two numbers.
+;;
+;;*****************************************************************************
+
 subroutine AddTwoNumbers
     required in  number1, n
     required in  number2, n
@@ -135,33 +144,17 @@ endsubroutine
 
 ### Routine Dispatcher Class (Traditional Synergy)
 
-The next step in exposing a routine via Traditional Bridge is to create a `routine dispatcher` class for the routine. This may sound complicated, but actually it is not. The dispatcher class simply needs to inherit from a parent class called `DynamicCallProvider` that is provided by the Traditional Bridge library code, and contain a single method called 'DispatchInternal'.
-
-The `DispatchInternal` method has the following signature:
+The next step in exposing a routine via Traditional Bridge is to create a `routine dispatcher` class for the routine. This may sound complicated, but actually it is not. The dispatcher class simply needs to inherit from a parent class called `DynamicCallProvider` that is provided by the Traditional Bridge library code, and contain a single method called 'DispatchInternal'. Here is an example:
 
 ```
-protected override method DispatchInternal, void
-    required in name,       string
-    required in callFrame,  JSON_ELEMENT
-    required in serializer, @DispatchSerializer
-    required in dispatcher, @RoutineDispatcher
-proc
+;;*****************************************************************************
+;;
+;; Title:       AddTwoNumbersDispatcher.dbl
+;;
+;; Description: Dispatcher class for calls to AddTwoNumbers
+;;
+;;*****************************************************************************
 
-endmethod
-```
-
-These parameters essentially give the code in the method access to the inbound parameters from Harmony Core, via the `callFrame` property, access to the outbound parameters, via the `serializer` parameter, and access to various helper methods to assist in dealing with parameters of various data types, via the `dispatcher` parameter. The method also receives the name of the routine to be called, making it possible to write a single method dispatcher class to deal with calls to several different traditional Synergy routines, if required.
-
-A routine dispatcher is usually responsible for doing four things:
-
-1. Declaring appropriate local variables that can be used to pass any inbound parameters on to the routine, and populating them with values that are passed by Harmony Core via the `callFrame` object.
-2. Declaring appropriate variables that can be used to capture any outbound parameters or return value returned by the routine.
-3. Calling the traditional Synergy routine, passing and receiving parameters, and any return value via the local variables.
-4. Passing any outbound parameters, or return value, back to Harmony Core via the `serializer` object.
-
-Here is an example of the method dispatcher needed to call the AddTwoNumbers subroutine:
-
-```
 import Harmony.TraditionalBridge
 import Json
 import System
@@ -194,33 +187,22 @@ namespace TraditionalBridge.Dispatchers
             required in serializer, @DispatchSerializer
             required in dispatcher, @RoutineDispatcher
 
-            ;;Declare data for any parameters and/or return value
-            record
-                arguments,          JSON_ELEMENT
-                arg1,               decimal
-                arg2,               decimal
-                arg3,               decimal
-            endrecord
+            ;;------------------------------------------------------------
+            ;; Declare local variables for parameters and/or return value
+
+
         proc
             ;;------------------------------------------------------------
-            ;;Process inbound arguments
+            ;; Process inbound parameters
 
-            arguments = callFrame.GetProperty("params")
-
-            ;;Arguments 1 and 2 are passed in to the underlying routine
-            arg1 = dispatcher.GetImplied(arguments[1])
-            arg2 = dispatcher.GetImplied(arguments[2])
 
             ;;------------------------------------------------------------
             ;; Call the underlying routine
 
-            xcall AddTwoNumbers(arg1,arg2,arg3)
 
             ;;------------------------------------------------------------
-            ;;Process any outbound return value and/or parameters
+            ;; Process any outbound return value and/or parameters
 
-            ;;Argument 3 is the returned value
-            serializer.ArgumentData(3,arg3,FieldDataType.ImpliedDecimal,28,10,false)
 
         endmethod
 
@@ -228,6 +210,107 @@ namespace TraditionalBridge.Dispatchers
 
 endnamespace
 ```
+
+As you can see, several parameters are passed into the DispatchInternal method in your routine dispatcher class. These parameters give your code access to the inbound parameters from Harmony Core, via the `callFrame` property, access to the outbound parameters, via the `serializer` parameter, and access to various helper methods to assist in dealing with parameters of various data types, via the `dispatcher` parameter. The method also receives the name of the routine to be called, making it possible to write a single routine dispatcher class to deal with calls to several different traditional Synergy routines, if necessary.
+
+The `DispatchInternal` method is usually responsible for doing four things:
+
+1. Declaring appropriate local variables that can be used to:
+   a. Pass any inbound parameters on to the routine.
+   b. Capture the value of any outbound parameters and/or return value.
+
+2. Extract the values of any inbound parameters from the `callFrame` object and store the values in the corresponding local variables.
+
+3. Calling the underlying traditional Synergy routine, passing and receiving parameters, and any return value via the local variables.
+
+4. Providing any outbound parameters and/or return value back to Harmony Core via the `serializer` object.
+
+Here is an example of a complete routine dispatcher needed to call the AddTwoNumbers subroutine:
+
+```
+;;*****************************************************************************
+;;
+;; Title:       AddTwoNumbersDispatcher.dbl
+;;
+;; Description: Dispatcher class for calls to AddTwoNumbers
+;;
+;;*****************************************************************************
+
+import Harmony.TraditionalBridge
+import Json
+import System
+import System.Collections
+
+.ifdef DBLV11
+import System.Text.Json
+.define JSON_ELEMENT @JsonElement
+.else
+.define JSON_ELEMENT @JsonValue
+.endc
+
+namespace TraditionalBridge.Dispatchers
+
+    ;;; <summary>
+    ;;; Dispatcher for AddTwoNumbers
+    ;;; </summary>
+    public class AddTwoNumbersDispatcher extends RoutineStub
+
+        ;;; <summary>
+        ;;; Dispatch to AddTwoNumbers
+        ;;; </summary>
+        ;;; <param name="name">Name of routine to call.</param>
+        ;;; <param name="callFrame">Current JSON-RPC request.</param>
+        ;;; <param name="serializer">Outbound data serializer.</param>
+        ;;; <param name="dispatcher">Inbound routine dispatcher.</param>
+        protected override method DispatchInternal, void
+            required in name,       string
+            required in callFrame,  JSON_ELEMENT
+            required in serializer, @DispatchSerializer
+            required in dispatcher, @RoutineDispatcher
+
+            ;; Declare data for any parameters and/or return value
+            record
+                parameters,         JSON_ELEMENT
+                par1,               decimal
+                par2,               decimal
+                par3,               decimal
+            endrecord
+        proc
+            ;;------------------------------------------------------------
+            ;; Process inbound parameters
+
+            parameters= callFrame.GetProperty("params")
+
+            ;;Parameters 1 and 2 are passed in to the underlying routine
+            par1 = dispatcher.GetImplied(parameters[1])
+            par2 = dispatcher.GetImplied(parameters[2])
+
+            ;;------------------------------------------------------------
+            ;; Call the underlying routine
+
+            xcall AddTwoNumbers(par1,par2,par3)
+
+            ;;------------------------------------------------------------
+            ;; Process any outbound return value and/or parameters
+
+            ;;Parameter 3 is the returned value
+            serializer.ArgumentData(3,par3,FieldDataType.ImpliedDecimal,28,10,false)
+
+
+        endmethod
+
+    endclass
+
+endnamespace
+```
+
+The `AddTwoNumbers` routine has two `IN` parameters, one `OUT` parameter, and no return value. So the code declares three variables named par1, par2, and par3, using appropriate data types for the routine being called. An additional local variable named `parameters` is also defined and will be used to provide access to the parameters passed via the callFrame. You will need to use a similar approach whenever you have inbound parameters.
+
+As you can see, the code extracts the value of inbound parameters, before calling the underlying routine and passing the parameters.
+
+Once the routine returns, the code uses the `serializer` object to pass back any outbound parameters and/or return value, which isn't used in this case, but would be referred to as parameter 0.
+
+
 ### Parameter Helper Methods (Traditional Synergy)
 
 An instance of the `RoutineDispatcher` class (discussed below) which is passed to your routine dispatcher classes via the `RoutineDispatcher` parameter (see above) provides the following helper methods to assist you in extracting inbound parameter information from the passed `callFrame`.
@@ -314,7 +397,7 @@ namespace Services.Controllers
             ;; Prepare a variable indicating the type of the returned third parameter
             data sum, decimal
 
-            ;; Call the method passing parameters and return value type
+            ;; Call the routine, passing parameters and return value type
             data resultTuple = await CallMethod("AddTwoNumbers",aNumber1,aNumber2,sum)
 
             ;; Extract the result from parameter 3
