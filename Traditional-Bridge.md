@@ -454,7 +454,18 @@ By the way, notice how the code displays the word `READY` to the terminal channe
 
 ### Service Class (.NET)
 
+On the .NET side of a Traditional Bridge implementation, the first thing you need to implement is a `Service` class in your `Services.Controllers` project. This new class will be registered as a service within the ASP.NET Core dependency injection container, thus making it easily accessible throughout the Harmony Core service. The class needs to expose public methods associated with each of the traditional Synergy routines being exposed by the Traditional Bridge implementation. Here is what the service class would look like for our Traditional Bridge service that exposes the `AddTwoNumbers` routine:
+
 ```
+;;*****************************************************************************
+;;
+;; Title:       TraditionalBridgeService.dbl
+;;
+;; Description: Exposes example traditional Synergy routines via Traditional
+;;              Bridge JSON-RPC calls.
+;;
+;;*****************************************************************************
+
 import Harmony.Core
 import Harmony.Core.Context
 import Harmony.Core.Interface
@@ -490,12 +501,6 @@ namespace Services.Controllers
          
         endmethod
 
-        ;;; <summary>
-        ;;; Routine wrapper method for xcall AddTwoNumbers
-        ;;; </summary>
-        ;;; <parameter name="aNumber1">First number</param>
-        ;;; <parameter name="aNumber2">Second number</param>
-        ;;; <returns>The sum of the two numbers</returns>
         public async method AddTwoNumbers, @Task<decimal>
             required in aNumber1, decimal
             required in aNumber2, decimal
@@ -503,7 +508,7 @@ namespace Services.Controllers
             ;; Prepare a variable indicating the type of the returned third parameter
             data sum, decimal
 
-            ;; Call the routine, passing parameters and return value type
+            ;; Call the method passing parameters and return value type
             data resultTuple = await CallMethod("AddTwoNumbers",aNumber1,aNumber2,sum)
 
             ;; Extract the result from parameter 3
@@ -518,8 +523,99 @@ namespace Services.Controllers
 
 endnamespace
 ```
+As you can see, the service class inherits from a class called `DynamicCallProvider` that contains most of the complex code needed to construct and issue the JSON-RPC message that will be sent to your Traditional Bridge host program to cause the execution of a routine.
 
-### Registering the Service Class (.NET)
+Notice how the constructor method receives an instance of `IDynamicCallConnection` and passes it on into the parent code. This object represents an established connection to your traditional Synergy environment, where your Traditional Bridge host program will already be running and listening for requests.
+
+Beyond that, the task is to add a "wrapper" method for each of your exposed routines. Here is the signature of the wrapper method for the `AddTwoNumbers` routine.
+
+```
+public async method AddTwoNumbers, @Task<decimal>
+            required in aNumber1, decimal
+            required in aNumber2, decimal
+```
+
+Notice that parameters are defined for the inbound parameters, but the outbound parameter is passed via the return value. This pattern is necessary because the wrapper methods must all be `ASYNC` methods, and async methods can only have one outbound value or none at all.
+
+If the routine that you are calling returns more than one value then you will need to somehow return all of those values via a single object instance, for example, you might choose to return an array or some kind of collection, or a tuple, or perhaps even a custom object with properties to represent the outbound values. The best approach really depends on the nature of the out parameters and/or return value from the underlying routine.
+
+If the routine being called does not have any outbound data, then simply declare the return type of the wrapper methods as `@Task`.
+
+### Registering and Starting the Service (.NET)
+
+Once you have created a custom service class, you must register that class into the ASP.NET Core dependency injection container that is used by the Harmony Core service. This should be done in custom code in the `Startup` class in your `Services` project.
+
+If you already have a custom startup file then you can add the code into that existing file. If not then you must add a custom Startup file and use the `partial class` mechanism to provide custom code. We recommend naming your custom startup file `Startup.Custom.dbl`, and when first created it should look like this:
+
+```
+import Harmony.AspNetCore
+import Harmony.AspNetCore.Context
+import Harmony.Core
+import Harmony.Core.Context
+import Harmony.Core.FileIO
+import Harmony.Core.Interface
+import Harmony.Core.Utility
+import Harmony.OData
+import Harmony.OData.Adapter
+import Microsoft.AspNetCore.Authorization
+import Microsoft.AspNetCore.Authentication.JwtBearer
+import Microsoft.AspNetCore.Builder
+import Microsoft.AspNetCore.Hosting
+import Microsoft.AspNetCore.Http
+import Microsoft.AspNetCore.Mvc
+import Microsoft.AspNetCore.Mvc.Abstractions
+import Microsoft.AspNetCore.Mvc.ApiExplorer
+import Microsoft.AspNetCore.StaticFiles
+import Microsoft.AspNet.OData
+import Microsoft.AspNet.OData.Extensions
+import Microsoft.AspNet.OData.Builder
+import Microsoft.AspNet.OData.Formatter
+import Microsoft.AspNet.OData.Routing
+import Microsoft.AspNet.OData.Routing.Conventions
+import Microsoft.EntityFrameworkCore
+import Microsoft.Extensions.Configuration
+import Microsoft.Extensions.DependencyInjection
+import Microsoft.Extensions.DependencyInjection.Extensions
+import Microsoft.Extensions.Logging
+import Microsoft.Extensions.Options
+import Microsoft.Extensions.Primitives
+import Microsoft.IdentityModel.Tokens
+import Microsoft.Net.Http.Headers
+import Microsoft.OData
+import Microsoft.OData.Edm
+import Microsoft.OData.UriParser
+import System.Collections.Generic
+import System.IO
+import System.Linq
+import System.Text
+import System.Threading.Tasks
+import Services.Controllers
+import Services.Models
+import Swashbuckle.AspNetCore.Swagger
+import Microsoft.OpenApi.Models
+
+namespace Services
+
+    public partial class Startup
+	
+        partial method ConfigureServicesCustom, void
+            services, @Microsoft.Extensions.DependencyInjection.IServiceCollection
+        proc
+
+        endmethod
+
+    endclass
+
+endnamespace
+```
+
+All of those import statements were copied from the main `Startup` class; they may be overkill here, but they should provide most custom code with all of the namespaces that are likely to be required.
+
+Notice that the class definition in this file is `public partial class Startup`; we're not defining a new class here, we are providing additional code into the existing `Startup` class that is defined in `Startup.dbl`.
+
+Also, notice the name of the method that is included in the sample code above, which is `ConfigureServicesCustom`. This is what is known as a `partial method` that is already defined in the main `Startup` class, and there is code that will cause the method to be called if present. So simply by adding the method into the partial class, it will be called during startup.
+
+All that remains is to add code to create an instance 
 
 ```
 namespace Services
@@ -529,10 +625,45 @@ namespace Services
         partial method ConfigureServicesCustom, void
             services, @Microsoft.Extensions.DependencyInjection.IServiceCollection
         proc
+            ;;----------------------------------------------
+            ;; Configure the Traditional Bridge environment.
+
+            data traditionalBridgeDirectory, string
+            data logLevel, string
+
+            if (_env.IsDevelopment()) then
+            begin
+                traditionalBridgeDirectory=Environment.GetEnvironmentVariable("EXEDIR")
+                if (String.IsNullOrWhiteSpace(traditionalBridgeDirectory))
+                begin
+                    throw new ApplicationException("Logical name EXEDIR is not set. It must point to the TraditionalBridge host application.")
+                end
+                logLevel = "6"
+            end
+            else
+            begin
+                traditionalBridgeDirectory = Path.GetFullPath(Path.GetDirectoryName(^typeof(Startup).Assembly.Location))
+                logLevel = "2"
+            end
+
+            data launchCommand, string, Path.Combine(traditionalBridgeDirectory,"launch.bat")
+            data environmentVariables, @Dictionary<string,string>,new Dictionary<string,string>(){{"HARMONY_LOG_LEVEL",logLevel}}
+
             ;;----------------------------------------------------------
             ;; Make 'TraditionalBridgeService' available as a DI service
+
+            data contextPool, @ExternalContextPool<TraditionalBridgeService>, new ExternalContextPool<TraditionalBridgeService>
+            &    (
+            &    launchCommand,
+            &    "optional_command_parameters",
+            &    traditionalBridgeDirectory,
+            &    environmentVariables,
+            &    4
+            &    )
+
             services.AddSingleton<IContextFactory<TraditionalBridgeService>>(contextPool)
             services.AddContextPool<TraditionalBridgeService>()
+
         endmethod
 
     endclass
@@ -540,9 +671,39 @@ namespace Services
 endnamespace
 ```
 
+If you walk through this code you will see that it basically determines the location of the Traditional Bridge files (primarily the hosting program) and prepares a command that can be used to launch the hosting program. In this case the example is configuring the Traditional Bridge environment to be on the local Windows server, so a batch file named launch.bat will be used to prepare the Synergy environment and then launch the DBR host program.
+
+The code then creates a new instance of `ExternalContextPool`, telling it that the type of service being hosted is `TraditionalBridgeService` (the Service class created earlier), and passing various information such as the launch command to be used, the directory where the command should be executed, and a collection of logical names to be set in the environment.
+
+Remember, this environment will launch a local windows process, but in other configurations, an SSH connection to a remote machine might be made, and the launch command would be whatever command is necessary to launch the Traditional Bridge host program on the remote system. Starting processes on Linux, UNIX and OpenVMS systems is much simpler, because the environment can be setup via a login script (perhaps `.profile`, `.bashprofile` or `LOGIN.COM`). But on Windows, where there typically is no default Synergy environment on login, it is generally easier to launch a batch file to set the environment and start the host program.
+
+Once instantiated, the `ExternalContextPool` and `TraditionalBridgeService` are added to the services collection and are then available for use throughout the Harmony Core service
+
+### Starting the Traditional Bridge Service (Remote Windows Process)
+
+> Coming soon!
+
+### Starting the Traditional Bridge Service (Remote Linux Process)
+
+> Coming soon!
+
+### Starting the Traditional Bridge Service (Remote OpenVMS Process)
+
+> Coming soon!
+
 ### Controller Class (.NET)
 
+The final step in the process is to expose actual web service endpoints to consumers of the application. This is typically done by adding a ASP.NET Core Web API controller to the service. Here is an example:
+
 ```
+;;*****************************************************************************
+;;
+;; Title:       TraditionalBridgeController.dbl
+;;
+;; Description: WebAPI controller to expose example Traditional Bridge Routines
+;;
+;;*****************************************************************************
+
 import Microsoft.AspNetCore.Authorization
 import Microsoft.AspNetCore.Mvc
 import Microsoft.Extensions.Configuration
@@ -584,77 +745,15 @@ namespace Services.Controllers
 
 endnamespace
 ```
+As you can see, the controller class inherits from `ControllerBase`, making it a Web API controller, and the constructor method requests a `TraditionalBridgeService` object from the dependency injection container, saving a reference to it in a class variable `_TraditionalBridgeService`.
 
-### Starting the Traditional Bridge Service (Local Windows Process)
+Notice the `{Route("TraditionalBridge")}` attribute on the controller class, meaning that the controllers endpoints can be accessed at the base address of the service, with the additional path `/TraditionalBridgeService`.
 
-```
-namespace Services
-
-    public partial class Startup
-
-        partial method ConfigureServicesCustom, void
-            services, @Microsoft.Extensions.DependencyInjection.IServiceCollection
-        proc
-            ;;----------------------------------------------------------
-            ;; Make 'TraditionalBridgeService' available as a DI service
-            services.AddSingleton<IContextFactory<TraditionalBridgeService>>(contextPool)
-            services.AddContextPool<TraditionalBridgeService>()
-
-            ;;----------------------------------------------------------
-            ;; Configure the Traditional Bridge environment.
-
-            data traditionalBridgeDirectory, string
-            data logLevel, string
-
-            if (_env.IsDevelopment()) then
-            begin
-                traditionalBridgeDirectory=Environment.GetEnvironmentVariable("EXEDIR")
-                if (String.IsNullOrWhiteSpace(traditionalBridgeDirectory))
-                begin
-                    throw new ApplicationException("Logical name EXEDIR is not set. It must point to the TraditionalBridge host application.")
-                end
-                logLevel = "6"
-            end
-            else
-            begin
-                traditionalBridgeDirectory = Path.GetFullPath(Path.GetDirectoryName(^typeof(Startup).Assembly.Location))
-                logLevel = "2"
-            end
-
-            data launchCommand, string, Path.Combine(traditionalBridgeDirectory,"launch.bat")
-            data environmentVariables, @Dictionary<string,string>,new Dictionary<string,string>(){{"HARMONY_LOG_LEVEL",logLevel}}
-
-            data contextPool, @ExternalContextPool<TraditionalBridgeService>, new ExternalContextPool<TraditionalBridgeService>
-            &    (
-            &    launchCommand,
-            &    "optional_command_parameters",
-            &    traditionalBridgeDirectory,
-            &    environmentVariables,
-            &    4
-            &    )
-
-        endmethod
-
-    endclass
-
-endnamespace
-```
-
-### Starting the Traditional Bridge Service (Remote Windows Process)
-
-> Coming soon!
-
-### Starting the Traditional Bridge Service (Remote Linux Process)
-
-> Coming soon!
-
-### Starting the Traditional Bridge Service (Remote OpenVMS Process)
-
-> Coming soon!
+Then an endpoint method is added, one for each exposed routine, and the job of each of the endpoint methods is to obtain the necessary inbound parameters and pass them along to the associated wrapper method in the service object. Again, the outbound information (just one thing in this case) is passed along with the HTTP response. on this case the code `ok(await _TraditionalBridgeService.AddTwoNumbers(aNumber1,aNumber2))` generates an HTTP 200 (OK) response, containing the value that is extracted (by the await statement) from the `Task` returned by the wrapper method in the service object.
 
 ## Special Processing Extensibility Points
 
-In Harmony Core V??.?? we added support for extensibility points that allow you to execute custom code before or after your .NET `service` class calls over to a Traditional Bridge method, or before or after your traditional Synergy `master dispatcher` class calls into a specific `routine dispatcher` class. In both cases we refer to these extensibility points as `BeforeCall` and `AfterCall`.
+In Harmony Core `V??.??` we added support for extensibility points that allow you to execute custom code before or after your .NET `service` class calls over to a Traditional Bridge method, or before or after your traditional Synergy `master dispatcher` class calls into a specific `routine dispatcher` class. In both cases we refer to these extensibility points as `BeforeCall` and `AfterCall`.
 
 An example use case is to pass context or authorization information over the wire from Harmony Core to Traditional Bridge. For example, you could use a `BeforeCall` method on the .NET side to embed user identification or authorization information into the Traditional Bridge call, as one or more additional parameters, and you could then use a `BeforeCall` method on the traditional Synergy side to extract that information and action it in some way, perhaps validating that the user has access, or setting some custom context based on the additional information passed along with the call.
 
