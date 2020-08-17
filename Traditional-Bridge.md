@@ -762,6 +762,36 @@ An example use case is to pass context or authorization information over the wir
 On the .NET side, the `BeforeCall` and `AfterCall` methods are added to your service class, the class that inherits from `DynamicCallProvider`. Here is an example:
 
 ```
+;;*****************************************************************************
+;;
+;; Title:       TraditionalBridgeService.dbl
+;;
+;; Description: Exposes example traditional Synergy routines via Traditional
+;;              Bridge JSON-RPC calls.
+;;
+;;*****************************************************************************
+
+import Harmony.Core
+import Harmony.Core.Context
+import Harmony.Core.Interface
+import Harmony.Core.EF.Extensions
+import Harmony.OData
+import Harmony.OData.Adapter
+import System.Threading.Tasks
+import System
+import System.Collections.Generic
+import System.Text
+import Services
+import Services.Models
+import Microsoft.AspNetCore.Mvc
+import Microsoft.AspNet.OData
+import Microsoft.AspNetCore.Authorization
+import Newtonsoft.Json.Linq
+import System.Linq
+
+import Services.Controllers
+import Services.Models
+
 namespace Services.Controllers
 
     public partial class TraditionalBridgeService extends DynamicCallProvider
@@ -783,15 +813,16 @@ namespace Services.Controllers
         ;;; <param name="args">Arguments being passed to the method, which you can alter!</param>
         ;;; <returns>The arguments to be passed to the Traditional Bridge call</returns>
         protected internal override method BeforeCall, [#]@Object
-            name, @string
+            name, string
             args, [#]@Object
         proc
-            ;;This example could be used to access current user info and artificially
-            ;;add an additional parameter to the bridge call to pass user or auth info.
+            ;; Copy the array of arguments (so we're not changing anything inside Harmony Core)
             data authedArgs = args
+            ;; Add an additional "pretend" argument
             Array.Resize(authedArgs, args.Length + 1)
-            ;contextAccessor.ActionContext.HttpContext.User.Identity.Name ??? 
-            authedArgs[args.Length + 1] = "claimed!"
+            ;;And populate it with the current users name
+            authedArgs[args.Length + 1] = contextAccessor.ActionContext.HttpContext.User.Identity.Name
+            ;;And use these parameters for the Traditional Bridge call
             mreturn authedArgs
         endmethod
 
@@ -842,6 +873,14 @@ endnamespace
 ### BeforeCall and AfterCall Methods on the Traditional Side
 
 ```
+;;*****************************************************************************
+;;
+;; Title:       MethodDispatcher.dbl
+;;
+;; Description: Declares dispacher classes for exposed methods
+;;
+;;*****************************************************************************
+
 import Harmony.TraditionalBridge
 
 namespace TraditionalBridge.Dispatchers
@@ -854,6 +893,8 @@ namespace TraditionalBridge.Dispatchers
             mDispatchStubs.Add("AddTwoNumbers",  new AddTwoNumbersDispatcher())
         endmethod
 
+        .include "SYS:sysparams.def"
+
         ;;; <summary>
         ;;; Called before each bridge call. You can alter or add parameters here.
         ;;; </summary>
@@ -864,23 +905,31 @@ namespace TraditionalBridge.Dispatchers
             name, @string
             callFrame, JSON_ELEMENT
             serializer, @DispatchSerializer
+            record
+                arguments, JSON_ELEMENT
+            endrecord
         proc
-
+            ;; If the BeforeCall method on the .NET side added a 'virtual parameter' with the user name.
+            ;; Extract that value from the last parameter in the call.
+            arguments = callFrame.GetProperty("params")
+            ;; And store it in a common variable for use by underlying routines.
+            sysparams.user_name = dispatcher.GetImplied(arguments[4])
         endmethod
 
-        ;;; <summary>
-        ;;; Called before each bridge call. You can alter or add return parameters here.
-        ;;; </summary>
-        ;;; <param name="name">The name of the method being called</param>
-        ;;; <param name="callFrame">Contains the arguments being passed to the method, which you can alter!</param>
-        ;;; <param name="serializer">The @DispatchSerializer used to return information to the caller</param>
-        public override method AfterDispatch, void
-            name, @string
-            callFrame, JSON_ELEMENT
-            serializer, @DispatchSerializer
-        proc
-
-        endmethod
+;        ;;; <summary>
+;        ;;; Called before each bridge call. You can alter or add return parameters here.
+;        ;;; </summary>
+;        ;;; <param name="name">The name of the method being called</param>
+;        ;;; <param name="callFrame">Contains the arguments being passed to the method, which you can alter!</param>
+;        ;;; <param name="serializer">The @DispatchSerializer used to return information to the caller</param>
+;        public override method AfterDispatch, void
+;            name, @string
+;            callFrame, JSON_ELEMENT
+;            serializer, @DispatchSerializer
+;        proc
+;            ;; Not sure of a use case, but you can override AfterDispatch and it will be called
+;            ;; after routine call, before control returns to your code.
+;        endmethod
 
     endclass
 
