@@ -354,6 +354,104 @@ endnamespace
 
 Each call to the `mDispatchStubs.Add` method provides the name of the traditional Synergy routine being exposed, and an instance of the `routine dispatcher` class to be used to call the routine; one such line of code would be added for each traditional Synergy routine being exposed.
 
+### Hosting Program (Traditional Synergy)
+
+The only remaining task on the traditional Synergy side is to write the code for a program that will host your Traditional Bridge service. This program will usually be a simple DBR application that opens the terminal channel, listens for (JSON-RPC) instructions on that channel, dispatches requests for the execution of exposed routines, via the various dispatcher classes, and sends the response (JSON-RPC) back down the terminal channel.
+
+Most of the code required to achieve all of these things is either provided by the Traditional Bridge library code, or by the dispatcher classes and underlying Synergy routines that have already been discussed. This means that the actual hosting program is typically very simple, as you can see here:
+
+```
+;;*****************************************************************************
+;;
+;; Title:       TraditionalBridgeHost.dbl
+;;
+;; Description: A program to host a Harmony Core Traditional Bridge environment
+;;              that exposes traditional Synergy business logic to a Harmony
+;;              Core web service.
+;;
+;;*****************************************************************************
+
+import Harmony.TraditionalBridge
+import Json
+import TraditionalBridge
+import TraditionalBridge.Dispatchers
+
+main TraditionalBridgeHost
+    record
+        ttChan,         i4                  ;;Terminal channel number
+        length,         int                 ;;Length of a string
+        tmpa,           a10                 ;;Temporary alpha variable
+        logLevel,       int                 ;;Logging level.
+        logFileName,    string              ;;Log file name
+        dispatcher,     @MethodDispatcher   ;;Message dispatcher instance
+    endrecord
+
+proc
+    try
+    begin
+        ;;Configure the environment and open the terminal chanel.
+        ;; - STDIN  is the mechanism by which Harmony Core sends us requests
+        ;; - STDOUT is the mechanism by which we will issue responses
+        xcall flags(1907050020)
+        open(ttChan=0,o,"TT:")
+
+        ;;Does the environment define the logging level?
+        xcall getlog("HARMONY_LOG_LEVEL", tmpa, length)
+        if (length) then
+        begin
+            logLevel = %integer(tmpa)
+        end
+        else
+        begin
+            ;Levels are 1 to 6, 2 is normal logging, 6 is highest logging
+            logLevel = 2
+        end
+
+        ;;Define the log file name
+        logFileName = "BRIDGE_" + %string(%jbno) + ".LOG"
+
+        ;;Initiate logging
+        Logger.Instance = new Logger(logFileName, logLevel, false)
+
+        ;;Create a new instance of the main "dispatcher" class
+        dispatcher = new MethodDispatcher()
+     
+        ;;Issue the "READY" message.
+        ;;Harmony Core looks for this and considers the connection active when it sees it
+        puts(ttChan, "READY" + %char(13)+ %char(10))
+
+        ;;Start dispatching requests
+        dispatcher.Dispatch(ttChan)
+
+
+    end
+    catch (e, @Exception)
+    begin
+        ;;If anything failed, log an error if we can
+        if (Logger.Instance != ^null)
+        begin
+            Logger.Instance.Log("DISPATCHER EXITED with exception" + e.ToString())
+        end
+
+    end
+    endtry
+
+    ;;Close the log
+    if (Logger.Instance != ^null)
+    begin
+        Logger.Instance.CloseLog()
+    end
+
+    stop
+
+endmain
+```
+Other than swapping out the type of your master dispatcher class (`@MethodDispatcher` in the above code) in the data division, and changing the type in the statement that creates an instance of the master dispatcher (`new MethodDispatcher()` in the code above), this hosting code should bu all you need. 
+
+All the code actually does is establish an appropriate logging environment, then instantiate and call into the master dispatcher class (`dispatcher.Dispatch(ttChan)` in the code above).
+
+By the way, notice how the code displays the word `READY` to the terminal channel just before calling into the master dispatcher class? This is really important, because Harmony Core, which is listening on the other end of the terminal channel, looks for `READY` as a signal that everything is up and running and ready to accept requests. So don't change that part!
+
 ### Service Class (.NET)
 
 ```
