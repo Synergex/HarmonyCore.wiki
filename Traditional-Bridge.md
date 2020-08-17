@@ -296,7 +296,6 @@ namespace TraditionalBridge.Dispatchers
             ;;Parameter 3 is the returned value
             serializer.ArgumentData(3,par3,FieldDataType.ImpliedDecimal,28,10,false)
 
-
         endmethod
 
     endclass
