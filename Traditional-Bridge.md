@@ -909,11 +909,11 @@ namespace TraditionalBridge.Dispatchers
                 arguments, JSON_ELEMENT
             endrecord
         proc
-            ;; If the BeforeCall method on the .NET side added a 'virtual parameter' with the user name.
-            ;; Extract that value from the last parameter in the call.
+            ;; If the BeforeCall method on the .NET side added a 'virtual parameter' containing the user name
+            ;; then we can extract that value from the last parameter in the call for use in the traditional
+            ;; Synergy side. Here we access the last parameter as text and store the value in a common variable.
             arguments = callFrame.GetProperty("params")
-            ;; And store it in a common variable for use by underlying routines.
-            sysparams.user_name = dispatcher.GetText(arguments[4])
+            sysparams.user_name = dispatcher.GetText(arguments[arguments.GetArrayLength()-1])
         endmethod
 
 ;        ;;; <summary>
