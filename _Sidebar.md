@@ -79,6 +79,7 @@
   * [Suppressing OData Metadata](Suppressing-OData-Metadata)
   * [Traditional Bridge](Traditional-Bridge)
   * [Unit Testing](Unit-Testing)
+  * [EF Core Optimization](EF-Core-Optimization)
   * [Updating a Harmony Core Solution](Updating-Harmony-Core)
   * [Updating to 3.1.90](Updating-to-3.1.90-With-Custom-Authentication)
 
