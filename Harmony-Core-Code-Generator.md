@@ -6,5 +6,5 @@ The Harmony Core Code Generator is a Windows desktop utility application that ca
 
 > MORE INFORMATION COMING SOON.
 
-* []()
-* 
+* [Starting from scratch with the Harmony Core Code Generator](Starting-From-Scratch)
+* [Migrating from REGEN.BAT with the Harmony Core Code Generator](Migrating-From-REGEN.BAT)
