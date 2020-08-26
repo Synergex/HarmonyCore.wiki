@@ -10,6 +10,6 @@
 * [Document new settings re multi-leg joins (#169)](https://github.com/Synergex/HarmonyCore/issues/169)
 * [Traditional Bridge Security Mechanism (#194)](https://github.com/Synergex/HarmonyCore/issues/194)
 
-###Other Changes
+### Other Changes
 * Continued to work on the new Harmony Core Code Generator UI
 * [Enhanced Traditional Bridge documentation](Traditional-Bridge)
