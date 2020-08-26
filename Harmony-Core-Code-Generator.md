@@ -2,4 +2,9 @@
 
 # Introduction to the Harmony Core Code Generator
 
-> COMING SOON!
+The Harmony Core Code Generator is a Windows desktop utility application that can be used to define the code generation requirements for your desired Harmony Core environment, and also to execute code generation as needed. The utility is designed to replace the original `REGEN.BAT` mechanism that was utilized in earlier versions of Harmony Core.
+
+> MORE INFORMATION COMING SOON.
+
+* []()
+* 
