@@ -52,8 +52,8 @@
 
 * Harmony Core Code Generator
   * [Introduction](Harmony-Core-Code-Generator)
-  * [Starting from scratch]()
-  * [Migrating from regen.bat]()
+  * [Starting from scratch](Starting-From-Scratch)
+  * [Migrating from regen.bat](Migrating-From-REGEN.BAT)
 
 * OData Aware Tools
   * [Microsoft Excel](Microsoft-Excel)
