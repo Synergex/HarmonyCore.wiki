@@ -1,4 +1,5 @@
 * [Introduction](Home)
+  * [Release Log](Release-Log)
 
 * [Getting Started](Getting-Started)
   * [Demo Service](https://harmonycoreapp.azurewebsites.net)
