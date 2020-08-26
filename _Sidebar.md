@@ -51,9 +51,9 @@
 * [Tutorial 5: Unit Testing Generated OData Services](Tutorial-05-01-Unit-Testing-Generated-OData-Services)
 
 * Harmony Core Code Generator
-  * Introduction
-  * Starting from scratch
-  * Migrating from regen.bat
+  * [Introduction](Harmony-Core-Code-Generator)
+  * [Starting from scratch]()
+  * [Migrating from regen.bat]()
 
 * OData Aware Tools
   * [Microsoft Excel](Microsoft-Excel)
