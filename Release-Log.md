@@ -2,7 +2,7 @@
 
 # Harmony Core Release Log
 
-## Preparing for Release
+## Next Release
 
 ### Closed Issues
 * [Channel manager needs to close all channels after network failure (#191)](https://github.com/Synergex/HarmonyCore/issues/191)
