@@ -2,10 +2,11 @@
 
 # Debugging Traditional Bridge Code
 
-Using the [harmonycore](Solution-Templates#the-harmonycore-template) template is a quick way to create a basic development environment for a custom Harmony Core service that you can easily customize to meet your exact needs.
+This brief video provides an overview of the steps necessary to debug the traditional Synergy code that is running behind a Harmony Core Traditional Bridge implementation.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/XzYK0zuRzn8/0.jpg)](https://youtu.be/qAMTeGKhCko)
 
+Please be aware that there was an issue in versions 11.1.1d and 11.1.1e of SDI that prevented remote debugging working with Harmony Core Traditional Bridge implementations, but this issue has been resolved in the up-coming 11.1.1f release of SDI.
 
 
 
