@@ -84,6 +84,7 @@
   * [Stored Procedure Routing](Stored-Procedure-Routing)
   * [Suppressing OData Metadata](Suppressing-OData-Metadata)
   * [Traditional Bridge](Traditional-Bridge)
+    * [Debugging Traditional Bridge Code](Debugging-Traditional-Bridge-Code)
   * [Unit Testing](Unit-Testing)
   * [EF Core Optimization](EF-Core-Optimization)
   * [Updating a Harmony Core Solution](Updating-Harmony-Core)
