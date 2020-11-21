@@ -26,15 +26,13 @@ Afterwards, open your Harmony Core solution with Visual Studio and use `Tools > 
 
 Inside the command prompt, type `cd ..` to move up to the solution directory.
 
-Type `harmonycore regen` and wait for your code to regenerate. This step may take up to an hour, depending on the size and complexity of your repository and method catalog, so go ahead and find something else to do in the meantime.
-
-![](https://i.imgur.com/7Z3JCB6.png)
+Type `harmonycore regen` and wait for your code to regenerate. This step shouldn't take more than a few minutes.
 
 Traditional Bridge files have been generated and you need to add them all to your Harmony Core solution. But first we need to create the Traditional Bridge project. To do that, follow these [two](https://github.com/Synergex/HarmonyCore/wiki/Tutorial-04-02-Add-Traditional-Bridge-Project) [tutorials](https://github.com/Synergex/HarmonyCore/wiki/Tutorial-04-03-Add-Traditional-Bridge-Library-Code) and then come back when you're done.
 
 After the Traditional Bridge project has been created by you, and you have added the initial files, you can now add the generated files in the Traditional Bridge folder to the Traditional Bridge project. To do this, open up an explorer window to the `TraditionalBridge` project, and drag every folder to the the Solution Explorer, under the `TraditionalBridge` project.
 
-Before we move on, let's make sure the Traditional Bridge project builds. Right-clik on the `TraditionalBridge` project and select `Build`. Then check the `Output` window and verifyt hat the build was successful.
+Before we move on, let's make sure the Traditional Bridge project builds. Right-click on the `TraditionalBridge` project and select `Build`. Then check the `Output` window and verify that the build was successful.
 
    ```
    1>------ Build started: Project: TraditionalBridge, Configuration: Debug x64 ------
@@ -42,5 +40,5 @@ Before we move on, let's make sure the Traditional Bridge project builds. Right-
    ```
 
 ***
-> Next topic: [Add Traditional Bridge Routines](utorial-04-10-Configure-Traditional-Bridge-Environment)
+> Next topic: [Add Traditional Bridge Routines](Tutorial-04-10-Configure-Traditional-Bridge-Environment)
 ***
