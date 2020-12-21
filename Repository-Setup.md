@@ -28,17 +28,18 @@ By default, enabled operation endpoints are available for all structures exposed
 You can override this behavior for a specific structure by adding one or more of the following tokens to the structure’s user-defined text string or long description: 
 
 ```
-    NO_GET_ALL_ENDPOINT
-    NO_GET_ENDPOINT
-    NO_POST_ENDPOINT
-    NO_PUT_ENDPOINT
-    NO_PATCH_ENDPOINT
-    NO_DELETE_ENDPOINT
     NO_ALTERNATE_KEY_ENDPOINTS
+    NO_DELETE_ENDPOINT
+    NO_GET_ENDPOINT
+    NO_GET_ALL_ENDPOINT
+    NO_PARTIAL_KEY_ENDPOINTS
+    NO_PATCH_ENDPOINT
+    NO_POST_ENDPOINT
     NO_PROPERTY_ENDPOINTS
+    NO_PUT_ENDPOINT
 ```
 
-This causes the specified type of endpoint to be excluded from the controller that is generated for the structure.
+This causes the specified type of endpoint to be excluded from the controller that is generated for the structure, or in some cases (e.g. for property endpoints and partial key endpoints) prevents the generation of certain additional partial controller class source files.
 
 ## Defining Fields
 
