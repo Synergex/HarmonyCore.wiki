@@ -32,14 +32,15 @@ You can override this behavior for a specific structure by adding one or more of
     NO_DELETE_ENDPOINT
     NO_GET_ENDPOINT
     NO_GET_ALL_ENDPOINT
-    NO_PARTIAL_KEY_ENDPOINTS
     NO_PATCH_ENDPOINT
     NO_POST_ENDPOINT
     NO_PROPERTY_ENDPOINTS
     NO_PUT_ENDPOINT
 ```
 
-This causes the specified type of endpoint to be excluded from the controller that is generated for the structure, or in some cases (e.g. for property endpoints and partial key endpoints) prevents the generation of certain additional partial controller class source files.
+This causes the specified type of endpoint to be excluded from the controller that is generated for the structure, or in some cases (e.g. for property endpoints) prevents the generation of certain additional partial controller class source files.
+
+Note that there is no mechanism for suppressing partial key endpoints on a structure-by-structure basis, because those endpoints must be explicitly enabled on a structure-by-structure basis.
 
 ## Defining Fields
 
