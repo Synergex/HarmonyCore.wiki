@@ -36,6 +36,9 @@ So in general, we recommend that you create an `IsamDataObjectIO` object when yo
 
 * **OnException** - Invoked for exceptions that aren't related to file I/O.
 
+## Timeouts
+Timeouts can be set for your read and write operations. `DataObjectIOBase` has a writable property called `TimeoutSeconds`, which specifies the maximum about of seconds to wait for lock operations to complete. This property defaults to five seconds, and can be set to as low as one second. Operations that exceed this timeout will error out with `RecordIslocked`.
+
 ## Example Usage
 
 ### Reading
