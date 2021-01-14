@@ -13,9 +13,12 @@ The basic process is to write a class that:
 
 An example can be found in Harmony.Core.FileIO.HookableFileChannelManager which provides support for adding I/O Hooks classes in a Harmony Core environment.
 
-If you need custom file specs AND I/O hooks then you should inherit from Harmony.Core.FileIO.HookableFileChannelManager and follow the same procedure described above.
+If you need custom file specs AND I/O hooks, then you should create a custom class in `Services` and extend Harmony.Core.FileIO.HookableFileChannelManager and follow the same procedure described above.
 
-Having created the custom class you will need to make it available through dependency injection by adding code in the Startup.ConfigureServicesCustom() partial method.
+Having created the custom class, you will need to make it available through dependency injection by adding code in the Startup.ConfigureServicesCustom() partial method, like so: `services.AddSingleton<IFileChannelManager, [YourCustomClass]>()`
+
+## Hooking Channels
+By default, all channels are hooked via `IOHooks`. If you have a scenario where you do not want all operations to be hooked, you can do so with your custom class. You'll need to override the `HookChannel` method, and return `^null` on all operations you do not want to be hooked.
 
 ## What to do if you need to call remote code for translation
 The general guidance here is to not call anything slow as part of opening file channels, this operation is very latency sensitive. Instead it is recommended to produce a translation table using your existing or slightly modified code across traditional bridge. This call should only occur once and translation table should be used for subsequent file channel requests. If you already have a method that can produce this translation table you can cache it using code similar to this.
