@@ -32,6 +32,14 @@ So in general, we recommend that you create an `IsamDataObjectIO` object when yo
 
 * **OnRecordNotSame** - Invoked if your program attempts to update a record using its [GRFA](OptimisticConcurrency.md) when the record has been changed since the program last read it.
 
+* **OnInvalidOperation** - Invoked if your program issued an I/O statement that was not allowed by the mode in which the file was opened.
+
+* **OnInvalidRFA** - Invoked if your program specified an invalid RFA on an I/O operation.
+
+* **OnDeletedRecord** - Invoked if your program has a record attempting to access with an RFA has been deleted or moved.
+
+* **OnIllegalKey** - Invoked if your program's specified key name does not match a key, or the specified key index is not in the range defined for the ISAM file. This can also be invoked if your program has an implied key specification does not match a key.
+
 * **OnFileIOException** - Invoked for general Synergy file I/O exceptions that are not otherwise covered by the other handlers.
 
 * **OnException** - Invoked for exceptions that aren't related to file I/O.
