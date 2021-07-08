@@ -115,7 +115,7 @@ To build and run the simple web service, make sure you are in the same folder as
 
    ```
    cd MyApi
-   set SolutionDir = %CD%\
+   set SolutionDir=%CD%\
    ```
 
 5. Next, move into the Services.Host directory, which contains the project that defines the self-hosting program for the Harmony Core service. From there you can build the solution, like this:
