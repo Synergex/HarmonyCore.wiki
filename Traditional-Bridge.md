@@ -541,6 +541,36 @@ If the routine that you are calling returns more than one value then you will ne
 
 If the routine being called does not have any outbound data, then simply declare the return type of the wrapper methods as `@Task`.
 
+By default, Traditional Bridge uses pooled processes/connections. If you're migrating from xfServerPlus COM+ pooling, you can implement hooks for many of the same lifecycle events. This following methods can be overriden in your service wrapper class.
+
+```
+public virtual method Destroy, void
+	endparams
+proc
+	;This is called when a process/connection is about to be destroyed
+endmethod
+
+public virtual method InitServices, void
+	sp, @IServiceProvider
+proc
+	;This is called when an process/connection is handed out. The IServiceProvider will be specific to the current request
+endmethod
+
+public virtual method Recycle, @Task
+proc
+	;implement any custom logic here required to support recycling this object
+	mreturn Task.FromResult(true)
+endmethod
+
+public virtual property IsHealthy, boolean
+	method get
+	proc
+		;return false if this process/connection should be discarded rather than recycled
+		mreturn true
+	endmethod
+endproperty
+```
+
 ### Registering and Starting the Service (.NET)
 
 Once you have created a custom service class, you must register that class into the ASP.NET Core dependency injection container that is used by the Harmony Core service. This should be done in custom code in the `Startup` class in your `Services` project.
