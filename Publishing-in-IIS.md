@@ -135,6 +135,9 @@ IIS should restart your application when it sees the web.config file change, but
 
 **Note:** We have now modified the default Harmony Core project templates to cause the logs folder to be created automatically during a publish, so depending on the version of the project templates that were used to create your project you may find that the folder already exists.
 
+## Slow first request after 20 minutes of inactivity
+By default IIS will shutdown the running harmony core application if no request has been made to it in the last 20 minutes. When this happens it means the next request will take several seconds to be served. Because a harmony core server is relatively cheap to keep running at all times, the recommended approach is to increase the IIS App Pool timeout to a large number or disable timeout entirely. Instructions for this are available here https://weblogs.asp.net/owscott/why-is-the-iis-default-app-pool-recycle-set-to-1740-minutes
+
 ## Example Publish Batch File
 
 The following shows how a batch file could be used to automate the process of preparing a new deployment of your application:
