@@ -11,7 +11,7 @@ OData queries allow the consumers of the REST API to:
 * Use `$select` to specify which properties of entities are to be returned.
 * Use `$filter` to build logical expressions to restrict the entities to be returned.
 * Use `$orderby` to specify ordering criteria for collections of entities.
-* Use `$top` to constran the number of entities returned.
+* Use `$top` to constrain the number of entities returned.
 * Use `$skip` (in conjunction with `$top`) to access data `pages` with a size of their choosing.
 
 By using one or more of these capabilities it is possible for client applications to focus in on exactly the data that they need, and obtain that data with optimal performance, and without the developer of a service having to anticipate the needs of the consumers of the REST API.
