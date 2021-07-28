@@ -44,9 +44,9 @@ As the batch file executes you will see various messages confirming which source
 
 ## What Changed
 
-Enabling this feature causes an additional GET method to be generated in each of your controller classes. Here is what the new method looks like in `Services.Controllers\CustomersConroller.dbl`.
+Enabling this feature causes an additional GET method to be generated in each of your controller classes. Here is what the new method looks like in `Services.Controllers\CustomersController.dbl`.
 
-5. In Solution Explorer, double click on `Services.Controllers\CustomersConroller.dbl` to edit the file.
+5. In Solution Explorer, double click on `Services.Controllers\CustomersController.dbl` to edit the file.
 
 If you examine the class declaration you will notice the class is decorated with two attributes like this:
 
