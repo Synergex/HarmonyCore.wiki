@@ -42,7 +42,7 @@ As the batch file executes you will see various messages confirming which source
 
 ## What Changed
 
-Enabling this option causes an additional GET method to be generated in each of your controller classes. Here is what the new method looks like in `Services.Controllers\CustomersConroller.dbl`.
+Enabling this option causes an additional GET method to be generated in each of your controller classes. Here is what the new method looks like in `Services.Controllers\CustomersController.dbl`.
 
 ```
 {ODataRoute("(CustomerNumber={aCustomerNumber})")}
