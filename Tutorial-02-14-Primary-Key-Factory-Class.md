@@ -187,7 +187,7 @@ Take a few minutes to examine the code that you just copied in, and try to under
 
 The class contains three other methods, all of which are `overrides` of methods in the base class that will be called by Harmony Core at specific times.
 
-Before we describe those times, it is important that you understand the lifetime of instances of the class that you are looking at. An instance of this clss is created for each TRANSACTION that occurs in the Enfity Framework provider. In the case of a siplme POST operation that will mean that an instance of the class will be created for each operation, and the transaction for that operation will then be committed, or rolled-back if there is a problem.
+Before we describe those times, it is important that you understand the lifetime of instances of the class that you are looking at. An instance of this clss is created for each TRANSACTION that occurs in the Enfity Framework provider. In the case of a simple POST operation that will mean that an instance of the class will be created for each operation, and the transaction for that operation will then be committed, or rolled-back if there is a problem.
 
 But in other scenarios, perhaps in custom code endpoints that might be added to a service, it is possible that a transaction could be used to create many different records, of different types, and in that case a single instance of this class would be used to service all of the operations within that transaction.
 
