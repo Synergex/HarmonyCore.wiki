@@ -93,7 +93,7 @@ The sample code above was taken from `CustomersController.dbl`, and as you can s
 We left a little bit of code that we left at the top of the procedure division does two things:
 
 * It checks the value of `ModelState.IsValid` and if false returns an error.
-  * Code that has already executed in the ASP.NET Core pipeline has already insppected the inbound data from the client, and if that data is determined to be invalid for any reason then ModelState.IsValid is set to false. By returning `ValidationHelper.ReturnValidationError(ModelState)` we ensure that the client will recieve an `HTTP 400 (bad request)` response, and also that information about the invalid data will be included in the body of the response to the client.
+  * Code that has already executed in the ASP.NET Core pipeline has already inspected the inbound data from the client, and if that data is determined to be invalid for any reason then ModelState.IsValid is set to false. By returning `ValidationHelper.ReturnValidationError(ModelState)` we ensure that the client will recieve an `HTTP 400 (bad request)` response, and also that information about the invalid data will be included in the body of the response to the client.
 
 * It assigns the value of `aCustomerNumber` from the URL to the equivalent property in the `aCustomer` data object.
   * This ensures that if the client passes different customer numbers in the URL and request body, the value in the URL is used.
