@@ -158,7 +158,7 @@ You will notice that:
 
 17. In the request body, change the JSON patch document so that it looks like this:
 
-    ```
+```
    [
      {
        "op": "replace",
@@ -176,7 +176,7 @@ You will notice that:
        "value": "95747"
      }
    ]
-    ```
+```
 
 First, let's examine the current data for customer 1.
 
