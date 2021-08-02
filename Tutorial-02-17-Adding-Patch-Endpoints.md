@@ -83,7 +83,7 @@ endmethod
 The sample code above was taken from `CustomersController.dbl`, and as you can see the code accepts two parameters:
 
 * A parameter named aCustomerNumber which is the primary key value for the entity to be patched.
-  * Notice that the parameter is decorated with an attribute `{FromODataUri}`, indicating that the data must be provided via a URL prarmeter of the HTTP request.
+  * Notice that the parameter is decorated with an attribute `{FromODataUri}`, indicating that the data must be provided via a URL parameter of the HTTP request.
 
 * A parameter named `aCustomer` which is a JSON Patch Document of type customer containing the change instructions that are to be applied to the existing customer entity.
   * Notice that the parameter is decorated with an attribute `{FromBody}`, indicating that the patch document must be provided via the body of the HTTP request.
