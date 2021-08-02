@@ -2,7 +2,7 @@
 
 # Review: Building a Service Step-by-Step
 
-if you followed this tutorial all the way through, you should now have a good understanding of what data-centric Harmony Core OData RESTful web services can do. But this is only the beginning of the story, we have only examined the core things that you can get for free if you have a well-configured repository, and based on automated code generation. There are many other things that you can do in a Harmony Core environment, including, but not limited to:
+If you followed this tutorial all the way through, you should now have a good understanding of what data-centric Harmony Core OData RESTful web services can do. But this is only the beginning of the story, we have only examined the core things that you can get for free if you have a well-configured repository, and based on automated code generation. There are many other things that you can do in a Harmony Core environment, including, but not limited to:
 
 * Adding custom OData endpoints based on custom code to access data in other ways.
 * Adding code-centric services by writing custom business logic in .NET.
