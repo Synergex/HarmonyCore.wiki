@@ -156,7 +156,7 @@ You will notice that:
 
 16. Change the value of the `CustomerNumber` parameter in the URL to `1`.
 
-17. In the request body, change the JSON patch document so that it looks like this:\
+17. In the request body, change the JSON patch document so that it looks like this:
 
     ```
    [
