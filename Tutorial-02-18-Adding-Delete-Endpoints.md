@@ -72,7 +72,7 @@ endmethod
 
 The sample code above was taken from `CustomersController.dbl`, and as you can see the code accepts a single parameter, which is the primary key value for the entity to be deleted.
 
-Note that the parameter is decorated with an attribute `{FromODataUri}`, indicating that the data must be provided via a URL prarmeter of the HTTP request.
+Note that the parameter is decorated with an attribute `{FromODataUri}`, indicating that the data must be provided via a URL parameter of the HTTP request.
 
 If the entities primary key included multiple segments then additional parameters would be present.
 
