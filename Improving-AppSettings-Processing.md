@@ -4,7 +4,7 @@ Earlier versions of the solution templates contained code that did not operate a
 
 # Determining if Your Code Needs Fixing
 
-To determine if your code needs this fix to be applied, look in your Services.Data project directory and edit the file called AppSettings.dbl. If you look towards the end of that file and find a class named `EnvironmentVatiable` that looks like this:
+To determine if your code needs this fix to be applied, look in your Services.Models project directory and edit the file called AppSettings.dbl. If you look towards the end of that file and find a class named `AppEnvironmentVariable` that looks like this:
 
 ```
     ;;; <summary>
@@ -107,7 +107,7 @@ The `HttpPort` and `HttpsPort` settings were never used and can be removed, and 
       }
     }
 ```
-## Correcting the Data in Other Files
+## Correcting the Data in Other AppSettings Files
 
 If your environment includes appsettings files for other environments, such as appsettings.Development.json or appsettings.Production.json, then apply similar changes to those files also.
  
