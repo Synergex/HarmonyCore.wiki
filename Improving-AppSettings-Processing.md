@@ -2,7 +2,7 @@ The [Harmony Core SolutionTemplates](Solution-Templates) include code and sample
 
 Earlier versions of the solution templates contained code that did not operate as intended, and this document contains instructions on how to alter the supplied code to provide a fully working solution.
 
-# Determining if the Fix is Required
+# Determining if Code Needs Fixing
 
 To determine if your code needs this fix to be applied, look in your Services.Data project directory and edit the file called AppSettings.dbl. If you look towards the end of that file and find a class named `EnvironmentVatiable` that looks like this:
 
@@ -27,7 +27,7 @@ To determine if your code needs this fix to be applied, look in your Services.Da
 
 Then your code needs updating. If the class is not present then your code has already been fixed.
 
-# Applying the Fix
+# Fixing the Code
 
 ## Correcting the Code in AppSettings.dbl
 
@@ -77,36 +77,37 @@ To this:
 
 The file as originally shipped looked like this:
 ```
-{
-  "AppSettings": {
-    "HttpPort": 80,
-    "HttpsPort": 443,
-    "EnvironmentVariables": [
-      {
-        "Name": "HARMONY_TOKEN_DURATION",
-        "Value": "1"
-      },
-      {
-        "Name": "HARMONY_LOG_LEVEL",
-        "Value": "2"
+    {
+      "AppSettings": {
+        "HttpPort": 80,
+        "HttpsPort": 443,
+        "EnvironmentVariables": [
+          {
+            "Name": "HARMONY_TOKEN_DURATION",
+            "Value": "1"
+          },
+          {
+            "Name": "HARMONY_LOG_LEVEL",
+            "Value": "2"
+          }
+        ]
       }
-    ]
-  }
-}
+    }
 ```
 The `HttpPort` and `HttpsPort` settings were never used and can be removed, and the `EnvironmentVariables` section must now be changed form being an array of objects with `Name` and `Value` properties to an array of named properties. 
 
 2. Alter the content of the file to look like this:
 ```
-{
-  "AppSettings": {
-    "EnvironmentVariables": {
-        "HARMONY_TOKEN_DURATION": "1",
-        "HARMONY_LOG_LEVEL": "2"
+    {
+      "AppSettings": {
+        "EnvironmentVariables": {
+          "HARMONY_TOKEN_DURATION": "1",
+          "HARMONY_LOG_LEVEL": "2"
+        }
+      }
     }
-  }
-}
 ```
+## Correcting the Data in Other Files
 
-## Correcting the Data in appsettings.Development.json
-
+If your environment includes appsettings files for other environments, such as appsettings.Development.json or appsettings.Production.json, then apply similar changes to those files also.
+ 
