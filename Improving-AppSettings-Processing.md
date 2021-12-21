@@ -28,3 +28,50 @@ To determine if your code needs this fix to be applied, look in your Services.Da
 Then your code needs updating. If the class is not present then your code has already been fixed.
 
 # Applying the Fix
+
+## Correcting the Code in AppSettings.dbl
+
+1. Edit `Services.Models\AppSettings.dbl` and remove the definition of the `EnvironmentVariable` class (shown above).
+
+2. Change the definition of the `EnvironmentVariables` property from this:
+```
+    public readwrite property EnvironmentVariables, @List<AppEnvironmentVariable>, new List<AppEnvironmentVariable>()
+```
+To this
+```
+    public readwrite property EnvironmentVariables, @Dictionary<string,string>, new Dictionary<string, string>()
+```
+
+3. Change the code in the public method `ProcessEnvironmentVariables` from this:
+
+```
+    if (EnvironmentVariables.Count > 0)
+    begin
+        data ev, @AppEnvironmentVariable
+        foreach ev in EnvironmentVariables
+        begin
+            data sts, int
+            xcall setlog(ev.Name,ev.Value,sts)
+        end
+    end
+```
+
+To this:
+
+```
+    if (EnvironmentVariables.Count > 0)
+    begin
+        data ev, @KeyValuePair<string,string>
+        foreach ev in EnvironmentVariables
+        begin
+            data sts, int
+            xcall setlog(ev.Key,ev.Value,sts)
+        end
+    end
+```
+4. Save and close the source file.
+
+## Correcting the Data in appsettings.json
+
+## Correcting the Data in appsettings.Development.json
+
