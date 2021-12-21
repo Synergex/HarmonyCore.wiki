@@ -2,7 +2,7 @@ The [Harmony Core SolutionTemplates](Solution-Templates) include code and sample
 
 Earlier versions of the solution templates contained code that did not operate as intended, and this document contains instructions on how to alter the supplied code to provide a fully working solution.
 
-# Determining if Code Needs Fixing
+# Determining if Your Code Needs Fixing
 
 To determine if your code needs this fix to be applied, look in your Services.Data project directory and edit the file called AppSettings.dbl. If you look towards the end of that file and find a class named `EnvironmentVatiable` that looks like this:
 
