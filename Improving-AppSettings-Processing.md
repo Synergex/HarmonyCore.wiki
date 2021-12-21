@@ -2,7 +2,7 @@ The [Harmony Core SolutionTemplates](Solution-Templates) include code and sample
 
 Earlier versions of the solution templates contained code that did not operate as intended, and this document contains instructions on how to alter the supplied code to provide a fully working solution.
 
-# Determining If The Fix is Required
+# Determining if the Fix is Required
 
 To determine if your code needs this fix to be applied, look in your Services.Data project directory and edit the file called AppSettings.dbl. If you look towards the end of that file and find a class named `EnvironmentVatiable` that looks like this:
 
@@ -72,6 +72,41 @@ To this:
 4. Save and close the source file.
 
 ## Correcting the Data in appsettings.json
+
+1. Edit the file `Services.Host\appsettings.json`
+
+The file as originally shipped looked like this:
+```
+{
+  "AppSettings": {
+    "HttpPort": 80,
+    "HttpsPort": 443,
+    "EnvironmentVariables": [
+      {
+        "Name": "HARMONY_TOKEN_DURATION",
+        "Value": "1"
+      },
+      {
+        "Name": "HARMONY_LOG_LEVEL",
+        "Value": "2"
+      }
+    ]
+  }
+}
+```
+The `HttpPort` and `HttpsPort` settings were never used and can be removed, and the `EnvironmentVariables` section must now be changed form being an array of objects with `Name` and `Value` properties to an array of named properties. 
+
+2. Alter the content of the file to look like this:
+```
+{
+  "AppSettings": {
+    "EnvironmentVariables": {
+        "HARMONY_TOKEN_DURATION": "1",
+        "HARMONY_LOG_LEVEL": "2"
+    }
+  }
+}
+```
 
 ## Correcting the Data in appsettings.Development.json
 
