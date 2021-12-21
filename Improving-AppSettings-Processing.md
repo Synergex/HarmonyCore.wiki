@@ -31,7 +31,7 @@ Then your code needs updating. If the class is not present then your code has al
 
 ## Correcting the Code in AppSettings.dbl
 
-1. Edit `Services.Models\AppSettings.dbl` and remove the definition of the `EnvironmentVariable` class (shown above).
+1. Edit `Services.Models\AppSettings.dbl` and remove the definition of the `AppEnvironmentVariable` class (shown above).
 
 2. Change the definition of the `EnvironmentVariables` property from this:
 ```
@@ -94,7 +94,7 @@ The file as originally shipped looked like this:
       }
     }
 ```
-The `HttpPort` and `HttpsPort` settings were never used and can be removed, and the `EnvironmentVariables` section must now be changed form being an array of objects with `Name` and `Value` properties to an array of named properties. 
+The `HttpPort` and `HttpsPort` settings were never used and can be removed, and the `EnvironmentVariables` section must now be changed from being an array of objects with `Name` and `Value` properties to an array of named string properties. 
 
 2. Alter the content of the file to look like this:
 ```
@@ -109,5 +109,5 @@ The `HttpPort` and `HttpsPort` settings were never used and can be removed, and 
 ```
 ## Correcting the Data in Other AppSettings Files
 
-If your environment includes appsettings files for other environments, such as appsettings.Development.json or appsettings.Production.json, then apply similar changes to those files also.
+If your environment includes configuration files for other environments (e.g. appsettings.Development.json or appsettings.Production.json) then apply similar changes to those files also.
  
