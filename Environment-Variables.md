@@ -105,62 +105,30 @@ By default, the appsettings.json files are used to configure the verbosity ports
 ```
   {
     "AppSettings": {
-      "HttpPort": 80,
-      "HttpsPort": 443,
-      "EnvironmentVariables": [
-        {
-          "Name": "HARMONY_TOKEN_DURATION",
-          "Value": "1"
-        },
-        {
-          "Name": "HARMONY_LOG_LEVEL",
-          "Value": "2"
-        }
-      ]
+      "EnvironmentVariables": {
+        "HARMONY_TOKEN_DURATION": "1",
+        "HARMONY_LOG_LEVEL": "2"
+      }
     }
-}
+  }
 ```
 
 While the appsettings.Development.json contains:
 
 ```
-{
-  "AppSettings": {
-    "HttpPort": 8085,
-    "HttpsPort": 8086,
-    "EnvironmentVariables": [
-      {
-        "Name": "HARMONY_TOKEN_DURATION",
-        "Value": "8767"
-      },
-      {
-        "Name": "HARMONY_LOG_LEVEL",
-        "Value": "6"
+  {
+    "AppSettings": {
+      "EnvironmentVariables": {
+        "HARMONY_TOKEN_DURATION": "1",
+        "HARMONY_LOG_LEVEL": "6"
       }
-    ]
+    }
   }
-}
 ```
 
-Harmony Core, like many .NET Core applications, uses configuration settings in appsettings.json files. The `Startup` class that’s generated for a Harmony Core web service turns settings in appsettings.json into logicals. For example, the following code from an appsettings.json file sets HARMONY_LOG_LEVEL to 2:
+Harmony Core, like many .NET Core applications, uses configuration settings in appsettings.json files. The `Startup` class that’s generated for a Harmony Core web service includes code that processes the EnvironmentVariables section of the appsettings.json file and sets actual environment variables in the hosting applications runtime environment.
 
-```
-{
-  "AppSettings": {
-    "EnvironmentVariables": [
-      {
-        "Name": "HARMONY_TOKEN_DURATION",
-        "Value": "1"
-      },
-      {
-        "Name": "HARMONY_LOG_LEVEL",
-        "Value": "2"
-      }
-    ]
-  }
-}
-```
-The settings file that is used is determined by the value of the environment variable `ASPNETCORE_ENVIRONMENT`, which is set in the `Services.Host` Visual Studio project to a value of `Development`, thus causing the `appsettings.Development,json` file to be used.
+The settings file that is used is determined by the value of the environment variable `ASPNETCORE_ENVIRONMENT`, which is set in the `Services.Host` Visual Studio project to a value of `Development`, thus causing the `appsettings.Development.json` file to be used.
 
 When your service is started outside of the Visual Studio environment, this environment variable would not be present (unless you set it yourself), and so the `appsettings.json` file would be used.
 
