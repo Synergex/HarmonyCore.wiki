@@ -47,6 +47,9 @@ So in general, we recommend that you create an `IsamDataObjectIO` object when yo
 ## Timeouts
 Timeouts can be set for your read and write operations. `DataObjectIOBase` has a writable property called `TimeoutSeconds`, which specifies the maximum about of seconds to wait for lock operations to complete. This property defaults to five seconds, and can be set to as low as one second. Operations that exceed this timeout will error out with `RecordIslocked`.
 
+## OpenVMS
+With a default install of xfServer on OpenVMS there is a limit of 256 channels open per connection. If you're connecting to an OpenVMS xfServer instance you may run out of channels inside the EF Core Provider. Inside the Harmony Core file channel manager we have a soft limit before file channels will be scavenged but this limit is higher than 256. The best way to solve file open issues in this case is to edit synergy_startup.com on the vms machine to increase the /file_limit from 256 to 1024. 
+
 ## Example Usage
 
 ### Reading
