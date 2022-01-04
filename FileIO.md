@@ -50,6 +50,8 @@ Timeouts can be set for your read and write operations. `DataObjectIOBase` has a
 ## OpenVMS - SYNERGEX.SYNERGYDE.SYNIOEXCEPTION: Too many files open
 With a default install of xfServer on OpenVMS there is a limit of 256 channels open per connection. If you're connecting to an OpenVMS xfServer instance you may run out of channels inside the EF Core Provider. Inside the Harmony Core file channel manager we have a soft limit before file channels will be scavenged but this limit is higher than 256. The best way to solve file open issues in this case is to edit synergy_startup.com on the vms machine to increase the /file_limit from 256 to 1024. 
 
+The channel soft limit can be controlled by setting `Harmony.Core.FileIO.FileChannelManager.SoftChannelLimit` to a number between 1 and 1024 during startup before the FileChannelManager is initialized.
+
 ## Example Usage
 
 ### Reading
