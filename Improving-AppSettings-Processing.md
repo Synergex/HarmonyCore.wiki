@@ -7,22 +7,22 @@ Earlier versions of the solution templates contained code that did not operate a
 To determine if your code needs this fix to be applied, look in your Services.Models project directory and edit the file called AppSettings.dbl. If you look towards the end of that file and find a class named `AppEnvironmentVariable` that looks like this:
 
 ```
+;;; <summary>
+;;; Represents a aingle environment variable.
+;;; </summary>
+public class AppEnvironmentVariable
+
     ;;; <summary>
-    ;;; Represents a aingle environment variable.
+    ;;; The name of the environment variable.
     ;;; </summary>
-    public class AppEnvironmentVariable
+    public readwrite property Name, string
 
-        ;;; <summary>
-        ;;; The name of the environment variable.
-        ;;; </summary>
-        public readwrite property Name, string
+    ;;; <summary>
+    ;;; The value of the environment variable.
+    ;;; </summary>
+    public readwrite property Value, string
 
-        ;;; <summary>
-        ;;; The value of the environment variable.
-        ;;; </summary>
-        public readwrite property Value, string
-
-    endclass
+endclass
 ```
 
 Then your code needs updating. If the class is not present then your code has already been fixed.
@@ -35,39 +35,33 @@ Then your code needs updating. If the class is not present then your code has al
 
 2. Change the definition of the `EnvironmentVariables` property from this:
 ```
-    public readwrite property EnvironmentVariables, @List<AppEnvironmentVariable>, new List<AppEnvironmentVariable>()
+public readwrite property EnvironmentVariables, @List<AppEnvironmentVariable>, new List<AppEnvironmentVariable>()
 ```
 To this
 ```
-    public readwrite property EnvironmentVariables, @Dictionary<string,string>, new Dictionary<string, string>()
+public readwrite property EnvironmentVariables, @Dictionary<string,string>, new Dictionary<string, string>()
 ```
 
 3. Change the code in the public method `ProcessEnvironmentVariables` from this:
 
 ```
-    if (EnvironmentVariables.Count > 0)
-    begin
-        data ev, @AppEnvironmentVariable
-        foreach ev in EnvironmentVariables
-        begin
-            data sts, int
-            xcall setlog(ev.Name,ev.Value,sts)
-        end
-    end
+data ev, @AppEnvironmentVariable
+foreach ev in EnvironmentVariables
+begin
+    data sts, int
+    xcall setlog(ev.Name,ev.Value,sts)
+end
 ```
 
 To this:
 
 ```
-    if (EnvironmentVariables.Count > 0)
-    begin
-        data ev, @KeyValuePair<string,string>
-        foreach ev in EnvironmentVariables
-        begin
-            data sts, int
-            xcall setlog(ev.Key,ev.Value,sts)
-        end
-    end
+data ev, @KeyValuePair<string,string>
+foreach ev in EnvironmentVariables
+begin
+    data sts, int
+    xcall setlog(ev.Key,ev.Value,sts)
+end
 ```
 4. Save and close the source file.
 
@@ -77,22 +71,22 @@ To this:
 
 The file as originally shipped looked like this:
 ```
-    {
-      "AppSettings": {
-        "HttpPort": 80,
-        "HttpsPort": 443,
-        "EnvironmentVariables": [
-          {
-            "Name": "HARMONY_TOKEN_DURATION",
-            "Value": "1"
-          },
-          {
-            "Name": "HARMONY_LOG_LEVEL",
-            "Value": "2"
-          }
-        ]
+{
+  "AppSettings": {
+    "HttpPort": 80,
+    "HttpsPort": 443,
+    "EnvironmentVariables": [
+      {
+        "Name": "HARMONY_TOKEN_DURATION",
+        "Value": "1"
+      },
+      {
+        "Name": "HARMONY_LOG_LEVEL",
+        "Value": "2"
       }
-    }
+    ]
+  }
+}
 ```
 The `HttpPort` and `HttpsPort` settings were never used and can be removed, and the `EnvironmentVariables` section must now be changed from being an array of objects with `Name` and `Value` properties to an array of named string properties. 
 
