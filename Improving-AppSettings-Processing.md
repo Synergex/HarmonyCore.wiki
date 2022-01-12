@@ -104,4 +104,35 @@ The `HttpPort` and `HttpsPort` settings were never used and can be removed, and 
 ## Correcting the Data in Other AppSettings Files
 
 If your environment includes configuration files for other environments (e.g. appsettings.Development.json or appsettings.Production.json) then apply similar changes to those files also.
+
+For example, in the sample environment created from the Harmony Core solution templates, you would have a file named `appsettings.Development.json` and would need to change this:
+```
+{
+  "AppSettings": {
+    "HttpPort": 8085,
+    "HttpsPort": 8086,
+    "EnvironmentVariables": [
+      {
+        "Name": "HARMONY_TOKEN_DURATION",
+        "Value": "8767"
+      },
+      {
+        "Name": "HARMONY_LOG_LEVEL",
+        "Value": "6"
+      }
+    ]
+  }
+}
+```
+To this:
+```
+{
+  "AppSettings": {
+    "EnvironmentVariables": {
+      "HARMONY_TOKEN_DURATION": "8767",
+      "HARMONY_LOG_LEVEL": "6"
+    }
+  }
+}
+```
  
