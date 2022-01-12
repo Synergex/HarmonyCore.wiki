@@ -92,14 +92,14 @@ The `HttpPort` and `HttpsPort` settings were never used and can be removed, and 
 
 2. Alter the content of the file to look like this:
 ```
-    {
-      "AppSettings": {
-        "EnvironmentVariables": {
-          "HARMONY_TOKEN_DURATION": "1",
-          "HARMONY_LOG_LEVEL": "2"
-        }
-      }
+{
+  "AppSettings": {
+    "EnvironmentVariables": {
+      "HARMONY_TOKEN_DURATION": "1",
+      "HARMONY_LOG_LEVEL": "2"
     }
+  }
+}
 ```
 ## Correcting the Data in Other AppSettings Files
 
