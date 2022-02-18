@@ -21,7 +21,7 @@ For Harmony Core development you will need the following components installed on
 
 * [CodeGen](https://github.com/Synergex/CodeGen/releases).
   * Always use the latest version of CodeGen for Harmony Core development.
-  * See the [CodeGen documentation](http://codegen.synergex.com/help/) for information on installing and updating CodeGen. 
+  * See the [CodeGen documentation](http://codegen.synergex.com) for information on installing and updating CodeGen. 
   * To determine which version of CodeGen is on your machine, enter the following at a Windows command prompt:
     ```
     codegen -checkversion
