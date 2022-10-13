@@ -8,15 +8,15 @@ Using the [harmonycore](Solution-Templates#the-harmonycore-template) template is
 
 ## Creating the New Solution
 
-In the following steps, you will create a new development solution from the `harmonycore` template. The template provides the overall solution and project infrastructure is needed to create a custom Harmony Core service and has all of the project and Nuget package references that you might need already in place, but the regen batch file is in a pristine state, and the solution does not contain any pre-generated code. When using this template you are responsible for specifying the data structures and features that your service will have.
+In the following steps, you will create a new development solution from the `harmonycore` template. The template provides the overall solution and project infrastructure that is needed to create a custom Harmony Core service, and it has all of the project and NuGet package references that you might need already in place, but the regen batch file is in a pristine state, and the solution does not contain any pre-generated code. When using this template, you are responsible for specifying the data structures and features that your service will have.
 
-To use the template to create a new solution you use a command similar to this:
+To use the template to create a new solution, you use a command similar to this:
 
 ```
 dotnet new harmonycore [-o <folderName>] [-n <solutionName>]
 ```
 
-The optional `-o <folderName>` allows you to create a new subfolder for the solution, by default the solution will be created in the current folder. The name of the new solution will be the same as the name of the containing folder, but you can override it by specifying the `-n <solutionName>` option to provide a custom name for the solution.
+The optional `-o <folderName>` allows you to create a new subfolder for the solution. By default the solution will be created in the current folder. The name of the new solution will be the same as the name of the containing folder, but you can override it by specifying the `-n <solutionName>` option to provide a custom name for the solution.
 
 To create a new solution:
 
@@ -85,7 +85,7 @@ Unlike when using the `harmonydemo` template, the code in the projects generated
 
 Having used the `dotnet` command-line tool to create your new development solution you can now work in Visual Studio. 
 
-3. Start Visual Studio 2019
+3. Start Visual Studio 2022
 
 4. Use the `Open a Project or Solution` option to open the new solution.
 
@@ -95,7 +95,7 @@ Having used the `dotnet` command-line tool to create your new development soluti
 
 You should see something like this:
 
-![Harmony Core Logo](images/CoreTemplateProjects.png)
+![Solution Explorer](images/CoreTemplateProjects.png)
 
 ## Customizing the Service
 
