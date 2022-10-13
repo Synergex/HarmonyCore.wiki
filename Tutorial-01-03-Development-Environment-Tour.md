@@ -2,19 +2,19 @@
 
 # Development Environment Tour
 
-In the [previous module](Tutorial-01-02-Creating-a-Demo-Service) of this tutorial, you used the [harmonydemo](Solution-Templates#the-harmonydemo-template) solution template to create a new yet fully configured Harmony Core development solution, which you then compiled, executed, and tested the web services exposed by that solution.
+In the [previous module](Tutorial-01-02-Creating-a-Demo-Service) of this tutorial, you used the [harmonydemo](Solution-Templates#the-harmonydemo-template) solution template to create a new yet fully configured Harmony Core development solution, and you then compiled, executed, and tested the web services exposed by that solution.
 
 In this module, you will explore the solution that was created in order to get an overall understanding of how a Harmony Core development environment is structured.
 
-1. Start Visual Studio and open the solution that you created in the previous module. IF you followed the instructions closely you are looking for a solution named `MyApi\MyApi.sln`.
+1. Start Visual Studio and open the solution that you created in the previous module. IF you followed the instructions closely, you are looking for a solution named `MyApi\MyApi.sln`.
 
 2. If you can't already see the `Solution Explorer` window, select `View > Solution Explorer` from the menu.
 
-In the solution explorer, you will find the following items. The items are discussed here in a logical order, not in the order that they appear within the IDE.
+In the Solution Explorer, you will find the following items. The items are discussed here in a logical order, not in the order that they appear within the IDE.
 
 ## Repository Project
 
-This is a Synergy repository project. You will find that the project contains the repository schema for the Harmony Core sample repository. When the project is built the schema file is loaded into the repository ISAM files. Several of the other projects in the solution have a `reference` to the repository project, providing access to the underlying repository data.
+This is a Synergy repository project. You will find that the project contains the repository schema for the Harmony Core sample repository. When the project is built, the schema file is loaded into the repository ISAM files. Several of the other projects in the solution have a `reference` to the repository project, providing access to the underlying repository data.
 
 ## Services.Models Project
 
@@ -26,15 +26,15 @@ You will also see a file named `DbContext.dbl` which contains a class that is an
 
 The DbContext is declared as a “service” in the ASP.NET Web API environment, and instances of it are provided (via dependency injection) to the controller classes that make comprise the RESTful Web Services environment. This is all configured in the startup class, which you will see very soon.
 
-If you examine the code in any of the web service controller classes, you will notice the DBContext being used to access the actual data at runtime.
+If you examine the code in any of the web service controller classes, you will notice the DbContext being used to access the actual data at runtime.
 
 ## Services.Controllers Project
 
 The `Services.Controllers` project hosts the web service controller classes that in turn expose the individual endpoints of your web service. The controller classes are named after the entity types that they represent.
 
-If you have ever worked in an ASP.NET MVC or ASP.NET Web API environment then you will already be familiar with the concept of controller classes, which are the place where the individual operations (the URL’s or “endpoints”) of a web application or service are implemented. The same is true here.
+If you have ever worked in an ASP.NET MVC or ASP.NET Web API environment, you will already be familiar with the concept of controller classes, which are the place where the individual operations (the URL’s or “endpoints”) of a web application or service are implemented. The same is true here.
 
-Each of the controller classes has a constructor which receives an instance of the DbContext object via dependency injection and stores the reference in a local instance variable for subsequent use by the various methods in the controller.
+Each of the controller classes has a constructor that receives an instance of the DbContext object via dependency injection and stores the reference in a local instance variable for subsequent use by the various methods in the controller.
 
 The endpoints that are exposed by methods in these controller classes are directly determined by various options that you can select in the regen.bat file before generating code.
 
@@ -62,7 +62,7 @@ This class is responsible for configuring the whole ASP.NET Core MVC, Web API an
 
 The term self-hosting refers to the fact that in .NET Core environments, web applications are typically hosted within a custom application that you also write. In most cases, this will be a simple console application. Even if you ultimately plan to host your services in a web server such as Internet Information Server (IIS), you will still need to generate a self-hosting application, and that application will in-turn be hosted and managed by IIS.
 
-Of course, you are not expected to implement the functionality of a web server yourself, that functionality is provided by the ASP.NET Core environment in the form of a web server called Kestrel. You simply write an application that uses Kestrel to host an instance of your web site and/or services.
+Of course, you are not expected to implement the functionality of a web server yourself. That functionality is provided by the ASP.NET Core environment in the form of a web server called Kestrel. You simply write an application that uses Kestrel to host an instance of your web site and/or services.
 
 The `Services.Host` project contains such generated self-hosting code.
 
@@ -78,14 +78,13 @@ The `TraditionalBridge` project is a traditional Synergy console application pro
 
 Remember that Harmony Core is a .NET Core application, and much of the functionality comes from various NuGet packages that are referenced by the various projects in the solution.
 
-At the time of writing (May 2020) these are the NuGet packages that are used to build a Harmony Core service:
+At the time of writing (Oct 2022) these are the NuGet packages that are used to build a Harmony Core service:
 
 ```
 Harmony.Core
 Harmony.Core.AspNetCore
 Harmony.Core.EF
 Harmony.Core.OData
-HarmonyCore.CodeDomProvider
 IdentityModel
 IdentityServer4.AccessTokenValidation
 Microsoft.AspNetCore.Cors
@@ -93,12 +92,9 @@ Microsoft.AspNetCore.Http.Abstractions
 Microsoft.AspNetCore.HttpsPolicy
 Microsoft.AspNetCore.JsonPatch
 Microsoft.AspNetCore.Mvc.NewtonsoftJson
-Microsoft.AspNetCore.Mvc.Versioning
-Microsoft.AspNetCore.OData.Versioning.ApiExplorer
-Microsoft.AspNetCore.SignalR
 Microsoft.EntityFrameworkCore
 Microsoft.IdentityModel.Tokens
-Microsoft.NET.Test.SDK
+Microsoft.NET.Test.Sdk
 Microsoft.VisualStudio.Threading
 Nito.AsyncEx
 SSH.NET
@@ -140,7 +136,7 @@ This folder contains CodeGen templates that are primarily used to generate code 
 
 ## SampleData Folder
 
-There is one folder that is not shown by looking at the Visual Studio solution, which is the `SampleData` folder, which contains sample data that matches the metadata defined in the Harmony Core sample repository.
+There is one folder that is not shown by looking at the Visual Studio solution. This is the `SampleData` folder, which contains sample data that matches the metadata defined in the Harmony Core sample repository.
 
 The sample data is shipped as sequential files (with a .txt file extension), and you will notice that XDL files are also present to describe the five main ISAM files that comprise the sample data. As currently configured, code in the self-hosting environment is used to create new instances of the data files each time the service starts, and delete those data files when the service terminates. This ensures that consistent data is exposed by the service, for testing purposes, each time the service starts.
 
