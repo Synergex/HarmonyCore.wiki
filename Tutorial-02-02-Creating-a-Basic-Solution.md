@@ -83,15 +83,15 @@ Unlike when using the `harmonydemo` template, the code in the projects generated
 
 ## Opening the Solution in Visual Studio
 
-Having used the `dotnet` command-line tool to create your new development solution you can now work in Visual Studio. 
+Having used the `dotnet` command-line tool to create your new development solution, you can now work in Visual Studio. 
 
-3. Start Visual Studio 2022
+3. Start Visual Studio 2022.
 
 4. Use the `Open a Project or Solution` option to open the new solution.
 
-5. Go to Solution Explorer. If you can't see Explorer, select `View -> Solution Explorer` from the menu.
+5. Go to Solution Explorer. If you can't see Solution Explorer, select `View -> Solution Explorer` from the menu.
 
-6. If the contents of the Solution Explorer are expanded, start by clicking the `Collapse All` button.
+6. If the contents of the Solution Explorer are expanded, start by clicking the `Collapse All` button on the Solution Explorer toolbar.
 
 You should see something like this:
 
