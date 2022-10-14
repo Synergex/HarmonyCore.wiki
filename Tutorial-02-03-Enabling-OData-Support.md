@@ -67,6 +67,9 @@ The code generation batch file defines various options that determine what sourc
 
    ```
    rem set ENABLE_ODATA_ENVIRONMENT=YES
+   rem set EF_PROVIDER_MYSQL=-define EF_PROVIDER_MYSQL
+   rem set NO_CUSTOM_PLURALIZATION=-ncp
+   rem set GLOBAL_MODELSTATE_FILTER=-define GLOBAL_MODELSTATE_FILTER
    rem set ENABLE_SELF_HOST_GENERATION=YES
    rem set ENABLE_CREATE_TEST_FILES=-define ENABLE_CREATE_TEST_FILES
    rem set DO_NOT_SET_FILE_LOGICALS=-define DO_NOT_SET_FILE_LOGICALS
@@ -74,6 +77,7 @@ The code generation batch file defines various options that determine what sourc
    rem set ENABLE_GET_ONE=-define ENABLE_GET_ONE
    rem set ENABLE_POSTMAN_TESTS=YES
    rem set ENABLE_ALTERNATE_KEYS=-define ENABLE_ALTERNATE_KEYS
+   rem set ENABLE_PARTIAL_KEYS=-define ENABLE_PARTIAL_KEYS
    rem set ENABLE_COUNT=-define ENABLE_COUNT
    rem set ENABLE_PROPERTY_ENDPOINTS=-define ENABLE_PROPERTY_ENDPOINTS
    rem set ENABLE_SELECT=-define ENABLE_SELECT
@@ -93,6 +97,7 @@ The code generation batch file defines various options that determine what sourc
    rem set ENABLE_CUSTOM_AUTHENTICATION=-define ENABLE_CUSTOM_AUTHENTICATION
    rem set ENABLE_FIELD_SECURITY=-define ENABLE_FIELD_SECURITY
    rem set ENABLE_SIGNALR=-define ENABLE_SIGNALR
+   rem set ENABLE_TYPESCRIPT_GENERATION=YES
    rem set ENABLE_UNIT_TEST_GENERATION=YES
    rem set ENABLE_CASE_SENSITIVE_URL=-define ENABLE_CASE_SENSITIVE_URL
    rem set ENABLE_CORS=-define ENABLE_CORS
@@ -100,17 +105,17 @@ The code generation batch file defines various options that determine what sourc
    rem set ENABLE_OVERLAYS=-f o
    rem set ENABLE_ALTERNATE_FIELD_NAMES=-af
    rem set ENABLE_READ_ONLY_PROPERTIES=-define ENABLE_READ_ONLY_PROPERTIES
-   rem set ENABLE_TRADITIONAL_BRIDGE_GENERATION=YES
    rem set ENABLE_XFSERVERPLUS_MIGRATION=YES
    rem set ENABLE_XFSERVERPLUS_MODEL_GENERATION=YES
-   rem set ENABLE_BRIDGE_SAMPLE_DISPATCHERS=-define ENABLE_BRIDGE_SAMPLE_DISPATCHERS
+   rem set ENABLE_XFSERVERPLUS_METHOD_STUBS=YES
    rem set ENABLE_BRIDGE_OPTIONAL_PARAMETERS=YES
+   rem set ENABLE_NEWTONSOFT=-define ENABLE_NEWTONSOFT
    ```
 
 Each of these options is used to enable or disable some feature, or some functionality within the resulting RESTful web service. Each of these options does one of two things:
 
-* Cause additional source files to be generated.
-* Cause some change in the content of the files being generated.
+* Causes additional source files to be generated.
+* Causes some change in the content of the files being generated.
 
 ## Selecting Options for a Basic OData Environment
 
@@ -138,45 +143,53 @@ The next step is to select the specific options needed to get a basic OData envi
 As the regen batch file executes you will see various messages confirming which source files are being generated, like this:
 
    ```
-   codegen -s CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -a CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -fo CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -t ODataModel ODataMetaData -i D:\MyApi\Templates -o D:\MyApi\Services.Models -n Services.Models -e -lf -u D:\MyApi\UserDefinedTokens.tkn -rps D:\MyApi\Repository\bin\Debug\rpsmain.ism D:\MyApi\Repository\bin\Debug\rpstext.ism -r
+************************************************************************
+Generating Web API/OData CRUD environment
 
-   Task complete, 10 files generated.
+Generating model and metadata classes
 
-    - Customer.dbl
-    - Item.dbl
-    - Order.dbl
-    - OrderItem.dbl
-    - Vendor.dbl
-    - CustomerMetaData.dbl
-    - ItemMetaData.dbl
-    - OrderMetaData.dbl
-    - OrderItemMetaData.dbl
-    - VendorMetaData.dbl
+Task complete, 10 files generated.
 
-   codegen -s CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -a CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -fo CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -t ODataController -i D:\MyApi\Templates -o D:\MyApi\Services.Controllers -n Services.Controllers -e -lf -u D:\MyApi\UserDefinedTokens.tkn -rps D:\MyApi\Repository\bin\Debug\rpsmain.ism D:\MyApi\Repository\bin\Debug\rpstext.ism -r
+ - Customer.dbl
+ - Item.dbl
+ - Order.dbl
+ - OrderItem.dbl
+ - Vendor.dbl
+ - CustomerMetaData.dbl
+ - ItemMetaData.dbl
+ - OrderMetaData.dbl
+ - OrderItemMetaData.dbl
+ - VendorMetaData.dbl
 
-   Task complete, 5 files generated.
+Generating controller classes
 
-    - CustomersController.dbl
-    - ItemsController.dbl
-    - OrdersController.dbl
-    - OrderItemsController.dbl
-    - VendorsController.dbl
+Task complete, 5 files generated.
 
-   codegen -s CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -ms -a CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -fo CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -t ODataDbContext -i D:\MyApi\Templates -o D:\MyApi\Services.Models -n Services.Models -e -lf -u D:\MyApi\UserDefinedTokens.tkn -rps D:\MyApi\Repository\bin\Debug\rpsmain.ism D:\MyApi\Repository\bin\Debug\rpstext.ism -r
+ - CustomersController.dbl
+ - ItemsController.dbl
+ - OrdersController.dbl
+ - OrderItemsController.dbl
+ - VendorsController.dbl
 
-   Task complete, 1 file generated.
+Generating EF DbContext class
 
-    - DbContext.dbl
+Task complete, 1 file generated.
 
-   codegen -s CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -ms -a CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -fo CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS -t ODataEdmBuilder ODataStartup -i D:\MyApi\Templates -o D:\MyApi\Services -n Services -ut CONTROLLERS_NAMESPACE=Services.Controllers MODELS_NAMESPACE=Services.Models -e -lf -u D:\MyApi\UserDefinedTokens.tkn -rps D:\MyApi\Repository\bin\Debug\rpsmain.ism D:\MyApi\Repository\bin\Debug\rpstext.ism -r
+ - DbContext.dbl
 
-   Task complete, 2 files generated.
+Generating OData EDM Builder class
 
-    - EdmBuilder.dbl
-    - Startup.dbl
+Task complete, 1 file generated.
 
-   DONE!
+ - EdmBuilder.dbl
+
+Generating startup class
+
+Task complete, 1 file generated.
+
+ - Startup.dbl
+
+DONE
    ```
 If you inspect the output closely you will see that a total of 18 source files were generated into three different locations:
 
@@ -228,6 +241,7 @@ EDM Builder class. A class that builds an `Entity Data Model` for use by the Syn
 
 Startup class. A class that contains code to configure the ASP.NET, OData and EF Core environments at service startup.
 * Startup.dbl
+
 
 ## Adding the Code to the Visual Studio Projects
 
