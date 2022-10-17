@@ -6,11 +6,11 @@ To run an instance of your web service you will need to generate a "self-hosting
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/T1WWV_vB_1o/0.jpg)](https://youtu.be/T1WWV_vB_1o)
 
-The term self-hosting refers to the fact that in .NET Core environments, web applications are typically hosted within a custom application that you also write. In most cases, this will be a simple console application. Even if you ultimately plan to host your services in a web server such as Internet Information Server (IIS), you will still need to generate a self-hosting application, and that application will in-turn be hosted and managed by IIS.
+The term self-hosting refers to the fact that in .NET Core environments, web applications are typically hosted within a custom application that you also write. In most cases, this will be a simple console application. Even if you ultimately plan to host your services in a web server such as Internet Information Server (IIS), you will still need to generate a self-hosting application, and that application will in turn be hosted and managed by IIS.
 
-Of course, you are not expected to implement the functionality of a web server yourself, that functionality is provided by the ASP.NET Core environment in the form of a web server called [Kestrel](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel). You simply write an application that uses Kestrel to host an instance of your web site and/or services.
+Of course, you are not expected to implement the functionality of a web server yourself. That functionality is provided by the ASP.NET Core environment in the form of a web server called [Kestrel](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel). You simply write an application that uses Kestrel to host an instance of your web site and/or services.
 
-The Harmony Core [solution templates](Solution-Templates) already provide a project for creating a self-hosting console application, the project is called `Services.Host`, but by default, it doesn't contain any code. This is because the code that will be needed in the self-hosting application will depend on the types of endpoints and other options that you select by configuring the various options in the regen batch file. Several options cause additional code to be generated into the self-hosting program.
+The Harmony Core [solution templates](Solution-Templates) already provide a project for creating a self-hosting console application. The project is called `Services.Host`, but by default it doesn't contain any code. This is because the code that will be needed in the self-hosting application will depend on the types of endpoints and other options that you select by configuring the various options in the regen batch file. Several options cause additional code to be generated into the self-hosting program.
 
 ## Generating a Self-Hosting Program
 
@@ -26,7 +26,7 @@ To generate the required self-hosting code into the `Services.Host` project you 
 
 ## Generating Harmony Core Sample Data
 
-In addition to generating a self-hosting application, if you are working with the Harmony Core sample data you will need to generate additional code that causes the sample data files to be created and loaded, each time your application starts, and deleted when your application stops.
+In addition to generating a self-hosting application, if you are working with the Harmony Core sample data you will need to generate additional code that causes the sample data files to be created and loaded each time your application starts, and deleted when your application stops.
 
 This mechanism is designed to ensure that you will have consistent test data each time you start the service, which can be especially important if you intend to incorporate unit testing within your environment.
 
@@ -44,7 +44,7 @@ This functionality is unlocked by enabling another option:
 
 > Skip this section if you are working through the **Creating a Basic Solution** tutorial.
 
-If you are working with your own repository and data files then it is still possible to use the auto-create / auto-delete mechanism to create your own data files as the service starts and ends. To do this you must:
+If you are working with your own repository and data files, it is still possible to use the auto-create / auto-delete mechanism to create your own data files as the service starts and ends. To do this you must:
 
 4. Provide a sequential file containing the data to be loaded. The file must be in the same location and have the same file name as the actual data file, but with a `.txt` file extension.
 
@@ -75,7 +75,7 @@ In most cases, however, you are likely to want to access your data files from th
 
 > Skip this section if you are working through the **Creating a Basic Solution** tutorial.
 
-If you suppress the automatic setting of environment variables then you will need to ensure that your services are able to access your data files, by causing those environment variables to be set some other way. Exactly how to do this depends on your exact requirements. You will find several options by reviewing:
+If you suppress the automatic setting of environment variables, you will need to ensure that your services are able to access your data files by causing those environment variables to be set some other way. Exactly how to do this depends on your exact requirements. You will find several options by reviewing:
 
 * [Environment Variables](Environment-Variables)
 * [Custom File Specs](Custom-File-Specs)
@@ -97,7 +97,7 @@ If you suppress the automatic setting of environment variables then you will nee
    regen
    ```
 
-As the batch file executes you will see various messages confirming which source files are being generated. Look for the word `DONE` to indicate that all code generation tasks completed successfully.
+As the batch file executes, you will see various messages confirming which source files are being generated. Look for the word `DONE` to indicate that all code generation tasks completed successfully.
 
 ## What Changed
 
@@ -145,11 +145,11 @@ The name of the project file should now be displayed in bold.
 You should see a console window appear with text similar to this:
 
    ```
-   Hosting environment: Development
-   Content root path: D:\MyApi\Services.Host\bin\Debug\netcoreapp3.1\
-   Now listening on: http://localhost:8085
-   Now listening on: https://localhost:8086
-   Application started. Press Ctrl+C to shut down.
+Hosting environment: Development
+Content root path: D:\MyApi\Services.Host\bin\Debug\net6.0\
+Now listening on: http://localhost:8085
+Now listening on: https://localhost:8086
+Application started. Press Ctrl+C to shut down.
    ```
 
 16. Look in the `SampleData` folder, you should find that the five ISAM files have been created and loaded with data. These data files will be deleted again when the hosting program closes.
