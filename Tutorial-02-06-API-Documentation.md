@@ -6,9 +6,9 @@ The Microsoft library that we use to implement API versioning also has the abili
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/VjlxWs6Bfuc/0.jpg)](https://www.youtube.com/watch?v=VjlxWs6Bfuc)
 
-You will notice that each time you start the self-hosting application, it displays the URL where the runtime-generated API documentation can be viewed. If you are working in a standard Harmony Core environment, this URL will be:
+If you are working in a standard Harmony Core environment, the URL where the runtime-generated API documentation can be viewed will be:
 
-* https://localhost:8086/api-docs
+* https://localhost:8086/swagger/index.html
 
 ## Viewing API Documentation
 
@@ -18,23 +18,19 @@ You should see the console window appear, with the messages confirming that your
 
 2. Open a web browser and navigate to the API documentation URL:
 
-* https://localhost:8086/api-docs
+* localhost:8086/swagger/index.html
 
 You should see the API documentation home page, which at this point in the tutorial should look something like this:
 
 ![API Documentation](images/ApiDocsWithGetAll.png)
 
-As you can see there are section headings for each of the main entity types, and below those headings are colored lines that represent the various endpoints that are available for that entity type.
+If you scroll down this page, you'll see there are section headings for each of the main entity types. And below those headings are colored lines that represent the endpoints that are available for the entity types.
 
-Currently, you only see one operation for each entity, which is a GET operation to retrieve the entire collection of entities.
+Currently, you'll see only two operations for each entity. One is a GET operation for /Items to retrieve the entire collection of entities. The other is a GET operation for /Items/$count, which is not operational (because we didn't uncommented the ENABLE_COUNT setting in regen.bat before running regen).
 
-3. Click the blue `GET` button below the `Customers`
+3. Click the blue `GET` button immediately below `Customers`
 
-You should see the operation expand and information about the input parameters and response types for the operation is displayed. The parameter information looks like this:
-
-![API Documentation Parameters](images/ApiDocsParameters.png)
-
-This operation does not actually support any input parameters, but if it did there would be fields for you to enter sample data to be sent to the service, and while there are fields to allow you to enter various OData query options, those fields are currently disabled, because those capabilities have not yet been enabled in your Harmony Core service.
+You should see the operation expand, and information about response types for the operation should be displayed.
 
 ![API Documentation Responses](images/ApiDocsResponses.png)
 
@@ -48,9 +44,9 @@ This causes the API documentation web app to actually issue an HTTP GET request 
 
 ![API Documentation Response](images/ApiDocsGetAllCustomersResponse.png)
 
-First, you can see an example of t CURL command that you could use to make the same request from the command line, then a confirmation of the URL of the endpoint being accessed. Following that, you will see the actual response from the web service endpoint, an HTTP 200 (OK) in this case, along with the data that was returned. And notice that at the lower right corner of the data window is a download button that lets you download the raw data in a JSON file.
+First, you can see an example of the CURL command that you could use to make the same request from the command line, and then a confirmation of the URL of the endpoint being accessed. Following that, you will see the actual response from the web service endpoint: an HTTP 200 (OK), in this case, along with the data that was returned. And notice that at the lower right corner of the data window is a download button that lets you download the raw data in a JSON file.
 
-Below the data, you can also see all of the HTTP response headers that were returned along with the data.
+Below the data, you can also see the HTTP response headers that were returned along with the data.
 
 This is all very useful information for a programmer who intends to write code to interact with the web service. If the programmer understands the HTTP protocol then this documentation presents them with everything they need to know to access your service.
 
