@@ -174,13 +174,13 @@ You should see that page, which looks like this:
 
 ## Viewing the OData Service Document
 
-18. Click on the [OData Service Document](https://localhost:8086/odata/v1) link.
+18. Click on the [OData Entities](https://localhost:8086/odata/v1) link.
 
 You should see something like this:
 
 ![Harmony Core Logo](images/ODataEndpoints.png)
 
-This document lists the data types that the service knows about; but we haven't yet implemented any operations for any of those types, so the information is not currently useful to us.
+This lists the data types that the service knows about; but we haven't yet implemented any operations for any of those types, so the information is not currently useful to us.
 
 If you see something that looks more like this:
 
@@ -192,7 +192,7 @@ It's the same thing, but your browser doesn't know how to format JSON data. If y
 
 ## Viewing the OData Metadata Document
 
-19. Click on the [OData Metadata Document](https://localhost:8086/odata/v1/$metadata) link.
+19. Click on the [OData Metadata (XML)](https://localhost:8086/odata/v1/$metadata) link.
 
 You should see something like this:
 
@@ -208,7 +208,7 @@ You should see the API documentation home page that looks something like this:
 
 ![Base API Documentation](images/ApiDocsNoEndpoints.png)
 
-Notice the text **No operations defined in spec!** This is because the API documentation for Harmony Core services is generated at runtime based on the web service endpoints exposed by the service, and your service does not currently expose any endpoints.
+Notice that this lists metadata and schemas, but no operations for endpoints. This is because the API documentation for Harmony Core services is generated at runtime based on the web service endpoints exposed by the service, and this service does not currently expose any endpoints.
 
 You will learn more about [API Documentation](Tutorial-02-06-API-Documentation) once you have added some useful endpoints to your web service.
 
