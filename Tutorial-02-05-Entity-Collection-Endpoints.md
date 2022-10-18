@@ -2,21 +2,21 @@
 
 # Entity Collection Endpoints
 
-Entity collection endpoints allow you to expose collections of all entities, for example, "all customers", "all orders", etc.
+Entity collection endpoints allow you to expose collections of entities--for example, "all customers", "all orders", etc.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/g0xLvnWSemE/0.jpg)](https://youtu.be/g0xLvnWSemE)
 
-Here is an example of an entity collection endpoint URL:
+Here is an example of an entity collection endpoint URL for all customers:
 
 ```
 https://localhost:8086/odata/v1/Customers
 ```
 
-Your first reaction might be "why would I want to do that, I don't have a use case for exposing everything at once".  But remember, you're building an OData service, and with OData, the developers writing applications to interact with your service will use OData query URLs to specify the data that they need. So exposing collections of all entities is completely normal. In fact, it is the most common thing that OData services do.
+Your first reaction might be, "Why would I want to do that? I don't have a use case for exposing everything at once."  But remember, you're building an OData service, and with OData, the developers writing applications to interact with your service will use OData query URLs to specify the data that they need. So exposing all entities in a collection is completely normal. In fact, it is the most common thing that OData services do.
 
 ## Enabling the Feature
 
-To generate endpoints that expose a collection of all entities you must enable the `ENABLE_GET_ALL` option:
+To generate endpoints that expose entity collections, you must enable the `ENABLE_GET_ALL` option:
 
 1. Edit regen.bat and remove the `rem` comment from the beginning of the line, like this:
 
@@ -44,30 +44,34 @@ As the batch file executes you will see various messages confirming which source
 
 ## What Changed
 
-Enabling this feature causes an additional GET method to be generated in each of your controller classes. Here is what the new method looks like in `Services.Controllers\CustomersController.dbl`.
+Enabling this feature causes a GET method to be generated in each of your controller classes. Let's see what this method looks like in `Services.Controllers\CustomersController.dbl`.
 
-5. In Solution Explorer, double click on `Services.Controllers\CustomersController.dbl` to edit the file.
+5. In Solution Explorer, double click on `Services.Controllers\CustomersController.dbl` to open the file in the editor, and then scroll down to the GetCustomers method declaration. The method accepts no parameters and returns a collection of all customers. You will find similar code in the other controllers.
 
-If you examine the class declaration you will notice the class is decorated with two attributes like this:
-
-```
-{ApiVersion("1")}
-{ODataRoutePrefix("Customers")}
-;;; <summary>
-;;; OData controller for Customers
-;;; </summary>
-public partial class CustomersController extends ODataController
-```
-
-The `ApiVersion` attribute determines that the current version of the API is 1, which will be represented as `v1` in the service base address URL.
-
-The `ODataRoute` attribute determines that the URL to access operations exposed by the controller will be the base address of the service plus the path specified in the ODataRoute attribute for the controller class:
+If you examine the GetCustomers method declaration, you will notice it is decorated with attributes that specify the way operations exposed by the controller are accessed. For example, the `{HttpGet("Customers")}` attribute specifies that this endpoint will be accessed by adding “Customers” to the base address of the service: 
 
 ```
 https://localhost:8086/odata/v1/Customers
 ```
 
-If you scroll down a little you will see that several class variables are defined, followed by a constructor method that accepts instances of various objects and saves references to them in these class variables. Like this:
+The other attributes for this method define the type of returned data (application/json), HTTP status codes to be returned, and the maximum depth for the $expand query option (4 levels).
+
+```
+{HttpGet("Customers")}
+{Produces("application/json")}
+{ProducesResponseType(^typeof(IEnumerable<Customer>),StatusCodes.Status200OK)}
+{EnableQuery(MaxExpansionDepth=4)}
+;;; <summary>
+;;; Get all Customers
+;;; </summary>
+;;; <returns>Returns an IActionResult indicating the status of the operation and containing any data that was returned.</returns>
+public method GetCustomers, @IActionResult
+proc
+    mreturn Ok(_DbContext.Customers.AsNoTracking())
+endmethod
+```
+
+Above this method, you will see a constructor method that accepts instances of various objects and saves references to them in these class variables:
 
 ```
 ;;Services provided via dependency injection
@@ -90,40 +94,13 @@ proc
     this._ServiceProvider = aServiceProvider
     this._AppSettings = aAppSettings
 endmethod
-
 ```
 
-This code is not new, it was present prior to enabling the entity collection endpoints, but it is useful to have an overall understanding of what all of the code is doing.
+What you are seeing here in this constructor method is the dependency injection pattern. The services startup code registers several useful services and makes them available throughout the environment via dependency injection. Classes in the web service can receive instances of those services, as needed, by declaring specifically-typed parameters on their constructor methods.
 
-What you are seeing here in this constructor method is the dependency injection pattern. The services startup code registers several useful services and makes them available throughout the environment via dependency injection. Classes in the web service can receive instances of those services, as needed, by declaring specifically typed parameters on their constructor methods.
+In this case, the constructor method doesn't need to use these services directly, so it saves away references to the service objects in local class variables. This way they will be accessible to other code in the class that may need to use them later.
 
-In this case the constructor method doesn't need to use these services directly, so it saves away references to the service objects in local class variables so that they will be accessible to other code in the class that may need to use them later.
-
-Immediately below the constructor method you will find the `GetCustomers` endpoint method that you just caused to be added. It looks like this:
-
-```
-{ODataRoute}
-{Produces("application/json")}
-{ProducesResponseType(^typeof(ODataValue<IEnumerable<Customer>>),StatusCodes.Status200OK)}
-{EnableQuery(MaxExpansionDepth=4)}
-;;; <summary>
-;;; Get all Customers
-;;; </summary>
-;;; <returns>Returns an IActionResult indicating the status of the operation and containing any data that was returned. 
-/returns>
-public method GetCustomers, @IActionResult
-proc
-    mreturn Ok(DBContext.Customers)
-endmethod
-```
-
-Notice that once again an `{ODataRoute}` attribute decorates the method, but on this occasion does not specify any additional route information. This means that the `GetCustomers` method is available via HTTP GET (because the name of the method starts with the word get) at the base address of the controller:
-
-```
-https://localhost:8086/odata/v1/Customers
-```
-
-The method accepts no parameters and returns a collection of all customers. You will find similar code in all of your other controllers.
+This code (constructor, method, etc.) is not new. It was present prior to enabling the entity collection endpoints. But it is useful to have an overall understanding of what the code is doing.
 
 ## Building the Code
 
