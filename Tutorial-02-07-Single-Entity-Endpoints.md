@@ -118,7 +118,7 @@ You should see a JSON response that includes the full record for the specified c
 
 10. You should also be able to do the same with the "single entity" endpoints for the other four entity types:
 
-    * hhttps://localhost:8086/Items(ItemNumber=17)
+    * https://localhost:8086/Items(ItemNumber=17)
     * https://localhost:8086/Orders(OrderNumber=143)
     * https://localhost:8086/OrderItems(OrderNumber=3,ItemNumber=1)
     * https://localhost:8086/Vendors(VendorNumber=40)
