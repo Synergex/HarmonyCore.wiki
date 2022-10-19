@@ -8,13 +8,13 @@ An extremely powerful feature of OData services, if your repository metadata sup
 
 For example, in the Harmony Core sample repository and data, we have customers. Each customer may have associated orders, and each order has one or more order line items. Each of those line items refers to an inventory item, and each inventory item is associated with a specific vendor.
 
-If enabled, Harmony Core services allow you to traverse these relationships when constructing queries, the result being the return of hierarchical information from multiple tables.
+If enabled, the Harmony Core services allow you to traverse these relationships when constructing queries, the result being the return of hierarchical information from multiple tables.
 
 ## Navigation Properties
 
 The mechanism for traversing a data relationship is via `navigation properties`, which are properties that are added to each data model class to represent the relationship to some other data file. 
 
-To avoid naming collisions between the actual field properties and navigation properties, the name of all navigation properties is prefixed with `REL_`, signifying a relation.
+To avoid naming collisions between the actual field properties and navigation properties, the name of each navigation property is prefixed with `REL_`, signifying a relation.
 
 Some navigation properties represent `one-to-one` relationships (e.g. each ITEM is related to a single VENDOR), while other navigation properties represent `one-to-many` relationships (e.g. each VENDOR may be related to any number of ITEMS).
 
@@ -39,7 +39,7 @@ public readwrite property REL_Item, @Item
 To traverse data between two related data files, you use the navigation property that represents the relationship in an OData `$expand` expression, like this:
 
 ```
-https://localhost:8086/odata/v1/customers(1)?$expand=REL_Orders
+https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders
 ```
 
 This URL would be used to return all of the information for customer 1, and in addition to the properties that represent the data fields in the customer record, you will see an additional property named `REL_Orders` that will contain all of the information for all of the orders associated with that company. Like this:
@@ -93,7 +93,7 @@ In the example above, the customer only has two orders on file.
 Of course, you can combine the use of `$expand` with the other OData operations discussed in [OData Query Support](Tutorial-02-08-OData-Query-Support). For example, you could use `$select` to constrain the properties that are returned for the customer record, like this:
 
 ```
-https://localhost:8086/odata/v1/customers(1)?$select=CustomerNumber,Name&$expand=REL_Orders
+https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$select=CustomerNumber,Name&$expand=REL_Orders
 ```
 
 Which would result in data like this:
@@ -133,7 +133,7 @@ Which would result in data like this:
 You could also use those same operations to constrain the data returned for each order. To do so, add a pair of parentheses immediately after the navigation property, then use the OData operations within the parentheses. Like this:
 
 ```
-https://localhost:8086/odata/v1/customers(1)?$select=CustomerNumber,Name&$expand=REL_Orders($select=OrderNumber,CustomerReference)
+https://localhost:8086/odata/v1/customers(Customernumber=1)?$select=CustomerNumber,Name&$expand=REL_Orders($select=OrderNumber,CustomerReference)
 ```
 
 Which would result in data like this:
@@ -161,13 +161,13 @@ Which would result in data like this:
 It is also possible to expand multiple relations at the same level, and here is an example of doing so:
 
 ```
-https://localhost:8086/odata/v1/customers(1)?$expand=REL_Orders,REL_Item
+https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders,REL_Item
 ```
 
 And you can also expand multiple hierarchical relationships. This example retrieves data from five separate files:
 
 ```
-https://localhost:8086/odata/v1/customers(1)?$expand=REL_Orders($expand=REL_OrderItems($expand=REL_Item($expand=REL_Vendor)))
+https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders($expand=REL_OrderItems($expand=REL_Item($expand=REL_Vendor)))
 ```
 
 ## Enabling Relation Expansion
@@ -196,7 +196,7 @@ To enable the ability to traverse data relationships you must enable the `ENABLE
    regen
    ```
 
-5. As the batch file executes you will see various messages confirming which source files are being generated. Look for the word DONE to indicate that all code generation tasks completed successfully.
+5. As the batch file executes, you will see various messages confirming which source files are being generated. Look for the word DONE to indicate that all code generation tasks completed successfully.
 
 ## What Changed
 
@@ -231,16 +231,16 @@ Enabling this option does not cause any additional source files to be generated.
 8. In Visual Studio, press `F5` (start debugging) to start the self-hosting application.
 Once again you should see the console window appear, with the messages confirming that your service is running.
 
-If you are working with the Harmony Core sample repository and data then these are some of the additional operations that should now be available:
+If you are working with the Harmony Core sample repository and data, then these are some of the additional operations that should now be available:
 
 9. Get customer 1 along with the name of their favorite item.
-    * https://localhost:8086/odata/v1/customers(1)?$expand=REL_Item($select=CommonName)
+    * https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Item($select=CommonName)
 
 10. Get customer 1 along with all associated orders.
-    * https://localhost:8086/odata/v1/customers(1)?$expand=REL_Orders
+    * https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders
 
 11. Get customer 1 along with all of their orders, and all items for each order.
-    * https://localhost:8086/odata/v1/customers(1)?$expand=REL_Orders($expand=REL_OrderItems)
+    * https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders($expand=REL_OrderItems)
 
 ## Stop the Service
 
