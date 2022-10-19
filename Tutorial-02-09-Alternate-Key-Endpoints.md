@@ -2,11 +2,11 @@
 
 # Alternate Key Endpoints
 
-In addition to generating OData endpoints that allow entities to be [accessed by their primary key](Tutorial-02-07-Single-Entity-Endpoints), usually resulting in a single entity being returned, it is also possible to generate endpoints that access data based on any alternate keys that may be defined for each entity type.
+In addition to generating OData endpoints that allow entities to be [accessed by their primary key](Tutorial-02-07-Single-Entity-Endpoints), usually resulting in a single entity being returned, it is also possible to generate endpoints that access data based on alternate keys that may be defined for each entity type.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/FCjOIJt-81E/0.jpg)](https://youtu.be/FCjOIJt-81E)
 
-Some of these endpoints may result in a single entity being returned, for example, you might access a customer entity via a key associated with their main office telephone number. Other endpoints may result in multiple entities being returned, for example via a key allowing you to access all customers in a particular city or state.
+Some of these endpoints may result in a single entity being returned. For example, you might access a customer entity via a key associated with the customer's main office telephone number. Other endpoints may result in multiple entities being returned--for example via a key that enables you to access all customers in a particular city or state.
 
 ## Enabling Alternate Key Endpoints
 
@@ -34,22 +34,22 @@ To generate endpoints that expose entities via alternate keys, you must enable t
    regen
    ```
 
-5. As the batch file executes you will see various messages confirming which source files are being generated. Look for the word DONE to indicate that all code generation tasks completed successfully.
+5. As the batch file executes, you will see various messages confirming which source files are being generated. Look for the word DONE to indicate that all code generation tasks completed successfully.
 
 ## What Changed
 
-No additional files will be generated as a result of  this change; the option enables additional areas of code in the template files being used, in turn generating additional code into several source files:
+No additional files will be generated as a result of this change; the option enables additional areas of code in the template files being used, in turn generating additional code into several source files:
 
-* A new get method (endpoint) will be added in the controller classes, one for each alternate key.
+* A new GET method (endpoint) will be added in the controller classes, one for each alternate key.
 
 * New alternate key endpoints will appear in the [API documentation](Tutorial-02-06-API-Documentation).
 
 Here is an example of an alternate key endpoint method, taken from `CustomersController.dbl`:
 
 ```
-{ODataRoute("(State={aState})")}
+{HttpGet("Customers(State={aState})")}
 {Produces("application/json")}
-{ProducesResponseType(^typeof(ODataValue<IEnumerable<Customer>>),StatusCodes.Status200OK)}
+{ProducesResponseType(^typeof(IEnumerable<Customer>),StatusCodes.Status200OK)}
 {ProducesResponseType(StatusCodes.Status404NotFound)}
 {EnableQuery(MaxExpansionDepth=4)}
 ;;; <summary>
@@ -64,8 +64,10 @@ proc
     data result = _DbContext.Customers.AsNoTracking().FindAlternate("State",aState)
     if (result == ^null)
         mreturn NotFound()
+
     mreturn Ok(result)
 endmethod
+
 ```
 
 ## Building the Code
@@ -96,10 +98,10 @@ You should be able to interact with the additional endpoints. The new functional
    * https://localhost:8086/odata/v1/customers(State='WA')
 
 10. Get all items with white flowers.
-    * https://localhost:8086/odata/v1/items(FlowerColor='white')
+    * https://localhost:8086/odata/v1/Items(FlowerColor='white')
 
 11. Get all vendors with a payment terms code of '30'.
-    * https://localhost:8086/odata/v1/vendors(PaymentTermsCode='30')
+    * https://localhost:8086/odata/v1/Vendors(PaymentTermsCode='30')
 
 ## Stop the Service
 
