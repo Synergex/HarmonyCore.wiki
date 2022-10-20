@@ -2,13 +2,13 @@
 
 # Creating a Primary Key Factory
 
-If you want your service to support creating entities via `POST` operations to your main collection endpoints, where the primary key values for new entities is generated on the server-side, you must add a custom `primary key factory` class, and tell Harmony Core about the class.
+If you want your service to support creating entities via `POST` operations to your main collection endpoints, where the primary key values for new entities are generated on the server-side, you must add a custom `primary key factory` class, and tell Harmony Core about the class.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/eEPO5-BSRgM/0.jpg)](https://youtu.be/eEPO5-BSRgM)
 
 It is your job as a developer to provide whatever custom code is necessary to determine the appropriate primary key value for the entity being created. Frequently, as in the example that we will follow here, those primary key values are determined by reading the "next available" value from some application configuration file, but that is not a requirement.
 
-The Harmony Core framework provides most of the "plumbing" code to make all of this happen, that code is provided in a class named `Harmony.Core.FileIO.RecordPrimaryKeyFactory`. Your primary key factory method must inherit from that class, and then provide a custom implementation for various methods.
+The Harmony Core framework provides most of the "plumbing" code to make all of this happen. That code is provided in a class named `Harmony.Core.FileIO.RecordPrimaryKeyFactory`. Your primary key factory method must inherit from that class and then provide a custom implementation for various methods.
 
 ## The Sample Environment
 
@@ -46,7 +46,7 @@ endnamespace
 
 ## Copy in Example Code
 
-When you started this tutorial you created your development solution based on a project template named `harmonycore`, that provides a pre-configured project hierarchy but without any pre-existing code. You may remember that there is also a project template named `harmonydemo` that provides a fully implemented environment, and includes a pre-configured Primary Key Factory class. To save some time, you will be importing that same class into your project.
+When you started this tutorial, you created your development solution based on a project template named `harmonycore` that provides a pre-configured project hierarchy but without any pre-existing code. You may remember that there is also a project template named `harmonydemo` that provides a fully implemented environment and includes a pre-configured Primary Key Factory class. To save some time, you will be importing that same class into your project.
 
 2. Select and copy all the following code:
 
@@ -181,19 +181,19 @@ Take a few minutes to examine the code that you just copied in, and try to under
 
 * This is a class called PrimaryKeyGenerator that inherits functionality from the Harmony Core base class Harmony.Core.FileIO.RecordPrimaryKeyFactory.
 
-* Various private variables are declared to hold various values, including a channel number, and the "next available" key values for our various entity types. In our sample environment, this information is stored in a relative file named `DAT:sysparams.ddf`.
+* Various private variables are declared to hold various values, including a channel number and the "next available" key values for our various entity types. In our sample environment, this information is stored in a relative file named `DAT:sysparams.ddf`.
 
-* A constructor method `PrimaryKeyGenerator` is used to receive an instance of an `IFileChannelManager`, which is service that Harmony Core has made available via dependency injection. It can be used to open channels to data files. After saving a reference to the IFileChannelManager for use later, the constructor then uses it to open the data file that contains the various "next key value" records. The "next available" fields are also initialized to to known (zero in this case) values.
+* A constructor method `PrimaryKeyGenerator` is used to receive an instance of an `IFileChannelManager`, which is a service that Harmony Core has made available via dependency injection. It can be used to open channels to data files. After saving a reference to the IFileChannelManager for use later, the constructor then uses it to open the data file that contains the various "next key value" records. The "next available" fields are also initialized to known (zero in this case) values.
 
 The class contains three other methods, all of which are `overrides` of methods in the base class that will be called by Harmony Core at specific times.
 
-Before we describe those times, it is important that you understand the lifetime of instances of the class that you are looking at. An instance of this clss is created for each TRANSACTION that occurs in the Enfity Framework provider. In the case of a simple POST operation that will mean that an instance of the class will be created for each operation, and the transaction for that operation will then be committed, or rolled-back if there is a problem.
+Before we describe those times, it is important that you understand the lifetime of instances of the class that you are looking at. An instance of this class is created for each TRANSACTION that occurs in the Entity Framework provider. In the case of a simple POST operation, that will mean that an instance of the class will be created for each operation, and the transaction for that operation will then be committed, or rolled-back if there is a problem.
 
-But in other scenarios, perhaps in custom code endpoints that might be added to a service, it is possible that a transaction could be used to create many different records, of different types, and in that case a single instance of this class would be used to service all of the operations within that transaction.
+But in other scenarios, perhaps in custom code endpoints that might be added to a service, it is possible that a transaction could be used to create many different records of different types, and in that case a single instance of this class would be used to service all of the operations within that transaction.
 
-* The first override method is `IncrementKeyImplementation`. It is called whenever Harmony Core needs a primary key value for a new record being created via a POST operation. As you can see the code receives an `DataObjectMetadataBase` object, which contains, amongst other things, the name of the repository structure that is associated with the record that is being created. The code uses this information to determine which "next available" record to read from the `DAT:sysparams.ddf` data file, reads that record, returns the "next available" number, and increments the value in memory. These updated values are not saved back to the dat file until the end of the transaction, which is discussed below.
+* The first override method is `IncrementKeyImplementation`. It is called whenever Harmony Core needs a primary key value for a new record being created via a POST operation. As you can see, the code receives a `DataObjectMetadataBase` object, which contains, amongst other things, the name of the repository structure that is associated with the record that is being created. The code uses this information to determine which "next available" record to read from the `DAT:sysparams.ddf` data file, reads that record, returns the "next available" number, and increments the value in memory. These updated values are not saved back to the data file until the end of the transaction, which is discussed below.
 
-* The next override method is `CommitImplementation`. It is called whenever the transaction that the instance is associated with is being committed. The code saves any "next available" values that have been incremented during the current transaction back to the `DAT:sysparams.ddf` data file, then hands the channel to the file back to the channel manager service.
+* The next override method is `CommitImplementation`. It is called whenever the transaction that the instance is associated with is being committed. The code saves any "next available" values that have been incremented during the current transaction back to the `DAT:sysparams.ddf` data file, and then hands the channel to the file back to the channel manager service.
 
 * The final override method is `Abort`. It is called if the transaction that the instance is associated with is rolled back. All this code does is hands the channel to the data file back to the channel manager.
 
@@ -203,13 +203,13 @@ But in other scenarios, perhaps in custom code endpoints that might be added to 
 
 In order for the custom Primary Key Factory to become available and active in the environment at runtime, it is necessary to provide some custom code that will be executed as your Harmony Core service starts up.
 
-Harmony Core has many extensibility points and one of the patterns that we frequently use to allow you to plug in custom code is to make use of `partial classes` and `partial methods`. You will use one of those extensibility points now. Essentially what you are about to do is add some custom code into the `Startup.ConfigureServices` method, but without having to edit the source file that contains the actual method (Startup.dbl) because that file is code-generated.
+Harmony Core has many extensibility points, and one of the patterns that we frequently use to allow you to plug in custom code is to make use of `partial classes` and `partial methods`. You will use one of those extensibility points now. Essentially what you are about to do is add some custom code into the `Startup.ConfigureServices` method, but without having to edit the source file that contains the actual method (Startup.dbl) because that file is code-generated.
 
 If you were to edit the actual file, your changes would be lost the next time that code is re-generated for the project. By providing the custom code in a partial method in a partial class, you overcome that problem.
 
 6. In the Visual Studio Solution Explorer, right-click on the `Services` project and select `Add > Class`.
 
-7. In the `Add New Item - Services` dialog, set the name of the new file to `StartupCustom.dbl` then click the `Add` button.
+7. In the `Add New Item - Services` dialog, set the name of the new file to `StartupCustom.dbl`, and then click the `Add` button.
 
 The new class should look like this:
 
@@ -332,7 +332,7 @@ The code in your source file should now look like this:
 
 ## Adding Custom Code to Provide the Relative File
 
-There is one final thing that you need to do before your Primary Key Factory is complete, but this only applies to this sample environment, you would not want to do this in a production environment. The remaining task is to copy in a fresh copy of the "next available" data file each time the service starts. Remember that the code in the sample hosting environment does a similar thing for the actual entity data files.
+There is one final thing that you need to do before your Primary Key Factory is complete, but this only applies to this sample environment. You would not want to do this in a production environment. The remaining task is to copy in a fresh copy of the "next available" data file each time the service starts. Remember that the code in the sample hosting environment does a similar thing for the actual entity data files.
 
 15. Once again, open the `StartupCustom.dbl` source file that you recently added to the `Services` project.
 
