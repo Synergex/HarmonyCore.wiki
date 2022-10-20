@@ -2,7 +2,7 @@
 
 # Individual Property Endpoints
 
-In addition to returning entire entities, for example, a customer entity, the generated OData controllers can be configured to expose endpoints that return the individual properties of an entity. For example, a developer could retrieve only the Name of a customer, or only the price of an inventory item.
+In addition to returning entire entities (a customer entity, for example), the generated OData controllers can be configured to expose endpoints that return the individual properties of an entity. For example, a developer could retrieve only the name of a customer, or only the price of an inventory item.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/YWWff0Ksoig/0.jpg)](https://youtu.be/YWWff0Ksoig)
 
@@ -35,7 +35,7 @@ Broadway Nursery
 
 ## Enabling Individual Property Endpoints
 
-To generate endpoints that expose individual properties you must enable the ENABLE_PROPERTY_ENDPOINTS option:
+To generate endpoints that expose individual properties, you must enable the ENABLE_PROPERTY_ENDPOINTS option:
 
 1. Edit `regen.bat` and remove the rem comment from the beginning of the line, like this:
 
@@ -77,7 +77,7 @@ The newly generated files use a technique called `partial classes` which means t
 Here is an example of an individual property endpoint method:
 
 ```
-{ODataRoute("({key})/Name")}
+{HttpGet("Customers({key})/Name")}
 {Produces("application/json")}
 {ProducesResponseType(StatusCodes.Status200OK)}
 {ProducesResponseType(StatusCodes.Status404NotFound)}
@@ -99,13 +99,13 @@ proc
 endmethod
 ```
 
-As you can see from the sample code, the entity framework provider (represented by DBContext) is used to obtain the full entity requested, but only the value of a single property (Name in this case) is returned to the consumer of the REST API.
+As you can see from the sample code, the entity framework provider (represented by DbContext) is used to obtain the full entity requested, but only the value of a single property (Name, in this case) is returned to the consumer of the REST API.
 
 ## Adding the new Source Files to your Projects
 
-6. Right-click on the `Services.Controllers` project and select `Add -> Existing Item`.
+6. Right-click on the `Services.Controllers` project and select `Add > Existing Item`.
 
-7. Select and add all of the new source files that end with 'PropertyEndpoints.dbl' (5 files) then click `Add`.
+7. Select and add all of the new source files that end with 'PropertyEndpoints.dbl' (5 files).
 
    ```
    CustomersControllerPropertyEndpoints.dbl
@@ -137,10 +137,10 @@ As you can see from the sample code, the entity framework provider (represented 
 
 Once again you should see the console window appear, with the messages confirming that your service is running.
 
-11. First off, if you check the API documentation you will see a large number of new endpoints, one for each property of each entity type (except for primary key segments).
-    * https://localhost:8086/api-docs/index.html
+11. First off, if you check the API documentation, you will see a large number of new endpoints, one for each property of each entity type (except for primary key segments).
+    * https://localhost:8086/swagger/index.html
 
-If you are working with the Harmony Coree sample repository and data, these are some of the additional operations that should now be available:
+If you are working with the Harmony Core sample repository and data, these are some of the additional operations that should now be available:
 
 12. Get the name for customer 1
     * https://localhost:8086/odata/v1/customers(1)/Name
