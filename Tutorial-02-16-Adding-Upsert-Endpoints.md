@@ -16,11 +16,11 @@ When performing an HTTP PUT there are several requirements that the client must 
 
 * Include an HTTP request header named `Content-Length` that specifies the length of the data (in bytes) being sent in the request body. Note that some client tools, including Postman, will add this header automatically based on the data you pass.
 
-If you need to create a new entity but have the primary key value for the new entity generated on the server, use a [reate operation](Tutorial-02-15-Adding-Create-Endpoints) instead.
+If you need to create a new entity but have the primary key value for the new entity generated on the server, use a [create operation](Tutorial-02-15-Adding-Create-Endpoints) instead.
 
 ## Enabling Upsert Endpoints
 
-To generate endpoints that allow clients to upsert entities via `HTTP PUT` operations you must enable the `ENABLE_PUT` option:
+To generate endpoints that allow clients to upsert entities via `HTTP PUT` operations, you must enable the `ENABLE_PUT` option:
 
 1. Edit `regen.bat` and remove the rem comment from the beginning of the line, like this:
 
@@ -44,7 +44,7 @@ To generate endpoints that allow clients to upsert entities via `HTTP PUT` opera
    regen
    ```
 
-As the batch file executes you will see various messages confirming which source files are being generated.
+As the batch file executes, you will see various messages confirming which source files are being generated.
 
 5. Look for the word `DONE` to indicate that all code generation tasks completed successfully.
 
@@ -53,16 +53,14 @@ As the batch file executes you will see various messages confirming which source
 Enabling the `ENABLE_PUT` option causes an additional endpoint method to be added to each of the generated OData Controller classes. The new method (with most of the code removed from the procedure division) looks something like this:
 
 ```
-{ODataRoute("(CustomerNumber={aCustomerNumber})")}
+{HttpPut("Customers(CustomerNumber={aCustomerNumber})")}
 {Produces("application/json")}
 {ProducesResponseType(StatusCodes.Status201Created)}
 {ProducesResponseType(StatusCodes.Status400BadRequest)}
 {ProducesResponseType(StatusCodes.Status404NotFound)}
-{HttpPut}
 ;;; <summary>
 ;;; Create (with a client-supplied primary key) or replace a customer.
 ;;; </summary>
-
 ;;; <param name="aCustomerNumber">Customer number</param>
 ;;; <returns>Returns an IActionResult indicating the status of the operation and containing any data that was returned.</returns>
 public method PutCustomer, @IActionResult
@@ -70,19 +68,20 @@ public method PutCustomer, @IActionResult
     required in aCustomerNumber, int
     {FromBody}
     required in aCustomer, @Customer
-proc
-    ;; Validate inbound data
-    if (!ModelState.IsValid)
+ proc
+
+     ;; Validate inbound data
+     if (!ModelState.IsValid)
         mreturn ValidationHelper.ReturnValidationError(ModelState)
 
-    ;;Ensure that the key values in the URI win over any data that may be in the model object
-    aCustomer.CustomerNumber = aCustomerNumber
+     ;;Ensure that the key values in the URI win over any data that may be in the model object
+     aCustomer.CustomerNumber = aCustomerNumber
 
 
 endmethod
 ```
 
-The sample code above was taken from `CustomersController.dbl`, and as you can see the code accepts two parameters:
+The sample code above was taken from `CustomersController.dbl` and, as you can see, the code accepts two parameters:
 
 * A parameter named aCustomerNumber which is the primary key value for the entity to be upserted.
   * Notice that the parameter is decorated with an attribute `{FromODataUri}`, indicating that the data must be provided via a URL prarmeter of the HTTP request.
@@ -90,9 +89,9 @@ The sample code above was taken from `CustomersController.dbl`, and as you can s
 * A parameter named `aCustomer` which is a customer object containing the data for the customer to be created.
   * Notice that the parameter is decorated with an attribute `{FromBody}`, indicating that the data must be provided via the body of the HTTP request.
 
-We left a little bit of code that we left at the top of the procedure division does two things:
+The little bit of code left at the top of the procedure division does two things:
 
-* It checks the value of `ModelState.IsValid` and if false returns an error.
+* It checks the value of `ModelState.IsValid`, and if false returns an error.
   * Code that has already executed in the ASP.NET Core pipeline has already inspected the inbound data from the client, and if that data is determined to be invalid for any reason then ModelState.IsValid is set to false. By returning `ValidationHelper.ReturnValidationError(ModelState)` we ensure that the client will recieve an `HTTP 400 (bad request)` response, and also that information about the invalid data will be included in the body of the response to the client.
 
 * It assigns the value of `aCustomerNumber` from the URL to the equivalent property in the `aCustomer` data object.
@@ -128,9 +127,9 @@ It is not possible to test the functionality of the new endpoints using a web br
 
 10. Select `File > Import` from the Postman menu.
 
-11. In the `IMPORT` dialog, click the `Upload Files` button.
+11. In the `IMPORT` dialog, click the `CHoose Files` button.
 
-12. Browse to your main solution folder, select the `PostManTests.postman_collection.json` file, then click the `Open` button.
+12. Browse to your main solution folder, select the `PostMan_ODataTests.postman_collection.json` file, then click the `Open` button.
 
 13. Back in the `IMPORT` dialog, click the `Import` button.
 
@@ -143,11 +142,11 @@ Postman will now re-load the tests in the `Harmony Core Sample API` collection, 
 You will notice that:
 
 * The HTTP method is set to `PUT`.
-* The URL is set to `{{ServerBaseUri}}/Customers(CustomerNumber=123)`
+* The URL is set to `{{ServerBaseUri}}/{{ODataPath}}/v{{ApiVersion}}/Customers(CustomerNumber=123)`
 * Click on the `Headers` tab and you will see that the `Content-Type` header is set to `application/json`
 * Click on the `Body` tab and you will see that the request contains JSON data for a sample customer.
 
-The JSON data does include a `CustomerNumber` property, and the value disagrees with the value in the URL, but as mentioned earlier the value in the URL will be used. Correct the value of the CustomerNumner property in the request body if you wish.
+The JSON data does include a `CustomerNumber` property, and the value disagrees with the value in the URL, but as mentioned earlier the value in the URL will be used. Correct the value of the CustomerNumber property in the request body if you wish.
 
 16. Click the big blue `Send` button.
 
@@ -157,11 +156,11 @@ Postman will again execute the request, wait for a response, parse the response,
 
 Notice that the primary key in the entities' body was set to the value passed in the request URL. Also notice that the HTTP response was `201 (Created)`, indicating that on this occasion the `PUT` operation resulted in a new entity being created.
 
-17. In the response tab-set, click on the `Headers` tab, you should see something like this:
+17. In the response tab-set, click on the `Headers` tab. You should see something like this:
 
 ![Post Response Headers](images/PostmanPutCreatedResponseHeaders.png)
 
-As with a `POST` operation, you will notice that the service returned header named `Location`, the value of which is the URL that can be used to retrieve the newly created entity. This behavior is defined as part of the REST pattern, but only when new entities are created. If the `PUT` operation had resulted in an entity UPDATE then the `Location` header would not have been included in the response.
+As with a `POST` operation, you will notice that the service returned header named `Location`, the value of which is the URL that can be used to retrieve the newly-created entity. This behavior is defined as part of the REST pattern, but only when new entities are created. If the `PUT` operation had resulted in an entity UPDATE, then the `Location` header would not have been included in the response.
 
 18. Click the big blue `Send` button again.
 
