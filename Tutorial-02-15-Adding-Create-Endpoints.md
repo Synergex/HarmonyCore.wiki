@@ -2,11 +2,11 @@
 
 # Adding Create Endpoints
 
-Create operations are invoked when a client sends an `HTTP POST` request to the main collection endpoint of an entity, and cause a new entity to be created. The primary key value for the new entity will be automatically assigned by [custom code](Tutorial-02-14-Primary-Key-Factory-Class) that you must provide.
+Create operations cause a new entity to be created and are invoked when a client sends an `HTTP POST` request to the main collection endpoint of an entity. The primary key value for the new entity will be automatically assigned by [custom code](Tutorial-02-14-Primary-Key-Factory-Class) that you must provide.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/hCU-FZHkrf4/0.jpg)](https://youtu.be/hCU-FZHkrf4)
 
-When performing an HTTP POST there are several requirements that the client must comply with in order for a new entity to be created. The client must:
+When performing an HTTP POST, there are several requirements that the client must comply with in order for a new entity to be created. The client must:
 
 * Include in the body of the HTTP request the data representing the new entity, in JSON format, excluding primary key information, but including at least valid data any other required fields.
 
@@ -14,15 +14,15 @@ When performing an HTTP POST there are several requirements that the client must
 
 * Include an HTTP request header named `Content-Length` that specifies the length of the data (in bytes) being sent in the request body. Note that some client tools, including Postman, will add this header automatically based on the data you pass.
 
-If you need to create a new entity but have the primary key value for the new entity provided by the client, use an [Upsert operation](Tutorial-02-16-Adding-Upsert-Endpoints) instead.
+If you need to create a new entity, but the client provides the primary key value for the new entity, use an [Upsert operation](Tutorial-02-16-Adding-Upsert-Endpoints) instead.
 
 ## Enabling Create Endpoints
 
 ***
-**IMPORTANT**: Before enabling create endpoints you MUST have completed both the [Postman Tests](Tutorial-02-12-Postman-Tests) and [Adding a Primary Key Factory](Tutorial-02-14-Primary-Key-Factory-Class) topics.
+**IMPORTANT**: Before enabling create endpoints, you MUST have completed both the [Postman Tests](Tutorial-02-12-Postman-Tests) and [Adding a Primary Key Factory](Tutorial-02-14-Primary-Key-Factory-Class) topics.
 ***
 
-To generate endpoints that allow clients to create new entities via `POST` operations you must enable the `ENABLE_POST` option:
+To generate endpoints that allow clients to create new entities via `POST` operations, you must enable the `ENABLE_POST` option:
 
 1. Edit `regen.bat` and remove the rem comment from the beginning of the line, like this:
 
@@ -46,7 +46,7 @@ To generate endpoints that allow clients to create new entities via `POST` opera
    regen
    ```
 
-As the batch file executes you will see various messages confirming which source files are being generated.
+As the batch file executes, you will see various messages confirming which source files are being generated.
 
 5. Look for the word `DONE` to indicate that all code generation tasks completed successfully.
 
@@ -55,11 +55,10 @@ As the batch file executes you will see various messages confirming which source
 Enabling the `ENABLE_POST` option causes an additional endpoint method to be added to each of the generated OData Controller classes. The new method, with most of the code removed from the procedure division, looks something like this:
 
 ```
-{ODataRoute}
 {Produces("application/json")}
 {ProducesResponseType(^typeof(Customer),StatusCodes.Status200OK)}
 {ProducesResponseType(StatusCodes.Status400BadRequest)}
-{HttpPost}
+{HttpPost("Customers")}
 ;;; <summary>
 ;;; Create a new customer (automatically assigned primary key).
 ;;; </summary>
@@ -75,13 +74,13 @@ proc
 endmethod
 ```
 
-The sample code above was taken from `CustomersController.dbl`, and as you can see the code accepts a single customer object containing that contains the data for the customer to be created. Notice that the `aCustomer` parameter is decorated with an attribute `{FromBody}`, indicating that the data must be provided via the body of the HTTP request.
+The sample code above was taken from `CustomersController.dbl`, and as you can see, the code accepts a single customer object that contains the data for the customer to be created. Notice that the `aCustomer` parameter is decorated with an attribute `{FromBody}`, indicating that the data must be provided via the body of the HTTP request.
 
-The one line of code that we left in the procedure division is, in this example `ModelState.Remove("CustomerNumber")`. This code ensures that any primary key value provided by the client is removed. Remember that with POST operations the primary key will be provided by the custom [primary key factory class](Tutorial-02-14-Primary-Key-Factory-Class).
+The one line of code that we left in the procedure division in this example is `ModelState.Remove("CustomerNumber")`. This code ensures that any primary key value provided by the client is removed. Remember that with POST operations, the primary key will be provided by the custom [primary key factory class](Tutorial-02-14-Primary-Key-Factory-Class).
 
 You will find similar new code in all of your other controllers.
 
-If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests) then a new POST request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. The instructions will walk you through doing this later.
+If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests), a new POST request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. The instructions will walk you through doing this later.
 
 ## Building the Code
 
@@ -101,30 +100,30 @@ If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests) then a new P
 
 ## Testing the New Functionality
 
-8. In Visual Studio, press `F5` (start debugging) to start the self-hosting application. Once again you should see the console window appear, with the messages confirming that your service is running.
+8. In Visual Studio, press `F5` (Start Debugging) to start the self-hosting application. Once again, you should see the console window appear, with the messages confirming that your service is running.
 
-It is not possible to test the functionality of the new endpoints using a web browser, because the functionality to be tested involves issuing an HTTP POST request. Browsers can issue POST requests, but only via the use of an HTML form or some client-side JavaScript code. So you will need to use some other tool, and our tool of choice is Postman.
+It is not possible to test the functionality of the new endpoints using a web browser because the functionality to be tested involves issuing an HTTP POST request. Browsers can issue POST requests, but only via the use of an HTML form or some client-side JavaScript code. So you will need to use some other tool, and our tool of choice is Postman.
 
 9. Start `Postman` and close any request tabs that may be open.
 
 10. Select `File > Import` from the Postman menu.
 
-11. In the `IMPORT` dialog, click the `Upload Files` button.
+11. In the `IMPORT` dialog, click the `Choose Files` button.
 
-12. Browse to your main solution folder, select the `PostManTests.postman_collection.json` file, then click the `Open` button.
+12. Browse to your main solution folder, select the `PostManTests.postman_collection.json` file, and then click the `Open` button.
 
 13. Back in the `IMPORT` dialog, click the `Import` button.
 
 14. In the `COLLECTION EXISTS` dialog, click the `Replace` button.
 
-Postman will now re-load the tests in the `Harmony Core Sample API` collection, and you will notice that the total number of tests increases.
+Postman will now reload the tests in the `Harmony Core Sample API` collection, and you will notice that the total number of tests increases.
 
-15. Open the `Customer Tests` folder and select the `POST Create Customer (auto assign key)` request.
+15. Open the `Customer Tests` folder and select the `POST Create customer (auto assign key)` request.
 
 You will notice that:
 
 * The HTTP method is set to `POST`.
-* The URL is set to `{{ServerBaseUri}}/Customers`
+* The URL is set to `{{ServerBaseUri}}/{{ODataPath}}/v{{ApiVersion}}/Customers`
 * Click on the `Headers` tab and you will see that the `Content-Type` header is set to `application/json`
 * Click on the `Body` tab and you will see that the request contains JSON data for a sample customer.
 
@@ -132,7 +131,7 @@ The JSON data does include a `CustomerNumber` property, but as mentioned earlier
 
 16. Click the big blue `Send` button.
 
-Postman will again execute the request, wait for a response, parse the response, and display the details of the response in the UI. You should see that the response body looks something like this:
+Postman will execute the request, wait for a response, parse the response, and display the details of the response in the UI. You should see that the response body looks something like this:
 
 ![Post Response Body](images/PostmanPostResponseBody.png)
 
