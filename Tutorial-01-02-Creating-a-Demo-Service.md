@@ -2,37 +2,35 @@
 
 # Creating a Demo Solution
 
-This tutorial uses a very fast "create it, build it, run it" approach that results in you producing a fully-built Harmony Core service in a matter of minutes, but it does not walk you through the detailed process of doing so. If you want to get a service up and running fast then this is the tutorial for you, but if you prefer to be walked through the process of building up a service, step-by-step, then you should follow the [Creating a Basic Solution](Tutorial-02-02-Creating-a-Basic-Solution) tutorial instead.
+This tutorial uses a very fast "create it, build it, run it" approach that results in a fully-built Harmony Core service in a matter of minutes, but it does not walk you through the detailed process of creating the service from scratch. If you want to get a service up and running fast, this is the tutorial for you. But if you prefer to be walked through the process of building up a service, step-by-step, you should follow the [Creating a Basic Solution](Tutorial-02-02-Creating-a-Basic-Solution) tutorial instead.
 
-Using the [harmonydemo template](Solution-Templates#the-harmonydemo-template) is a quick way to create a fully configured and working Harmony Core development environment, and is a great way for a new Harmony Core developer to become familiar with how Harmony Core works. You can also use the resulting solution as the starting point for your own Harmony Core development, as it is easy to remove the code that is generated for the Harmony Core sample environment and start generating code for your own data structures and business logic instead.
+Using the [harmonydemo template](Solution-Templates#the-harmonydemo-template) is a quick way to create a fully-configured and working Harmony Core development environment and a great way to become familiar with how Harmony Core works. You can also use the resulting solution as the starting point for your own Harmony Core development, as it is easy to remove the code that is generated for the Harmony Core sample environment and then start generating code for your own data structures and business logic instead.
 
 ## Creating the New Solution
 
 In the following steps, we’ll create a solution from the `harmonydemo` template, which provides everything you need (projects, references, sample code, and data, etc.) to get a simple web service up and running in a few easy steps. 
 
-To create a new solution:
+To create a new solution,
 
 1. Open a Windows command prompt and move to the location where you would like the solution to be created.
 
-1. Make sure the template is installed on your machine, and that you have the latest version available:
+2. Make sure the template is installed on your machine, and that you have the latest version available:
 
    ```
    dotnet new -i Harmony.Core.ProjectTemplates
    ```
 
-You should see a bunch of messages starting with `Restore completed in...`
+You should see a bunch of messages starting with `Restore completed in....` In the next step, a subfolder will be created in this location, and files and folders for the new solution will be added to that subfolder.
 
-In the next step, a subfolder will be created in this location, and files and folders for the new solution will be added to that subfolder.
-
-The command line `dotnet` tool is used to create new projects and solutions from pre-installed templates, using a command similar to this:
+The command line `dotnet` tool can also be used to create new projects and solutions from pre-installed templates by using a command similar to this:
 
 ```
 dotnet new harmonydemo [-o <folderName>] [-n <solutionName>]
 ```
 
-The `-o <folderName>` option allows you to create a new subfolder for the solution, otherwise the solution will be created in the current folder.
+The `-o <folderName>` option allows you to create a new subfolder for the solution. Without it, the solution will be created in the current folder.
 
-By default, the name of the new solution will be based on the name of the containing folder, but you can specify the `-n <solutionName>` option to provide a custom name for the solution.
+By default, the name of the new solution will be based on the name of the containing folder, but you can use the `-n <solutionName>` option to provide a custom name for the solution.
 
 3. Create a new solution, like this:
 
@@ -103,13 +101,13 @@ Running 'dotnet restore' on MyApi\MyApi.sln...
 D:\MyApi\TraditionalBridge\TraditionalBridge.synproj : warning NU1503: Skipping restore for project 'D:\MyApi\TraditionalBridge\TraditionalBridge.synproj'. The project file may be invalid or missing targets required for restore. [D:\MyApi\MyApi.sln]
 ```
 
-This warning is produced because the new solution includes a Traditional Synergy ELB project. When a .NET Core solution is created, Microsofts tooling performs a NuGet package restore on each project in the solution to download and required dependencies. But doing a NuGet restore on a Traditional Synergy project isn't valid, hence the warning message, which can be ignored.
+This warning is produced because the new solution includes a Traditional Synergy ELB project. When a .NET Core solution is created, Microsofts tooling performs a NuGet package restore on each project in the solution to download and required dependencies. But NuGet restore isn't valid for a Traditional Synergy project, hence the warning message, which you can ignore.
 
 ## Building and Running the Web Service
 
-Once you’ve created a solution from the `harmonydemo` template, you can use .NET Core command-line tools (included in the .NET Core SDK) to build the solution and run the resulting Harmony Core web service.
+Once you’ve created a solution from the `harmonydemo` template, you can use .NET Core command line tools (included in the .NET Core SDK) to build the solution and run the resulting Harmony Core web service.
 
-To build and run the simple web service, make sure you are in the same folder as the new solution that was just created, then set the environment variable `SolutionDir` to point to that location, ensuring that the path specified ends with a trailing backslash character:
+To build and run the simple web service, make sure you are in the same folder as the new solution that was just created. Then set the environment variable `SolutionDir` to point to that location, ensuring that the path specified ends with a trailing backslash character:
 
 4. Enter the following commands to switch into the solution folder and set the SolutionDir environment variable:
 
@@ -125,7 +123,7 @@ To build and run the simple web service, make sure you are in the same folder as
    dotnet build
    ```
 
-As the project builds, you will see various messages, like this:
+As the project builds, you will see various messages, like these:
 
 ```
 Microsoft (R) Build Engine version 16.5.0+d4cbfca49 for .NET Core
@@ -166,7 +164,7 @@ Time Elapsed 00:00:19.16
 
 ```
 
-Near to the end of the output, you should see a “Build succeeded” message. If you do then your Harmony Core application is ready to run.
+Near to the end of the output, you should see a “Build succeeded” message, which indicates your Harmony Core application is ready to run.
 
 6. Start the self-hosting program by entering the following command:
 
@@ -174,7 +172,7 @@ Near to the end of the output, you should see a “Build succeeded” message. I
    dotnet run
    ```
 
-As the self-hosting program starts you should see output similar to this:
+As the self-hosting program starts, you should see output similar to this:
 
 ```
 API documentation is available at https://localhost:8086/api-docs
@@ -187,15 +185,15 @@ Application started. Press Ctrl+C to shut down.
 
 ## Testing the Web Service
 
-If you read the output from the hosting program you will notice that part of the information is the URL that your web service is listening at. By default this will be:
+If you read the output from the hosting program, you will notice that part of the information is the URL that your web service is listening at. By default this will be
 
 ```
 https://localhost:8086
 ```
 
-7. Open a web browser and navigate to that URL
+7. Open a web browser and navigate to that URL.
 
-You should see the default home page for the Harmony Core demo service. This is simply a static HTML page that contains various links to various things exposed by the service:
+You should see the default home page for the Harmony Core demo service. This is simply a static HTML page that contains links to various things exposed by the service:
 
 ![Harmony Core Demo Home Page](images/HomePage.png)
 
@@ -227,7 +225,7 @@ You should see the default home page for the Harmony Core demo service. This is 
 
 This confirms that the web service is working.
 
-If the data looks more like this:
+If the data looks more like the following, you don't have a JSON-formatting browser plug-in installed. Not to worry, that's what the data actually looks like!
 
 ```
 {"@odata.context":"https://localhost:8086/odata/v1/$metadata#Customers/$entity","@odata.etag":"W/\"YmluYXJ5J0
@@ -235,7 +233,6 @@ FDQUFBQUFBNHhsU3FRPT0n\"","CustomerNumber":1,"Name":"San Pablo Nursery","Street"
 y":"San Pablo","State":"CA","ZipCode":94806,"Contact":"Karen Graham","Phone":"(555) 912-2341","Fax":"(555) 912-2342","FavoriteItem":13,"PaymentTermsCode":"01","TaxId":559244251,"CreditLimit":2000.00,"GlobalRFA":"ACAAAAAA4x
 lSqQ=="}
 ```
-Then you don't have a JSON-formatting browser plug-in installed. Not to worry, that's what the data actually looks like!
 
 ## Stopping the Web Service Program
 
