@@ -14,7 +14,6 @@ The steps to complete this tutorial are:
 * [Single Entity Endpoints](Tutorial-02-07-Single-Entity-Endpoints)
 * [OData Query Support](Tutorial-02-08-OData-Query-Support)
 * [Alternate Key Endpoints](Tutorial-02-09-Alternate-Key-Endpoints)
-* [Individual Property Endpoints](Tutorial-02-10-Individual-Property-Endpoints)
 * [Expanding Relations](Tutorial-02-11-Expanding-Relations)
 * [Postman Tests](Tutorial-02-12-Postman-Tests)
 * [Supporting CRUD Operations](Tutorial-02-13-Supporting-CRUD-Operations)
