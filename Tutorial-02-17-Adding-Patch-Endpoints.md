@@ -18,7 +18,7 @@ When performing an HTTP PATCH there are several requirements that the client mus
 
 ## Enabling Patch Endpoints
 
-To generate endpoints that allow clients to patch entities via `HTTP PATCH` operations you must enable the `ENABLE_PATCH` option:
+To generate endpoints that allow clients to patch entities via `HTTP PATCH` operations, you must enable the `ENABLE_PATCH` option:
 
 1. Edit `regen.bat` and remove the rem comment from the beginning of the line, like this:
 
@@ -42,7 +42,7 @@ To generate endpoints that allow clients to patch entities via `HTTP PATCH` oper
    regen
    ```
 
-As the batch file executes you will see various messages confirming which source files are being generated.
+As the batch file executes, you will see various messages confirming which source files are being generated.
 
 5. Look for the word `DONE` to indicate that all code generation tasks completed successfully.
 
@@ -51,27 +51,25 @@ As the batch file executes you will see various messages confirming which source
 Enabling the `ENABLE_PATCH` option causes an additional endpoint method to be added to each of the generated OData Controller classes. The new method (with most of the code removed from the procedure division) looks something like this:
 
 ```
-{ODataRoute("(CustomerNumber={aCustomerNumber})")}
-{Produces("application/json")}
-{ProducesResponseType(StatusCodes.Status204NoContent)}
-{ProducesResponseType(StatusCodes.Status400BadRequest)}
-{ProducesResponseType(StatusCodes.Status404NotFound)}
-{HttpPatch}
-;;; <summary>
-;;; Patch  (partial update) a customer.
-;;; </summary>
-;;; <param name="aCustomerNumber">Customer number</param>
-;;; <returns>Returns an IActionResult indicating the status of the operation and containing any data that was returned.</returns>
-public method PatchCustomer, @IActionResult
-    {FromODataUri}
-    required in aCustomerNumber, int
-    {FromBody}
-    required in aCustomer, @JsonPatchDocument<Customer>
-proc
-    ;; Validate inbound data
-    if (!ModelState.IsValid)
-        mreturn ValidationHelper.ReturnValidationError(ModelState)
-
+        {HttpPatch("Customers(CustomerNumber={aCustomerNumber})")}
+        {Produces("application/json")}
+        {ProducesResponseType(StatusCodes.Status204NoContent)}
+        {ProducesResponseType(StatusCodes.Status400BadRequest)}
+        {ProducesResponseType(StatusCodes.Status404NotFound)}
+        ;;; <summary>
+        ;;; Patch  (partial update) a customer.
+        ;;; </summary>
+        ;;; <param name="aCustomerNumber">Customer number</param>
+        ;;; <returns>Returns an IActionResult indicating the status of the operation and containing any data that was returned.</returns>
+        public method PatchCustomer, @IActionResult
+            {FromODataUri}
+            required in aCustomerNumber, int
+            {FromBody}
+            required in aCustomer, @JsonPatchDocument<Customer>
+        proc
+            ;; Validate inbound data
+            if (!ModelState.IsValid)
+                mreturn ValidationHelper.ReturnValidationError(ModelState)
 
 
 
@@ -80,30 +78,30 @@ proc
 endmethod
 ```
 
-The sample code above was taken from `CustomersController.dbl`, and as you can see the code accepts two parameters:
+The sample code above was taken from `CustomersController.dbl`, and as you can see, the code accepts two parameters:
 
-* A parameter named aCustomerNumber which is the primary key value for the entity to be patched.
+* A parameter named `aCustomerNumber` which is the primary key value for the entity to be patched.
   * Notice that the parameter is decorated with an attribute `{FromODataUri}`, indicating that the data must be provided via a URL parameter of the HTTP request.
 
-* A parameter named `aCustomer` which is a JSON Patch Document of type customer containing the change instructions that are to be applied to the existing customer entity.
+* A parameter named `aCustomer` which is a JSON Patch Document of type customer, containing the change instructions that are to be applied to the existing customer entity.
   * Notice that the parameter is decorated with an attribute `{FromBody}`, indicating that the patch document must be provided via the body of the HTTP request.
 
-We left a little bit of code that we left in the procedure division does two things:
+The little bit of code that we left in the procedure division does two things:
 
-* It checks the value of `ModelState.IsValid` and if false returns an error.
-  * Code that has already executed in the ASP.NET Core pipeline has already inspected the inbound data from the client, and if that data is determined to be invalid for any reason then ModelState.IsValid is set to false. By returning `ValidationHelper.ReturnValidationError(ModelState)` we ensure that the client will receive an `HTTP 400 (bad request)` response, and also that information about the invalid data will be included in the body of the response to the client.
+* It checks the value of `ModelState.IsValid`, and if it's false, it returns an error.
+  * Code that has already executed in the ASP.NET Core pipeline has already inspected the inbound data from the client, and if that data is determined to be invalid for any reason, then ModelState.IsValid is set to false. By returning `ValidationHelper.ReturnValidationError(ModelState)`, we ensure that the client will receive an `HTTP 400 (bad request)` response, and also that information about the invalid data will be included in the body of the response to the client.
 
 * On successful completion a `NoContent()` response is returned. This will result in an `HTTP 204 (no content)` response to the client.
 
 You will find similar new code in all of your other controllers.
 
-If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests) then a new PATCH request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. The instructions will walk you through doing this later.
+If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests), a new PATCH request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. The instructions will walk you through doing this later.
 
 ## Building the Code
 
 6. Select `Build > Rebuild Solution` from the Visual Studio menu.
 
-7. Check the `Output` window, you should see something like this:
+7. Check the `Output` window. You should see something like this:
 
    ```
    1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
@@ -117,17 +115,17 @@ If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests) then a new P
 
 ## Testing the New Functionality
 
-8. In Visual Studio, press `F5` (start debugging) to start the self-hosting application. Once again you should see the console window appear, with the messages confirming that your service is running.
+8. In Visual Studio, press `F5` (start debugging) to start the self-hosting application. Once again, you should see the console window appear, with the messages confirming that your service is running.
 
-It is not possible to test the functionality of the new endpoints using a web browser, because the functionality to be tested involves issuing an HTTP PATCH request. Our tool of choice for issuing `PATCH` requests is Postman.
+It is not possible to test the functionality of the new endpoints using a web browser because the functionality to be tested involves issuing an HTTP PATCH request. Our tool of choice for issuing `PATCH` requests is Postman.
 
 9. Start `Postman` and close any request tabs that may be open.
 
 10. Select `File > Import` from the Postman menu.
 
-11. In the `IMPORT` dialog, click the `Upload Files` button.
+11. In the `IMPORT` dialog, click the `Choose Files` button.
 
-12. Browse to your main solution folder, select the `PostManTests.postman_collection.json` file, then click the `Open` button.
+12. Browse to your main solution folder, select the `PostMan_ODataTests.postman_collection` file, and then click the `Open` button.
 
 13. Back in the `IMPORT` dialog, click the `Import` button.
 
@@ -140,8 +138,8 @@ Postman will now re-load the tests in the `Harmony Core Sample API` collection, 
 You will notice that:
 
 * The HTTP method is set to `PATCH`.
-* The URL is set to `{{ServerBaseUri}}/Customers(CustomerNumber=123)`
-* Click on the `Headers` tab and you will see that the `Content-Type` header is set to `application/json`
+* The URL is set to `{{ServerBaseUri}}/{{ODataPath}}/v{{ApiVersion}}/Customers(CustomerNumber=123)`.
+* Click on the `Headers` tab and you will see that the `Content-Type` header is set to `application/json`.
 * Click on the `Body` tab and you will see that the request contains a sample JSON patch document.
 
   ```
@@ -234,7 +232,7 @@ You should see that customer 1 now looks like this:
 }
 ```
 
-Notice that the values of the `Street`, `City`, and `State` properties have been patched to the values you provided.
+Notice that the values of the `Street`, `City`, and `ZipCode` properties have been patched to the values you provided.
 
 ## Stop the Service
 
