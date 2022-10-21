@@ -8,7 +8,7 @@ When enabled, deleting an entity is one of the most simple operations, because a
 
 ## Enabling Delete Endpoints
 
-To generate endpoints that allow clients to delete entities via `HTTP DELETE` operations you must enable the `ENABLE_DELETE` option:
+To generate endpoints that allow clients to delete entities via `HTTP DELETE` operations, you must enable the `ENABLE_DELETE` option:
 
 1. Edit `regen.bat` and remove the rem comment from the beginning of the line, like this:
 
@@ -32,7 +32,7 @@ To generate endpoints that allow clients to delete entities via `HTTP DELETE` op
    regen
    ```
 
-As the batch file executes you will see various messages confirming which source files are being generated.
+As the batch file executes, you will see various messages confirming which source files are being generated.
 
 5. Look for the word `DONE` to indicate that all code generation tasks completed successfully.
 
@@ -41,40 +41,40 @@ As the batch file executes you will see various messages confirming which source
 Enabling the `ENABLE_DELETE` option causes an additional endpoint method to be added to each of the generated OData Controller classes. The new method looks something like this:
 
 ```
-{ODataRoute("(CustomerNumber={aCustomerNumber})")}
-{ProducesResponseType(StatusCodes.Status204NoContent)}
-{ProducesResponseType(StatusCodes.Status404NotFound)}
-{HttpDelete}
-;;; <summary>
-;;; Delete a customer.
-;;; </summary>
-;;; <param name="aCustomerNumber">Customer number</param>
-;;; <returns>Returns an IActionResult indicating the status of the operation and containing any data that was returned.</returns>
-public method DeleteCustomer, @IActionResult
-    {FromODataUri}
-    required in aCustomerNumber, int
-proc
-    ;;Get the customer to be deleted
-    data customerToRemove = _DbContext.Customers.Find(aCustomerNumber)
+        {HttpDelete("Customers(CustomerNumber={aCustomerNumber})")}
+        {ProducesResponseType(StatusCodes.Status204NoContent)}
+        {ProducesResponseType(StatusCodes.Status404NotFound)}
+        ;;; <summary>
+        ;;; Delete a customer.
+        ;;; </summary>
+        ;;; <param name="aCustomerNumber">Customer number</param>
+        ;;; <returns>Returns an IActionResult indicating the status of the operation and containing any data that was returned.</returns>
+        public method DeleteCustomer, @IActionResult
+            {FromODataUri}
+            required in aCustomerNumber, int
+        proc
+            ;;Get the customer to be deleted
+            data customerToRemove = _DbContext.Customers.Find(aCustomerNumber)
 
-    ;;Did we find it?
-    if (customerToRemove == ^null)
-        mreturn NotFound()
+            ;;Did we find it?
+            if (customerToRemove == ^null)
+                mreturn NotFound()
 
-    ;;Delete and commit
-    _DbContext.Customers.Remove(customerToRemove)
-    _DbContext.SaveChanges()
+            ;;Delete and commit
+            _DbContext.Customers.Remove(customerToRemove)
+            _DbContext.SaveChanges()
 
-    mreturn NoContent()
+            mreturn NoContent()
 
-endmethod
+        endmethod
+
 ```
 
-The sample code above was taken from `CustomersController.dbl`, and as you can see the code accepts a single parameter, which is the primary key value for the entity to be deleted.
+The sample code above was taken from `CustomersController.dbl`, and as you can see, the code accepts a single parameter, which is the primary key value for the entity to be deleted.
 
 Note that the parameter is decorated with an attribute `{FromODataUri}`, indicating that the data must be provided via a URL parameter of the HTTP request.
 
-If the entities primary key included multiple segments then additional parameters would be present.
+If the entities primary key included multiple segments, additional parameters would be present.
 
 Notice that on successful completion the code returns a value of `NoContent()`, which will result in an `HTTP 204 No Content` response to the client.
 
@@ -86,7 +86,7 @@ If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests) then a new D
 
 6. Select `Build > Rebuild Solution` from the Visual Studio menu.
 
-7. Check the `Output` window, you should see something like this:
+7. Check the `Output` window. You should see something like this:
 
    ```
    1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
@@ -100,32 +100,32 @@ If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests) then a new D
 
 ## Testing the New Functionality
 
-8. In Visual Studio, press `F5` (start debugging) to start the self-hosting application. Once again you should see the console window appear, with the messages confirming that your service is running.
+8. In Visual Studio, press `F5` (Start Debugging) to start the self-hosting application. Once again, you should see the console window appear, with the messages confirming that your service is running.
 
-It is not possible to test the functionality of the new endpoints using a web browser, because the functionality to be tested involves issuing an HTTP DELETE request. Our tool of choice for issuing `PATCH` requests is Postman.
+It is not possible to test the functionality of the new endpoints using a web browser because the functionality to be tested involves issuing an HTTP DELETE request. Our tool of choice for issuing `PATCH` requests is Postman.
 
 9. Start `Postman` and close any request tabs that may be open.
 
 10. Select `File > Import` from the Postman menu.
 
-11. In the `IMPORT` dialog, click the `Upload Files` button.
+11. In the `IMPORT` dialog, click the `Choose Files` button.
 
-12. Browse to your main solution folder, select the `PostManTests.postman_collection.json` file, then click the `Open` button.
+12. Browse to your main solution folder, select the `PostManTests.postman_collection.json` file, and then click the `Open` button.
 
 13. Back in the `IMPORT` dialog, click the `Import` button.
 
 14. In the `COLLECTION EXISTS` dialog, click the `Replace` button.
 
-Postman will now re-load the tests in the `Harmony Core Sample API` collection, and you will notice that the total number of tests increases.
+Postman will now reload the tests in the `Harmony Core Sample API` collection, and you will notice that the total number of tests increases.
 
 15. Open the `Customer Tests` folder and select the `DEL Delete customer` request.
 
 You will notice that:
 
 * The HTTP method is set to `DELETE`.
-* The URL is set to `{{ServerBaseUri}}/Customers(CustomerNumber=123)`
+* The URL is set to `{{ServerBaseUri}}/{{ODataPath}}/v{{ApiVersion}}/Customers(CustomerNumber=123)`
 
-16. Change the value of the `CustomerNumber` parameter in the URL to `1` then click the big blue `Send` button.
+16. Change the value of the `CustomerNumber` parameter in the URL to `1`,and then click the big blue `Send` button.
 
 You should see a `204 No Content` response, indicating that the entity was deleted.
 
