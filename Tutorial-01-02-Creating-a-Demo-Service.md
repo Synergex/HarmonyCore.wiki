@@ -2,9 +2,9 @@
 
 # Creating a Demo Solution
 
-This tutorial uses a very fast "create it, build it, run it" approach that results in a fully-built Harmony Core service in a matter of minutes, but it does not walk you through the detailed process of creating the service from scratch. If you want to get a service up and running fast, this is the tutorial for you. But if you prefer to be walked through the process of building up a service, step-by-step, you should follow the [Creating a Basic Solution](Tutorial-02-02-Creating-a-Basic-Solution) tutorial instead.
+This tutorial uses a very fast "create it, build it, run it" approach that results in a fully-built Harmony Core service in a matter of minutes, but it does not walk you through the detailed process of creating the service from scratch. If you want to get a service up and running fast, this is the tutorial for you. But if you prefer to be walked through the process of building up a service, step-by-step, you should follow the [Building a Service From Scratch](Tutorial-02-01-Building-a-Service-From-Scratch) tutorial instead.
 
-Using the [harmonydemo template](Solution-Templates#the-harmonydemo-template) is a quick way to create a fully-configured and working Harmony Core development environment and a great way to become familiar with how Harmony Core works. You can also use the resulting solution as the starting point for your own Harmony Core development, as it is easy to remove the code that is generated for the Harmony Core sample environment and then start generating code for your own data structures and business logic instead.
+Using the [harmonydemo template](Solution-Templates#the-harmonydemo-template) is a quick way to create a fully configured and working Harmony Core development environment, and it's a great way to become familiar with how Harmony Core works. You can also use the resulting solution as the starting point for your own Harmony Core development. It is easy to remove the code that is generated for the Harmony Core sample environment and then start generating code for your own data structures and business logic instead.
 
 ## Creating the New Solution
 
@@ -12,7 +12,7 @@ In the following steps, we’ll create a solution from the `harmonydemo` templat
 
 To create a new solution,
 
-1. Open a Windows command prompt and move to the location where you would like the solution to be created.
+1. Open a Windows command prompt and move to the location where you would like the solution to be created. In a subsequent step, a subfolder will be created in this location, and files and folders for the new solution will be added to that subfolder.
 
 2. Make sure the template is installed on your machine, and that you have the latest version available:
 
@@ -20,7 +20,7 @@ To create a new solution,
    dotnet new -i Harmony.Core.ProjectTemplates
    ```
 
-You should see a bunch of messages starting with `Restore completed in....` In the next step, a subfolder will be created in this location, and files and folders for the new solution will be added to that subfolder.
+If the Harmony Core project templates are not already installed on your machine, you should see a series of messages starting with `Restore completed in....` 
 
 The command line `dotnet` tool can also be used to create new projects and solutions from pre-installed templates by using a command similar to this:
 
@@ -101,7 +101,7 @@ Running 'dotnet restore' on MyApi\MyApi.sln...
 D:\MyApi\TraditionalBridge\TraditionalBridge.synproj : warning NU1503: Skipping restore for project 'D:\MyApi\TraditionalBridge\TraditionalBridge.synproj'. The project file may be invalid or missing targets required for restore. [D:\MyApi\MyApi.sln]
 ```
 
-This warning is produced because the new solution includes a Traditional Synergy ELB project. When a .NET Core solution is created, Microsofts tooling performs a NuGet package restore on each project in the solution to download and required dependencies. But NuGet restore isn't valid for a Traditional Synergy project, hence the warning message, which you can ignore.
+This warning is produced because the new solution includes a Traditional Synergy ELB project. When a .NET Core solution is created, Microsofts tooling performs a NuGet package restore on each project in the solution to download required dependencies. But NuGet restore isn't valid for a Traditional Synergy project, hence the warning message, which you can ignore.
 
 ## Building and Running the Web Service
 
