@@ -112,5 +112,5 @@ You should be able to interact with the additional endpoints. The new functional
 Enabling alternate key endpoints adds endpoints to all of your code generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
 
 ***
-> Next topic: [Individual Property Endpoints](Tutorial-02-10-Individual-Property-Endpoints)
+> Next topic: [Expanding Relations](Tutorial-02-11-Expanding-Relations)
 ***
