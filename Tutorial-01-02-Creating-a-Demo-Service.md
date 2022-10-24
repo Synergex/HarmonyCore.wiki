@@ -8,11 +8,11 @@ Using the [harmonydemo template](Solution-Templates#the-harmonydemo-template) is
 
 ## Creating the New Solution
 
-In the following steps, we’ll create a solution from the `harmonydemo` template, which provides everything you need (projects, references, sample code, and data, etc.) to get a simple web service up and running in a few easy steps. 
+In the following steps, we’ll create a solution from the `harmonydemo` template, which provides everything you need (projects, references, sample code, data, etc.) to get a simple web service up and running in a few easy steps. 
 
 To create a new solution,
 
-1. Open a Windows command prompt and move to the location where you would like the solution to be created. In a subsequent step, a subfolder will be created in this location, and files and folders for the new solution will be added to that subfolder.
+1. Open a Windows command prompt and move to the location where you would like the solution to be created. A subfolder will be created in this location in a subsequent step, and files and folders for the new solution will be added to that subfolder.
 
 2. Make sure the template is installed on your machine, and that you have the latest version available:
 
@@ -22,7 +22,7 @@ To create a new solution,
 
 If the Harmony Core project templates are not already installed on your machine, you should see a series of messages starting with `Restore completed in....` 
 
-The command line `dotnet` tool can also be used to create new projects and solutions from pre-installed templates by using a command similar to this:
+The command line `dotnet` tool can also be used to create new projects and solutions from pre-installed templates by using a command like this:
 
 ```
 dotnet new harmonydemo [-o <folderName>] [-n <solutionName>]
@@ -101,7 +101,7 @@ Running 'dotnet restore' on MyApi\MyApi.sln...
 D:\MyApi\TraditionalBridge\TraditionalBridge.synproj : warning NU1503: Skipping restore for project 'D:\MyApi\TraditionalBridge\TraditionalBridge.synproj'. The project file may be invalid or missing targets required for restore. [D:\MyApi\MyApi.sln]
 ```
 
-This warning is produced because the new solution includes a Traditional Synergy ELB project. When a .NET Core solution is created, Microsofts tooling performs a NuGet package restore on each project in the solution to download required dependencies. But NuGet restore isn't valid for a Traditional Synergy project, hence the warning message, which you can ignore.
+This warning is produced because the new solution includes a Traditional Synergy ELB project. When a .NET Core solution is created, Microsoft's tooling performs a NuGet package restore on each project in the solution to download required dependencies. But NuGet restore isn't valid for a Traditional Synergy project, hence the warning message, which you can ignore.
 
 ## Building and Running the Web Service
 
@@ -172,7 +172,7 @@ Near to the end of the output, you should see a “Build succeeded” message, w
    dotnet run
    ```
 
-As the self-hosting program starts, you should see output similar to this:
+As the self-hosting program starts, you should see output like this:
 
 ```
 API documentation is available at https://localhost:8086/api-docs
@@ -185,7 +185,7 @@ Application started. Press Ctrl+C to shut down.
 
 ## Testing the Web Service
 
-If you read the output from the hosting program, you will notice that part of the information is the URL that your web service is listening at. By default this will be
+If you read the output from the hosting program, you will notice that part of the information is the URL that your web service is listening at. By default, this will be
 
 ```
 https://localhost:8086
