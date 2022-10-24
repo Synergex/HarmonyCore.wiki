@@ -51,7 +51,7 @@ Adding the `ENABLE_AUTHENTICATION` and `ENABLE_CUSTOM_AUTHENTICATION` options ca
 
 * All controller classes are decorated with an `{Authorize}` attribute, meaning that the operations in the class can only be accessed by authenticated users.
 
-* If xfServerPlus Migration is enabled then similar changes are made in all `InterfaceController classes`.
+* If xfServerPlus Migration is enabled, similar changes are made in all `InterfaceController classes`.
 
 * If [Postman tests](Tutorial-02-12-Postman-Tests) are being generated, additional operations are added to the Postman tests file, providing examples of obtaining tokens.
 
@@ -91,9 +91,9 @@ namespace Services.Models
 endnamespace
 ```
 
-If your application uses simple username/pasword authentication then this model provides exactly what you need.
+If your application uses simple username/pasword authentication, this model provides exactly what you need.
 
-The properties of this class determine the shape of the JSON data that clients must pass in the body of the POST request to the `GetToken` endpoint. So to pass a username and password a client might pass JSON like this:
+The properties of this class determine the shape of the JSON data that clients must pass in the body of the POST request to the `GetToken` endpoint. So to pass a username and password, a client might pass JSON like this:
 
 ```
 {
@@ -104,7 +104,7 @@ The properties of this class determine the shape of the JSON data that clients m
 
 Other applications may require additional information from the client to process a login, in which case you will need to alter the properties of the model class as necessary. For example, your application may require that a numeric "Warehouse ID" be provided, in which case you would add an additional property to the model class.
 
-Don't worry about the fact that this JSON data is in plain text, as all communication with a Harmony Core service is encrypted because we enforce the use of HTTPS.
+Don't worry about the fact that this JSON data is in plain text. All communication with a Harmony Core service is encrypted because Harmony  Core enforces the use of HTTPS.
 
 ### AuthenticationTools.dbl
 
@@ -117,20 +117,20 @@ namespace Services.Controllers
 
         public static method GetIssuer, string
         proc
-            ;TODO: Set the name of the "issuer" of the JWT. This is frequently the name of an organization.
-            mreturn "MyCompany"
+            ;Set the name of the "issuer" of the JWT. This is frequently the name of an organization.
+            mreturn "<CUSTOM_JWT_ISSUER>"
         endmethod
 
         public static method GetAudience, string
         proc
-            ;TODO: Set the name of the "audience" of the JWT. This is frequently the name of an API or service.
-            mreturn "MyApi"
+            ;Set the name of the "audience" of the JWT. This is frequently the name of an API or service.
+            mreturn "<CUSTOM_JWT_AUDIENCE>"
         endmethod
 
         public static method GetKey, [#]Byte
         proc
             ;TODO: Obtain the private encryption key. PLEASE don't do it this way in production environments.
-            mreturn Encoding.UTF8.Getbytes("This is the secret value or password that is used as the encryption key. In production environments you should use something far more complex and random, and should not enbed the value in source code like this. We recommend using some secure key storage mechanism such as Azure KeyVault. DDFA795D-EAC4-4837-8C04-2D11F76E8C33")
+            mreturn Encoding.UTF8.Getbytes("This is the secret value or password that is used as the encryption key. In production environments you should use something far more complex and random, and should not embed the value in source code like this. We recommend using some secure key storage mechanism such as Azure KeyVault. E995CAFA-A47E-4D39-8142-5AA201A7E19E")
         endmethod
 
         private static ourKey, @SymmetricSecurityKey, new SymmetricSecurityKey(GetKey())
@@ -194,7 +194,7 @@ namespace Services.Controllers
             data theFuture, DateTime, DateTime.Now.AddHours(tokenDuration)
             data current,   DateTime, DateTime.Now.AddHours(-1)
 
-            data betterToken = handler.CreateJwtSecurityToken("MyCompany", "MyApiName", ident, new Nullable<DateTime>(current),new Nullable<DateTime>(theFuture), new Nullable<DateTime>(DateTime.Now), credentials, ^null)
+            data betterToken = handler.CreateJwtSecurityToken(AuthenticationTools.GetIssuer(), AuthenticationTools.GetAudience(), ident, new Nullable<DateTime>(current),new Nullable<DateTime>(theFuture), new Nullable<DateTime>(DateTime.Now), credentials, ^null)
 
             ;;  Token to String so you can use it in your client
             data tokenString = handler.WriteToken(betterToken)
@@ -211,11 +211,11 @@ namespace Services.Controllers
 endnamespace
 ```
 
-If you read the code you will see comments that tell you that if you need to build additional "claims" into the JWT that is produced, you can modify the `GetToken` method by adding additional parameters, and then add more `ident.AddClaim` calls to store the information passed via those new parameters in JSON Web Token that is constructed.
+In the code you, will see comments that tell you that whether you need to build additional "claims" into the JWT that is produced. You can modify the `GetToken` method by adding additional parameters and then add more `ident.AddClaim` calls to store the information passed via those new parameters in JSON Web Token that is constructed.
 
 ### AuthenticationController.dbl
 
-This file defines a web service controller that is accessible at the URL `/Authentication` and the controller exposes an endpoint named `GetToken` that is accessible via an `HTTP POST` operation.
+This file defines a web service controller that is accessible at the URL `/Authentication`, and the controller exposes an endpoint named `GetToken` that is accessible via an `HTTP POST` operation.
 
 ```
 namespace Services.Controllers
@@ -268,7 +268,7 @@ required in aRequest, @GetTokenRequest
 
 This means that clients must pass data that represents a `GetTokenRequest` object via the body of the HTTP request. Of course, as was discussed earlier, that data is passed in JSON format.
 
-The code in the method includes some hard-coded logic to verify that the username is "USERNAME" (not case sensitive) and the password is "password" (case sensitive), and if so it calls the `AuthenticationTools.GetToken` method that you just looked at to obtain a JWT containing the authenticated users username. The JWT is then returned to the client via the return value of the method.
+The code in the method includes some hard-coded logic to verify that the username is "USERNAME" (not case sensitive) and the password is "password" (case sensitive), and if so it calls the `AuthenticationTools.GetToken` method that you just looked at to obtain a JWT containing the authenticated user's username. The JWT is then returned to the client via the return value of the method.
 
 ## Verifying that Authentication is Required
 
@@ -311,21 +311,21 @@ Here is the process for setting up a new "Get Token" request in Postman:
 
 10. In Visual Studio, start your Harmony Core service and check the console window to ensure that it is running.
 
-11. Start Postman and make sure you have disabled **SSL Certificate Verification**. This is necessary because you are currently using a "self-signed" SSL certificate that PostMan will not by default trust. To check this, go to `File > Settings` and look on the `General` tab. Check that the switch control next to `SSL Certificate Verification` is set of the `OFF` position.
+11. Start Postman and make sure you have disabled **SSL Certificate Verification**. This is necessary because you are currently using a "self-signed" SSL certificate that PostMan will not by default trust. To check this, go to `File > Settings` and look on the `General` tab. Check that the switch control next to `SSL Certificate Verification` is set to the `OFF` position.
 
 A Postman collection is simply a way of grouping tests together, think of it as a folder. If you already have a collection that you want to use, that's OK. If not, create a new one:
 
 12. In the top left corner, click the `New` button/drop-down and select `Collection`.
 
-13. Enter a name for the collection, maybe `My Custom Tests` then click the `Create` button.
+13. Enter a name for the collection, maybe `My Custom Tests`. 
 
 You should see the new collection appear on the left side of the UI.
 
 14. Right-click on your chosen collection then select the `Add Request` option.
 
-15. Enter a name for the request, type `Get Token` and press the `Save to <CollectionName>` button.
+15. Enter a name for the request: type `Get Token`.
 
-16. Below the collection, click on the new test, it will currently say `GET  Get Token`. You should see a new tab open in the main body of the utility that looks something like this:
+16. Below the collection, click on the new test. It will currently say `GET  Get Token`. You should see a new tab open in the main body of the utility that looks something like this:
 
     ![New Postman Request](images/PostManNewTokenRequest.png)
 
@@ -339,7 +339,7 @@ You should see the new collection appear on the left side of the UI.
 
 Next, you need to add a `Content-Type` header to tell the service that you are sending `JSON` formatted data in the body of the request.
 
-19. Immediately below where you entered the URL, click on the `Headers` tab, then click in the `Key` field and enter `Content-Type` (you should get IntelliSense style assistance), then click in the `Value` field in the same row and enter the MIME type `application/json` (again, you should get IntelliSense style assistance).
+19. Immediately below where you entered the URL, click on the `Headers` tab, then click in the `Key` field and enter `Content-Type`. (You should get IntelliSense-style assistance.) Then click in the `Value` field in the same row and enter the MIME type `application/json`. (Again, you should get IntelliSense-style assistance.)
 
 Your window should now look something like this:
 
@@ -356,7 +356,7 @@ The final thing you need to do is to provide the data for the new customer recor
 }
 ```
 
-21. Back in Postman, click on the `Body` tab, just to the right of the `Headers` tab, click on the `Body` tab, then select the `raw` radio button that appears just below, and `paste` the JSON customer data into the text control below the radio buttons.
+21. Back in Postman, click on the `Body` tab, just to the right of the `Headers` tab. Then select the `raw` radio button that appears just below the Body tab label, and paste the JSON customer data into the text control below the radio buttons.
 
 Your window should now look something like this:
 
@@ -366,35 +366,35 @@ Your window should now look something like this:
 
 ![New Postman Request](images/PostManTokenResponse.png)
 
-Notice that the response status is a normal HTTP 200 (OK) response, and notice the data in the response body. It looks garbled, but that's because it is encoded, but that garbled data is your JSON Web Token.
+Notice that the response status is a normal HTTP 200 (OK) response, and notice the data in the response body. It looks garbled, but that's because it is encoded. That garbled data is your JSON Web Token.
 
 23. Click somewhere in the middle of the JSON Web Token data, then type `Ctrl + A` to select all of the token text, then `Ctrl + C` to copy the token to your clipboard.
 
-By default in the sample generated environment, the token that you just generated is valid for 24 hours and can be used over and over until that time period expires.
+By default, in the sample generated environment, the token that you just generated is valid for 24 hours and can be used over and over until that time period expires.
 
 ## Using your Token to Access your Service
 
-Now that you have a valid JSON Web Token you can use that token to access any protected endpoints within your service. To do so you must pass the token as a "Bearer Token" via an HTTP `Authorization header`, that looks like this:
+Now that you have a valid JSON Web Token, you can use that token to access any protected endpoints within your service. To do so, you must pass the token as a "Bearer Token" via an HTTP `Authorization header`, that looks like this:
 
 ```
 Authorization: Bearer <jwt_goes_here>
 ```
 
-In Postman you can specify authorization details at the individual request level, by using the `Authorization` tab in the request tab-set, or a better solution is to specify the details once, at the collection level. By default, all operations in a collection will inherit authorization information from the collection.
+In Postman, you can specify authorization details at the individual request level by using the `Authorization` tab in the request tabset. Or, a better solution is to specify the details once, at the collection level. By default, all operations in a collection will inherit authorization information from the collection.
 
 To configure authentication at the collection level:
 
-24. `Right-click` on your Postman collection and select `Edit`.
+24. Right-click on your Postman collection and select `Edit`.
 
-25. In the `EDIT COLLECTION` dialog, select the `Authorization` tab.
+25. In the tab that opens for your collection, select the `Authorization` tab.
 
 26. From the drop-down under the `TYPE` label, select `Bearer Token`.
 
-27. Paste your JWT data into the `Token` field opposite.
+27. Paste your JWT data into the `Token` field below the `Bearer Token` selection.
 
-28. Click the `Update` button to save your changes to the collection and close the dialog.
+28. Click the ellipsis icon in the upper right corner of the tab, and select `Save` to save your changes to the collection. Then close the tab for the collection.
 
-You should now be able to access all of the protected endpoints of your service. Bear in mind that JSON Web Tokens have a limited lifetime that is determined by your own code; in the sample code used in this tutorial, JWT's are valid for a period of 24 hours. After that time you will once again be unable to access your service, until you re-visit the GetToken endpoint, obtain a new token, and update the Authorization data in your Postman collection with that new token.
+You should now be able to access all of the protected endpoints of your service. Bear in mind that JSON Web Tokens have a limited lifetime that is determined by your own code; in the sample code used in this tutorial, JWT's are valid for a period of 24 hours. After that time you will once again be unable to access your service until you re-visit the GetToken endpoint, obtain a new token, and update the Authorization data in your Postman collection with that new token.
 
 ## Stop the Service
 
