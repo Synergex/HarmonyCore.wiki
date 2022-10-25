@@ -2,19 +2,17 @@
 
 # Tutorial 4: Add Traditional Bridge Routines
 
-The next step in the process is to add the traditional Synergy routines that you want to expose to the TraditionalBridge project. In your actual environment, you may have existing routines in existing libraries, in which case you would add references to those libraries in the Traditional Bridge project so that the TraditionalBridgeHost program is linked against those libraries, but for the purpose of this tutorial, we will start by adding the code for a single routine directly in the TraditionalBridge project.
+The next step in the process is to add the traditional Synergy routines that you want to expose to the TraditionalBridge project. In your actual environment, you may have existing routines in existing libraries, in which case you would add references to those libraries in the TraditionalBridge project so that the TraditionalBridgeHost program would be linked against those libraries. But for the purpose of this tutorial, we will start by adding the code for a single routine directly in the TraditionalBridge project.
 
 ## Add GetEnvironment.dbl
 
-The first routine we will add has no parameters but is a function that returns an alpha value. The return value will be the output from the Synergy `%versn` routine.
+The first routine we will add has no parameters, but is a function that returns an alpha value. The return value will be the output from the Synergy `%versn` routine.
 
 1. In `Solution Explorer` right-click on the `TraditionalBridge` project, select `Add > New Folder`, and name the folder `Methods`.
 
 2. Right-click on the `Methods` folder, select `Add > New Item...`.
 
-Let's add the first routine that we will be exposing. It's a function that has no parameters:
-
-3. In the `Add New Item` dialog, select `Code File`, and set the name of the file to `GetEnvironment.dbl` before clicking `Add`.
+3. In the `Add New Item` dialog, select `Code File`, and set the name of the file to `GetEnvironment.dbl`. Then click `Add`.
 
 4. Copy and paste the following code into the new source file:
 
@@ -38,11 +36,11 @@ Let's add the first routine that we will be exposing. It's a function that has n
 
 ## Add GetLogicalName.dbl
 
-Now let's add a second routine. This one will be a little more complicated because it is a function with a single `in` parameter that will be used to pass the name of a logical name. The return value of the function will be the translation of that logical name in the traditional Synergy environment.
+Now let's add a second routine. This one will be a little more complicated because it is a function with a single `in` parameter that will be used to pass the name of a logical. The return value of the function will be the translation of that logical name in the traditional Synergy environment.
 
 6. Right-click on the `Methods` folder, select `Add > New Item...`.
 
-7. In the `Add New Item` dialog, select `Code File`, and set the name of the file to `GetLogicalName.dbl` before clicking `Add`.
+7. In the `Add New Item` dialog, select `Code File`, and set the name of the file to `GetLogicalName.dbl`. Then click `Add`.
 
 8. Copy and paste the following code into the new source file:
 
@@ -52,7 +50,7 @@ Now let's add a second routine. This one will be a little more complicated becau
    ;; Title:       GetLogicalName.dbl
    ;;
    ;; Description: An example routine being exposed by Traditional Bridge.
-   ;;              Returns the Synergy DBL version number and operating system.
+   ;;              Returns the translation of a logical name.
    ;;
    ;;*****************************************************************************
 
@@ -77,11 +75,11 @@ Now let's add a second routine. This one will be a little more complicated becau
 
 ## Add AddTwoNumbers.dbl
 
-The third routine we will add will be a subroutine with three parameters. The first two in parameters will be `in` parameters and used to pass numeric values, and the third parameter will be an `out` parameter. The routine will add the values of the first two parameters, storing the resulting value in the third parameter.
+The third routine we will add will be a subroutine with three parameters. The first two parameters will be `in` parameters and will be used to pass numeric values. The third parameter will be an `out` parameter. The routine will add the values of the first two parameters and store the resulting value in the third parameter.
 
 10. Right-click on the `Methods` folder, select `Add > New Item...`.
 
-11. In the `Add New Item` dialog, select `Code File`, and set the name of the file to `AddTwoNumbers.dbl` before clicking `Add`.
+11. In the `Add New Item` dialog, select `Code File`, and set the name of the file to `AddTwoNumbers.dbl`. Then click `Add`.
 
 12. Copy and paste the following code into the new source file:
 
