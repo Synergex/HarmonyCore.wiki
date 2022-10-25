@@ -2,21 +2,21 @@
 
 # Add a Traditional Bridge Project
 
-This tutorial assumes that you have already followed the [Building a Service From Scratch](Tutorial-02-01-Building-a-Service-From-Scratch) tutorial, and have an existing and working Harmony Core service that does not include a [Traditional Bridge](Traditional-Bridge) environment.
+This tutorial assumes that you have already followed the [Building a Service From Scratch](Tutorial-02-01-Building-a-Service-From-Scratch) tutorial and that you have an existing and working Harmony Core service that does not include a [Traditional Bridge](Traditional-Bridge) environment.
 
 Adding Traditional Bridge to an existing solution typically involves adding a new traditional Synergy project to the solution, as well as adding code into several of the existing .NET projects in the solution, specifically the `Services` and `Services.Controllers` projects, and maybe also the `Services.Models` project.
 
-On the traditional Synergy side, a Traditional Bridge environment is usually implemented within a simple console application (DBR) that we refer to as the `Traditional Bridge host program`. But you might also choose to organize and deploy some of the code via additional ELB projects, it really depends on how complex your environment is.
+On the traditional Synergy side, a Traditional Bridge environment is usually implemented within a simple console application (DBR) that we refer to as the `Traditional Bridge host program`. But you might also choose to organize and deploy some of the code via additional ELB projects. It really depends on how complex your environment is.
 
 The Traditional Bridge host program will:
 
 * Listen for request messages from Harmony Core, sent via `standard in` (TT:).
-* Decode requests to determine which routine is to be called, and to determine values for any inbound parameters.
+* Decode requests to determine which routine is to be called and to determine values for any inbound parameters.
 * Execute subroutines and functions as directed, passing all appropriate parameters.
-* Based on the return values and.or the value of any out parameters, construct an appropriate response message.
+* Construct an appropriate response message based on the return values and/or the value of any out parameters.
 * Send the response back to Harmony Core via `standard out` (TT:).
 
-The format of the request and response messages is defined by a standard protocol called [JSON RPC 2.0](https://www.jsonrpc.org/specification), and this mechanism is described in more detail in the [Dynamic Call Protocol](Dynamic-Call-Protocol) topic.
+The format of the request and response messages is defined by a standard protocol called [JSON RPC 2.0](https://www.jsonrpc.org/specification). This mechanism is described in more detail in the [Dynamic Call Protocol](Dynamic-Call-Protocol) topic.
 
 In this tutorial, the Traditional Bridge environment will be implemented on Windows, in the same solution as the Harmony Core services, but remember that in some cases this will not be the case. The Traditional Bridge code could be built and run on Windows, UNIX, Linux, or OpenVMS.
 
@@ -44,17 +44,17 @@ You will notice that a sample program named `Program.dbl` has been included in t
 
 You also need to make sure that the Visual Studio build system produces a DBR with the same name, because by default the name of the project file will be used.
 
-9. In `Solution Explorer`, right-click on the `TraditionalBridge` project, then go to the `Application` tab, change the value of the `Output name` field to `TraditionalBrisgeHost`, then save and close the project properties dialog.
+9. In `Solution Explorer`, right-click on the `TraditionalBridge` project, and select `Properties`. Then go to the `Application` tab, change the value of the `Output name` field to `TraditionalBridgeHost`, then save and close the project properties dialog.
 
-Unless you have changed it, the .NET code in your solution is probably defaulting to being built for `Any CPU`, and the new TraditionalBridge project that you just added is probable defaulting to being built for x86 (32-bit). Again, not an absolute requirement, but we'll change the environment to build the code for x64 (64-bit).
+Unless you have changed it, the .NET code in your solution may be defaulting to being built for `Any CPU`, and the new TraditionalBridge project that you just added is probably defaulting to being built for x86 (32-bit). Though it's not an absolute requirement, we'll make sure the environment builds the code for x64 (64-bit).
 
-10. In `Solution Explorer`, right-click on the main solution and select `, Configuration Manager...`.
+10. In `Solution Explorer`, right-click on the main solution and select `Configuration Manager...`.
 
     ![Configuration Manager](images/ConfigurationManager.png)
 
-11. Change the TraditionalBridge `Platform` to `x64` and `check` the option in the `Build` column.
+11. Make sure the TraditionalBridge `Platform` is set to `x64` and the checkbox in the `Build` column is selected.
 
-12. Change the `Active solution configuration` to `Release`, then once again change the TraditionalBridge `Platform` to `x64`.
+12. Change the `Active solution configuration` to `Release`, then once again make sure the TraditionalBridge `Platform` is set to `x64`.
 
 13. Click the `Close` button to save your changes and close the dialog.
 
