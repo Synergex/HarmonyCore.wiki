@@ -56,7 +56,7 @@ The code that you will be adding to the program will use several variables, so l
 
 ## Establish Exception Handling
 
-If any code in this environment fails, we want to trap and log the exception, and exit gracefully. So we'll wrap everything in one big TRY/CATCH statement:
+If any code in this environment fails, we want to trap and log the exception and exit gracefully. So we'll wrap everything in one big TRY/CATCH statement:
 
 3. Add the following code to the procedure division:
 
@@ -74,12 +74,12 @@ If any code in this environment fails, we want to trap and log the exception, an
 
 ## Open and Configure the Terminal Channel
 
-Harmony Core will send us JSON-RPC request messages on STDIN, and expects us to respond by sending JSON-RPC response messages on STDOUT. In traditional Synergy, these are both represented by a `terminal channel`. We need to open the terminal, and configure the environment:
+Harmony Core will send us JSON-RPC request messages on STDIN, and it expects us to respond by sending JSON-RPC response messages on STDOUT. In traditional Synergy, these are both represented by a `terminal channel`. We need to open the terminal, and configure the environment:
 
 4. Add the following code in the TRY block of the TRY/CATCH statement:
 
    ```
-   ;;Configure the environment and open the terminal chanel.
+   ;;Configure the environment and open the terminal channel.
    ;; - STDIN  is the mechanism by which Harmony Core sends us requests
    ;; - STDOUT is the mechanism by which we will issue responses
    xcall flags(1907050020)
@@ -114,9 +114,9 @@ Although it is possible to debug both sides of a Traditional Bridge environment 
 
 ## Configure and Start the Dispatcher
 
-You're almost there, it's time to create an instance of the master dispatcher class and let it loose to do its work.
+You're almost there. It's time to create an instance of the master dispatcher class and let it loose to do its work.
 
-6. Add the following code, in the TRY body, below the logging code you just added:
+6. Add the following code in the TRY body, below the logging code you just added:
 
    ```
    ;;Create a new instance of the main "dispatcher" class
@@ -132,7 +132,7 @@ You're almost there, it's time to create an instance of the master dispatcher cl
 
    As you can see, this is where the action happens. We create an instance of the `MethodDispatcher` class, we tell Harmony Core that we're ready to go, and we hand control over to the `Dispatch` method.
 
-   From this point, we're out of the picture. The Traditional Bridge library code will take care of receiving requests, dispatching to routines, and issuing responses.
+   From this point on, we're out of the picture. The Traditional Bridge library code will take care of receiving requests, dispatching to routines, and issuing responses.
 
 ## Log any unexpected exceptions
 
@@ -200,9 +200,9 @@ If you see the `READY` message then you are done with your traditional Synergy d
 
 If your Traditional Bridge host application will run on Windows, regardless of whether in a local or remote process, you will need to provide an appropriate environment for the program to be able to run. The Synergy environment on Windows is generally configured by calling `"%SYNERGYDE32%dbl\dblvars32.bat"` (for a 32-bit environment) or `"%SYNERGYDE64%dbl\dblvars64.bat"` for 64-bit. But you may also need to configure additional environment variables, or other things, based on the requirements of your code.
 
-For this reason we generally recommend having Harmony Core launch a batch file on Windows, and use that batch file to configure whatever runtime environment is necessary. This is generally not needed on other systems such as UNIX, Linux or OpenVMS, because in those cases you can generally use command shell login scripts to perform any necessary configuration.
+For this reason, we generally recommend having Harmony Core launch a batch file on Windows and use that batch file to configure the runtime environment as necessary. This is generally not needed on other systems such as UNIX, Linux or OpenVMS, because in those cases you can generally use command shell login scripts to perform any necessary configuration.
 
-13. In `Solution Explorer`, right-click on the `TraditionalBridge` project and select `Add > New Item...`.
+13. In `Solution Explorer`, right-click on the `TraditionalBridge` project and select `Add > New Item`.
 
 14. Select the `Text File` item template and change the name of the new file to `launch.bat` before clicking the `Add` button.
 
@@ -233,7 +233,7 @@ For this reason we generally recommend having Harmony Core launch a batch file o
 
 Notice that the script in the file defaults to calling `dblvars64.bat`, which should be in line with the way that you configured your build environment earlier.
 
-Also notice that by default the file launches the TraditionalBridgeHost.dbr using the `dbs` runtime, but there is an alternate command that uses the `dbr` runtime, and also includes the `-dv -rd 4444:60` command-line options. This command can be used as an alternative if you want to start the host program in remote debugging mode and then attach to it using the Visual Studio debugger.
+Also notice that by default the file launches the TraditionalBridgeHost.dbr using the `dbs` runtime, but there is an alternate command that uses the `dbr` runtime, and also includes the `-dv -rd 4444:60` command line options. This command can be used as an alternative if you want to start the host program in remote debugging mode and then attach to it using the Visual Studio debugger.
 
 ## Deploy Launch.bat
 
