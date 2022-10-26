@@ -2,13 +2,13 @@
 
 # Tutorial 4: Add Dispatcher Classes
 
-For each traditional Synergy routine, you must add a dispatcher, which is a class that inherits from the `RoutineStub` class which is defined in the Traditional Bridge library code, and which has helper methods for serializing and deserializing, exception handling, and logging (see [RoutineDispatcher.dbl](https://github.com/Synergex/HarmonyCore/blob/da120b82f639c13c984281ba9927ac33c86a6111/TraditionalBridge/RoutineDispatcher.dbl) for more information).
+For each traditional Synergy routine, you must add a dispatcher, which is a class that inherits from the `RoutineStub` class defined in the Traditional Bridge library code. A dispatcher class has helper methods for serializing and deserializing, exception handling, and logging (see [RoutineDispatcher.dbl](https://github.com/Synergex/HarmonyCore/blob/da120b82f639c13c984281ba9927ac33c86a6111/TraditionalBridge/RoutineDispatcher.dbl) for more information).
 
 Each method dispatcher class does these things:
 
-* De-serializes any `in` or `inout` parameters from a JSON-RPC request message into suitable variables, and prepares variables for any `out` parameters and function `return values`.
+* Deserializes any `in` or `inout` parameters from JSON-RPC request messages into suitable variables and prepares variables for any `out` parameters and function `return values`.
 * Calls the underlying subroutine or function, passing the parameter variables.
-* Serializes any `inout` parameters, `out` parameters or function `return values` into a JSON-RPC response message.
+* Serializes any `inout` parameters, `out` parameters, or function `return values` into a JSON-RPC response message.
 
 This is what the generic code for each dispatcher class looks like:
 
@@ -63,7 +63,7 @@ namespace TraditionalBridge.Dispatchers
 
             arguments = callFrame.GetProperty("params")
 
-            ;TODO: Add code for to de-serialize inbound parameters here
+            ;TODO: Add code to de-serialize inbound parameters here
 
             ;;------------------------------------------------------------
             ;; Call the underlying routine
@@ -86,13 +86,13 @@ We recommend organizing all dispatcher classes in a project folder and namespace
 
 ## Dealing with Inbound Parameters
 
-As you can see in the code sample above, the `arguments` variable is used to represent the arguments that were passed to the routine, and is populated by the code `arguments = callFrame.GetProperty("params")`. You can then use one of several helper methods that are provided by the `RoutineDispatcher` class, represented here by the `dispatcher` variable, to access the data associated with each parameter.
+As you can see in the code sample above, the `arguments` variable is used to represent the arguments that were passed to the routine and is populated by the code `arguments = callFrame.GetProperty("params")`. You can use one of several helper methods that are provided by the `RoutineDispatcher` class, represented here by the `dispatcher` variable, to access the data associated with each parameter.
 
 TODO: Document all the helper methods and provide example code here.
 
 ## Adding Dispatcher Classes
 
-1. In `Solution Explorer`, right-click on the `TraditionalBridge`, select `Add > Folder`, and name the folder `Dispatchers`.
+1. In `Solution Explorer`, right-click on the `TraditionalBridge` project, select `Add > Folder`, and name the folder `Dispatchers`.
 
 ### Add GetEnvironmentDispatcher
 
@@ -121,7 +121,7 @@ The routine being called has no parameters, but it is a function that returns an
        returnValue,        string
    endrecord
    ```
-6. As we have no inbound parameters, remove the `TODO` comment `Add code for to de-serialize inbound parameters here`.
+6. As we have no inbound parameters, remove the `TODO` comment `Add code to de-serialize inbound parameters here`.
 
 7. Locate the `TODO` comment `Call the underlying routine here` and replace it with a call to the synergy function:
 
@@ -129,17 +129,17 @@ The routine being called has no parameters, but it is a function that returns an
    returnValue = %GetEnvironment
    ```
 
-8. Locate the `TODO` comment `Serialize any outbound return value and/or parameters here` and replace it with the following code:
+8. Locate the `TODO` comment `Serialize any outbound return value and/or parameters here`, and replace it with the following code:
 
    ```
    ;;Argument 0 is the return value
    serializer.ArgumentData(0, returnValue,FieldDataType.AlphaField,returnValue.Length,0,true)
    ```
 
-   This code essentially adds the return value to the JSON-RPC response that will be returned to the caller. The parameters to the ArgumentData method are:
+   This code essentially adds the return value to the JSON-RPC response that will be returned to the caller. The parameters to the ArgumentData method are the following:
 
-   * The argument number, 0 representing the return value of a function.
-   * The actual value to be returned.
+   * The argument number, 0, representing the return value of a function
+   * The actual value to be returned
    * The data type of the value being returned, using the ENUM FieldDataType. Possible values are:
      * AlphaField
      * DecimalField
@@ -157,9 +157,9 @@ The routine being called has no parameters, but it is a function that returns an
      * ImpliedDecimalArrayField
      * IntegerArrayField
      * StringArrayField
-   * The length of the data being returned.
-   * The number of decimal places (for implied decimal fields).
-   * A boolean value indicating whether the value contains any binary data.
+   * The length of the data being returned
+   * The number of decimal places (for implied decimal fields)
+   * A Boolean value indicating whether the value contains any binary data
 
 9. Save the file.
 
@@ -269,7 +269,7 @@ The routine being called has one inbound parameter and is a function that return
 
 Next you need extract the value of the inbound parameter from the received JSON-RPC message and store the value in the new `logicalName` field that you just created.
 
-14. Locate and remove the `TODO` comment `Add code for to de-serialize inbound parameters here`, and replace it with this code:
+14. Locate and remove the `TODO` comment `Add code to de-serialize inbound parameters here`, and replace it with this code:
 
     ```
     ;;Argument 1 is the inbound logical name
@@ -401,10 +401,10 @@ The routine being called is a subroutine with three parameters, all defined as `
    ```
 Now extract the value of the inbound parameters from the received JSON-RPC message and store the value in the new `arg1` and `arg2` variables.
 
-22. Locate and remove the `TODO` comment `Add code for to de-serialize inbound parameters here`, and replace it with this code:
+22. Locate and remove the `TODO` comment `Add code to de-serialize inbound parameters here`, and replace it with this code:
 
     ```
-    ;;Arguments 1 and 2 are passed in to the underlying routine
+    ;;Arguments 1 and 2 are passed into the underlying routine
     arg1 = dispatcher.GetImplied(arguments[1])
     arg2 = dispatcher.GetImplied(arguments[2])
     ```
