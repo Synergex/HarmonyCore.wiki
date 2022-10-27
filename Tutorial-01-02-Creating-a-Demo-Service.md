@@ -4,7 +4,7 @@
 
 This tutorial uses a very fast "create it, build it, run it" approach that results in a fully-built Harmony Core service in a matter of minutes. It does not walk you through the detailed process of creating the service from scratch, but if you want to get a service up and running fast, this is the tutorial for you. If you prefer to go through the process of building up a service step-by-step, you should follow the [Building a Service From Scratch](Tutorial-02-01-Building-a-Service-From-Scratch) tutorial instead.
 
-In this tutorial, we'll use the [harmonydemo template](Solution-Templates#the-harmonydemo-template), which is a quick way to create a fully configured and working Harmony Core development environment. It's a great way to become familiar with how Harmony Core works, and you can use the resulting solution as the starting point for your own Harmony Core development. To do this, you'll remove the code that is generated for the Harmony Core sample environment and then start generating code for your own data structures and business logic instead.
+In this tutorial, we'll use the [harmonydemo template](Solution-Templates#the-harmonydemo-template), which is a quick way to create a fully configured and working Harmony Core development environment. This is a great way to become familiar with how Harmony Core works, and you can use the resulting solution as the starting point for your own Harmony Core development. To do this, you would remove the code that is generated for the Harmony Core sample environment and then start generating code for your own data structures and business logic instead.
 
 ## Creating the New Solution
 
@@ -12,9 +12,9 @@ In the following steps, you’ll create a solution from the `harmonydemo` templa
 
 To create a new solution,
 
-1. Open a Windows command prompt and move to the location where you would like the solution to be created. A subfolder will be created in this location in a subsequent step, and files and folders for the new solution will be added to that subfolder.
+1. Open a Windows command prompt and move to the location where you would like the solution to be created. A subfolder would be created in this location in a subsequent step, and files and folders for the new solution will be added to that subfolder.
 
-2. Use the following command to make sure the Harmony Core templates (including `harmonydemo`) are installed on your machine and that you have the latest version of these templates:
+2. Use the following `dotnet` command to make sure the Harmony Core templates (including `harmonydemo`) are installed on your machine and that you have the latest version of these templates:
 
    ```
    dotnet new -i Harmony.Core.ProjectTemplates
@@ -90,7 +90,7 @@ Manual instructions: Run 'dotnet restore'
 
 ```
 
-You may notice a MSB4025 error and an NU1503 warning early in the output:
+You may notice an MSB4025 error and an NU1503 warning early in the output:
 
 ```
 C:\hc\tutorial1e\MyApi\.gitignore(1,1): error MSB4025: The project file could not be loaded. Data at the root level is
@@ -108,7 +108,7 @@ The error (MSB4025) is a known issue, and the warning (NU1503) is produced becau
 
 Once you’ve created a solution from the `harmonydemo` template, you can use .NET Core command-line tools (included in the .NET SDK) to build the solution and run the resulting Harmony Core web service.
 
-To build and run the simple web service, make sure you are in the same folder as the new solution that was just created. Then set the environment variable `SolutionDir` to point to that location, ensuring that the path specified ends with a trailing backslash character:
+To build and run the simple web service, make sure you are in the same folder as the new solution that was just created. Then set the environment variable `SolutionDir` to point to that location, ensuring that the specified path ends with a trailing backslash character:
 
 4. Enter the following commands to switch into the solution folder and set the SolutionDir environment variable:
 
@@ -124,7 +124,7 @@ To build and run the simple web service, make sure you are in the same folder as
    dotnet build
    ```
 
-As the project builds, you will see various messages, including quite a few DBL-W-BIGIDEN warnings, which are due to a known issue. You can ignore these. The following sample output shows a couple of these warnings, but most have been removed and replaced by ellipses.
+As the project builds, you will see various messages, including a series of DBL-W-BIGIDEN warnings, which are due to a known issue. You can ignore these. The following sample output shows a couple of these warnings, but most have been removed and replaced by ellipses.
 
 ```
 
