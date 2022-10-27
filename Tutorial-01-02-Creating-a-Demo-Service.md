@@ -2,13 +2,13 @@
 
 # Creating a Demo Solution
 
-This tutorial uses a very fast "create it, build it, run it" approach that results in a fully-built Harmony Core service in a matter of minutes. It does not walk you through the detailed process of creating the service from scratch. If you want to get a service up and running fast, this is the tutorial for you. But if you prefer to be walked through the process of building up a service step-by-step, you should follow the [Building a Service From Scratch](Tutorial-02-01-Building-a-Service-From-Scratch) tutorial instead.
+This tutorial uses a very fast "create it, build it, run it" approach that results in a fully-built Harmony Core service in a matter of minutes. It does not walk you through the detailed process of creating the service from scratch, but if you want to get a service up and running fast, this is the tutorial for you. If you prefer to go through the process of building up a service step-by-step, you should follow the [Building a Service From Scratch](Tutorial-02-01-Building-a-Service-From-Scratch) tutorial instead.
 
 In this tutorial, we'll use the [harmonydemo template](Solution-Templates#the-harmonydemo-template), which is a quick way to create a fully configured and working Harmony Core development environment. It's a great way to become familiar with how Harmony Core works, and you can use the resulting solution as the starting point for your own Harmony Core development. To do this, you'll remove the code that is generated for the Harmony Core sample environment and then start generating code for your own data structures and business logic instead.
 
 ## Creating the New Solution
 
-In the following steps, we’ll create a solution from the `harmonydemo` template, which provides everything you need (projects, references, sample code, data, etc.) to get a simple web service up and running in a few easy steps. 
+In the following steps, you’ll create a solution from the `harmonydemo` template, which provides everything you need (projects, references, sample code, data, etc.) to get a simple web service up and running in a few easy steps. 
 
 To create a new solution,
 
