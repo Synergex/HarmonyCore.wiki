@@ -2,9 +2,9 @@
 
 # Configure Traditional Bridge Environment
 
-All of the individual pieces are now in place, and all that remains is to plug in some custom code into the service startup pipeline to tell Harmony Core about the Traditional Bridge service and controller that are now available.
+All the individual pieces are now in place, and all that remains is to plug some custom code into the service startup pipeline to tell Harmony Core about the Traditional Bridge service and controller that are now available.
 
-We'll be providing the necessary custom startup code via a partial implementation of the `Services.Startup` class, and if you look in the `Services` project, you should already have a file named `StartupCustom.dbl` from when you plugged in code related to your [Primary Key Generator](Tutorial-02-14-Primary-Key-Factory-Class#making-the-code-available-as-a-service) class in the previous tutorial. You will simply add a little more code into that class.
+We'll be providing the necessary custom startup code via a partial implementation of the `Services.Startup` class. And if you look in the `Services` project, you should already have a file named `StartupCustom.dbl` from when you plugged in code related to your [Primary Key Generator](Tutorial-02-14-Primary-Key-Factory-Class#making-the-code-available-as-a-service) class in the previous tutorial. You will simply add a little more code into that class.
 
 ## Add Custom Startup Code
 
@@ -37,18 +37,18 @@ We'll be providing the necessary custom startup code via a partial implementatio
    end
    ```
 
-This code determines the directory where the Traditional Bridge Host application will be executed from, and also the level of logging that will be performed. Notice that the code uses `_env.IsDevelopment()`, which you won't see defined in the code here. That is because `_env` is a class variable that is present in the main `Startup` class, but we have access to it because we are a `PARTIAL` part of that same class.
+This code specifies the directory where the Traditional Bridge Host application will be executed from, as well as the level of logging that will be performed. Notice that the code uses `_env.IsDevelopment()`, which you won't see defined in the code here. That is because `_env` is a class variable that is present in the main `Startup` class, but we have access to it because this is a `PARTIAL` part of that same class.
 
-3. Now add this code, immediately below the code you just added:
+3. Now add this code immediately below the code you just added:
 
    ```
    data launchCommand, string, Path.Combine(traditionalBridgeDirectory,"launch.bat")
    data environmentVariables, @Dictionary<string,string>,new Dictionary<string,string>(){{"HARMONY_LOG_LEVEL",logLevel}}
    ```
 
-This code determines the command that will be used to launch the Traditional Bridge host application on the target system, and also creates a list of environment variables that will be set within the process used to run the Traditional Bridge host application. It is important to remember that there are two ways that the host process can be started. In some cases Harmony Core will establish an SSH tunnel to a remote target system and send the launchCommand to the shell processor on that remote system. In the scenario that we are using here, Harmony Core will launch a new process on the same machine, and tell that process to execute the `launchCommand`.
+This code determines the command that will be used to launch the Traditional Bridge host application on the target system, and it also creates a list of environment variables that will be set within the process used to run the Traditional Bridge host application. It is important to remember that there are two ways that the host process can be started. In some cases, Harmony Core will establish an SSH tunnel to a remote target system and send the launchCommand to the shell processor on that remote system. In the scenario we are using here, however, Harmony Core will launch a new process on the same machine, and it will instruct that process to execute the `launchCommand`.
 
-4. Now add this code, immediately below the code you just added:
+4. Now add this code immediately below the code you just added:
 
    ```
    data contextPool, @ExternalContextPool<TraditionalBridgeService>, new ExternalContextPool<TraditionalBridgeService>
@@ -61,9 +61,9 @@ This code determines the command that will be used to launch the Traditional Bri
    &    ) 
    ```
 
-This code establishes a `context pool` capable of starting, hosting, allocating and reusing Traditional Bridge client instances associated with your Traditional Bridge service and environment. 
+This code establishes a `context pool` capable of starting, hosting, allocating, and reusing Traditional Bridge client instances associated with your Traditional Bridge service and environment. 
 
-5. Finally add this code, immediately below the code you just added:
+5. Finally add this code immediately below the code you just added:
 
    ```
    ;; Make 'TraditionalBridgeService' available as a DI service
@@ -71,7 +71,7 @@ This code establishes a `context pool` capable of starting, hosting, allocating 
    services.AddContextPool<TraditionalBridgeService>()        
    ```
 
-And this code completes the puzzle, it registers the `context pool` and `TraditionalBridgeService` as services in the DI container, making them available for use by controllers as needed.
+And this code completes the puzzle. It registers the `context pool` and `TraditionalBridgeService` as services in the DI container, making them available for use by controllers as needed.
 
 6. Save the file.
 
