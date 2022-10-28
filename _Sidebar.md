@@ -16,7 +16,7 @@
   * [Creating a Demo Solution](Tutorial-01-02-Creating-a-Demo-Service)
   * [Development Environment Tour](Tutorial-01-03-Development-Environment-Tour)
 
-* [Tutorial 2: Building a Service From Scratch](Tutorial-02-01-Building-a-Service-From-Scratch)
+* [Tutorial 2: Building a Service from Scratch](Tutorial-02-01-Building-a-Service-From-Scratch)
   * [Creating a Basic Solution](Tutorial-02-02-Creating-a-Basic-Solution)
   * [Enabling OData Support](Tutorial-02-03-Enabling-OData-Support)
   * [Configuring Self Hosting](Tutorial-02-04-Configuring-Self-Hosting)
