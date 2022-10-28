@@ -1,10 +1,10 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Tutorial 2: Building a Service From Scratch
+# Tutorial 2: Building a Service from Scratch
 
-This is the main Harmony Core tutorial that we recommend all beginners should complete. during the tutorial, you will build a fully-functional harmony core service step-by-step, we will explain what is happening at each step of the process, and you will test each new piece of functionality before moving on to implementing the next.
+This tutorial is recommended for anyone who is new to Harmony Core. It will take you through the process of building a fully functional Harmony Core service step-by-step. The tutorial will explain what is happening at each step of the process, and you will test each new piece of functionality before moving on to implement the next.
 
-The steps to complete this tutorial are:
+This tutorial is divided into the following:
 
 * [Creating a Basic Solution](Tutorial-02-02-Creating-a-Basic-Solution)
 * [Enabling OData Support](Tutorial-02-03-Enabling-OData-Support)

@@ -2,25 +2,25 @@
 
 # Creating a Demo Solution
 
-This tutorial uses a very fast "create it, build it, run it" approach that results in a fully-built Harmony Core service in a matter of minutes, but it does not walk you through the detailed process of creating the service from scratch. If you want to get a service up and running fast, this is the tutorial for you. But if you prefer to be walked through the process of building up a service, step-by-step, you should follow the [Building a Service From Scratch](Tutorial-02-01-Building-a-Service-From-Scratch) tutorial instead.
+This tutorial uses a very fast "create it, build it, run it" approach that results in a fully-built Harmony Core service in a matter of minutes. It does not walk you through the detailed process of creating the service from scratch, but if you want to get a service up and running fast, this is the tutorial for you. If you prefer to go through the process of building up a service step-by-step, you should follow the [Building a Service From Scratch](Tutorial-02-01-Building-a-Service-From-Scratch) tutorial instead.
 
-Using the [harmonydemo template](Solution-Templates#the-harmonydemo-template) is a quick way to create a fully configured and working Harmony Core development environment, and it's a great way to become familiar with how Harmony Core works. You can also use the resulting solution as the starting point for your own Harmony Core development. It is easy to remove the code that is generated for the Harmony Core sample environment and then start generating code for your own data structures and business logic instead.
+In this tutorial, we'll use the [harmonydemo template](Solution-Templates#the-harmonydemo-template), which is a quick way to create a fully configured and working Harmony Core development environment. This is a great way to become familiar with how Harmony Core works, and you can use the resulting solution as the starting point for your own Harmony Core development. To do this, you would remove the code that is generated for the Harmony Core sample environment and then start generating code for your own data structures and business logic instead.
 
 ## Creating the New Solution
 
-In the following steps, we’ll create a solution from the `harmonydemo` template, which provides everything you need (projects, references, sample code, data, etc.) to get a simple web service up and running in a few easy steps. 
+In the following steps, you’ll create a solution from the `harmonydemo` template, which provides everything you need (projects, references, sample code, data, etc.) to get a simple web service up and running in a few easy steps. 
 
 To create a new solution,
 
-1. Open a Windows command prompt and move to the location where you would like the solution to be created. A subfolder will be created in this location in a subsequent step, and files and folders for the new solution will be added to that subfolder.
+1. Open a Windows command prompt and move to the location where you would like the solution to be created. A subfolder would be created in this location in a subsequent step, and files and folders for the new solution will be added to that subfolder.
 
-2. Make sure the template is installed on your machine, and that you have the latest version available:
+2. Use the following `dotnet` command to make sure the Harmony Core templates (including `harmonydemo`) are installed on your machine and that you have the latest version of these templates:
 
    ```
    dotnet new -i Harmony.Core.ProjectTemplates
    ```
 
-If the Harmony Core project templates are not already installed on your machine, you should see a series of messages starting with `Restore completed in....` 
+If the Harmony Core project templates are not already installed on your machine, you should see a series of messages starting with `Restore completed in...`. 
 
 The command line `dotnet` tool can also be used to create new projects and solutions from pre-installed templates by using a command like this:
 
@@ -44,70 +44,71 @@ You should see various messages scroll by as the solution is created. Here is an
 The template "Harmony Core Demo Solution" was created successfully.
 
 Processing post-creation actions...
-Running 'dotnet restore' on MyApi\MyApi.sln...
-D:\MyApi\TraditionalBridge\TraditionalBridge.synproj : warning NU1503: Skipping restore for project 'D:\MyApi\TraditionalBridge\TraditionalBridge.synproj'. The project file may be invalid or missing targets required for restore. [D:\MyApi\MyApi.sln]
-  Restore completed in 487.16 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
-  Restore completed in 487.08 ms for D:\MyApi\Services\Services.synproj.
-  Restore completed in 487.08 ms for D:\MyApi\Services.Host\Services.Host.synproj.
-  Restore completed in 487.13 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
-  Restore completed in 487.08 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-
+Running 'dotnet restore' on C:\hc\tutorial1e\MyApi\.gitignore...
+C:\hc\tutorial1e\MyApi\.gitignore(1,1): error MSB4025: The project file could not be loaded. Data at the root level is
+invalid. Line 1, position 1.
+Restore failed.
+Running 'dotnet restore' on C:\hc\tutorial1e\MyApi\MyApi.sln...
+C:\hc\tutorial1e\MyApi\TraditionalBridge\TraditionalBridge.synproj : warning NU1503: Skipping restore for project 'C:\h
+c\tutorial1e\MyApi\TraditionalBridge\TraditionalBridge.synproj'. The project file may be invalid or missing targets req
+uired for restore. [C:\hc\tutorial1e\MyApi\MyApi.sln]
+  Determining projects to restore...
+  Restored C:\hc\tutorial1e\MyApi\Services.Controllers\Services.Controllers.synproj (in 1.7 sec).
+  Restored C:\hc\tutorial1e\MyApi\Services.Models\Services.Models.synproj (in 1.7 sec).
+  Restored C:\hc\tutorial1e\MyApi\Services\Services.synproj (in 1.7 sec).
+  Restored C:\hc\tutorial1e\MyApi\Services.Isolated\Services.Isolated.synproj (in 19 ms).
+  Restored C:\hc\tutorial1e\MyApi\Services.Host\Services.Host.synproj (in 1.8 sec).
 Restore succeeded.
-Running 'dotnet restore' on MyApi\Repository/Repository.synproj...
+Running 'dotnet restore' on C:\hc\tutorial1e\MyApi\Repository\Repository.synproj...
+  Determining projects to restore...
   Nothing to do. None of the projects specified contain packages to restore.
-
 Restore succeeded.
-Running 'dotnet restore' on MyApi\Services/Services.synproj...
-  Restore completed in 33.58 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-  Restore completed in 33.61 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
-  Restore completed in 33.58 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
-  Restore completed in 33.68 ms for D:\MyApi\Services\Services.synproj.
-
+Running 'dotnet restore' on C:\hc\tutorial1e\MyApi\Services\Services.synproj...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
 Restore succeeded.
-Running 'dotnet restore' on MyApi\Services.Controllers/Services.Controllers.synproj...
-  Restore completed in 32.91 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
-  Restore completed in 32.91 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-
+Running 'dotnet restore' on C:\hc\tutorial1e\MyApi\Services.Controllers\Services.Controllers.synproj...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
 Restore succeeded.
-Running 'dotnet restore' on MyApi\Services.Host/Services.Host.synproj...
-  Restore completed in 27.57 ms for D:\MyApi\Services\Services.synproj.
-  Restore completed in 28.28 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
-  Restore completed in 28.29 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
-  Restore completed in 27.58 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-  Restore completed in 30.45 ms for D:\MyApi\Services.Host\Services.Host.synproj.
-
+Running 'dotnet restore' on C:\hc\tutorial1e\MyApi\Services.Host\Services.Host.synproj...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
 Restore succeeded.
-Running 'dotnet restore' on MyApi\Services.Isolated/Services.Isolated.synproj...
-  Restore completed in 28.43 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-  Restore completed in 28.65 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
-  Restore completed in 28.65 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
-
+Running 'dotnet restore' on C:\hc\tutorial1e\MyApi\Services.Isolated\Services.Isolated.synproj...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
 Restore succeeded.
-Running 'dotnet restore' on MyApi\Services.Models/Services.Models.synproj...
-  Restore completed in 26.78 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-
+Running 'dotnet restore' on C:\hc\tutorial1e\MyApi\Services.Models\Services.Models.synproj...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
 Restore succeeded.
-Running 'dotnet restore' on MyApi\TraditionalBridge/TraditionalBridge.synproj...
-
+Running 'dotnet restore' on C:\hc\tutorial1e\MyApi\TraditionalBridge\TraditionalBridge.synproj...
 Restore succeeded.
+Post action failed.
+Manual instructions: Run 'dotnet restore'
 
-D:\>
 ```
 
-You may notice an NU1503 warning early in the output:
+You may notice an MSB4025 error and an NU1503 warning early in the output:
 
 ```
-Running 'dotnet restore' on MyApi\MyApi.sln...
-D:\MyApi\TraditionalBridge\TraditionalBridge.synproj : warning NU1503: Skipping restore for project 'D:\MyApi\TraditionalBridge\TraditionalBridge.synproj'. The project file may be invalid or missing targets required for restore. [D:\MyApi\MyApi.sln]
+C:\hc\tutorial1e\MyApi\.gitignore(1,1): error MSB4025: The project file could not be loaded. Data at the root level is
+invalid. Line 1, position 1.
+Restore failed.
+Running 'dotnet restore' on C:\hc\tutorial1e\MyApi\MyApi.sln...
+C:\hc\tutorial1e\MyApi\TraditionalBridge\TraditionalBridge.synproj : warning NU1503: Skipping restore for project 'C:\h
+c\tutorial1e\MyApi\TraditionalBridge\TraditionalBridge.synproj'. The project file may be invalid or missing targets req
+uired for restore. [C:\hc\tutorial1e\MyApi\MyApi.sln]
 ```
 
-This warning is produced because the new solution includes a Traditional Synergy ELB project. When a .NET Core solution is created, Microsoft's tooling performs a NuGet package restore on each project in the solution to download required dependencies. But NuGet restore isn't valid for a Traditional Synergy project, hence the warning message, which you can ignore.
+The error (MSB4025) is a known issue, and the warning (NU1503) is produced because the new solution includes a Traditional Synergy ELB project. When a .NET Core solution is created, Microsoft's tooling performs a NuGet package restore on each project in the solution to download required dependencies. But NuGet restore isn't valid for a Traditional Synergy project. Hence the warning message, which you can ignore.
 
 ## Building and Running the Web Service
 
-Once you’ve created a solution from the `harmonydemo` template, you can use .NET Core command line tools (included in the .NET Core SDK) to build the solution and run the resulting Harmony Core web service.
+Once you’ve created a solution from the `harmonydemo` template, you can use .NET Core command-line tools (included in the .NET SDK) to build the solution and run the resulting Harmony Core web service.
 
-To build and run the simple web service, make sure you are in the same folder as the new solution that was just created. Then set the environment variable `SolutionDir` to point to that location, ensuring that the path specified ends with a trailing backslash character:
+To build and run the simple web service, make sure you are in the same folder as the new solution that was just created. Then set the environment variable `SolutionDir` to point to that location, ensuring that the specified path ends with a trailing backslash character:
 
 4. Enter the following commands to switch into the solution folder and set the SolutionDir environment variable:
 
@@ -116,55 +117,70 @@ To build and run the simple web service, make sure you are in the same folder as
    set SolutionDir=%CD%\
    ```
 
-5. Next, move into the Services.Host directory, which contains the project that defines the self-hosting program for the Harmony Core service. From there you can build the solution, like this:
+5. Next, move into the Services.Host directory, which contains the project that defines the self-hosting program for the Harmony Core service. From there you can build the solution:
 
    ```
    cd Services.Host
    dotnet build
    ```
 
-As the project builds, you will see various messages, like these:
+As the project builds, you will see various messages, including a series of DBL-W-BIGIDEN warnings, which are due to a known issue. You can ignore these. The following sample output shows a couple of these warnings, but most have been removed and replaced by ellipses.
 
 ```
-Microsoft (R) Build Engine version 16.5.0+d4cbfca49 for .NET Core
-Copyright (C) Microsoft Corporation. All rights reserved.
 
-  Restore completed in 29.4 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-  Restore completed in 29.36 ms for D:\MyApi\Services\Services.synproj.
-  Restore completed in 29.36 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
-  Restore completed in 29.34 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
-  Restore completed in 31.99 ms for D:\MyApi\Services.Host\Services.Host.synproj.
-  Restore completed in 28.51 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
-  Restore completed in 28.46 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
-  Restore completed in 28.46 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-  Restore completed in 29.08 ms for D:\MyApi\Services.Host\Services.Host.synproj.
-  Restore completed in 28.49 ms for D:\MyApi\Services\Services.synproj.
+C:\hc\tutorial1e\MyApi\Services.Host>dotnet build
+MSBuild version 17.3.2+561848881 for .NET
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Determining projects to restore...
+  All projects are up-to-date for restore.
   Repository ->
-  Restore completed in 5.79 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
-  Restore completed in 5.79 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-  Restore completed in 35.05 ms for D:\MyApi\Services\Services.synproj.
-  Restore completed in 34.68 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
-  Restore completed in 34.71 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-  Restore completed in 35.94 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
-  Restore completed in 31.8 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-  Restore completed in 31.15 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
-  Restore completed in 31.16 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-  Restore completed in 31.15 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
-  Services.Models -> D:\MyApi\Services.Models\bin\Debug\netcoreapp3.1\Services.Models.dll
-  Services.Controllers -> D:\MyApi\Services.Controllers\bin\Debug\netcoreapp3.1\Services.Controllers.dll
-  Services.Isolated -> D:\MyApi\Services.Isolated\bin\Debug\netcoreapp3.1\Services.Isolated.dll
-  Services -> D:\MyApi\Services\bin\Debug\netcoreapp3.1\Services.dll
-  Services.Host -> D:\MyApi\Services.Host\bin\Debug\netcoreapp3.1\Services.Host.dll
+  C:\hc\tutorial1e\MyApi\Repository\rpsmain.ism;
+  C:\hc\tutorial1e\MyApi\Repository\rpsmain.is1;
+  C:\hc\tutorial1e\MyApi\Repository\rpstext.ism;
+  C:\hc\tutorial1e\MyApi\Repository\rpstext.is1
+  Determining projects to restore...
+  Determining projects to restore...
+  Determining projects to restore...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  All projects are up-to-date for restore.
+  All projects are up-to-date for restore.
+  All projects are up-to-date for restore.
+C:\Users\DevAdm\.nuget\packages\synergex.synergyde.build\22.8.1287\build\Synergex.SynergyDE.Core.targets(279,5): dblnet
+ warning DBL-W-BIGIDEN: %DBL-W-BIGIDEN, Identifier too long:  @Func<CompileAsyncQuery`1458587996-TContext,CompileAsyncQ
+uery`1458587996-TParam1,CompileAsyncQuery`1458587996-TParam2,CompileAsyncQuery`1458587996-TParam3,CompileAsyncQuery`145
+8587996-TParam4,CompileAsyncQuery`1458587996-TParam5,CompileAsyncQuery`1458587996-TParam6,CompileAsyncQuery`1458587996-
+TParam7,CompileAsyncQuery`1458587996-TParam8,CompileAsyncQuery`1458587996-TParam9,CompileAsyncQuery`1458587996-TParam10
+,CompileAsyncQuery`1458587996-TParam11,CompileAsyncQuery`1458587996-TParam12,IAsyncEnumerable<TResult>> :  [C:\hc\tutor
+ial1e\MyApi\Services.Models\Services.Models.synproj]
+
+...
+
+  Services.Controllers -> C:\hc\tutorial1e\MyApi\Services.Controllers\bin\Debug\net6.0\Services.Controllers.dll
+  Services.Isolated -> C:\hc\tutorial1e\MyApi\Services.Isolated\bin\Debug\net6.0\Services.Isolated.dll
+  Services -> C:\hc\tutorial1e\MyApi\Services\bin\Debug\net6.0\Services.dll
+  Services.Host -> C:\hc\tutorial1e\MyApi\Services.Host\bin\Debug\net6.0\Services.Host.dll
 
 Build succeeded.
-    0 Warning(s)
+
+C:\Users\DevAdm\.nuget\packages\synergex.synergyde.build\22.8.1287\build\Synergex.SynergyDE.Core.targets(279,5): dblnet
+ warning DBL-W-BIGIDEN: %DBL-W-BIGIDEN, Identifier too long:  @Func<CompileAsyncQuery`1458587996-TContext,CompileAsyncQ
+uery`1458587996-TParam1,CompileAsyncQuery`1458587996-TParam2,CompileAsyncQuery`1458587996-TParam3,CompileAsyncQuery`145
+8587996-TParam4,CompileAsyncQuery`1458587996-TParam5,CompileAsyncQuery`1458587996-TParam6,CompileAsyncQuery`1458587996-
+TParam7,CompileAsyncQuery`1458587996-TParam8,CompileAsyncQuery`1458587996-TParam9,CompileAsyncQuery`1458587996-TParam10
+,CompileAsyncQuery`1458587996-TParam11,CompileAsyncQuery`1458587996-TParam12,IAsyncEnumerable<TResult>> :  [C:\hc\tutor
+ial1e\MyApi\Services.Models\Services.Models.synproj]
+
+...
+
+    22 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:19.16
-
+Time Elapsed 00:00:56.39
 ```
 
-Near to the end of the output, you should see a “Build succeeded” message, which indicates your Harmony Core application is ready to run.
+Somewhere near the center of the output, you should see a “Build succeeded” message, which indicates that your Harmony Core application is ready to run.
 
 6. Start the self-hosting program by entering the following command:
 

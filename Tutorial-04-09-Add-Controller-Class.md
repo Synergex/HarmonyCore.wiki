@@ -72,7 +72,7 @@ Notice also that the class is decorated with an `{Authorize}` attribute, but it 
 
 4. If your environment uses authentication (or custom authentication) then remove the comment from the `{Authorize}` attribute.
 
-Notice also that the controller class is also decorated with a `{Route("TraditionalBridge")}`. This specifies that the endpoints in the controller will be available at the base address of the service, which on this occasion will NOT include the `/odata/v1` part, because this controller is an MVC controller, not am OData controller. 
+Notice also that the controller class is also decorated with a `{Route("TraditionalBridge")}`. This specifies that the endpoints in the controller will be available at the base address of the service, which on this occasion will NOT include the `/odata/v1` part, because this controller is an MVC controller, not an OData controller. 
 
 5. Save the code
 
@@ -92,7 +92,7 @@ Similar to when you built the `TraditionalBridgeService` class, the next task is
    endmethod
    ```
 
-As you can see, this endpoint is available at the URL `TraditionalBridge/GetEnvironment`, and simply makes a call to the appropriate service wrapper method, returning to the client whatever string value comes back, embedded in a `200 OK` response. In this case that's really all that is needed, there really are no other valid response codes, and if there is a serious failure of any kind, MVC will trap the exception and return an HTTP 500 Internal Server Error to the client.
+As you can see, this endpoint is available at the URL `TraditionalBridge/GetEnvironment`, and it simply makes a call to the appropriate service wrapper method, returning to the client whatever string value comes back, embedded in a `200 OK` response. In this case that's really all that is needed. There really are no other valid response codes, and if there is a serious failure of any kind, MVC will trap the exception and return an HTTP 500 Internal Server Error to the client.
 
 7. Save the code
 
@@ -133,7 +133,7 @@ This endpoint method is very similar. The URL route is different of course, and 
    endmethod
    ```
 
-And again, this third endpoint method is similar. Again a different URL route, and this time two query string based parameters, meaning that requests need to look something like this:
+And again, this third endpoint method is similar. Of course there is a different URL route, and this time there are two parameters, meaning that requests need to look something like this:
 
    ```
    TraditionalBridge/AddTwoNumbers/1.1/2.2
