@@ -12,7 +12,7 @@ As you probably already know, data-centric Harmony Core OData services rely heav
 * Information about how to do certain things, pre-defined in various CodeGen template files.
 * Information from the developer about what their goals and objectives are, via logic defined in a batch file.
 
-When designing Harmony Core we defined various options that developers can pick and choose from in order to produce a RESTful web service that meets their needs. Assuming that an appropriate repository is in place, the developer has to provide two types of information:
+When designing Harmony Core, we defined various options that developers can pick and choose from in order to produce a RESTful web service that meets their needs. Assuming that an appropriate repository is in place, the developer has to provide two types of information:
 
 * Which repository (data) structures are to be exposed by the RESTful web service.
 * Which Harmony Core options are to be used.
@@ -41,7 +41,7 @@ Note that we are currently working on a software utility to replace the regen.ba
 
    ```
 
-This is where you get to specify the names of the repository STRUCTURES associated with the data that you want your RESTful web services to expose.
+This is where you specify the names of the repository STRUCTURES associated with the data that you want your RESTful web services to expose.
 
 Notice that the other five environment variables being set here have default values based on the value of the `DATA_STRUCTURES` variable. This is because we are making several assumptions about the state of a "typical" repository, if there is such a thing:
 
@@ -57,13 +57,13 @@ If these assumptions are correct, as indeed they are for the Harmony Core sample
    set DATA_STRUCTURES=CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS
    ```
 
-When working with your own repository you may find that you need to specify more information using some of the other environment variables. Just below in the batch file, you will find a brief description relating to the use of each of the other environment variables. 
+When working with your own repository, you may find that you need to specify more information using some of the other environment variables. Just below these environment variable settings in the batch file, you will find a brief description relating to the use of each of the other environment variables. 
 
 ## Code Generation Options
 
-The code generation batch file defines various options that determine what source files are generated, from which CodeGen templates, and in some cases what code is generated within those files.
+The code generation batch file (regen.bat) also defines various options that determine which source files are generated, from which CodeGen templates, and in some cases what code is generated within those files.
 
-4. Scroll down in the batch file until you find a large block of commented out `set` statements that look like this:
+4. Scroll down in the batch file until you find a large block of commented-out `set` statements that look like this:
 
    ```
    rem set ENABLE_ODATA_ENVIRONMENT=YES
