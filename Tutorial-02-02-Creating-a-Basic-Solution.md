@@ -2,96 +2,101 @@
 
 # Creating a Basic Solution
 
-Using the [harmonycore](Solution-Templates#the-harmonycore-template) template is a quick way to create a basic development environment for a custom Harmony Core service that you can easily customize to meet your exact needs.
+Using the [harmonycore](Solution-Templates#the-harmonycore-template) template is a quick way to create a basic development environment for a Harmony Core service that you can easily customize to meet your exact needs.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/XzYK0zuRzn8/0.jpg)](https://youtu.be/XzYK0zuRzn8)
 
-## Creating the New Solution
+## Creating a Solution
 
-In the following steps, you will create a new development solution from the `harmonycore` template. The template provides the overall solution and project infrastructure that is needed to create a custom Harmony Core service, and it has all of the project and NuGet package references that you might need already in place, but the regen batch file is in a pristine state, and the solution does not contain any pre-generated code. When using this template, you are responsible for specifying the data structures and features that your service will have.
-
-To use the template to create a new solution, you use a command similar to this:
-
-```
-dotnet new harmonycore [-o <folderName>] [-n <solutionName>]
-```
-
-The optional `-o <folderName>` allows you to create a new subfolder for the solution. By default the solution will be created in the current folder. The name of the new solution will be the same as the name of the containing folder, but you can override it by specifying the `-n <solutionName>` option to provide a custom name for the solution.
+In the following steps, you will create a new Visual Studio solution from the `harmonycore` template. This template provides the overall solution and project infrastructure needed to create a custom Harmony Core service, and it includes all the project and NuGet package references you might need. But the regen batch file is in a pristine state, and the solution does not contain any pre-generated code. When using this template, you are responsible for specifying the data structures and features that your service will have.
 
 To create a new solution:
 
 1. Open a Windows command prompt and move to the location where you would like the solution to be created.
 
-2. Create a new solution with the following command:
+2. Use the following `dotnet` command to make sure the Harmony Core templates (including `harmonycore`) are installed on your machine and that you have the latest version of these templates:
+
+   ```
+   dotnet new -i Harmony.Core.ProjectTemplates
+   ```
+
+If the Harmony Core project templates are not already installed on your machine, you should see a series of messages starting with `Restore completed in...`. 
+
+The command line `dotnet` tool can also be used to create new projects and solutions from pre-installed templates by using a command like this:
+
+```
+dotnet new harmonycore [-o <folderName>] [-n <solutionName>]
+```
+
+By default, the solution will be created in the current folder. However, you can use the optional `-o <folderName>` to create a new subfolder for the solution. And by default the name of the new solution will be the same as the name of the containing folder, but you can override this with the `-n <solutionName>` option.
+
+3. Create a new solution with the following command:
 
    ```
    dotnet new harmonycore -o MyApi
    ```
 
-You should see various messages scroll by as the solution is created, like this:
+You should see various messages like these scroll by as the solution is created:
 
    ```
-   The template "Harmony Core Starter Solution" was created successfully.
+The template "Harmony Core Starter Solution" was created successfully.
 
-   Processing post-creation actions...
-   Running 'dotnet restore' on MyApi\MyApi.sln...
-     Restore completed in 458.49 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
-     Restore completed in 458.49 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
-     Restore completed in 458.49 ms for D:\MyApi\Services.Host\Services.Host.synproj.
-     Restore completed in 458.48 ms for D:\MyApi\Services\Services.synproj.
-     Restore completed in 458.49 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-
-   Restore succeeded.
-   Running 'dotnet restore' on MyApi\Repository/Repository.synproj...
-     Nothing to do. None of the projects specified contain packages to restore.
-
-   Restore succeeded.
-   Running 'dotnet restore' on MyApi\Services/Services.synproj...
-     Restore completed in 32.96 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
-     Restore completed in 32.99 ms for D:\MyApi\Services\Services.synproj.
-     Restore completed in 32.94 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-     Restore completed in 32.93 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
-
-   Restore succeeded.
-   Running 'dotnet restore' on MyApi\Services.Controllers/Services.Controllers.synproj...
-     Restore completed in 29.27 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-     Restore completed in 29.24 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
-
-   Restore succeeded.
-   Running 'dotnet restore' on MyApi\Services.Host/Services.Host.synproj...
-     Restore completed in 28.72 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-     Restore completed in 28.72 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
-     Restore completed in 28.74 ms for D:\MyApi\Services\Services.synproj.
-     Restore completed in 28.72 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
-     Restore completed in 37.26 ms for D:\MyApi\Services.Host\Services.Host.synproj.
-
-   Restore succeeded.
-   Running 'dotnet restore' on MyApi\Services.Isolated/Services.Isolated.synproj...
-     Restore completed in 27.17 ms for D:\MyApi\Services.Controllers\Services.Controllers.synproj.
-     Restore completed in 27.2 ms for D:\MyApi\Services.Isolated\Services.Isolated.synproj.
-     Restore completed in 27.17 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-
-   Restore succeeded.
-   Running 'dotnet restore' on MyApi\Services.Models/Services.Models.synproj...
-     Restore completed in 25.96 ms for D:\MyApi\Services.Models\Services.Models.synproj.
-
-   Restore succeeded.
-
-   D:\>
+Processing post-creation actions...
+Running 'dotnet restore' on C:\hc\tutorial2_p2_a\MyApi\.gitignore...
+C:\hc\tutorial2_p2_a\MyApi\.gitignore(1,1): error MSB4025: The project file could not be loaded. Data at the root level
+ is invalid. Line 1, position 1.
+Restore failed.
+Running 'dotnet restore' on C:\hc\tutorial2_p2_a\MyApi\MyApi.sln...
+  Determining projects to restore...
+  Restored C:\hc\tutorial2_p2_a\MyApi\Services\Services.synproj (in 588 ms).
+  Restored C:\hc\tutorial2_p2_a\MyApi\Services.Controllers\Services.Controllers.synproj (in 588 ms).
+  Restored C:\hc\tutorial2_p2_a\MyApi\Services.Models\Services.Models.synproj (in 588 ms).
+  Restored C:\hc\tutorial2_p2_a\MyApi\Services.Isolated\Services.Isolated.synproj (in 588 ms).
+  Restored C:\hc\tutorial2_p2_a\MyApi\Services.Host\Services.Host.synproj (in 276 ms).
+Restore succeeded.
+Running 'dotnet restore' on C:\hc\tutorial2_p2_a\MyApi\Repository\Repository.synproj...
+  Determining projects to restore...
+  Nothing to do. None of the projects specified contain packages to restore.
+Restore succeeded.
+Running 'dotnet restore' on C:\hc\tutorial2_p2_a\MyApi\Services\Services.synproj...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+Restore succeeded.
+Running 'dotnet restore' on C:\hc\tutorial2_p2_a\MyApi\Services.Controllers\Services.Controllers.synproj...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+Restore succeeded.
+Running 'dotnet restore' on C:\hc\tutorial2_p2_a\MyApi\Services.Host\Services.Host.synproj...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+Restore succeeded.
+Running 'dotnet restore' on C:\hc\tutorial2_p2_a\MyApi\Services.Isolated\Services.Isolated.synproj...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+Restore succeeded.
+Running 'dotnet restore' on C:\hc\tutorial2_p2_a\MyApi\Services.Models\Services.Models.synproj...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+Restore succeeded.
+Post action failed.
+Manual instructions: Run 'dotnet restore'
    ```
-Unlike when using the `harmonydemo` template, the code in the projects generated by the `harmonycore` template is not complete and is not in a buildable form until you have configured the environment, generated some code, and added that code to various projects. Typically you will proceed in Visual Studio from this point.
+
+The MSB4025 error early in the output is for a known issue and can be ignored. 
+
+Unlike when using the `harmonydemo` template, the code in the projects generated by the `harmonycore` template is not complete and will not be in a buildable form until you have configured the environment, generated some code, and added that code to various projects. Typically, you will proceed in Visual Studio from this point on.
 
 ## Opening the Solution in Visual Studio
 
 Having used the `dotnet` command-line tool to create your new development solution, you can now work in Visual Studio. 
 
-3. Start Visual Studio 2022.
+4. Start Visual Studio 2022.
 
-4. Use the `Open a Project or Solution` option to open the new solution.
+5. Use the `Open a Project or Solution` option to open the new solution.
 
-5. Go to Solution Explorer. If you can't see Solution Explorer, select `View -> Solution Explorer` from the menu.
+6. Go to Solution Explorer. If you can't see Solution Explorer, select `View > Solution Explorer` from the menu.
 
-6. If the contents of the Solution Explorer are expanded, start by clicking the `Collapse All` button on the Solution Explorer toolbar.
+7. If the contents of the Solution Explorer are expanded, start by clicking the `Collapse All` button on the Solution Explorer toolbar.
 
 You should see something like this:
 
@@ -99,7 +104,7 @@ You should see something like this:
 
 ## Customizing the Service
 
-In the previous steps, you have created a "shell" environment into which you can start adding various types of data-centric or code-centric RESTful Web Service endpoints. The direction that you take from this point will depend on your requirements, but to get a good basic understanding of how Harmony Core services are built and work, we recommend following a specific path through the remaining tutorials.
+You have just created a "shell" environment into which you can start adding various types of data-centric or code-centric RESTful Web Service endpoints. The direction you take from this point will depend on your requirements, but to get a good basic understanding of how Harmony Core services are built and work, we recommend going through the remaining sections of this tutorial step-by-step.
 
 ***
 > Next topic: [Enabling OData Support](Tutorial-02-03-Enabling-OData-Support)
