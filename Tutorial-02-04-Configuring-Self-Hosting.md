@@ -14,7 +14,7 @@ The Harmony Core [solution templates](Solution-Templates) already provide a proj
 
 ## Generating a Self-Hosting Program
 
-To generate the required self-hosting code into the `Services.Host` project you must enable an option in the regen batch file.
+To generate the required self-hosting code into the `Services.Host` project, you must enable an option in the regen batch file.
 
 1. Edit regen.bat and scroll down to the section where all the code generation options are defined.
 
@@ -26,7 +26,7 @@ To generate the required self-hosting code into the `Services.Host` project you 
 
 ## Generating Harmony Core Sample Data
 
-In addition to generating a self-hosting application, if you are working with the Harmony Core sample data you will need to generate additional code that causes the sample data files to be created and loaded each time your application starts, and deleted when your application stops.
+In addition to generating a self-hosting application, if you are working with the Harmony Core sample data, you will need to generate additional code that causes the sample data files to be created and loaded each time your application starts, and deleted when your application stops.
 
 This mechanism is designed to ensure that you will have consistent test data each time you start the service, which can be especially important if you intend to incorporate unit testing within your environment.
 
@@ -44,7 +44,7 @@ This functionality is unlocked by enabling another option:
 
 > Skip this section if you are working through the **Creating a Basic Solution** tutorial.
 
-If you are working with your own repository and data files, it is still possible to use the auto-create / auto-delete mechanism to create your own data files as the service starts and ends. To do this you must:
+If you are working with your own repository and data files, it is still possible to use the auto-create/auto-delete mechanism to create your own data files as the service starts and ends. To do this you must:
 
 4. Provide a sequential file containing the data to be loaded. The file must be in the same location and have the same file name as the actual data file, but with a `.txt` file extension.
 
@@ -54,7 +54,7 @@ If you are working with your own repository and data files, it is still possible
 
 > Skip this section if you are working through the **Creating a Basic Solution** tutorial.
 
-By default, the generated self-hosting code detects any logical names that are used to access your data files, based on the file specifications present in your repository, and sets those logical names to point to the included `SampleData` folder each time your service starts. This means that the easiest way to get up and running with your own data is to drop a copy of your data files into the `SampleData` folder.
+By default, the generated self-hosting code detects any logical names that are used to access your data files (based on the file specifications present in your repository) and sets those logical names to point to the included `SampleData` folder each time your service starts. This means that the easiest way to get up and running with your own data is to drop a copy of your data files into the `SampleData` folder.
 
 In most cases, however, you are likely to want to access your data files from their current location in your environment. To do so you will need to do two things:
 
@@ -65,7 +65,7 @@ In most cases, however, you are likely to want to access your data files from th
 
 > Skip this section if you are working through the **Creating a Basic Solution** tutorial.
 
-6. To prevent the startup code setting data access environment variables to point to the SampleData folder, enable the `DO_NOT_SET_FILE_LOGICALS` option, like this:
+6. To prevent the startup code from setting data access environment variables to point to the SampleData folder, enable the `DO_NOT_SET_FILE_LOGICALS` option, like this:
 
    ```
    set DO_NOT_SET_FILE_LOGICALS=-define DO_NOT_SET_FILE_LOGICALS
@@ -125,6 +125,12 @@ The entire solution should now be in a buildable and runnable state, although yo
 13. Check the `Output` window, you should see something like this:
 
     ```
+    Rebuild started...
+    Restored C:\hc\tutorial2\MyApi\Services.Models\Services.Models.synproj (in 133 ms).
+    Restored C:\hc\tutorial2\MyApi\Services.Controllers\Services.Controllers.synproj (in 133 ms).
+    Restored C:\hc\tutorial2\MyApi\Services.Isolated\Services.Isolated.synproj (in 134 ms).
+    Restored C:\hc\tutorial2\MyApi\Services\Services.synproj (in 145 ms).
+    Restored C:\hc\tutorial2\MyApi\Services.Host\Services.Host.synproj (in 211 ms).
     1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
     2>------ Rebuild All started: Project: Services.Models, Configuration: Debug Any CPU ------
     3>------ Rebuild All started: Project: Services.Controllers, Configuration: Debug Any CPU ------
@@ -152,11 +158,11 @@ Now listening on: https://localhost:8086
 Application started. Press Ctrl+C to shut down.
    ```
 
-16. Look in the `SampleData` folder, you should find that the five ISAM files have been created and loaded with data. These data files will be deleted again when the hosting program closes.
+16. Look in the `SampleData` folder, you should find that the five ISAM files have been created and loaded with data. These data files will be deleted when the hosting program closes.
 
 ## Interacting with the Service
 
-Your web service currently has very limited functionality, because you have not yet enabled the options to create any data-centric endpoints. But there is SOME functionality present. Your service should currently expose:
+Your web service currently has very limited functionality because you have not yet enabled the options to create any data-centric endpoints. But there is SOME functionality present. Your service should currently expose the following:
 
 * An OData Service Document that lists the OData entities that the service knows about.
 * An OData Metadata document that defines the operations and data types exposed by the service.
@@ -180,7 +186,7 @@ You should see something like this:
 
 ![Harmony Core Logo](images/ODataEndpoints.png)
 
-This lists the data types that the service knows about; but we haven't yet implemented any operations for any of those types, so the information is not currently useful to us.
+This lists the data types that the service knows about. But we haven't yet implemented any operations for any of those types, so the information is not currently useful to us.
 
 If you see something that looks more like this:
 
