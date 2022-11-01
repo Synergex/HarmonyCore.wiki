@@ -2,7 +2,7 @@
 
 # API Documentation
 
-The Microsoft library that we use to implement API versioning also has the ability to automatically produce Swagger API documentation for the web service, and this behavior is now enabled by default in all Harmony Core services.
+The Microsoft library that we use to implement API versioning can also automatically produce Swagger API documentation for the web service, and this behavior is now enabled by default in all Harmony Core services.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/VjlxWs6Bfuc/0.jpg)](https://www.youtube.com/watch?v=VjlxWs6Bfuc)
 
@@ -26,7 +26,7 @@ You should see the API documentation home page, which at this point in the tutor
 
 If you scroll down this page, you'll see there are section headings for each of the main entity types. And below those headings are colored lines that represent the endpoints that are available for the entity types.
 
-Currently, you'll see only two operations for each entity. One is a GET operation for /Items to retrieve the entire collection of entities. The other is a GET operation for /Items/$count, which is not operational (because we didn't uncommented the ENABLE_COUNT setting in regen.bat before running regen).
+Currently, you'll see only two operations for each entity. One is a GET operation for /Items to retrieve the entire collection of entities. The other is a GET operation for /Items/$count, which is not operational (because we didn't uncomment the ENABLE_COUNT setting in regen.bat before running regen).
 
 3. Click the blue `GET` button immediately below `Customers`
 
@@ -40,7 +40,7 @@ Notice also a `Try it Out` button near the top-right of the parameter informatio
 
 4. Click the `Try it Out` button, and then scroll down and click the `Execute` button.
 
-This causes the API documentation web app to actually issue an HTTP GET request to the endpoint and then display the response from the endpoint right in the documentation page, like this:
+This causes the API documentation web app to issue an HTTP GET request to the endpoint and then display the response from the endpoint right in the documentation page, like this:
 
 ![API Documentation Response](images/ApiDocsGetAllCustomersResponse.png)
 
