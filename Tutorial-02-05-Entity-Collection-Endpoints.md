@@ -2,7 +2,7 @@
 
 # Entity Collection Endpoints
 
-Entity collection endpoints allow you to expose collections of entities--for example, "all customers", "all orders", etc.
+Entity collection endpoints allow you to expose collections of entities, such as "all customers", "all orders", etc.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/g0xLvnWSemE/0.jpg)](https://youtu.be/g0xLvnWSemE)
 
@@ -40,7 +40,7 @@ To generate endpoints that expose entity collections, you must enable the `ENABL
    regen
    ```
 
-As the batch file executes you will see various messages confirming which source files are being generated. Look for the word DONE to indicate that all code generation tasks completed successfully.
+As the batch file executes, you will see various messages confirming which source files are being generated. Look for the word DONE, which indicates that all code generation tasks completed successfully.
 
 ## What Changed
 
@@ -120,7 +120,7 @@ This code (constructor, method, etc.) is not new. It was present prior to enabli
 
 ## Testing the Feature
 
-8. In Visual Studio, press `F5` (start debugging) to start the self-hosting application.
+8. In Visual Studio, press `F5` (Start Debugging) to start the self-hosting application.
 
 Once again you should see the console window appear, with the messages confirming that your service is running.
 
@@ -129,14 +129,14 @@ Once again you should see the console window appear, with the messages confirmin
 
 You should see a JSON response that includes the full record for all 38 customers in the sample customer data file. You should also be able to do the same with the "all entities" endpoints for the other four entity types:
 
-10. You can also use the entity collection endpoints for all of the other entity types:
+10. You can also use the entity collection endpoints for all the other entity types:
 
     * https://localhost:8086/odata/v1/Items
     * https://localhost:8086/odata/v1/Orders
     * https://localhost:8086/odata/v1/OrderItems
     * https://localhost:8086/odata/v1/Vendors
 
-The data returned by the Orders and OrderItems endpoints is relatively large and might take a few seconds to render in your browser. REST assured (pun intended), the Harmony Core service returned the data very quickly, but it takes your web browser a few seconds to deal with all of that incoming data!
+The data returned by the Orders and OrderItems endpoints is relatively large and might take a few seconds to render in your browser. REST assured (pun intended), the Harmony Core service returned the data very quickly, but it takes your web browser a few seconds to deal with all that incoming data!
 
 ## Stop the Service
 
