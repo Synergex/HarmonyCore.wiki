@@ -6,13 +6,13 @@ Create operations cause a new entity to be created and are invoked when a client
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/hCU-FZHkrf4/0.jpg)](https://youtu.be/hCU-FZHkrf4)
 
-When performing an HTTP POST, there are several requirements that the client must comply with in order for a new entity to be created. The client must:
+When performing an HTTP POST, there are several requirements that the client must comply with in order for a new entity to be created. The client must
 
-* Include in the body of the HTTP request the data representing the new entity, in JSON format, excluding primary key information, but including at least valid data any other required fields.
+* include in the body of the HTTP request the data representing the new entity, in JSON format, excluding primary key information, but including at least valid data for any other required fields.
 
-* Include an HTTP request header named `Content-Type` that identifies the type of data being sent in the request body as being of type `application/json`.
+* include an HTTP request header named `Content-Type` that identifies the type of data being sent in the request body as being of type `application/json`.
 
-* Include an HTTP request header named `Content-Length` that specifies the length of the data (in bytes) being sent in the request body. Note that some client tools, including Postman, will add this header automatically based on the data you pass.
+* include an HTTP request header named `Content-Length` that specifies the length of the data (in bytes) being sent in the request body. Note that some client tools, including Postman, will add this header automatically based on the data you pass.
 
 If you need to create a new entity, but the client provides the primary key value for the new entity, use an [Upsert operation](Tutorial-02-16-Adding-Upsert-Endpoints) instead.
 
@@ -24,7 +24,7 @@ If you need to create a new entity, but the client provides the primary key valu
 
 To generate endpoints that allow clients to create new entities via `POST` operations, you must enable the `ENABLE_POST` option:
 
-1. Edit `regen.bat` and remove the rem comment from the beginning of the line, like this:
+1. Edit `regen.bat` and remove the rem comment from the beginning of the `ENABLE_POST` line, like this:
 
    ```
    set ENABLE_POST=-define ENABLE_POST
@@ -78,7 +78,7 @@ The sample code above was taken from `CustomersController.dbl`, and as you can s
 
 The one line of code that we left in the procedure division in this example is `ModelState.Remove("CustomerNumber")`. This code ensures that any primary key value provided by the client is removed. Remember that with POST operations, the primary key will be provided by the custom [primary key factory class](Tutorial-02-14-Primary-Key-Factory-Class).
 
-You will find similar new code in all of your other controllers.
+You will find similar new code in all your other controllers.
 
 If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests), a new POST request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. The instructions will walk you through doing this later.
 
@@ -100,7 +100,7 @@ If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests), a new POST 
 
 ## Testing the New Functionality
 
-8. In Visual Studio, press `F5` (Start Debugging) to start the self-hosting application. Once again, you should see the console window appear, with the messages confirming that your service is running.
+8. In Visual Studio, press `F5` (Start Debugging) to start the self-hosting application. Once again, you should see the console window appear with the messages confirming that your service is running.
 
 It is not possible to test the functionality of the new endpoints using a web browser because the functionality to be tested involves issuing an HTTP POST request. Browsers can issue POST requests, but only via the use of an HTML form or some client-side JavaScript code. So you will need to use some other tool, and our tool of choice is Postman.
 
@@ -116,7 +116,7 @@ It is not possible to test the functionality of the new endpoints using a web br
 
 14. In the `COLLECTION EXISTS` dialog, click the `Replace` button.
 
-Postman will now reload the tests in the `Harmony Core Sample API` collection, and you will notice that the total number of tests increases.
+Postman will now reload the tests in the `Harmony Core Sample API` collection. Notice that the total number of tests increases.
 
 15. Open the `Customer Tests` folder and select the `POST Create customer (auto assign key)` request.
 
@@ -157,7 +157,7 @@ You should see that the GET endpoint was able to retrieve the entity that you ju
 
 ## Suppressing Create Endpoints
 
-Enabling create endpoints adds endpoints to all of your code generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
+Enabling create endpoints adds endpoints to all of your code-generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
 
 
 ***
