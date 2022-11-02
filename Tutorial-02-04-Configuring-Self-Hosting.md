@@ -2,21 +2,21 @@
 
 # Configuring Self Hosting
 
-To run an instance of your web service you will need to generate a "self-hosting" application.
+To run an instance of your web service, you will need to generate a "self-hosting" application.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/T1WWV_vB_1o/0.jpg)](https://youtu.be/T1WWV_vB_1o)
 
-The term self-hosting refers to the fact that in .NET Core environments, web applications are typically hosted within a custom application that you also write. In most cases, this will be a simple console application. Even if you ultimately plan to host your services in a web server such as Internet Information Server (IIS), you will still need to generate a self-hosting application, and that application will in turn be hosted and managed by IIS.
+The term self-hosting refers to the fact that in .NET Core environments, web applications are typically hosted within a custom application that you write. In most cases, this will be a simple console application. Even if you ultimately plan to host your services in a web server such as Internet Information Server (IIS), you will still need to generate a self-hosting application, and that application will in turn be hosted and managed by IIS.
 
 Of course, you are not expected to implement the functionality of a web server yourself. That functionality is provided by the ASP.NET Core environment in the form of a web server called [Kestrel](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel). You simply write an application that uses Kestrel to host an instance of your web site and/or services.
 
-The Harmony Core [solution templates](Solution-Templates) already provide a project for creating a self-hosting console application. The project is called `Services.Host`, but by default it doesn't contain any code. This is because the code that will be needed in the self-hosting application will depend on the types of endpoints and other options that you select by configuring the various options in the regen batch file. Several options cause additional code to be generated into the self-hosting program.
+The Harmony Core [solution templates](Solution-Templates) provide a project for creating a self-hosting console application. The project is called `Services.Host`, but by default it doesn't contain any code. This is because the code that will be needed in the self-hosting application will depend on the types of endpoints and other options that you select by configuring the various options in the regen batch file. Several options cause additional code to be generated into the self-hosting program.
 
 ## Generating a Self-Hosting Program
 
-To generate the required self-hosting code into the `Services.Host` project you must enable an option in the regen batch file.
+To generate the required self-hosting code into the `Services.Host` project, you must enable an option in the regen batch file.
 
-1. Edit regen.bat and scroll down to the section where all the code generation options are defined.
+1. Open regen.bat and scroll down to the section where all the code generation options are defined.
 
 2. Locate and remove the comment from the `ENABLE_SELF_HOST_GENERATION` option, like this:
 
@@ -26,7 +26,7 @@ To generate the required self-hosting code into the `Services.Host` project you 
 
 ## Generating Harmony Core Sample Data
 
-In addition to generating a self-hosting application, if you are working with the Harmony Core sample data you will need to generate additional code that causes the sample data files to be created and loaded each time your application starts, and deleted when your application stops.
+In addition to generating a self-hosting application, if you are working with the Harmony Core sample data, you will need to generate additional code that causes the sample data files to be created and loaded each time your application starts, and deleted when your application stops.
 
 This mechanism is designed to ensure that you will have consistent test data each time you start the service, which can be especially important if you intend to incorporate unit testing within your environment.
 
@@ -38,34 +38,34 @@ This functionality is unlocked by enabling another option:
    set ENABLE_CREATE_TEST_FILES=-define ENABLE_CREATE_TEST_FILES
    ```
 
-**VERY IMPORTANT:** Do not enable this option unless you are working with the **Harmony Core Sample Data** and wish to create and delete your data files each time your services start and stop. If you enable this option in a production environment it will **CAUSE YOUR DATA FILES TO BE DELETED!**
+**VERY IMPORTANT:** Do not enable this option unless you are working with the **Harmony Core Sample Data** and wish to create and delete your data files each time your services start and stop. If you enable this option in a production environment, **IT WILL CAUSE YOUR DATA FILES TO BE DELETED!**
 
 ## Generating Custom Sample Data
 
-> Skip this section if you are working through the **Creating a Basic Solution** tutorial.
+> Skip this section if you are working through the **Building a Service from Scratch** tutorial.
 
-If you are working with your own repository and data files, it is still possible to use the auto-create / auto-delete mechanism to create your own data files as the service starts and ends. To do this you must:
+If you are working with your own repository and data files, it is still possible to use the auto-create/auto-delete mechanism to create your own data files as the service starts and ends. To do this, 
 
 4. Provide a sequential file containing the data to be loaded. The file must be in the same location and have the same file name as the actual data file, but with a `.txt` file extension.
 
-5. Provide an XDL file for the data file, again in the same location, with the same name, but with a file extension of `.xdl`.
+5. Provide an XDL file for the data file, again in the same location and with the same name, but with a file extension of `.xdl`.
 
 ## Setting Logical Names for Data File Access
 
-> Skip this section if you are working through the **Creating a Basic Solution** tutorial.
+> Skip this section if you are working through the **Building a Service from Scratch** tutorial.
 
-By default, the generated self-hosting code detects any logical names that are used to access your data files, based on the file specifications present in your repository, and sets those logical names to point to the included `SampleData` folder each time your service starts. This means that the easiest way to get up and running with your own data is to drop a copy of your data files into the `SampleData` folder.
+By default, the generated self-hosting code detects any logical names that are used to access your data files (based on the file specifications present in your repository) and sets those logical names to point to the included `SampleData` folder each time your service starts. This means that the easiest way to get up and running with your own data is to drop a copy of your data files into the `SampleData` folder.
 
 In most cases, however, you are likely to want to access your data files from their current location in your environment. To do so you will need to do two things:
 
 * Prevent the self-hosting code from setting environment variables during service startup.
-* Provide appropriate values for the environment variables another way.
+* Provide appropriate values for the environment variables in different way.
 
 ## Preventing Startup from Setting Environment Variables
 
-> Skip this section if you are working through the **Creating a Basic Solution** tutorial.
+> Skip this section if you are working through the **Building a Service from Scratch** tutorial.
 
-6. To prevent the startup code setting data access environment variables to point to the SampleData folder, enable the `DO_NOT_SET_FILE_LOGICALS` option, like this:
+6. To prevent the startup code from setting data access environment variables to point to the SampleData folder, enable the `DO_NOT_SET_FILE_LOGICALS` option, like this:
 
    ```
    set DO_NOT_SET_FILE_LOGICALS=-define DO_NOT_SET_FILE_LOGICALS
@@ -73,7 +73,7 @@ In most cases, however, you are likely to want to access your data files from th
 
 ## Customizing Environment Variables
 
-> Skip this section if you are working through the **Creating a Basic Solution** tutorial.
+> Skip this section if you are working through the **Building a Service from Scratch** tutorial.
 
 If you suppress the automatic setting of environment variables, you will need to ensure that your services are able to access your data files by causing those environment variables to be set some other way. Exactly how to do this depends on your exact requirements. You will find several options by reviewing:
 
@@ -125,6 +125,12 @@ The entire solution should now be in a buildable and runnable state, although yo
 13. Check the `Output` window, you should see something like this:
 
     ```
+    Rebuild started...
+    Restored C:\hc\tutorial2\MyApi\Services.Models\Services.Models.synproj (in 133 ms).
+    Restored C:\hc\tutorial2\MyApi\Services.Controllers\Services.Controllers.synproj (in 133 ms).
+    Restored C:\hc\tutorial2\MyApi\Services.Isolated\Services.Isolated.synproj (in 134 ms).
+    Restored C:\hc\tutorial2\MyApi\Services\Services.synproj (in 145 ms).
+    Restored C:\hc\tutorial2\MyApi\Services.Host\Services.Host.synproj (in 211 ms).
     1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
     2>------ Rebuild All started: Project: Services.Models, Configuration: Debug Any CPU ------
     3>------ Rebuild All started: Project: Services.Controllers, Configuration: Debug Any CPU ------
@@ -136,7 +142,7 @@ The entire solution should now be in a buildable and runnable state, although yo
 
 ## Running the Code
 
-14. In Visual Studio Solution Explorer, right-click on the `Services.Host` project then select `Set as Startup Project`.
+14. In Visual Studio Solution Explorer, right-click on the `Services.Host` project. Then select `Set as Startup Project`.
 
 The name of the project file should now be displayed in bold.
 
@@ -152,11 +158,11 @@ Now listening on: https://localhost:8086
 Application started. Press Ctrl+C to shut down.
    ```
 
-16. Look in the `SampleData` folder, you should find that the five ISAM files have been created and loaded with data. These data files will be deleted again when the hosting program closes.
+16. Look in the `SampleData` folder. You should find that five ISAM files have been created and loaded with data. These data files will be deleted when the hosting program closes.
 
 ## Interacting with the Service
 
-Your web service currently has very limited functionality, because you have not yet enabled the options to create any data-centric endpoints. But there is SOME functionality present. Your service should currently expose:
+Your web service currently has very limited functionality because you have not yet enabled the options to create any data-centric endpoints. But there is SOME functionality present. Your service should currently expose the following:
 
 * An OData Service Document that lists the OData entities that the service knows about.
 * An OData Metadata document that defines the operations and data types exposed by the service.
@@ -168,7 +174,7 @@ Solutions based on the `harmonycore` template include a static HTML home page th
 
 17. Open a web browser and go to the URL `https://localhost:8086`.
 
-You should see that page, which looks like this:
+You should see a page that looks like this:
 
 ![Harmony Core Logo](images/HomePageBasic.png)
 
@@ -180,7 +186,7 @@ You should see something like this:
 
 ![Harmony Core Logo](images/ODataEndpoints.png)
 
-This lists the data types that the service knows about; but we haven't yet implemented any operations for any of those types, so the information is not currently useful to us.
+This lists the data types that the service knows about. But we haven't yet implemented any operations for any of those types, so the information is not currently useful to us.
 
 If you see something that looks more like this:
 
@@ -198,13 +204,13 @@ You should see something like this:
 
 ![Harmony Core Logo](images/ODataMetaData.png)
 
-This XML document currently defines the data types that are going to be exposed by the service, but again, there is not yet any information about service endpoints because none have been created yet.
+This XML document currently defines the data types that are going to be exposed by the service. But again, there is not yet any information about service endpoints because none have been created yet.
 
 ## Viewing the API Documentation
 
 20. Click on the [API Documentation](https://localhost:8086/api-docs) link.
 
-You should see the API documentation home page that looks something like this:
+You should see the API documentation home page, which looks something like this:
 
 ![Base API Documentation](images/ApiDocsNoEndpoints.png)
 
@@ -214,7 +220,7 @@ You will learn more about [API Documentation](Tutorial-02-06-API-Documentation) 
 
 ## Stop the Service
 
-21. Either switch focus back to Visual Studio and type `Shift + F5` (stop debugging), or switch focus to the console window of the self-hosting application and type `Ctrl + C`.
+21. Either switch focus back to Visual Studio and type `Shift + F5` (Stop Debugging), or switch focus to the console window of the self-hosting application and type `Ctrl + C`.
 
 22. Check the `SampleData` folder, you should find that the five ISAM files have been deleted.
 

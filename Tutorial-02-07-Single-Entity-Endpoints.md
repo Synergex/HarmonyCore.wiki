@@ -2,7 +2,7 @@
 
 # Single Entity Endpoints
 
-Single entity endpoints allow you to get a single instance of an entity at a time, via its primary key. For example, "one customer", "one order", etc.
+Single entity endpoints allow you to get a single instance of an entity via its primary key. For example, it enables you to get one customer, one order, etc.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/xS1x-QaUp7Q/0.jpg)](https://youtu.be/xS1x-QaUp7Q)
 
@@ -14,9 +14,9 @@ https://localhost:8086/odata/v1/Customers(CustomerNumber=1)
 
 ## Enabling Single Entity Endpoints
 
-To generate endpoints that expose a single entity, by primary key, you must enable the `ENABLE_GET_ONE` option:
+To generate endpoints that expose a single entity by primary key, you must enable the `ENABLE_GET_ONE` option:
 
-1. Edit regen.bat and remove the rem comment from the beginning of the line, like this:
+1. Edit regen.bat and remove the rem comment from the beginning of the `ENABLE_GET_ONE` line, like this:
 
    ```
    set ENABLE_GET_ONE=-define ENABLE_GET_ONE
@@ -69,7 +69,7 @@ Notice that an `HttpGet` attribute decorates the method:
 {HttpGet("Customers(CustomerNumber={aCustomerNumber})")}
 ```
 
-This time the attribute specifies that a parameter named CustomerNumber must be provided in order to access the endpoint, so the URL will look something like this:
+In this case, the attribute specifies that a parameter named CustomerNumber must be provided in order to access the endpoint, so the URL will look something like this:
 
 ```
 https://localhost:8086/odata/v1/Customers(CustomerNumber=aCustomerNumber)
@@ -77,9 +77,9 @@ https://localhost:8086/odata/v1/Customers(CustomerNumber=aCustomerNumber)
 
 The method accepts a single parameter named aCustomerNumber, and you will notice that this corresponds to the value specified in the `HttpGet` attribute. This means that the value passed via the CustomerNumber parameter in the URL will be fed into the method by the corresponding method parameter.
 
-You will notice that the method also returns a customer entity (record) that matches that ID. This is signified by the return value of the method, in this case `@SingleResult<Customer>`.
+You will also notice that the method returns a customer entity (record) that matches that ID. This is signified by the return value of the method, in this case `@SingleResult<Customer>`.
 
-You will find similar code in all of your other controller classes.
+You will find similar code in all your other controller classes.
 
 ## Building the Code
 
@@ -99,7 +99,7 @@ You will find similar code in all of your other controller classes.
 
 ## Testing the Feature
 
-7. In Visual Studio, press `F5` (start debugging) to start the self-hosting application.
+7. In Visual Studio, press `F5` (Start Debugging) to start the self-hosting application.
 
 Once again you should see the console window appear, with the messages confirming that your service is running.
 
@@ -129,7 +129,7 @@ You should see a JSON response that includes the full record for the specified c
 
 ## Suppressing Single Entity Endpoints
 
-Enabling single entity endpoints adds endpoints to all your code generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
+Enabling single entity endpoints adds endpoints to all your code-generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
 
 ***
 > Next topic: [OData Query Support](Tutorial-02-08-OData-Query-Support)
