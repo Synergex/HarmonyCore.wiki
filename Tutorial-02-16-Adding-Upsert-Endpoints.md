@@ -8,13 +8,13 @@ The term `Upsert` is used to describe an operation where an entity is `UPdated` 
 
 In Harmony Core, as in many other RESTful web service implementations, an `HTTP PUT` operation is used to perform an upsert operation for an entity.
 
-When performing an HTTP PUT there are several requirements that the client must comply with in order for an entity to be upserted. The client must:
+When performing an HTTP PUT there are several requirements that the client must comply with in order for an entity to be upserted. The client must
 
-* Include in the body of the HTTP request the data representing the entity, in JSON format, including valid data for primary properties, and any required fields.
+* include in the body of the HTTP request, the data representing the entity, in JSON format, including valid data for primary properties, and any required fields.
 
-* Include an HTTP request header named `Content-Type` that identifies the type of data being sent in the request body as being of type `application/json`.
+* include an HTTP request header named `Content-Type` that identifies the type of data being sent in the request body as `application/json`.
 
-* Include an HTTP request header named `Content-Length` that specifies the length of the data (in bytes) being sent in the request body. Note that some client tools, including Postman, will add this header automatically based on the data you pass.
+* include an HTTP request header named `Content-Length` that specifies the length of the data (in bytes) being sent in the request body. Note that some client tools, including Postman, will add this header automatically based on the data you pass.
 
 If you need to create a new entity but have the primary key value for the new entity generated on the server, use a [create operation](Tutorial-02-15-Adding-Create-Endpoints) instead.
 
@@ -83,8 +83,8 @@ endmethod
 
 The sample code above was taken from `CustomersController.dbl` and, as you can see, the code accepts two parameters:
 
-* A parameter named aCustomerNumber which is the primary key value for the entity to be upserted.
-  * Notice that the parameter is decorated with an attribute `{FromODataUri}`, indicating that the data must be provided via a URL prarmeter of the HTTP request.
+* A parameter named aCustomerNumber, which is the primary key value for the entity to be upserted.
+  * Notice that the parameter is decorated with an attribute `{FromODataUri}`, indicating that the data must be provided via a URL parameter of the HTTP request.
 
 * A parameter named `aCustomer` which is a customer object containing the data for the customer to be created.
   * Notice that the parameter is decorated with an attribute `{FromBody}`, indicating that the data must be provided via the body of the HTTP request.
@@ -92,7 +92,7 @@ The sample code above was taken from `CustomersController.dbl` and, as you can s
 The little bit of code left at the top of the procedure division does two things:
 
 * It checks the value of `ModelState.IsValid`, and if false returns an error.
-  * Code that has already executed in the ASP.NET Core pipeline has already inspected the inbound data from the client, and if that data is determined to be invalid for any reason then ModelState.IsValid is set to false. By returning `ValidationHelper.ReturnValidationError(ModelState)` we ensure that the client will recieve an `HTTP 400 (bad request)` response, and also that information about the invalid data will be included in the body of the response to the client.
+  * Code that has already executed in the ASP.NET Core pipeline has already inspected the inbound data from the client, and if that data is determined to be invalid for any reason, then ModelState.IsValid is set to false. By returning `ValidationHelper.ReturnValidationError(ModelState)` we ensure that the client will receive an `HTTP 400 (bad request)` response, and also that information about the invalid data will be included in the body of the response to the client.
 
 * It assigns the value of `aCustomerNumber` from the URL to the equivalent property in the `aCustomer` data object.
   * This ensures that if the client passes different customer numbers in the URL and request body, the value in the URL is used.
