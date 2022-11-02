@@ -6,7 +6,7 @@ Everything that has been discussed so far has been related to endpoints that all
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/pK8H_LNtUHQ/0.jpg)](https://youtu.be/pK8H_LNtUHQ)
 
-Once again, this will be achieved by enabling various options in the code generation batch file, and tthese options will result in the generation of additional endpoint methods into the web service controller classes.
+Once again, this will be achieved by enabling various options in the code generation batch file, and these options will result in the generation of additional endpoint methods into the web service controller classes.
 
 In RESTful web services, the type of CRUD operation to be completed is determined by the HTTP verb that is used to access a particular endpoint. As you already know, if you want to read a particular entity, perhaps a customer, you do so by using an HTTP GET request to the customer endpoint.
 
@@ -15,7 +15,7 @@ Creating, updating, patching, and deleting an entity is similar, except that a d
 | HTTP Verb   | Type of operation  |
 | ----------- | ----------- |
 | POST        | Creates a new entity, with the primary key of the new entity being selected by custom code in the service. |
-| PUT         | "Upserts" an entity. If the entity exists it is replaced; otherwise a new entity is created. |
+| PUT         | "Upserts" an entity. If the entity exists it is replaced; otherwise, a new entity is created. |
 | PATCH       | Applies specific changes to an existing entity, altering specific properties only. |
 | DELETE      | Deletes an entity. |
 
