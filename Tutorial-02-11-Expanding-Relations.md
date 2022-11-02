@@ -16,7 +16,7 @@ The mechanism for traversing a data relationship is via `navigation properties`,
 
 To avoid naming collisions between the actual field properties and navigation properties, the name of each navigation property is prefixed with `REL_`, signifying a relation.
 
-Some navigation properties represent `one-to-one` relationships (e.g. each ITEM is related to a single VENDOR), while other navigation properties represent `one-to-many` relationships (e.g. each VENDOR may be related to any number of ITEMS).
+Some navigation properties represent `one-to-one` relationships (e.g., each ITEM is related to a single VENDOR), while other navigation properties represent `one-to-many` relationships (e.g., each VENDOR may be related to any number of ITEMS).
 
 Another example is that in the Harmony Core sample repository and data, the CUSTOMERS structure has a relationship to the ORDERS structure, with one customer having zero or more orders in the orders file. There is also a relationship from CUSTOMERS to ITEMS because the customer record contains the item code of the customer's favorite item. In this scenario, you will see two navigation properties added to the customer data object, like this:
 
@@ -42,7 +42,7 @@ To traverse data between two related data files, you use the navigation property
 https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders
 ```
 
-This URL would be used to return all of the information for customer 1, and in addition to the properties that represent the data fields in the customer record, you will see an additional property named `REL_Orders` that will contain all of the information for all of the orders associated with that company. Like this:
+This URL would be used to return all the information for customer 1. And in addition to the properties that represent the data fields in the customer record, you will see an additional property named `REL_Orders` that will contain all the information for all of the orders associated with that company, like this:
 
 ```
 {
@@ -85,10 +85,8 @@ This URL would be used to return all of the information for customer 1, and in a
       "DateCompleted": "2017-01-23T00:00:00Z",
       "GlobalRFA": "KFwAAAAAdJEtJw=="
     }
-}
+    ...
 ```
-
-In the example above, the customer only has two orders on file.
 
 Of course, you can combine the use of `$expand` with the other OData operations discussed in [OData Query Support](Tutorial-02-08-OData-Query-Support). For example, you could use `$select` to constrain the properties that are returned for the customer record, like this:
 
@@ -127,10 +125,10 @@ Which would result in data like this:
       "DateCompleted": "2017-01-23T00:00:00Z",
       "GlobalRFA": "KFwAAAAAdJEtJw=="
     }
-}
+    ...
 ```
 
-You could also use those same operations to constrain the data returned for each order. To do so, add a pair of parentheses immediately after the navigation property, then use the OData operations within the parentheses. Like this:
+You could also use those same operations to constrain the data returned for each order. To do so, add a pair of parentheses immediately after the navigation property. Then use the OData operations within the parentheses, like this:
 
 ```
 https://localhost:8086/odata/v1/customers(Customernumber=1)?$select=CustomerNumber,Name&$expand=REL_Orders($select=OrderNumber,CustomerReference)
@@ -155,7 +153,7 @@ Which would result in data like this:
       "OrderNumber": 141,
       "CustomerReference": "KGX4931",
     }
-}
+    ...
 ```
 
 It is also possible to expand multiple relations at the same level, and here is an example of doing so:
@@ -172,9 +170,9 @@ https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders($
 
 ## Enabling Relation Expansion
 
-To enable the ability to traverse data relationships you must enable the `ENABLE_RELATIONS` option:
+To enable the ability to traverse data relationships, you must enable the `ENABLE_RELATIONS` option:
 
-1. Edit `regen.bat` and remove the rem comment from the beginning of the line, like this:
+1. Edit `regen.bat` and remove the rem comment from the beginning of the `ENABLE_RELATIONS` line, like this:
 
    ```
    set ENABLE_RELATIONS=-define ENABLE_RELATIONS
@@ -204,11 +202,11 @@ Enabling this option does not cause any additional source files to be generated.
 
 * Additional `navigation properties` are added to data model classes to represent relationships to other classes (structures). Some of these properties are defined as collections of entities (representing one-to-many relationships) while others are defined as individual entities (representing one-to-one relationships).
 
-* Additional code is added to the data model metadata classes to declare the presence of the new navigation properties, and to initialize them when new data objects are created.
+* Additional code is added to the data model metadata classes to declare the presence of the new navigation properties and to initialize them when new data objects are created.
 
-* A new OData option (builder.Expand()) is added to the OData configuration code in the Startup class.
+* A new OData option (`builder.Expand()`) is added to the OData configuration code in the Startup class.
 
-* Additional parameter options (support for $expand) are added to the [API documentation](Tutorial-02-06-API-Documentation) for various operations.
+* Additional parameter options (support for `$expand`) are added to the [API documentation](Tutorial-02-06-API-Documentation) for various operations.
 
 ## Building the Code
 
@@ -228,10 +226,10 @@ Enabling this option does not cause any additional source files to be generated.
 
 ## Testing the New Functionality
 
-8. In Visual Studio, press `F5` (start debugging) to start the self-hosting application.
-Once again you should see the console window appear, with the messages confirming that your service is running.
+8. In Visual Studio, press `F5` (Start Debugging) to start the self-hosting application.
+Once again you should see the console window appear with the messages confirming that your service is running.
 
-If you are working with the Harmony Core sample repository and data, then these are some of the additional operations that should now be available:
+If you are working with the Harmony Core sample repository and data, these are some of the additional operations that should now be available:
 
 9. Get customer 1 along with the name of their favorite item.
     * https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Item($select=CommonName)
