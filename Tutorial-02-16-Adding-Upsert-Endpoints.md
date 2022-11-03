@@ -97,7 +97,7 @@ The little bit of code left at the top of the procedure division does two things
 * It assigns the value of `aCustomerNumber` from the URL to the equivalent property in the `aCustomer` data object.
   * This ensures that if the client passes different customer numbers in the URL and request body, the value in the URL is used.
 
-You will find similar new code in all of your other controllers.
+You will find similar new code in all your other controllers.
 
 If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests) then a new PUT request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. The instructions will walk you through doing this later.
 
@@ -180,7 +180,7 @@ You should see that the GET endpoint was able to retrieve the entity that you ju
 
 ## Suppressing Upsert Endpoints
 
-Enabling upsert endpoints adds endpoints to all your code generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
+Enabling upsert endpoints adds endpoints to all your code-generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
 
 
 ***
