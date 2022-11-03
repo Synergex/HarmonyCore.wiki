@@ -4,15 +4,15 @@
 
 Custom authentication is useful when you need to completely control the user authentication process within the context of your Harmony Core service. It is particularly appropriate if you already have user authentication information managed by custom code in your application.
 
-Even though custom code authentication does not use an OAuth 2.0 server to issue JSON Web Tokens, that is the only difference. JSON Web Tokens are issued by code that you write, are still passed around between the client and server, and used in the same way. Using custom authentication is no less secure than an OAuth 2.0 based solution (as long as you take appropriate steps to protect the user data in your back-end environment) and works well for many existing application infrastructures.
+Even though custom code authentication does not use an OAuth 2.0 server to issue JSON Web Tokens, that is the only difference. JSON Web Tokens are issued by code that you write, are still passed around between the client and server, and are used in the same way. Using custom authentication is no less secure than an OAuth 2.0 based solution (as long as you take appropriate steps to protect the user data in your back-end environment) and works well for many existing application infrastructures.
 
-> **IMPORTANT:** Before starting this tutorial you must have created a complete and working Harmony Core service by completing either the [Creating a Demo Service](Tutorial-01-01-Building-a-Demo-Service) or [Building a Service From Scratch](Tutorial-02-01-Building-a-Service-From-Scratch) tutorial.
+> **IMPORTANT:** Before starting this tutorial, you must have created a complete and working Harmony Core service by completing either the [Creating a Demo Service](Tutorial-01-01-Building-a-Demo-Service) or [Building a Service From Scratch](Tutorial-02-01-Building-a-Service-From-Scratch) tutorial.
 
 ## Enabling Custom Authentication
 
-To enable custom authentication you must enable the `ENABLE_AUTHENTICATION` and `ENABLE_CUSTOM_AUTHENTICATION` options: 
+To enable custom authentication, you must enable the `ENABLE_AUTHENTICATION` and `ENABLE_CUSTOM_AUTHENTICATION` options: 
 
-1. Edit `regen.bat` and remove the rem comment from the beginning of the line, like this:
+1. Edit `regen.bat` and remove the rem comment from the beginning of the lines for these options, like this:
 
    ```
    set ENABLE_AUTHENTICATION=-define ENABLE_AUTHENTICATION
@@ -35,19 +35,19 @@ To enable custom authentication you must enable the `ENABLE_AUTHENTICATION` and 
    regen
    ```
 
-As the batch file executes you will see various messages confirming which source files are being generated.
+As the batch file executes, you will see various messages confirming which source files are being generated.
 
 5. Look for the word DONE to indicate that all code generation tasks completed successfully.
 
 ## What Changed
 
-Adding the `ENABLE_AUTHENTICATION` and `ENABLE_CUSTOM_AUTHENTICATION` options cause the following changes in the generated code:
+Adding the `ENABLE_AUTHENTICATION` and `ENABLE_CUSTOM_AUTHENTICATION` options causes the following changes in the generated code:
 
 * A new source file named `AuthenticationModels.dbl` is generated into the root folder of the `Services.Models` project.
 
-* Two new source files named `AuthenticationController.dbl` and `AuthenticationTools.dbl` are generated into the root folder of the `Services.Controllers` project.
+* Two new source files, named `AuthenticationController.dbl` and `AuthenticationTools.dbl`, are generated into the root folder of the `Services.Controllers` project.
 
-* An additional namespace `Microsoft.AspNetCore.Authorization` is imported into all controller classes.
+* An additional namespace, `Microsoft.AspNetCore.Authorization`, is imported into all controller classes.
 
 * All controller classes are decorated with an `{Authorize}` attribute, meaning that the operations in the class can only be accessed by authenticated users.
 
@@ -211,11 +211,11 @@ namespace Services.Controllers
 endnamespace
 ```
 
-In the code you, will see comments that tell you that whether you need to build additional "claims" into the JWT that is produced. You can modify the `GetToken` method by adding additional parameters and then add more `ident.AddClaim` calls to store the information passed via those new parameters in JSON Web Token that is constructed.
+In the code, you will see comments that tell you that whether you need to build additional "claims" into the JWT that is produced. You can modify the `GetToken` method by adding additional parameters and then add more `ident.AddClaim` calls to store the information passed via those new parameters in the JSON Web Token that is constructed.
 
 ### AuthenticationController.dbl
 
-This file defines a web service controller that is accessible at the URL `/Authentication`, and the controller exposes an endpoint named `GetToken` that is accessible via an `HTTP POST` operation.
+This file defines a web service controller that is accessible at the URL `/Authentication`, and the controller exposes an endpoint named `GetToken` that is accessible via an `HTTP POST` operation:
 
 ```
 namespace Services.Controllers
@@ -259,7 +259,7 @@ endnamespace
 
 Notice that the method is decorated with an `{AllowAnanymous}` attribute. That's important, as it ensures that a valid token is NOT required in order to access the endpoint that is used to obtain a token!
 
-Notice also that the method accepts a single parameter, like this:
+Notice also that the method accepts a single parameter:
 
 ```
 {FromBody}
@@ -268,7 +268,7 @@ required in aRequest, @GetTokenRequest
 
 This means that clients must pass data that represents a `GetTokenRequest` object via the body of the HTTP request. Of course, as was discussed earlier, that data is passed in JSON format.
 
-The code in the method includes some hard-coded logic to verify that the username is "USERNAME" (not case sensitive) and the password is "password" (case sensitive), and if so it calls the `AuthenticationTools.GetToken` method that you just looked at to obtain a JWT containing the authenticated user's username. The JWT is then returned to the client via the return value of the method.
+The code in the method includes some hard-coded logic to verify that the username is "USERNAME" (not case sensitive) and the password is "password" (case sensitive), and if so, it calls the `AuthenticationTools.GetToken` method that you just looked at to obtain a JWT containing the authenticated user's username. The JWT is then returned to the client via the return value of the method.
 
 ## Verifying that Authentication is Required
 
@@ -280,7 +280,7 @@ The code in the method includes some hard-coded logic to verify that the usernam
    https://localhost:8086/odata/v1/Customers
    ```
 
-If you used a web browser you will most likely see a response that looks something like this:
+If you used a web browser, you will most likely see a response that looks something like this:
 
 ![Harmony Core Logo](images/401_unauthorized_edge.png)
 
@@ -290,7 +290,7 @@ And in Postman you will see a response like this:
 
 Either way, what you are seeing is an `HTTP 401 Unauthorized` response.
 
-When you add the `ENABLE_AUTHENTICATION` option an `{Authorize}` attribute is added to all code-generated controller classes, requiring a verifiable and valid JWT to be presented in order to access all endpoints exposed by the controllers.
+When you add the `ENABLE_AUTHENTICATION` option, an `{Authorize}` attribute is added to all code-generated controller classes, requiring a verifiable and valid JWT to be presented in order to access all endpoints exposed by the controllers.
 
 If you add custom controllers to your service, you can similarly protect those operations simply by adding the `{Authorize}` attribute to your controller classes.
 
@@ -305,7 +305,7 @@ To access your service with authentication enabled, you must first access the ne
 
 ## Authenticating to Obtain a Token
 
-From now on, whenever you need to interact with your service, you will need to first POST user credentials to the new GetToken endpoint to obtain a JSON Web Token, and you will need to send that token to the server in an HTTP header every time you attempt to interact with any protected parts of the service. This also means that because you need to issue a POST request to obtain a JWT, and customize the HTTP headers for all requests, you will no longer be able to use a simple web browser to interact with your service, you will need to use Postman (or another similar tool), or custom code.
+From now on, whenever you need to interact with your service, you will need to first POST user credentials to the new GetToken endpoint to obtain a JSON Web Token, and you will need to send that token to the server in an HTTP header every time you attempt to interact with any protected parts of the service. This also means that because you need to issue a POST request to obtain a JWT and customize the HTTP headers for all requests, you will no longer be able to use a simple web browser to interact with your service, you will need to use Postman (or another similar tool) or custom code.
 
 Here is the process for setting up a new "Get Token" request in Postman:
 
@@ -321,7 +321,7 @@ A Postman collection is simply a way of grouping tests together, think of it as 
 
 You should see the new collection appear on the left side of the UI.
 
-14. Right-click on your chosen collection then select the `Add Request` option.
+14. Right-click on your chosen collection, and then select the `Add Request` option.
 
 15. Enter a name for the request: type `Get Token`.
 
@@ -339,7 +339,7 @@ You should see the new collection appear on the left side of the UI.
 
 Next, you need to add a `Content-Type` header to tell the service that you are sending `JSON` formatted data in the body of the request.
 
-19. Immediately below where you entered the URL, click on the `Headers` tab, then click in the `Key` field and enter `Content-Type`. (You should get IntelliSense-style assistance.) Then click in the `Value` field in the same row and enter the MIME type `application/json`. (Again, you should get IntelliSense-style assistance.)
+19. Immediately below where you entered the URL, click on the `Headers` tab, and then click in the `Key` field and enter `Content-Type`. (You should get IntelliSense-style assistance.) Then click in the `Value` field in the same row and enter the MIME type `application/json`. (Again, you should get IntelliSense-style assistance.)
 
 Your window should now look something like this:
 
@@ -368,19 +368,19 @@ Your window should now look something like this:
 
 Notice that the response status is a normal HTTP 200 (OK) response, and notice the data in the response body. It looks garbled, but that's because it is encoded. That garbled data is your JSON Web Token.
 
-23. Click somewhere in the middle of the JSON Web Token data, then type `Ctrl + A` to select all of the token text, then `Ctrl + C` to copy the token to your clipboard.
+23. Click somewhere in the middle of the JSON Web Token data, and then type `Ctrl + A` to select all of the token text. Then `Ctrl + C` to copy the token to your clipboard.
 
 By default, in the sample generated environment, the token that you just generated is valid for 24 hours and can be used over and over until that time period expires.
 
 ## Using your Token to Access your Service
 
-Now that you have a valid JSON Web Token, you can use that token to access any protected endpoints within your service. To do so, you must pass the token as a "Bearer Token" via an HTTP `Authorization header`, that looks like this:
+Now that you have a valid JSON Web Token, you can use that token to access any protected endpoints within your service. To do so, you must pass the token as a "Bearer Token" via an HTTP `Authorization header` that looks like this:
 
 ```
 Authorization: Bearer <jwt_goes_here>
 ```
 
-In Postman, you can specify authorization details at the individual request level by using the `Authorization` tab in the request tabset. Or, a better solution is to specify the details once, at the collection level. By default, all operations in a collection will inherit authorization information from the collection.
+In Postman, you can specify authorization details at the individual request level by using the `Authorization` tab in the request tab set. Or, a better solution is to specify the details once, at the collection level. By default, all operations in a collection will inherit authorization information from the collection.
 
 To configure authentication at the collection level:
 
@@ -392,7 +392,7 @@ To configure authentication at the collection level:
 
 27. Paste your JWT data into the `Token` field below the `Bearer Token` selection.
 
-28. Click the ellipsis icon in the upper right corner of the tab, and select `Save` to save your changes to the collection. Then close the tab for the collection.
+28. Click the ellipsis icon in the upper right corner of the tab and select `Save` to save your changes to the collection. Then close the tab for the collection.
 
 You should now be able to access all of the protected endpoints of your service. Bear in mind that JSON Web Tokens have a limited lifetime that is determined by your own code; in the sample code used in this tutorial, JWT's are valid for a period of 24 hours. After that time you will once again be unable to access your service until you re-visit the GetToken endpoint, obtain a new token, and update the Authorization data in your Postman collection with that new token.
 
@@ -406,7 +406,7 @@ You should now be able to access all of the protected endpoints of your service.
 
 
 
-In the example below, we assume that your service is using the Harmonmy Core Sample data, and has been configured to expose individual customers by primary key. If this is not the case then simply use any other protected endpoint below.
+In the example below, we assume that your service is using the Harmony Core Sample data, and has been configured to expose individual customers by primary key. If this is not the case then simply use any other protected endpoint below.
 
 24. Right-click on your chosen collection then select the `Add Request` option.
 
