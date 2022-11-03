@@ -11,7 +11,7 @@ This is what the generic code for the master dispatcher class looks like:
 ;;
 ;; Title:       MethodDispatcher.dbl
 ;;
-;; Description: Declares dispacher classes for exposed methods
+;; Description: Declares dispatcher classes for exposed methods
 ;;
 ;;*****************************************************************************
 
@@ -56,7 +56,7 @@ Your master dispatcher class should now look like this:
 ;;
 ;; Title:       MethodDispatcher.dbl
 ;;
-;; Description: Declares dispacher classes for exposed methods
+;; Description: Declares dispatcher classes for exposed methods
 ;;
 ;;*****************************************************************************
 
@@ -64,21 +64,20 @@ import Harmony.TraditionalBridge
 
 namespace TraditionalBridge.Dispatchers
 
-    public partial class MethodDispatcher extends RoutineDispatcher
+	public partial class MethodDispatcher extends RoutineDispatcher
 
-        public method MethodDispatcher
-        proc
-            ;;Harmony Core example methods
-            mDispatchStubs.Add("AddTwoNumbers",  new AddTwoNumbersDispatcher())
-            mDispatchStubs.Add("GetEnvironment", new GetEnvironmentDispatcher())
-            mDispatchStubs.Add("GetLogicalName", new GetLogicalNameDispatcher())
+		public method MethodDispatcher
+		proc
+			;;Register routine dispatcher classes 
+			mDispatchStubs.Add("AddTwoNumbers",  new AddTwoNumbersDispatcher())
+			mDispatchStubs.Add("GetEnvironment", new GetEnvironmentDispatcher())
+			mDispatchStubs.Add("GetLogicalName", new GetLogicalNameDispatcher())
        
-        endmethod
+		endmethod
 
-    endclass
+	endclass
 
 endnamespace
-
 ```
 
 ## Build the Code
