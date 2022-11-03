@@ -8,19 +8,19 @@ The term `Patch` is used to describe an operation where an entity is partially u
 
 In Harmony Core, as in many other RESTful web service implementations, an `HTTP PATCH` operation is used to perform a patch operation for an entity.
 
-When performing an HTTP PATCH there are several requirements that the client must comply with in order for an entity to be patched. The client must:
+When performing an HTTP PATCH there are several requirements that the client must comply with in order for an entity to be patched. The client must
 
-* Include in the body of the HTTP request a valid JSON Patch Document that describes one or more changes that are to be applied to an existing entity
+* include in the body of the HTTP request a valid JSON Patch Document that describes one or more changes that are to be applied to an existing entity.
 
-* Include an HTTP request header named `Content-Type` that identifies the type of data being sent in the request body as being of type `application/json`.
+* include an HTTP request header named `Content-Type` that identifies the type of data being sent in the request body as being of type `application/json`.
 
-* Include an HTTP request header named `Content-Length` that specifies the length of the data (in bytes) being sent in the request body. Note that some client tools, including Postman, will add this header automatically based on the data you pass.
+* include an HTTP request header named `Content-Length` that specifies the length of the data (in bytes) being sent in the request body. Note that some client tools, including Postman, will add this header automatically based on the data you pass.
 
 ## Enabling Patch Endpoints
 
 To generate endpoints that allow clients to patch entities via `HTTP PATCH` operations, you must enable the `ENABLE_PATCH` option:
 
-1. Edit `regen.bat` and remove the rem comment from the beginning of the line, like this:
+1. Edit `regen.bat` and remove the rem comment from the beginning of the `ENABLE_PATCH` line, like this:
 
    ```
    set ENABLE_PATCH=-define ENABLE_PATCH
@@ -78,17 +78,17 @@ Enabling the `ENABLE_PATCH` option causes an additional endpoint method to be ad
 endmethod
 ```
 
-The sample code above was taken from `CustomersController.dbl`, and as you can see, the code accepts two parameters:
+The sample code above was taken from `CustomersController.dbl`. nd as you can see, the code accepts two parameters:
 
-* A parameter named `aCustomerNumber` which is the primary key value for the entity to be patched.
-  * Notice that the parameter is decorated with an attribute `{FromODataUri}`, indicating that the data must be provided via a URL parameter of the HTTP request.
+* A parameter named `aCustomerNumber`, which is the primary key value for the entity to be patched.
+  * Notice that the parameter is decorated with an attribute `{FromODataUri}`, indicating that the data must be provided via a URL parameter in the HTTP request.
 
-* A parameter named `aCustomer` which is a JSON Patch Document of type customer, containing the change instructions that are to be applied to the existing customer entity.
+* A parameter named `aCustomer`, which is a JSON Patch Document of type customer, containing the change instructions that are to be applied to the existing customer entity.
   * Notice that the parameter is decorated with an attribute `{FromBody}`, indicating that the patch document must be provided via the body of the HTTP request.
 
-The little bit of code that we left in the procedure division does two things:
+The little bit of code that we left in the procedure division in the example above does two things:
 
-* It checks the value of `ModelState.IsValid`, and if it's false, it returns an error.
+* It checks the value of `ModelState.IsValid`, and returns an error if it's false.
   * Code that has already executed in the ASP.NET Core pipeline has already inspected the inbound data from the client, and if that data is determined to be invalid for any reason, then ModelState.IsValid is set to false. By returning `ValidationHelper.ReturnValidationError(ModelState)`, we ensure that the client will receive an `HTTP 400 (bad request)` response, and also that information about the invalid data will be included in the body of the response to the client.
 
 * On successful completion a `NoContent()` response is returned. This will result in an `HTTP 204 (no content)` response to the client.
@@ -115,7 +115,7 @@ If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests), a new PATCH
 
 ## Testing the New Functionality
 
-8. In Visual Studio, press `F5` (start debugging) to start the self-hosting application. Once again, you should see the console window appear, with the messages confirming that your service is running.
+8. In Visual Studio, press `F5` (Start Debugging) to start the self-hosting application. Once again, you should see the console window appear with the messages confirming that your service is running.
 
 It is not possible to test the functionality of the new endpoints using a web browser because the functionality to be tested involves issuing an HTTP PATCH request. Our tool of choice for issuing `PATCH` requests is Postman.
 
@@ -131,7 +131,7 @@ It is not possible to test the functionality of the new endpoints using a web br
 
 14. In the `COLLECTION EXISTS` dialog, click the `Replace` button.
 
-Postman will now re-load the tests in the `Harmony Core Sample API` collection, and you will notice that the total number of tests increases.
+Postman will now re-load the tests in the `Harmony Core Sample API` collection. Notice that the total number of tests increases.
 
 15. Open the `Customer Tests` folder and select the `PATCH Patch customer` request.
 
@@ -178,14 +178,13 @@ You will notice that:
 
 First, let's examine the current data for customer 1.
 
-18. Select the `GET Read Customer` request, change the value of the `CustomerNumber` parameter in the URL to `1` and click the big blue `Send` button.
+18. Select the `GET Read customer` request, change the value of the `CustomerNumber` parameter in the URL to `1` and click the big blue `Send` button.
 
 You should see that customer 1 currently looks like this:
 
 ```
 {
     "@odata.context": "https://localhost:8086/odata/v1/$metadata#Customers/$entity",
-    "@odata.etag": "W/\"YmluYXJ5J0FDQUFBQUFBNHhsU3FRPT0n\"",
     "CustomerNumber": 1,
     "Name": "San Pablo Nursery",
     "Street": "1324 San Pablo Dam Road",
@@ -214,7 +213,6 @@ You should see that customer 1 now looks like this:
 ```
 {
     "@odata.context": "https://localhost:8086/odata/v1/$metadata#Customers/$entity",
-    "@odata.etag": "W/\"YmluYXJ5J0FDQUFBQUFBdHRqVXh3PT0n\"",
     "CustomerNumber": 1,
     "Name": "San Pablo Nursery",
     "Street": "123 Main St.",
@@ -240,7 +238,7 @@ Notice that the values of the `Street`, `City`, and `ZipCode` properties have be
 
 ## Suppressing Patch Endpoints
 
-Enabling patch endpoints adds endpoints to all of your code generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
+Enabling patch endpoints adds endpoints to all of your code-generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
 
 
 ***
