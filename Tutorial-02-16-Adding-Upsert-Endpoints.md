@@ -119,23 +119,23 @@ If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests) then a new P
 
 ## Testing the New Functionality
 
-8. In Visual Studio, press `F5` (start debugging) to start the self-hosting application. Once again you should see the console window appear, with the messages confirming that your service is running.
+8. In Visual Studio, press `F5` (start debugging) to start the self-hosting application. Once again, you should see the console window appear with the messages confirming that your service is running.
 
-It is not possible to test the functionality of the new endpoints using a web browser, because the functionality to be tested involves issuing an HTTP PUT request. Browsers can issue PUT requests, but only via the use of an HTML form or some client-side JavaScript code. So you will need to use some other tool, and our tool of choice is Postman.
+It is not possible to test the functionality of the new endpoints using a web browser because the functionality to be tested involves issuing an HTTP PUT request. Browsers can issue PUT requests, but only via the use of an HTML form or some client-side JavaScript code. So you will need to use some other tool, and our tool of choice is Postman.
 
 9. Start `Postman` and close any request tabs that may be open.
 
 10. Select `File > Import` from the Postman menu.
 
-11. In the `IMPORT` dialog, click the `CHoose Files` button.
+11. In the `IMPORT` dialog, click the `Choose Files` button.
 
-12. Browse to your main solution folder, select the `PostMan_ODataTests.postman_collection.json` file, then click the `Open` button.
+12. Browse to your main solution folder, select the `PostMan_ODataTests.postman_collection.json` file, and then click the `Open` button.
 
 13. Back in the `IMPORT` dialog, click the `Import` button.
 
 14. In the `COLLECTION EXISTS` dialog, click the `Replace` button.
 
-Postman will now re-load the tests in the `Harmony Core Sample API` collection, and you will notice that the total number of tests increases.
+Postman will now re-load the tests in the `Harmony Core Sample API` collection. Notice that the total number of tests increases.
 
 15. Open the `Customer Tests` folder and select the `PUT Create or update customer` request.
 
@@ -146,7 +146,7 @@ You will notice that:
 * Click on the `Headers` tab and you will see that the `Content-Type` header is set to `application/json`
 * Click on the `Body` tab and you will see that the request contains JSON data for a sample customer.
 
-The JSON data does include a `CustomerNumber` property, and the value disagrees with the value in the URL, but as mentioned earlier the value in the URL will be used. Correct the value of the CustomerNumber property in the request body if you wish.
+The JSON data does include a `CustomerNumber` property, and the value disagrees with the value in the URL. But as mentioned earlier, the value in the URL will be used. Correct the value of the CustomerNumber property in the request body if you wish.
 
 16. Click the big blue `Send` button.
 
@@ -154,13 +154,13 @@ Postman will again execute the request, wait for a response, parse the response,
 
 ![Post Response Body](images/PostmanPutCreatedResponseBody.png)
 
-Notice that the primary key in the entities' body was set to the value passed in the request URL. Also notice that the HTTP response was `201 (Created)`, indicating that on this occasion the `PUT` operation resulted in a new entity being created.
+Notice that the primary key in the entity's body was set to the value passed in the request URL. Also notice that the HTTP response was `201 (Created)`, indicating that on this occasion the `PUT` operation resulted in a new entity being created.
 
-17. In the response tab-set, click on the `Headers` tab. You should see something like this:
+17. In the response tab set, click on the `Headers` tab. You should see something like this:
 
 ![Post Response Headers](images/PostmanPutCreatedResponseHeaders.png)
 
-As with a `POST` operation, you will notice that the service returned header named `Location`, the value of which is the URL that can be used to retrieve the newly-created entity. This behavior is defined as part of the REST pattern, but only when new entities are created. If the `PUT` operation had resulted in an entity UPDATE, then the `Location` header would not have been included in the response.
+As with a `POST` operation, you will notice that the service returned a header named `Location`, the value of which is the URL that can be used to retrieve the newly-created entity. This behavior is defined as part of the REST pattern, but only when new entities are created. If the `PUT` operation had resulted in an entity `UPDATE`, the `Location` header would not have been included in the response.
 
 18. Click the big blue `Send` button again.
 
@@ -168,9 +168,9 @@ This time the response should look a little different:
 
 ![Post Response Headers](images/PostmanPutUpdatedResponseBody.png)
 
-You just re-executed the `PUT` operation for the same customer, so this time the operation resulted in an existing entity (the one you just created) being `UPDATED`. Notice that the HTTP response this time is a `204 (No content)`. This response indicates a successful update to an existing entity. It is not necessary to return the data for the updated entity to the client, because the client just provided it to the server in the request!
+You just re-executed the `PUT` operation for the same customer, so this time the operation resulted in an existing entity (the one you just created) being updated. Notice that the HTTP response this time is a `204 (No content)`. This response indicates a successful update to an existing entity. It is not necessary to return the data for the updated entity to the client, because the client just provided it to the server in the request!
 
-19. Click on the `GET Read Customer` request and change the parameter value in the URL to a value of `123` before clicking the big blue `Send` button.
+19. Click on the `GET Read Customer` request and make sure the parameter value in the URL is set to `123` before clicking the big blue `Send` button.
 
 You should see that the GET endpoint was able to retrieve the entity that you just created and updated.
 
@@ -180,7 +180,7 @@ You should see that the GET endpoint was able to retrieve the entity that you ju
 
 ## Suppressing Upsert Endpoints
 
-Enabling upsert endpoints adds endpoints to all of your code generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
+Enabling upsert endpoints adds endpoints to all your code generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
 
 
 ***
