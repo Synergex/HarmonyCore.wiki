@@ -79,13 +79,17 @@ And this code completes the puzzle. It registers the `context pool` and `Traditi
 
 Before moving on, make sure the project builds:
 
-7. Right-click on the `Services.Controllers` project and select `Build`.
+7. Right-click on the `Services` project and select `Build`.
 
 8. Check the `Output` window and verify that the build was successful.
 
    ```
-   1>------ Build started: Project: Services.Controllers, Configuration: Any CPU ------
-   ========== Build: 1 succeeded, 0 failed, 2 up-to-date, 0 skipped ==========
+Build started...
+1>------ Build started: Project: Services.Isolated, Configuration: Debug Any CPU ------
+Restored C:\hc\tutorial4_p2_part2\MyApi\Services.Models\Services.Models.synproj (in 93 ms).
+Restored C:\hc\tutorial4_p2_part2\MyApi\Services.Controllers\Services.Controllers.synproj (in 93 ms).
+2>------ Build started: Project: Services, Configuration: Debug Any CPU ------
+========== Build: 2 succeeded, 0 failed, 3 up-to-date, 0 skipped ==========
    ```
 
 ***
