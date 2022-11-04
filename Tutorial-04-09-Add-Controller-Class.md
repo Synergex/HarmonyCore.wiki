@@ -66,7 +66,7 @@ But it may be that your Traditional Bridge functions are not related to other co
 
 As you can see, the new class inherits from a base class named ControllerBase (actually Microsoft.AspNetCore.Mvc.ControllerBase), which in a nutshell means that it is an MVC Controller (previously referred to as a WebAPI controller).
 
-Again, the [dependency injection](Dependency-Injection) pattern is being used, this time to get hold of an instance of a class named `TraditionalBridgeService`. Does that sound familiar? It should, it's the class that you wrote in the previous module of this tutorial, the one that exposes "wrapper" methods for your Traditional Bridge routines. Yes, it's all starting to come together!
+Again, the [dependency injection](Dependency-Injection) pattern is being used, this time to get hold of an instance of a class named `TraditionalBridgeService`. Does that sound familiar? It should; it's the class that you wrote in the previous module of this tutorial, the one that exposes "wrapper" methods for your Traditional Bridge routines. Yes, it's all starting to come together!
 
 Notice also that the class is decorated with an `{Authorize}` attribute, but it is commented out. You should change this if authentication is enabled in your environment.
 
@@ -139,7 +139,7 @@ And again, this third endpoint method is similar. Of course there is a different
    TraditionalBridge/AddTwoNumbers/1.1/2.2
    ```
 
-   Where `1.1` and '2.2' are the numbers that we wish to add together.
+   Where `1.1` and `2.2` are the numbers that we wish to add together.
 
 11. Save the code
 
