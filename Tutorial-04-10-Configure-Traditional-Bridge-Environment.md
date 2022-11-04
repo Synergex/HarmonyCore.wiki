@@ -92,6 +92,7 @@ Restored C:\hc\tutorial4_p2_part2\MyApi\Services.Controllers\Services.Controller
 ========== Build: 2 succeeded, 0 failed, 3 up-to-date, 0 skipped ==========
 
    ```
+.
 
 ***
 > Next topic: [Test Traditional Bridge](Tutorial-04-11-Test-Traditional-Bridge)
