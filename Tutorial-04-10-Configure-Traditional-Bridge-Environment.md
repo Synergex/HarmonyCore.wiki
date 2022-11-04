@@ -83,13 +83,14 @@ Before moving on, make sure the project builds:
 
 8. Check the `Output` window and verify that the build was successful.
 
+   ```
    Build started...
    1>------ Build started: Project: Services.Isolated, Configuration: Debug Any CPU ------
    Restored C:\hc\tutorial4_p2_part2\MyApi\Services.Models\Services.Models.synproj (in 93 ms).
    Restored C:\hc\tutorial4_p2_part2\MyApi\Services.Controllers\Services.Controllers.synproj (in 93 ms).
    2>------ Build started: Project: Services, Configuration: Debug Any CPU ------
    ========== Build: 2 succeeded, 0 failed, 3 up-to-date, 0 skipped ==========
-
+   ```
 
 ***
 > Next topic: [Test Traditional Bridge](Tutorial-04-11-Test-Traditional-Bridge)
