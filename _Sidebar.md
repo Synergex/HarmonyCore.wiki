@@ -61,6 +61,7 @@
   * [LINQPad](LINQPad)
 
 * Advanced Topics
+  * [CLI Tool Customization](CLI-Tool-customization)
   * [Adapters](Adapters)
   * [API Versioning](Api-Versioning)
   * [Authentication](Authentication)
