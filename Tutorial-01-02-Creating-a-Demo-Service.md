@@ -44,65 +44,54 @@ You should see various messages scroll by as the solution is created. Here is an
 The template "Harmony Core Demo Solution" was created successfully.
 
 Processing post-creation actions...
-Running 'dotnet restore' on C:\hc\tutorial1e\MyApi\.gitignore...
-C:\hc\tutorial1e\MyApi\.gitignore(1,1): error MSB4025: The project file could not be loaded. Data at the root level is
-invalid. Line 1, position 1.
-Restore failed.
-Running 'dotnet restore' on C:\hc\tutorial1e\MyApi\MyApi.sln...
-C:\hc\tutorial1e\MyApi\TraditionalBridge\TraditionalBridge.synproj : warning NU1503: Skipping restore for project 'C:\h
-c\tutorial1e\MyApi\TraditionalBridge\TraditionalBridge.synproj'. The project file may be invalid or missing targets req
-uired for restore. [C:\hc\tutorial1e\MyApi\MyApi.sln]
+Running 'dotnet restore' on C:\hc\tut1\MyApi\MyApi.sln...
+C:\hc\tut1\MyApi\TraditionalBridge\TraditionalBridge.synproj : warning NU1503: Skipping restore for project 'C:\hc\tut1
+\MyApi\TraditionalBridge\TraditionalBridge.synproj'. The project file may be invalid or missing targets required for re
+store. [C:\hc\tut1\MyApi\MyApi.sln]
   Determining projects to restore...
-  Restored C:\hc\tutorial1e\MyApi\Services.Controllers\Services.Controllers.synproj (in 1.7 sec).
-  Restored C:\hc\tutorial1e\MyApi\Services.Models\Services.Models.synproj (in 1.7 sec).
-  Restored C:\hc\tutorial1e\MyApi\Services\Services.synproj (in 1.7 sec).
-  Restored C:\hc\tutorial1e\MyApi\Services.Isolated\Services.Isolated.synproj (in 19 ms).
-  Restored C:\hc\tutorial1e\MyApi\Services.Host\Services.Host.synproj (in 1.8 sec).
+  Restored C:\hc\tut1\MyApi\Services.Isolated\Services.Isolated.synproj (in 735 ms).
+  Restored C:\hc\tut1\MyApi\Services.Host\Services.Host.synproj (in 735 ms).
+  Restored C:\hc\tut1\MyApi\Services.Controllers\Services.Controllers.synproj (in 735 ms).
+  Restored C:\hc\tut1\MyApi\Services\Services.synproj (in 97 ms).
+  Restored C:\hc\tut1\MyApi\Services.Models\Services.Models.synproj (in 10 ms).
 Restore succeeded.
-Running 'dotnet restore' on C:\hc\tutorial1e\MyApi\Repository\Repository.synproj...
+Running 'dotnet restore' on C:\hc\tut1\MyApi\Repository\Repository.synproj...
   Determining projects to restore...
   Nothing to do. None of the projects specified contain packages to restore.
 Restore succeeded.
-Running 'dotnet restore' on C:\hc\tutorial1e\MyApi\Services\Services.synproj...
+Running 'dotnet restore' on C:\hc\tut1\MyApi\Services\Services.synproj...
   Determining projects to restore...
   All projects are up-to-date for restore.
 Restore succeeded.
-Running 'dotnet restore' on C:\hc\tutorial1e\MyApi\Services.Controllers\Services.Controllers.synproj...
+Running 'dotnet restore' on C:\hc\tut1\MyApi\Services.Controllers\Services.Controllers.synproj...
   Determining projects to restore...
   All projects are up-to-date for restore.
 Restore succeeded.
-Running 'dotnet restore' on C:\hc\tutorial1e\MyApi\Services.Host\Services.Host.synproj...
+Running 'dotnet restore' on C:\hc\tut1\MyApi\Services.Host\Services.Host.synproj...
   Determining projects to restore...
   All projects are up-to-date for restore.
 Restore succeeded.
-Running 'dotnet restore' on C:\hc\tutorial1e\MyApi\Services.Isolated\Services.Isolated.synproj...
+Running 'dotnet restore' on C:\hc\tut1\MyApi\Services.Isolated\Services.Isolated.synproj...
   Determining projects to restore...
   All projects are up-to-date for restore.
 Restore succeeded.
-Running 'dotnet restore' on C:\hc\tutorial1e\MyApi\Services.Models\Services.Models.synproj...
+Running 'dotnet restore' on C:\hc\tut1\MyApi\Services.Models\Services.Models.synproj...
   Determining projects to restore...
   All projects are up-to-date for restore.
 Restore succeeded.
-Running 'dotnet restore' on C:\hc\tutorial1e\MyApi\TraditionalBridge\TraditionalBridge.synproj...
+Running 'dotnet restore' on C:\hc\tut1\MyApi\TraditionalBridge\TraditionalBridge.synproj...
 Restore succeeded.
-Post action failed.
-Manual instructions: Run 'dotnet restore'
-
 ```
 
-You may notice an MSB4025 error and an NU1503 warning early in the output:
+You may notice an NU1503 warning early in the output:
 
 ```
-C:\hc\tutorial1e\MyApi\.gitignore(1,1): error MSB4025: The project file could not be loaded. Data at the root level is
-invalid. Line 1, position 1.
-Restore failed.
-Running 'dotnet restore' on C:\hc\tutorial1e\MyApi\MyApi.sln...
-C:\hc\tutorial1e\MyApi\TraditionalBridge\TraditionalBridge.synproj : warning NU1503: Skipping restore for project 'C:\h
-c\tutorial1e\MyApi\TraditionalBridge\TraditionalBridge.synproj'. The project file may be invalid or missing targets req
-uired for restore. [C:\hc\tutorial1e\MyApi\MyApi.sln]
+C:\hc\tut1\MyApi\TraditionalBridge\TraditionalBridge.synproj : warning NU1503: Skipping restore for project 'C:\hc\tut1
+\MyApi\TraditionalBridge\TraditionalBridge.synproj'. The project file may be invalid or missing targets required for re
+store. [C:\hc\tut1\MyApi\MyApi.sln]
 ```
 
-The error (MSB4025) is a known issue, and the warning (NU1503) is produced because the new solution includes a Traditional Synergy ELB project. When a .NET Core solution is created, Microsoft's tooling performs a NuGet package restore on each project in the solution to download required dependencies. But NuGet restore isn't valid for a Traditional Synergy project. Hence the warning message, which you can ignore.
+The warning (NU1503) is produced because the new solution includes a Traditional Synergy ELB project. When a .NET Core solution is created, Microsoft's tooling performs a NuGet package restore on each project in the solution to download required dependencies. But NuGet restore isn't valid for a Traditional Synergy project. Hence the warning message, which you can ignore.
 
 ## Building and Running the Web Service
 
@@ -128,17 +117,17 @@ As the project builds, you will see various messages, including a series of DBL-
 
 ```
 
-C:\hc\tutorial1e\MyApi\Services.Host>dotnet build
+C:\hc\tut1\MyApi\Services.Host>dotnet build
 MSBuild version 17.3.2+561848881 for .NET
   Determining projects to restore...
   All projects are up-to-date for restore.
   Determining projects to restore...
   All projects are up-to-date for restore.
   Repository ->
-  C:\hc\tutorial1e\MyApi\Repository\rpsmain.ism;
-  C:\hc\tutorial1e\MyApi\Repository\rpsmain.is1;
-  C:\hc\tutorial1e\MyApi\Repository\rpstext.ism;
-  C:\hc\tutorial1e\MyApi\Repository\rpstext.is1
+  C:\hc\tut1\MyApi\Repository\rpsmain.ism;
+  C:\hc\tut1\MyApi\Repository\rpsmain.is1;
+  C:\hc\tut1\MyApi\Repository\rpstext.ism;
+  C:\hc\tut1\MyApi\Repository\rpstext.is1
   Determining projects to restore...
   Determining projects to restore...
   Determining projects to restore...
@@ -152,15 +141,15 @@ C:\Users\DevAdm\.nuget\packages\synergex.synergyde.build\22.8.1287\build\Synerge
 uery`1458587996-TParam1,CompileAsyncQuery`1458587996-TParam2,CompileAsyncQuery`1458587996-TParam3,CompileAsyncQuery`145
 8587996-TParam4,CompileAsyncQuery`1458587996-TParam5,CompileAsyncQuery`1458587996-TParam6,CompileAsyncQuery`1458587996-
 TParam7,CompileAsyncQuery`1458587996-TParam8,CompileAsyncQuery`1458587996-TParam9,CompileAsyncQuery`1458587996-TParam10
-,CompileAsyncQuery`1458587996-TParam11,CompileAsyncQuery`1458587996-TParam12,IAsyncEnumerable<TResult>> :  [C:\hc\tutor
-ial1e\MyApi\Services.Models\Services.Models.synproj]
+,CompileAsyncQuery`1458587996-TParam11,CompileAsyncQuery`1458587996-TParam12,IAsyncEnumerable<TResult>> :  [C:\hc\tut
+1\MyApi\Services.Models\Services.Models.synproj]
 
 ...
 
-  Services.Controllers -> C:\hc\tutorial1e\MyApi\Services.Controllers\bin\Debug\net6.0\Services.Controllers.dll
-  Services.Isolated -> C:\hc\tutorial1e\MyApi\Services.Isolated\bin\Debug\net6.0\Services.Isolated.dll
-  Services -> C:\hc\tutorial1e\MyApi\Services\bin\Debug\net6.0\Services.dll
-  Services.Host -> C:\hc\tutorial1e\MyApi\Services.Host\bin\Debug\net6.0\Services.Host.dll
+  Services.Controllers -> C:\hc\tut1\MyApi\Services.Controllers\bin\Debug\net6.0\Services.Controllers.dll
+  Services.Isolated -> C:\hc\tut1\MyApi\Services.Isolated\bin\Debug\net6.0\Services.Isolated.dll
+  Services -> C:\hc\tut1\MyApi\Services\bin\Debug\net6.0\Services.dll
+  Services.Host -> C:\hc\tut1\MyApi\Services.Host\bin\Debug\net6.0\Services.Host.dll
 
 Build succeeded.
 
@@ -169,8 +158,8 @@ C:\Users\DevAdm\.nuget\packages\synergex.synergyde.build\22.8.1287\build\Synerge
 uery`1458587996-TParam1,CompileAsyncQuery`1458587996-TParam2,CompileAsyncQuery`1458587996-TParam3,CompileAsyncQuery`145
 8587996-TParam4,CompileAsyncQuery`1458587996-TParam5,CompileAsyncQuery`1458587996-TParam6,CompileAsyncQuery`1458587996-
 TParam7,CompileAsyncQuery`1458587996-TParam8,CompileAsyncQuery`1458587996-TParam9,CompileAsyncQuery`1458587996-TParam10
-,CompileAsyncQuery`1458587996-TParam11,CompileAsyncQuery`1458587996-TParam12,IAsyncEnumerable<TResult>> :  [C:\hc\tutor
-ial1e\MyApi\Services.Models\Services.Models.synproj]
+,CompileAsyncQuery`1458587996-TParam11,CompileAsyncQuery`1458587996-TParam12,IAsyncEnumerable<TResult>> :  [C:\hc\tut1\
+MyApi\Services.Models\Services.Models.synproj]
 
 ...
 
@@ -213,7 +202,7 @@ You should see the default home page for the Harmony Core demo service. This is 
 
 ![Harmony Core Demo Home Page](images/HomePage.png)
 
-8. Try out some of the links on the page. For example, if you click on the [Single customer](https://localhost:8086/odata/v1/Customers(1)) link you should see a response that looks something like this:
+8. Try out some of the links on the page. For example, if you click on the [Single customer](https://localhost:8086/odata/v1/Customers(CustomerNumber=1)) link you should see a response that looks something like this:
 
    ```
    // 20191212142744
