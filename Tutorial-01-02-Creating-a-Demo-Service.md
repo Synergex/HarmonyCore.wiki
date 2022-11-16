@@ -205,12 +205,11 @@ You should see the default home page for the Harmony Core demo service. This is 
 8. Try out some of the links on the page. For example, if you click on the [Single customer](https://localhost:8086/odata/v1/Customers(CustomerNumber=1)) link you should see a response that looks something like this:
 
    ```
-   // 20191212142744
-   // https://localhost:8086/odata/v1/Customers(1)
+   // 20221116154219
+   // https://localhost:8086/odata/v1/Customers(CustomerNumber=1)
 
    {
      "@odata.context": "https://localhost:8086/odata/v1/$metadata#Customers/$entity",
-     "@odata.etag": "W/\"YmluYXJ5J0FDQUFBQUFBNHhsU3FRPT0n\"",
      "CustomerNumber": 1,
      "Name": "San Pablo Nursery",
      "Street": "1324 San Pablo Dam Road",
