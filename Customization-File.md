@@ -2,7 +2,7 @@
 
 # Harmony Core Customization File
 
-Various aspects of a Harmony Core environment can be customized by crating a Customization File, which is a JSON file named HarmonyCoreCustomization.json that must be placed in the same folder as the CodeGen templates that you are using.
+Various aspects of a Harmony Core environment can be customized by crating a Customization File, which is a JSON file named HarmonyCoreCustomization.json that must be placed either in the current directory during code generation, or as an alternative, in the same folder as the CodeGen templates that you are using.
 
 The customization file must contain a JSON object:
 
