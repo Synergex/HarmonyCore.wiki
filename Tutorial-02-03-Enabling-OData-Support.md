@@ -122,7 +122,7 @@ A startup class was generated in this folder. This class contains code to config
 * Startup.dbl
 
 ### In the Services.Host Folder
-When we selected ODataGenerator as one of the "Enabled generators" for each included structure, we instructed CodeGen to generate self hosting code, SelfHost.dbl and SelfHostEnvironment.dbl (in addition to the EdmBuilder.dbl and Startup.dbl files this added to the Services folder). We won't do anything with the files in Services.Host at this point, but in the next tutorial ([Configuring Self Hosting](Tutorial-02-04-Configuring-Self-Hosting)), we'll add this code to the Services.Host project, build it, and use it as we access the web service.
+When we selected ODataGenerator as one of the "Enabled generators" for each included structure, we instructed CodeGen to generate self-hosting code, SelfHost.dbl and SelfHostEnvironment.dbl (in addition to the EdmBuilder.dbl and Startup.dbl files this added to the Services folder). We won't do anything with the files in Services.Host at this point, but in the next tutorial ([Configuring Self Hosting](Tutorial-02-04-Configuring-Self-Hosting)), we'll add this code to the Services.Host project, build it, and use it as we access the web service.
 
 ## Adding the Code to the Visual Studio Projects
 
@@ -134,7 +134,7 @@ The next step is to add the source files that were just generated to the various
 
 8. Repeat the process for the Services.Models project, adding eleven new source files--i.e., all the .dbl files except AppSettings.dbl, which is already in the project.
 
-At this point, it would be a good idea to take a few minutes to review the code that was just added and start to become familiar it.
+At this point, it would be a good idea to take a few minutes to review the code that was just added and start to become familiar with it.
 
 ## Building the Service
 
