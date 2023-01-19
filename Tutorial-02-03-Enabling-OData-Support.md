@@ -72,12 +72,13 @@ When code generation is finished, you'll see a message like the following indica
 
 ## What Code was Generated
 
-Code generation just generated 18 source files into three different locations:
+Code generation just generated 20 source files into four different locations:
 
 ```
 Services.Models
 Services.Controllers
 Services
+Services.Host
 ```
 
 ### In the Services.Models Project Folder
@@ -120,6 +121,8 @@ An EDM builder class was generated in this folder. This class builds an `Entity 
 A startup class was generated in this folder. This class contains code to configure the ASP.NET, OData, and EF Core environments at service startup.
 * Startup.dbl
 
+### In the Services.Host Folder
+When we selected ODataGenerator as one of the "Enabled generators" for each included structure, we instructed CodeGen to generate self hosting code, SelfHost.dbl and SelfHostEnvironment.dbl (in addition to the EdmBuilder.dbl and Startup.dbl files this added to the Services folder). We won't do anything with the files in Services.Host at this point, but in the next tutorial ([Configuring Self Hosting](Tutorial-02-04-Configuring-Self-Hosting)), we'll add this code to the Services.Host project, build it, and use it as we access the web service.
 
 ## Adding the Code to the Visual Studio Projects
 
