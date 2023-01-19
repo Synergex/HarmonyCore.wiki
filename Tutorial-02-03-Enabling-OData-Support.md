@@ -24,12 +24,13 @@ You provide this information by setting options in the Harmony Core GUI tool.
 1. At a Windows command prompt, move to the directory that contains the solution file (.sln) for your Harmony Core solution and enter the following command:
 
    ```
+   cd MyApi
    harmonycore gui
    ```
 
 2. After briefly displaying a "Loading Solution" message, the Harmony Core GUI tool opens with five labels that represent tabs in the tool: Solution, OData, Structures, Traditional Bridge, and Interfaces. Click Structures. This is where you specify the names of the repository structures associated with the data that you want your RESTful web services to expose.
 
-3. Click "Add Structures" at the bottom of the screen (or press CTRL+A), which opens the "Add structures" screen. Then highlight a structure you want to include and click OK or press ENTER to add it. Repeat the process until the following structures have been added:
+3. Click "Add structures" at the bottom of the screen (or press CTRL+A), which opens the "Add structures" screen. Then highlight a structure you want to include and click OK or press ENTER to add it. Repeat the process until the following structures have been added:
 
    * CUSTOMERS 
    * ITEMS 
@@ -41,7 +42,7 @@ Note that Harmony Core is making several assumptions about the state of the repo
 
 * It assumes that your data structures have meaningful names--in other words, names that make sense to use in the URLs of a RESTful web service. For example, the name CUSTOMERS will probably work reasonably well because it is relatively obvious what the name refers to, whereas CTMMST is not so obvious.
 
-* It assumes that each structure is assigned to exactly one FILE definition and that the name of that file definition is the same as the name of the structure.
+* It assumes that each structure is assigned to exactly one file definition and that the name of that file definition is the same as the name of the structure.
 
 If these assumptions are correct, as indeed they are for the Harmony Core sample repository, all you need to do is add the structures as instructed above.
 
