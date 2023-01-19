@@ -8,192 +8,71 @@ Before you can start really implementing your RESTful API by choosing to add var
 
 Data-centric Harmony Core OData services rely heavily on the automatic generation of code, and that code generation is based on three things:
 
-* Information about your data structures and files, obtained from your repository.
-* Information about how to do certain things, predefined in various CodeGen template files.
-* Information from the developer about what their goals and objectives are, via logic defined in a batch file.
+* Information about your data structures and files. This information is obtained from your repository.
+* Information about how to do certain things. This information is predefined in various CodeGen template files.
+* Information your goals and objectives for the service. This is specified using Harmony Core settings (set in the Harmony Core GUI tool).
 
-When designing Harmony Core, we defined various options that developers can pick and choose from in order to produce a RESTful web service that meets their needs. Assuming that an appropriate repository is in place, the developer must provide two types of information:
+When designing Harmony Core, we defined various options that you can pick and choose from in order to produce a RESTful web service that meets your needs. Assuming that an appropriate repository is in place, you must provide two types of information:
 
-* Which repository (data) structures are to be exposed by the RESTful web service.
-* Which Harmony Core options are to be used.
+* Which repository (data) structures are to be exposed by the RESTful web service
+* Which Harmony Core options are to be used
 
-The developer currently expresses these choices by editing a code generation batch file named `regen.bat`.
-
-Note that we are currently working on a software utility to replace the regen.bat file, but it's not yet ready for prime-time use.
+You provide this information by setting options in the Harmony Core GUI tool.
 
 ## Selecting the Structure(s) to Include
 
-1. In Solution Explorer, double-click on `Solution Items\regen.bat` to edit the file.
-
-2. Scroll down until you find a section of code that looks like this:
+1. At a Windows command prompt, move to the directory that contains the solution file (.sln) for your Harmony Core solution and enter the following command:
 
    ```
-   rem =========================================================================
-   rem Specify the names of the repository structures to generate code from:
-
-   set DATA_STRUCTURES=
-   set DATA_ALIASES=%DATA_STRUCTURES%
-   set DATA_FILES=%DATA_STRUCTURES%
-
-   set FILE_STRUCTURES=%DATA_STRUCTURES%
-   set FILE_ALIASES=%DATA_ALIASES%
-   set FILE_FILES=%DATA_FILES%
-
+   harmonycore gui
    ```
 
-This is where you specify the names of the repository STRUCTURES associated with the data that you want your RESTful web services to expose.
+2. After briefly displaying a "Loading Solution" message, the Harmony Core GUI tool opens with five labels that represent tabs in the tool: Solution, OData, Structures, Traditional Bridge, and Interfaces. Click Structures. This is where you specify the names of the repository structures associated with the data that you want your RESTful web services to expose.
 
-Notice that the other five environment variables being set here have default values based on the value of the `DATA_STRUCTURES` variable. This is because we are making several assumptions about the state of a "typical" repository, if there is such a thing:
+3. Click "Add Structures" at the bottom of the screen (or press CTRL+A), which opens the "Add structures" screen. Then highlight a structure you want to include and click OK or press ENTER to add it. Repeat the process until the following structures have been added:
 
-* We're assuming that your data STRUCTURES have meaningful names--in other words, names that make sense to use in the URLs of a RESTful web service. For example, the name CUSTOMERS will probably work reasonably well because it is relatively obvious what the name refers to, whereas CTMMST is not so obvious.
+   * CUSTOMERS 
+   * ITEMS 
+   * ORDERS 
+   * ORDER_ITEMS 
+   * VENDORS
 
-* We're also assuming that each STRUCTURE is assigned to exactly one FILE definition and that the name of that FILE definition is the same as the name of the STRUCTURE.
+Note that Harmony Core is making several assumptions about the state of the repository:
 
-If these assumptions are correct, as indeed they are for the Harmony Core sample repository, then all you need to do is list the structures that you want to use, separated by spaces, in the `DATA_STRUCTURES` environment variable.
+* It assumes that your data structures have meaningful names--in other words, names that make sense to use in the URLs of a RESTful web service. For example, the name CUSTOMERS will probably work reasonably well because it is relatively obvious what the name refers to, whereas CTMMST is not so obvious.
 
-3. Update the value of the `DATA_STRUCTURES` environment variable to specify the names of the five main repository structures in the Harmony Core sample data set, like this:
+* It assumes that each structure is assigned to exactly one FILE definition and that the name of that file definition is the same as the name of the structure.
 
-   ```
-   set DATA_STRUCTURES=CUSTOMERS ITEMS ORDERS ORDER_ITEMS VENDORS
-   ```
-
-When working with your own repository, you may find that you need to specify more information using some of the other environment variables. Just below these environment variable settings in the batch file, you will find a brief description relating to the use of each of the other environment variables. 
+If these assumptions are correct, as indeed they are for the Harmony Core sample repository, all you need to do is add the structures as instructed above.
 
 ## Code Generation Options
 
-The code generation batch file (regen.bat) also defines various options that determine which source files are generated, from which CodeGen templates, and in some cases what code is generated within those files.
+The Harmony Core GUI tool also contains various options that determine which source files are generated, which CodeGen templates they are generated from, and in some cases what code is generated within those files. Some of these options are on the OData tab (you'll need to scroll down to see all the options available on this tab):
 
-4. Scroll down in the batch file until you find a large block of commented-out `set` statements that look like this:
+![Options on the OData tab](images/OdataOptions.png)
 
-   ```
-   rem set ENABLE_ODATA_ENVIRONMENT=YES
-   rem set EF_PROVIDER_MYSQL=-define EF_PROVIDER_MYSQL
-   rem set NO_CUSTOM_PLURALIZATION=-ncp
-   rem set GLOBAL_MODELSTATE_FILTER=-define GLOBAL_MODELSTATE_FILTER
-   rem set ENABLE_SELF_HOST_GENERATION=YES
-   rem set ENABLE_CREATE_TEST_FILES=-define ENABLE_CREATE_TEST_FILES
-   rem set DO_NOT_SET_FILE_LOGICALS=-define DO_NOT_SET_FILE_LOGICALS
-   rem set ENABLE_GET_ALL=-define ENABLE_GET_ALL
-   rem set ENABLE_GET_ONE=-define ENABLE_GET_ONE
-   rem set ENABLE_POSTMAN_TESTS=YES
-   rem set ENABLE_ALTERNATE_KEYS=-define ENABLE_ALTERNATE_KEYS
-   rem set ENABLE_PARTIAL_KEYS=-define ENABLE_PARTIAL_KEYS
-   rem set ENABLE_COUNT=-define ENABLE_COUNT
-   rem set ENABLE_PROPERTY_ENDPOINTS=-define ENABLE_PROPERTY_ENDPOINTS
-   rem set ENABLE_SELECT=-define ENABLE_SELECT
-   rem set ENABLE_FILTER=-define ENABLE_FILTER
-   rem set ENABLE_ORDERBY=-define ENABLE_ORDERBY
-   rem set ENABLE_TOP=-define ENABLE_TOP
-   rem set ENABLE_SKIP=-define ENABLE_SKIP
-   rem set ENABLE_RELATIONS=-define ENABLE_RELATIONS
-   rem set ENABLE_RELATIONS_VALIDATION=-define ENABLE_RELATIONS_VALIDATION
-   rem set ENABLE_PUT=-define ENABLE_PUT
-   rem set ENABLE_POST=-define ENABLE_POST
-   rem set ENABLE_PATCH=-define ENABLE_PATCH
-   rem set ENABLE_DELETE=-define ENABLE_DELETE
-   rem set ENABLE_SPROC=-define ENABLE_SPROC
-   rem set ENABLE_ADAPTER_ROUTING=-define ENABLE_ADAPTER_ROUTING
-   rem set ENABLE_AUTHENTICATION=-define ENABLE_AUTHENTICATION
-   rem set ENABLE_CUSTOM_AUTHENTICATION=-define ENABLE_CUSTOM_AUTHENTICATION
-   rem set ENABLE_FIELD_SECURITY=-define ENABLE_FIELD_SECURITY
-   rem set ENABLE_SIGNALR=-define ENABLE_SIGNALR
-   rem set ENABLE_TYPESCRIPT_GENERATION=YES
-   rem set ENABLE_UNIT_TEST_GENERATION=YES
-   rem set ENABLE_CASE_SENSITIVE_URL=-define ENABLE_CASE_SENSITIVE_URL
-   rem set ENABLE_CORS=-define ENABLE_CORS
-   rem set ENABLE_IIS_SUPPORT=-define ENABLE_IIS_SUPPORT
-   rem set ENABLE_OVERLAYS=-f o
-   rem set ENABLE_ALTERNATE_FIELD_NAMES=-af
-   rem set ENABLE_READ_ONLY_PROPERTIES=-define ENABLE_READ_ONLY_PROPERTIES
-   rem set ENABLE_XFSERVERPLUS_MIGRATION=YES
-   rem set ENABLE_XFSERVERPLUS_MODEL_GENERATION=YES
-   rem set ENABLE_XFSERVERPLUS_METHOD_STUBS=YES
-   rem set ENABLE_BRIDGE_OPTIONAL_PARAMETERS=YES
-   rem set ENABLE_NEWTONSOFT=-define ENABLE_NEWTONSOFT
-   ```
+Other options are specific to a structure and can be accessed by selecting a structure on the Structures tab and scrolling up or down the screen to the right of the structure names. For example, in the following screen capture, the options in the right-hand pane of the Structures screen are for the Items structure, which is selected in the left-hand pane.
 
-Each of these options is used to enable or disable some feature, or some functionality within the resulting RESTful web service. Each of these options does one of two things:
+![Structure-specific options](images/StructureOptions.png)
 
-* Causes additional source files to be generated.
-* Causes some change in the content of the files being generated.
+Each of these options is used to enable or disable some feature or functionality within the resulting RESTful web service, and each does one of two things:
 
-## Selecting Options for a Basic OData Environment
-
-The next step is to select the specific options needed to get a basic OData environment up and running.
-
-5. Remove the `rem` comments from the following option:
-
-   ```
-   set ENABLE_ODATA_ENVIRONMENT=YES
-   ```
+* Causes additional source files to be generated
+* Causes some change in the content of the files being generated
 
 ## Generating the Initial Code
 
-6. Save your changes to the regen batch file.
+4. Save your changes by selecting File > Save from the menu.
 
-7. Select `Tools > Command Prompt (x64)` from the Visual Studio menu to open a Windows command prompt.
+5. Select CodeGen > Regen from the menu to generate code based on the settings you set in previous steps.
 
-8. In the command prompt, type the following commands:
+When code generation is finished, you'll see a message like the following indicating which source files were generated:
 
-   ```
-   cd ..
-   regen
-   ```
+![CodeGen complete message](images/RegenFinishMessage.png)
 
-As the regen batch file executes, you will see various messages confirming which source files are being generated, like this:
-
-   ```
-************************************************************************
-Generating Web API/OData CRUD environment
-
-Generating model and metadata classes
-
-Task complete, 10 files generated.
-
- - Customer.dbl
- - Item.dbl
- - Order.dbl
- - OrderItem.dbl
- - Vendor.dbl
- - CustomerMetaData.dbl
- - ItemMetaData.dbl
- - OrderMetaData.dbl
- - OrderItemMetaData.dbl
- - VendorMetaData.dbl
-
-Generating controller classes
-
-Task complete, 5 files generated.
-
- - CustomersController.dbl
- - ItemsController.dbl
- - OrdersController.dbl
- - OrderItemsController.dbl
- - VendorsController.dbl
-
-Generating EF DbContext class
-
-Task complete, 1 file generated.
-
- - DbContext.dbl
-
-Generating OData EDM Builder class
-
-Task complete, 1 file generated.
-
- - EdmBuilder.dbl
-
-Generating startup class
-
-Task complete, 1 file generated.
-
- - Startup.dbl
-
-DONE
-   ```
 ## What Code was Generated
 
-The CodeGen commands that were just executed by the regen batch file generated 18 source files into three different locations:
+Code generation just generated 18 source files into three different locations:
 
 ```
 Services.Models
@@ -219,13 +98,13 @@ Five metadata classes were generated in this folder. These classes provide addit
 * OrderItemMetaData.dbl
 * VendorMetaData.dbl
 
-Additionally, a DB Context class was generated in this folder. This class represents the available data, and is used by code elsewhere in the service to access data at runtime.
+Additionally, a DbContext class was generated in this folder. This class represents the available data, and is used by code elsewhere in the service to access data at runtime.
 
 * DbContext.dbl
 
 ### In the Services.Controllers Project Folder
 
-Five controller classes were generated in this folder. These Web service controllers expose web service endpoints to consumers of the service. Initially these controllers don't have any functionality because no endpoint types have been selected yet. One controller class is produced for each of the repository structures selected for processing.
+Five controller classes were generated in this folder. These web service controllers expose web service endpoints to consumers of the service. Initially these controllers don't have any functionality because no endpoint types have been selected yet. One controller class is produced for each of the repository structures selected for processing.
 
 * CustomersController.dbl
 * ItemsController.dbl
@@ -246,21 +125,21 @@ A startup class was generated in this folder. This class contains code to config
 
 The next step is to add the source files that were just generated to the various Visual Studio projects:
 
-9. Right-click on the `Services` project and select `Add > Existing Item`. Then select the two source files `EdmBuilder.dbl and Startup.dbl` and click the `Add` button.
+6. In Solution Explorer, right-click on the `Services` project and select `Add > Existing Item`. Then, in the Add Existing Items window, navigate to the Services project folder, select the `EdmBuilder.dbl and Startup.dbl` source files, and click the `Add` button.
 
-10. Repeat the process for the Services.Controllers project, adding the five new source files, the names of which all end with `Controller.dbl`.
+7. Repeat the process for the Services.Controllers project, adding the five new source files, the names of which all end with `Controller.dbl`.
 
-11. Repeat the process for the Services.Models project, adding eleven new source files--i.e., all the .dbl files except AppSettings.dbl, which is already in the project.
+8. Repeat the process for the Services.Models project, adding eleven new source files--i.e., all the .dbl files except AppSettings.dbl, which is already in the project.
 
-At this point, it would be a good idea to take a few minutes to review and start to become familiar with some of the code that was just added.
+At this point, it would be a good idea to take a few minutes to review the code that was just added and start to become familiar it.
 
 ## Building the Service
 
 You don't have a fully working solution yet, but to check that things are in good shape, you can attempt to build the service.
 
-12. From the menu, select `Build > Rebuild Solution`.
+9. From the Visual Studio menu, select `Build > Rebuild Solution`.
 
-13. Check the Output window, where you should see something like this:
+10. Check the Output window, where you should see something like this:
 
     ```
     1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
