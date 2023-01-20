@@ -8,9 +8,9 @@ Before you can start really implementing your RESTful API by choosing to add var
 
 Data-centric Harmony Core OData services rely heavily on the automatic generation of code, and that code generation is based on three things:
 
-* Information about your data structures and files. This information is obtained from your repository.
-* Information about how to do certain things. This information is predefined in various CodeGen template files.
-* Information your goals and objectives for the service. This is specified using Harmony Core settings (set in the Harmony Core GUI tool).
+* Information about your data structures and files, which is obtained from your repository.
+* Information about how to do certain things, which is predefined in various CodeGen template files.
+* Information on your goals and objectives for the service, which is specified using Harmony Core settings (set in the Harmony Core GUI tool).
 
 When designing Harmony Core, we defined various options that you can pick and choose from in order to produce a RESTful web service that meets your needs. Assuming that an appropriate repository is in place, you must provide two types of information:
 
@@ -24,11 +24,14 @@ You provide this information by setting options in the Harmony Core GUI tool.
 1. At a Windows command prompt, move to the directory that contains the solution file (.sln) for your Harmony Core solution and enter the following command:
 
    ```
-   cd MyApi
    harmonycore gui
    ```
 
-2. After briefly displaying a "Loading Solution" message, the Harmony Core GUI tool opens with five labels that represent tabs in the tool: Solution, OData, Structures, Traditional Bridge, and Interfaces. Click Structures. This is where you specify the names of the repository structures associated with the data that you want your RESTful web services to expose.
+   After briefly displaying a "Loading Solution" message, the Harmony Core GUI tool opens with five labels for the five tab-like screens in the tool: Solution, OData, Structures, Traditional Bridge, and Interfaces. (If you aren't in a directory that contains a solution, attempting to open the GUI tool will cause a "Load error".)
+
+2. Click "Structures". This is where you specify the names of the repository structures associated with the data that you want your RESTful web services to expose.
+
+![The Structures screen](images/StructuresScreen.png)
 
 3. Click "Add structures" at the bottom of the screen (or press CTRL+A), which opens the "Add structures" screen. Then highlight a structure you want to include and click OK or press ENTER to add it. Repeat the process until the following structures have been added:
 
@@ -48,24 +51,28 @@ If these assumptions are correct, as indeed they are for the Harmony Core sample
 
 ## Code Generation Options
 
-The Harmony Core GUI tool also contains various options that determine which source files are generated, which CodeGen templates they are generated from, and in some cases what code is generated within those files. Some of these options are on the OData tab (you'll need to scroll down to see all the options available on this tab):
+The Harmony Core GUI tool includes various OData options that determine which source files are generated, which CodeGen templates they are generated from, and in some cases what code is generated within those files. Some of these options are on the OData tab (you'll need to scroll down to see all the options available on this tab):
 
 ![Options on the OData tab](images/OdataOptions.png)
 
-Other options are specific to a structure and can be accessed by selecting a structure on the Structures tab and scrolling up or down the screen to the right of the structure names. For example, in the following screen capture, the options in the right-hand pane of the Structures screen are for the Items structure, which is selected in the left-hand pane.
+Other options are specific to a structure. These can be accessed by selecting a structure on the Structures tab. For example, in the following, the options in the right-hand pane of the Structures screen are for the Items structure, which is selected in the left-hand pane:
 
 ![Structure-specific options](images/StructureOptions.png)
 
-Each of these options is used to enable or disable some feature or functionality within the resulting RESTful web service, and each does one of two things:
+To create the basic files needed for our web service, we'll need to enable code generation for models, controls, and a few other files needed to run the service and access data.
+4. On the Structures screen of the Harmony Core GUI tool, select CUSTOMERS in the left pane and then double-click the "Enabled generators" option in the right-hand pane. A screen will open listing the available generators. Select the following to enable these code generators:
+   ODataGenerator
+   ModelGenerator
+   EFCoreGenerator
+The screen should look like this when these are selected (enabled generators have checkmarks):
 
-* Causes additional source files to be generated
-* Causes some change in the content of the files being generated
+![Enabled generators](images/EnabledGenerators.png)
 
 ## Generating the Initial Code
 
-4. Save your changes by selecting File > Save from the menu.
+5. Save the options you set in the Harmony Core GUI tool by selecting File > Save from the menu.
 
-5. Select CodeGen > Regen from the menu to generate code based on the settings you set in previous steps.
+6. Then select CodeGen > Regen from the menu to generate code based on your settings.
 
 When code generation is finished, you'll see a message like the following indicating which source files were generated:
 
@@ -92,7 +99,7 @@ Five model classes were generated in this folder. These classes are used to "wra
 * OrderItem.dbl
 * Vendor.dbl
 
-Five metadata classes were generated in this folder. These classes provide additional information about the model classes and things like keys and relationships to the Harmony Core environment. One metadata class is produced for each of the repository structures selected for processing.
+Five metadata classes were generated in this folder. These classes provide additional information about the model classes, as well as things like keys and relationships to the Harmony Core environment. One metadata class is produced for each of the repository structures selected for processing.
 
 * CustomerMetaData.dbl
 * ItemMetaData.dbl
@@ -106,7 +113,7 @@ Additionally, a DbContext class was generated in this folder. This class represe
 
 ### In the Services.Controllers Project Folder
 
-Five controller classes were generated in this folder. These web service controllers expose web service endpoints to consumers of the service. Initially these controllers don't have any functionality because no endpoint types have been selected yet. One controller class is produced for each of the repository structures selected for processing.
+Five controller classes were generated in the Services.Controllers folder. These web service controllers expose web service endpoints to consumers of the service. Initially these controllers don't have any functionality because no endpoint types have been selected yet. One controller class is produced for each of the repository structures selected for processing.
 
 * CustomersController.dbl
 * ItemsController.dbl
@@ -123,13 +130,19 @@ A startup class was generated in this folder. This class contains code to config
 * Startup.dbl
 
 ### In the Services.Host Folder
-When we selected ODataGenerator as one of the "Enabled generators" for each included structure, we instructed CodeGen to generate self-hosting code, SelfHost.dbl and SelfHostEnvironment.dbl (in addition to the EdmBuilder.dbl and Startup.dbl files this added to the Services folder). We won't do anything with the files in Services.Host at this point, but in the next tutorial ([Configuring Self Hosting](Tutorial-02-04-Configuring-Self-Hosting)), we'll add this code to the Services.Host project, build it, and use it as we access the web service.
+
+Two classes were generated in this folder. These classes contain code for the self-hosting program.
+
+* SelfHost.dbl
+* SelfHostEnvironment.dbl
+
+We won't do anything with these two files in this tutorial, but in the next tutorial ([Configuring Self Hosting](Tutorial-02-04-Configuring-Self-Hosting)), we'll add this code to the Services.Host project.
 
 ## Adding the Code to the Visual Studio Projects
 
 The next step is to add the source files that were just generated to the various Visual Studio projects:
 
-6. In Solution Explorer, right-click on the `Services` project and select `Add > Existing Item`. Then, in the Add Existing Items window, navigate to the Services project folder, select the `EdmBuilder.dbl and Startup.dbl` source files, and click the `Add` button.
+6. In Solution Explorer, right-click on the `Services` project and select `Add > Existing Item`. Then, in the "Add Existing Items" window, navigate to the Services project folder, select the `EdmBuilder.dbl` and `Startup.dbl` source files, and click the `Add` button.
 
 7. Repeat the process for the Services.Controllers project, adding the five new source files, the names of which all end with `Controller.dbl`.
 
@@ -147,6 +160,11 @@ You don't have a fully working solution yet, but to check that things are in goo
 
     ```
     1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
+    Restored C:\hc\tut\MyApi\Services\Services.synproj (in 430 ms).
+    Restored C:\hc\tut\MyApi\Services.Host\Services.Host.synproj (in 430 ms).
+    Restored C:\hc\tut\MyApi\Services.Isolated\Services.Isolated.synproj (in 430 ms).
+    Restored C:\hc\tut\MyApi\Services.Controllers\Services.Controllers.synproj (in 425 ms).
+    Restored C:\hc\tut\MyApi\Services.Models\Services.Models.synproj (in 27 ms).
     2>------ Rebuild All started: Project: Services.Models, Configuration: Debug Any CPU ------
     3>------ Rebuild All started: Project: Services.Controllers, Configuration: Debug Any CPU ------
     4>------ Rebuild All started: Project: Services.Isolated, Configuration: Debug Any CPU ------
@@ -155,6 +173,7 @@ You don't have a fully working solution yet, but to check that things are in goo
     6>	bin\Debug\net6.0\(0,0): Error DBL-F-NULPR: %DBL-F-NULPR, No primary files specified
     6>Done building project "Services.Host.synproj" -- FAILED.
     ========== Rebuild All: 5 succeeded, 1 failed, 0 skipped ==========
+    ========== Elapsed 00:55.144 ==========
     ```
 
 All the code that was just generated should compile, but the Services.Host project will currently fail. The reason for the failure is that the project does not currently contain any self-hosting code.
