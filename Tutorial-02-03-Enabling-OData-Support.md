@@ -60,6 +60,7 @@ Other options are specific to a structure. These can be accessed by selecting a 
 ![Structure-specific options](images/StructureOptions.png)
 
 To create the basic files needed for our web service, we'll need to enable code generation for models, controls, and a few other files needed to run the service and access data.
+
 4. On the Structures screen of the Harmony Core GUI tool, select CUSTOMERS in the left pane and then double-click the "Enabled generators" option in the right-hand pane. A screen will open listing the available generators. Select the following to enable these code generators:
    ODataGenerator
    ModelGenerator
