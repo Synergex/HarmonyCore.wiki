@@ -14,7 +14,7 @@ The Harmony Core [solution templates](Solution-Templates) provide a project for 
 
 ## Generating a Self-Hosting Program
 
-In the previous tutorial ([Enabling OData Support](Tutorial-02-03-Enabling-OData-Support)), we instructed code generation to generate self-hosting code when we selected ODataGenerator as one of the "Enabled generators" for each included structure. And when we subsequently generated code by selecting Codegen > Regen from the menu, CodeGen created the source files for this. In this tutorial we'll add those files to the project, but first we need to set up some data for the service to work with.
+In the previous tutorial ([Enabling OData Support](Tutorial-02-03-Enabling-OData-Support)), we opted to generate self-hosting code when we selected ODataGenerator as one of the "Enabled generators" for each included structure. And when we subsequently generated code, CodeGen created the source files for this. In this tutorial we'll add those files to the project, but first we need to set up some data for the service to work with.
 
 
 ## Generating Harmony Core Sample Data
@@ -27,8 +27,6 @@ This functionality is unlocked by enabling another option:
 
 1. In the Harmony Core GUI tool, go to the OData tab and scroll down to the "Enable test file creation" option. Double-click that option and in the "Enter new value" screen, click the diamond icon to the right of "Enable test file creation". (The diamond icon will change to a checkmark.) Then click OK. 
 
-2. Save the "Enable test file creation" setting by selecting File > Save from the menu.
-
 **VERY IMPORTANT:** Do not enable this option unless you are working with the **Harmony Core Sample Data** and wish to create and delete your data files each time your services start and stop. If you enable this option in a production environment, **IT WILL CAUSE YOUR DATA FILES TO BE DELETED!**
 
 ## Generating Custom Sample Data
@@ -37,9 +35,9 @@ This functionality is unlocked by enabling another option:
 
 If you are working with your own repository and data files, it is still possible to use the auto-create/auto-delete mechanism to create your own data files as the service starts and ends. To do this, 
 
-3. Provide a sequential file containing the data to be loaded. The file must be in the same location and have the same file name as the actual data file, but with a `.txt` file extension.
+2. Provide a sequential file containing the data to be loaded. The file must be in the same location and have the same file name as the actual data file, but with a `.txt` file extension.
 
-4. Provide an XDL file for the data file, again in the same location and with the same name, but with a file extension of `.xdl`.
+3. Provide an XDL file for the data file, again in the same location and with the same name, but with a file extension of `.xdl`.
 
 ## Setting Logical Names for Data File Access
 
@@ -56,7 +54,7 @@ In most cases, however, you are likely to want to access your data files from th
 
 > Skip this section if you are working through the **Building a Service from Scratch** tutorial.
 
-5. To prevent the startup code from setting data access environment variables to point to the SampleData folder, enable the "Disable file logicals" option on the OData tab of the Harmony Core GUI tool. (Scroll down to the option, double-click it, and click the diamond icon to the right of "Disable file logicals" to turn the diamond into a checkmark. Then click OK.)
+4. To prevent the startup code from setting data access environment variables to point to the SampleData folder, enable the "Disable file logicals" option on the OData tab of the Harmony Core GUI tool. (Scroll down to the option, double-click it, and click the diamond icon to the right of "Disable file logicals" to turn the diamond into a checkmark. Then click OK.)
 
 ## Customizing Environment Variables
 
@@ -70,9 +68,9 @@ If you suppress the automatic setting of environment variables, you will need to
 
 ## Generating the Updated Code
 
-6. Save the settings you made by selecting File > Save from the menu of the Harmony Core GUI tool.
+5. Save the settings you made by selecting File > Save from the menu of the Harmony Core GUI tool.
 
-7. Then regenerate generated code for your solution by selecting Codegen > Regen from the menu.
+6. Then regenerate generated code for your solution by selecting Codegen > Regen from the menu.
 
 When CodeGen is finished generating code, a message will be displayed listing the files that were generated:
 
@@ -82,41 +80,42 @@ When CodeGen is finished generating code, a message will be displayed listing th
 
 The next step is to add the source files that have been generated to the Visual Studio project:
 
-8. Right-click on the `Services.Host` project and select `Add > Existing Item`.
+7. In Solution Explorer, right-click on the `Services.Host` project and select `Add > Existing Item`.
 
-9. Select the two new source files (SelfHost.dbl and SelfHostEnvironment.dbl) and click the `Add` button.
+8. Select the two new source files (SelfHost.dbl and SelfHostEnvironment.dbl) and click the `Add` button.
 
 ## Building the Code
 
 The entire solution should now be in a buildable and runnable state, although your web service does not have any usable endpoints yet!
 
-10. Build the project by selecting `Build > Rebuild Solution` from the Visual Studio menu.
+9. Build the project by selecting `Build > Rebuild Solution` from the Visual Studio menu.
 
-11. Check the `Output` window, you should see something like this:
+10. Check the `Output` window, you should see something like this:
 
     ```
     Rebuild started...
-    Restored C:\hc\tutorial2\MyApi\Services.Models\Services.Models.synproj (in 133 ms).
-    Restored C:\hc\tutorial2\MyApi\Services.Controllers\Services.Controllers.synproj (in 133 ms).
-    Restored C:\hc\tutorial2\MyApi\Services.Isolated\Services.Isolated.synproj (in 134 ms).
-    Restored C:\hc\tutorial2\MyApi\Services\Services.synproj (in 145 ms).
-    Restored C:\hc\tutorial2\MyApi\Services.Host\Services.Host.synproj (in 211 ms).
+    Restored C:\hc\tut\MyApi\Services.Controllers\Services.Controllers.synproj (in 151 ms).
+    Restored C:\hc\tut\MyApi\Services.Models\Services.Models.synproj (in 142 ms).
+    Restored C:\hc\tut\MyApi\Services\Services.synproj (in 156 ms).
+    Restored C:\hc\tut\MyApi\Services.Isolated\Services.Isolated.synproj (in 152 ms).
+    Restored C:\hc\tut\MyApi\Services.Host\Services.Host.synproj (in 246 ms).
     1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
     2>------ Rebuild All started: Project: Services.Models, Configuration: Debug Any CPU ------
     3>------ Rebuild All started: Project: Services.Controllers, Configuration: Debug Any CPU ------
-    4>------ Rebuild All started: Project: Services.Isolated, Configuration: Debug Any CPU ------
+    4>------ Rebuild All started: Project: Services.Isolated, Configuration: Debug Any CPU ------    
     5>------ Rebuild All started: Project: Services, Configuration: Debug Any CPU ------
     6>------ Rebuild All started: Project: Services.Host, Configuration: Debug Any CPU ------
     ========== Rebuild All: 6 succeeded, 0 failed, 0 skipped ==========
+    ========== Elapsed 00:47.460 ==========
     ```
 
 ## Running the Code
 
-12. In Visual Studio Solution Explorer, right-click on the `Services.Host` project. Then select `Set as Startup Project`.
+11. In Visual Studio Solution Explorer, right-click on the `Services.Host` project. Then select `Set as Startup Project`.
 
 The name of the project file should now be displayed in bold.
 
-13. Press `F5` (start debugging) to start the self-hosting application.
+12. Press `F5` (start debugging) to start the self-hosting application.
 
 You should see a console window appear with text like this:
 
@@ -128,7 +127,7 @@ Now listening on: https://localhost:8086
 Application started. Press Ctrl+C to shut down.
    ```
 
-14. Look in the `SampleData` folder. You should find that five ISAM files have been created and loaded with data. These data files will be deleted when the hosting program closes.
+13. Look in the `SampleData` folder. You should find that five ISAM files have been created and loaded with data. These data files will be deleted when the hosting program closes.
 
 ## Interacting with the Service
 
@@ -142,7 +141,7 @@ Your web service currently has very limited functionality because you have not y
 
 Solutions based on the `harmonycore` template include a static HTML home page that includes links to the resources.
 
-15. Open a web browser and go to the URL `https://localhost:8086`.
+14. Open a web browser and go to the URL `https://localhost:8086`.
 
 You should see a page that looks like this:
 
@@ -150,7 +149,7 @@ You should see a page that looks like this:
 
 ## Viewing the OData Service Document
 
-16. Click on the [OData Entities](https://localhost:8086/odata/v1) link.
+15. Click on the [OData Entities](https://localhost:8086/odata/v1) link.
 
 You should see something like this:
 
@@ -168,7 +167,7 @@ It's the same thing, but your browser doesn't know how to format JSON data. If y
 
 ## Viewing the OData Metadata Document
 
-17. Click on the [OData Metadata (XML)](https://localhost:8086/odata/v1/$metadata) link.
+16. Click on the [OData Metadata (XML)](https://localhost:8086/odata/v1/$metadata) link.
 
 You should see something like this:
 
@@ -178,7 +177,7 @@ This XML document currently defines the data types that are going to be exposed 
 
 ## Viewing the API Documentation
 
-18. Click on the [API Documentation](https://localhost:8086/api-docs) link.
+17. Click on the [API Documentation](https://localhost:8086/api-docs) link.
 
 You should see the API documentation home page, which looks something like this:
 
@@ -190,9 +189,9 @@ You will learn more about [API Documentation](Tutorial-02-06-API-Documentation) 
 
 ## Stop the Service
 
-19. Either switch focus back to Visual Studio and type `Shift + F5` (Stop Debugging), or switch focus to the console window of the self-hosting application and type `Ctrl + C`.
+18. Either switch focus back to Visual Studio and type `Shift + F5` (Stop Debugging), or switch focus to the console window of the self-hosting application and type `Ctrl + C`.
 
-20. Check the `SampleData` folder, you should find that the five ISAM files have been deleted.
+19. Check the `SampleData` folder, you should find that the five ISAM files have been deleted.
 
 ***
 > Next topic: [Entity Collection Endpoints](Tutorial-02-05-Entity-Collection-Endpoints)
