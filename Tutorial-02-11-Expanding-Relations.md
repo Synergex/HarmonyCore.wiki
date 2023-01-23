@@ -2,11 +2,11 @@
 
 # Expanding Relations
 
-An extremely powerful feature of OData services, if your repository metadata supports it by including information about relations between structures, is the ability to expose and follow relations between entities when querying.
+The ability to expose and follow relations between entities when querying can be an extremely powerful feature of OData services--if your repository metadata supports it by including information about relations between structures.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/FQ15h0yn6aM/0.jpg)](https://youtu.be/FQ15h0yn6aM)
 
-For example, in the Harmony Core sample repository and data, we have customers. Each customer may have associated orders, and each order has one or more order line items. Each of those line items refers to an inventory item, and each inventory item is associated with a specific vendor.
+For example, the Harmony Core sample repository and data has customers, and each customer may have associated orders. Each order has one or more order line items, and each of those items refers to an inventory item, which is associated with a specific vendor.
 
 If enabled, the Harmony Core services allow you to traverse these relationships when constructing queries, the result being the return of hierarchical information from multiple tables.
 
@@ -16,9 +16,9 @@ The mechanism for traversing a data relationship is via `navigation properties`,
 
 To avoid naming collisions between the actual field properties and navigation properties, the name of each navigation property is prefixed with `REL_`, signifying a relation.
 
-Some navigation properties represent `one-to-one` relationships (e.g., each ITEM is related to a single VENDOR), while other navigation properties represent `one-to-many` relationships (e.g., each VENDOR may be related to any number of ITEMS).
+Some navigation properties represent `one-to-one` relationships (e.g., each ITEM is related to a single VENDOR). Other navigation properties represent `one-to-many` relationships (e.g., each VENDOR may be related to any number of ITEMS).
 
-Another example is that in the Harmony Core sample repository and data, the CUSTOMERS structure has a relationship to the ORDERS structure, with one customer having zero or more orders in the orders file. There is also a relationship from CUSTOMERS to ITEMS because the customer record contains the item code of the customer's favorite item. In this scenario, you will see two navigation properties added to the customer data object, like this:
+Additionally, the CUSTOMERS structure has a relationship to the ORDERS structure, with one customer having zero or more orders in the orders file. And there is also a relationship from CUSTOMERS to ITEMS: a customer record contains the item code of the customer's favorite item. In this scenario, you will see two navigation properties added to the customer data object, like this:
 
 ```
 ;;; <summary>
@@ -170,31 +170,19 @@ https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders($
 
 ## Enabling Relation Expansion
 
-To enable the ability to traverse data relationships, you must enable the `ENABLE_RELATIONS` option:
+To enable the ability to traverse data relationships, you must set the "Enable OData relations" option:
 
-1. Edit `regen.bat` and remove the rem comment from the beginning of the `ENABLE_RELATIONS` line, like this:
+1. In the Harmony Core GUI tool, go to the OData tab, and scroll down to "Enable OData relations" and double-click that option.
 
-   ```
-   set ENABLE_RELATIONS=-define ENABLE_RELATIONS
-   ```
+2. In the "Enter new value" screen, click the diamond icon to the right of "Enable OData relations". (The diamond icon will change to a checkmark.) Then click OK.
 
 ## Generating the Code
 
-2. Save your changes to `regen.bat`.
+3. Save the setting you made by selecting File > Save from the menu of the Harmony Core GUI tool.
 
-3. If you don't already have a command prompt open in the solution folder, use the `Tools > Command Prompt (x64)` menu option to open a Windows command prompt, and type the following command:
+4. Regenerate code for your solution by selecting Codegen > Regen from the menu.
 
-   ```
-   cd ..
-   ```
-
-4. Type the following command to regenerate your code:
-
-   ```
-   regen
-   ```
-
-5. As the batch file executes, you will see various messages confirming which source files are being generated. Look for the word DONE to indicate that all code generation tasks completed successfully.
+5. When code generation is finished, a message display listing the files that were generated. Click OK to close the message.
 
 ## What Changed
 
