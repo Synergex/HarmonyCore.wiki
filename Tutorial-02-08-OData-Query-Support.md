@@ -20,35 +20,21 @@ Without the capabilities of OData queries, a large-scale REST API might need hun
 
 ## Enabling OData Query Support
 
-In the Harmony Core environment, each of the query features mentioned above can be individually enabled as necessary. This is done by editing the `regen.bat` file and removing the `rem` comment from one or more options.
+In the Harmony Core environment, each of the query features mentioned above can be individually enabled as necessary. This is done by setting options in the Harmony Core GUI tool.
 
-1. Edit regen.bat and remove the rem comments from the beginning of the following lines:
+1. In the Harmony Core GUI tool, go to the OData tab, and scroll down to "Enable OData select" and double-click that option.
 
-   ```
-   set ENABLE_SELECT=-define ENABLE_SELECT
-   set ENABLE_FILTER=-define ENABLE_FILTER
-   set ENABLE_ORDERBY=-define ENABLE_ORDERBY
-   set ENABLE_TOP=-define ENABLE_TOP
-   set ENABLE_SKIP=-define ENABLE_SKIP
-   ```
+2. In the "Enter new value" screen, click the diamond icon to the right of "Enable OData select". (The diamond icon will change to a checkmark.) Then click OK.
+
+3. Repeat the process for the following options: Enable OData filters, Enable OData orderby, Enable OData top, and Enable OData skip.
 
 ## Generating the Code
 
-2. Save your changes to `regen.bat`.
+4. Save the setting you made by selecting File > Save from the menu of the Harmony Core GUI tool.
 
-3. If you don't already have a command prompt open in the solution folder, use the `Tools > Command Prompt (x64)` menu option to open a Windows command prompt, and then type the following command:
+5. Regenerate code for your solution by selecting Codegen > Regen from the menu.
 
-   ```
-   cd ..
-   ```
-
-4. Type the following command to regenerate your code:
-
-   ```
-   regen
-   ```
-
-5. As the batch file executes, you will see various messages confirming which source files are being generated. Look for the word `DONE` to indicate that all code generation tasks completed successfully.
+When code generation is finished, a message display listing the files that were generated. Click OK to close the message.
 
 ## What Changed
 
