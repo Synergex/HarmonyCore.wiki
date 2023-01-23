@@ -16,31 +16,19 @@ Your first reaction might be, "Why would I want to do that? I don't have a use c
 
 ## Enabling the Feature
 
-To generate endpoints that expose entity collections, you must enable the `ENABLE_GET_ALL` option:
+To generate endpoints that expose entity collections, you must set the "Enable collection endpoints" option. 
 
-1. Edit regen.bat and remove the `rem` comment from the beginning of the line, like this:
+1. In the Harmony Core GUI tool, go to the OData tab, and scroll down to the "Enable collection endpoints" option. Double-click that option. 
 
-   ```
-   set ENABLE_GET_ALL=-define ENABLE_GET_ALL
-   ```
+2. In the "Enter new value" screen, click the diamond icon to the right of "Enable collection endpoints". (The diamond icon will change to a checkmark.) Then click OK.
 
 ## Generating the Code
 
-2. Save your changes to regen.bat.
+3. Save the setting you made by selecting File > Save from the menu of the Harmony Core GUI tool.
 
-3. If you don't already have a command prompt open in the solution folder, use the Tools > Command Prompt (x64) menu option to open a Windows command prompt, and type the following command:
+4. Regenerate code for your solution by selecting Codegen > Regen from the menu.
 
-   ```
-   cd ..
-   ```
-
-4. Type the following command to regenerate your code:
-
-   ```
-   regen
-   ```
-
-As the batch file executes, you will see various messages confirming which source files are being generated. Look for the word DONE, which indicates that all code generation tasks completed successfully.
+When code generation is finished, a message display listing the files that were generated. Click OK to close the message.
 
 ## What Changed
 
