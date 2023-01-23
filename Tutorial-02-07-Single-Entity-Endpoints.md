@@ -2,7 +2,7 @@
 
 # Single Entity Endpoints
 
-Single entity endpoints allow you to get a single instance of an entity via its primary key. For example, it enables you to get one customer, one order, etc.
+A single entity endpoint enables you to get a single instance of an entity via its primary key. For example, it enables you to get one customer, one order, etc.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/xS1x-QaUp7Q/0.jpg)](https://youtu.be/xS1x-QaUp7Q)
 
@@ -14,31 +14,19 @@ https://localhost:8086/odata/v1/Customers(CustomerNumber=1)
 
 ## Enabling Single Entity Endpoints
 
-To generate endpoints that expose a single entity by primary key, you must enable the `ENABLE_GET_ONE` option:
+To generate single entity endpoints (i.e., endpoints that expose a single entity by primary key), you must set the "Enable primary key endpoints" option:
 
-1. Edit regen.bat and remove the rem comment from the beginning of the `ENABLE_GET_ONE` line, like this:
+1. In the Harmony Core GUI tool, go to the OData tab, and scroll down to "Enable primary key endpoints" and double-click that option.
 
-   ```
-   set ENABLE_GET_ONE=-define ENABLE_GET_ONE
-   ```
+2. In the "Enter new value" screen, click the diamond icon to the right of "Enable primary key endpoints". (The diamond icon will change to a checkmark.) Then click OK.
 
 ## Generating the Code
 
-2. Save your changes to regen.bat.
+3. Save the setting you made by selecting File > Save from the menu of the Harmony Core GUI tool.
 
-3. If you don't already have a command prompt open in the solution folder, use the Tools > Command Prompt (x64) menu option to open a Windows command prompt, and type the following command:
+4. Regenerate code for your solution by selecting Codegen > Regen from the menu.
 
-   ```
-   cd ..
-   ```
-
-4. Type the following command to regenerate your code:
-
-   ```
-   regen
-   ```
-
-As the batch file executes, you will see various messages confirming which source files are being generated. Look for the word DONE to indicate that all code generation tasks completed successfully.
+When code generation is finished, a message display listing the files that were generated. Click OK to close the message.
 
 ## What Changed
 
