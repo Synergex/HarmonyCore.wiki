@@ -84,7 +84,7 @@ proc
 endmethod
 ```
 
-What you are seeing here in this constructor method is the dependency injection pattern. The services startup code registers several useful services and makes them available throughout the environment via dependency injection. Classes in the web service can receive instances of those services, as needed, by declaring specifically-typed parameters on their constructor methods.
+What you see here in this constructor method is the dependency injection pattern. The service's startup code registers several useful services and makes them available throughout the environment via dependency injection. Classes in the web service can receive instances of those services, as needed, by declaring specifically-typed parameters on their constructor methods.
 
 In this case, the constructor method doesn't need to use these services directly, so it saves away references to the service objects in local class variables. This way they will be accessible to other code in the class that may need to use them later.
 
@@ -125,14 +125,14 @@ You should see a JSON response that includes the full record for all 38 customer
     * https://localhost:8086/odata/v1/Vendors
 
 The data returned by the Orders and OrderItems endpoints is relatively large and might take a few seconds to render in your browser. REST assured (pun intended), the Harmony Core service returned the data very quickly, but it takes your web browser a few seconds to deal with all that incoming data!
-
+f
 ## Stop the Service
 
 11. When you are done with your testing, stop the self-hosting application.
 
 ## Suppressing Entity Collection Endpoints
 
-Enabling entity collection endpoints adds endpoints to all of your code generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
+Enabling entity collection endpoints adds endpoints to all your code-generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
 
 ***
 > Next topic: [API Documentation](Tutorial-02-06-API-Documentation)
