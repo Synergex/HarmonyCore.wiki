@@ -6,45 +6,29 @@
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/Ktm1dtti-wo/0.jpg)](https://youtu.be/Ktm1dtti-wo)
 
-In Harmony Core development environments, if you have chosen to generate OData endpoints, you also have the option of generating Postman tests for those endpoints that allow you to test them using Postman. This provides you with a quick and easy way of validating whether your APIs are behaving as expected.
+In Harmony Core development environments, if you choose to generate OData endpoints, you also have the option of generating Postman tests for those endpoints. These tests provide a quick and easy way to validate whether your APIs are behaving as expected.
 
-Within Postman, developers work within `Workspaces`, and those workspaces contain `Collections`. Each collection is like a root folder within the workspace and is typically used to collect the various `Requests` for a particular application or API. Within collections, you can optionally use folders to further organize your 'Requests' within the collection. Each `Request` represents a single HTTP operation. For example, a request may define an HTTP GET operation to a specific URL, perhaps the URL of your "get all customers" endpoint.
+Within Postman, developers work within *workspaces*, and those workspaces contain *collections*. Each collection is like a root folder within the workspace and is typically used to collect the various requests for a particular application or API. Within collections, you can optionally use folders to further organize your requests within the collection. Each Request represents a single HTTP operation. For example, a request may define an HTTP GET operation to a specific URL, perhaps the URL of your "get all customers" endpoint.
 
 ![Harmony Core Logo](images/PostmanOverview.png)
 
 Developers can manually create workspaces, collections, folders, and tests, and can optionally export the information about those things to a JSON file that can be version controlled or shared with other developers.
 
-When you enable the generation of Postman tests within a Harmony Core environment, we simply use CodeGen to generate a JSON file that has the same format as a Postman export file for a collection. The developer can then simply import this file into a Postman workspace to get access to all of the included requests.
+When you enable the generation of Postman tests within a Harmony Core environment, CodeGen generates a JSON file that has the same format as a Postman export file for a collection. The developer can then simply import this file into a Postman workspace to get access to all of the included requests.
 
 ## Generating Postman Tests
 
-To enable the generation of a Postman tests export file, you must enable the `ENABLE_POSTMAN_TESTS` option:
+To enable the generation of a Postman tests export file, you must set the "Enable postman test generation" option:
 
-1. Edit `regen.bat` and remove the rem comment from the beginning of the line, like this:
+1. In the Harmony Core GUI tool, go to the OData tab, scroll down to "Enable postman test generation", and double-click that option.
 
-   ```
-   set ENABLE_POSTMAN_TESTS=YES
-   ```
+2. In the "Enter new value" screen, click the diamond icon to the right of "Enable postman test generation". (The diamond icon will change to a checkmark.) Then click OK.
 
 ## Generating the Code
 
-2. Save your changes to `regen.bat`.
+3. Save the setting you made by selecting File > Save from the menu of the Harmony Core GUI tool.
 
-3. If you don't already have a command prompt open in the solution folder, use the `Tools > Command Prompt (x64)` menu option to open a Windows command prompt, and type the following command:
-
-   ```
-   cd ..
-   ```
-
-4. Enter the following command to regenerate your code:
-
-   ```
-   regen
-   ```
-
-As the batch file executes, you will see various messages confirming which source files are being generated.
-
-5.  Look for the word `DONE` to indicate that all code generation tasks completed successfully.
+4. Regenerate code for your solution by selecting Codegen > Regen from the menu.
 
 ## What Changed
 
