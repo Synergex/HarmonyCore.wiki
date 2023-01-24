@@ -18,7 +18,7 @@ To avoid naming collisions between the actual field properties and navigation pr
 
 Some navigation properties represent `one-to-one` relationships (e.g., each ITEM is related to a single VENDOR). Other navigation properties represent `one-to-many` relationships (e.g., each VENDOR may be related to any number of ITEMS).
 
-Additionally, the CUSTOMERS structure has a relationship to the ORDERS structure, with one customer having zero or more orders in the orders file. And there is also a relationship from CUSTOMERS to ITEMS: a customer record contains the item code of the customer's favorite item. In this scenario, you will see two navigation properties added to the customer data object, like this:
+For example, the CUSTOMERS structure has a one-to-many relationship to the ORDERS structure, with one customer having zero or more orders in the orders file. And there is one-to-one relationship from CUSTOMERS to ITEMS: a customer record contains the item code of the customer's favorite item. In this scenario, you will see two navigation properties added to the customer data object, like this:
 
 ```
 ;;; <summary>
