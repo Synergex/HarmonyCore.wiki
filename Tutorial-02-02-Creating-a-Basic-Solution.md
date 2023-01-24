@@ -22,13 +22,13 @@ To create a new solution:
 
 If the Harmony Core project templates are not already installed on your machine, you should see a series of messages starting with `Restore completed in...`. 
 
-The command line `dotnet` tool can also be used to create new projects and solutions from pre-installed templates by using a command like this:
+The command line `dotnet` tool is also used to create new projects and solutions from pre-installed templates by using a command like this:
 
 ```
 dotnet new harmonycore [-o <folderName>] [-n <solutionName>]
 ```
 
-By default, the solution will be created in the current folder. However, you can use the optional `-o <folderName>` to create a new subfolder for the solution. And by default the name of the new solution will be the same as the name of the containing folder, but you can override this with the `-n <solutionName>` option.
+By default, the solution will be created in the current folder. However, you can use the optional `-o <folderName>` to create a new subfolder for the solution. And by default, the name of the new solution will be the same as the name of the containing folder, but you can override this with the `-n <solutionName>` option.
 
 3. Create a new solution with the following command:
 
@@ -80,7 +80,7 @@ Unlike when using the `harmonydemo` template, the code in the projects generated
 
 ## Opening the Solution in Visual Studio
 
-Having used the `dotnet` command-line tool to create your new development solution, you can now work in Visual Studio. 
+Having used the `dotnet` command-line tool to create your new development solution, you can now work in Visual Studio: 
 
 4. Start Visual Studio 2022.
 
@@ -96,7 +96,7 @@ You should see something like this:
 
 ## Customizing the Service
 
-You have just created a "shell" environment into which you can start adding various types of data-centric or code-centric RESTful Web Service endpoints. The direction you take from this point will depend on your requirements, but to get a good basic understanding of how Harmony Core services are built and work, we recommend going through the remaining sections of this tutorial step-by-step.
+You have just created a "shell" environment into which you can start adding various types of data-centric or code-centric RESTful web service endpoints. The direction you take from this point will depend on your requirements, but to get a good basic understanding of how Harmony Core services are built and work, we recommend going through the remaining sections of this tutorial step-by-step.
 
 ***
 > Next topic: [Enabling OData Support](Tutorial-02-03-Enabling-OData-Support)
