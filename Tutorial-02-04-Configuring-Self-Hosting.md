@@ -177,7 +177,7 @@ This XML document currently defines the data types that are going to be exposed 
 
 ## Viewing the API Documentation
 
-18. Click on the [API Documentation](https://localhost:8086/api-docs) link.
+18. Click on the [API Documentation](https://localhost:8086/swagger/index.html) link.
 
 You should see the API documentation home page, which looks something like this:
 
