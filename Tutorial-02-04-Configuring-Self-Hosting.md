@@ -66,7 +66,7 @@ If you suppress automatic environment variable setting, you will need to ensure 
 
 * [Environment Variables](Environment-Variables)
 * [Custom File Specs](Custom-File-Specs)
-* [Multi-tenancy](Multi-Tenancy)
+* [Multi-Tenancy](Multi-Tenancy)
 
 ## Generating the Updated Code
 
