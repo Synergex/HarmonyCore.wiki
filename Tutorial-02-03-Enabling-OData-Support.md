@@ -137,7 +137,7 @@ Two classes were generated in this folder. These classes contain code for the se
 * SelfHost.dbl
 * SelfHostEnvironment.dbl
 
-We won't do anything with these two files in this tutorial, but in the next tutorial--[Configuring Self Hosting](Tutorial-02-04-Configuring-Self-Hosting)--we'll add this code to the Services.Host project.
+We won't do anything with these two files in this tutorial, but in the next tutorial, [Configuring Self Hosting](Tutorial-02-04-Configuring-Self-Hosting), we'll add this code to the Services.Host project.
 
 ## Adding the Code to the Visual Studio Projects
 
