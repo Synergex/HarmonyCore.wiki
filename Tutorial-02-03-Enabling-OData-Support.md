@@ -2,7 +2,7 @@
 
 # Enabling OData Support
 
-Before you can start really implementing your RESTful API by choosing to add various types of endpoints, etc., you first need to get various pieces of "scaffolding" code in place to support a basic OData environment.
+Before you can start really implementing your RESTful API by choosing to add various types of endpoints, etc., you must first get various pieces of "scaffolding" code in place to support a basic OData environment.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/l0xJBhOM35Y/0.jpg)](https://youtu.be/l0xJBhOM35Y)
 
@@ -12,7 +12,7 @@ Data-centric Harmony Core OData services rely heavily on the automatic generatio
 * Information about how to do certain things, which is predefined in various CodeGen template files.
 * Information on your goals and objectives for the service, which is specified using Harmony Core settings (set in the Harmony Core GUI tool).
 
-When designing Harmony Core, we defined various options that you can pick and choose from in order to produce a RESTful web service that meets your needs. Assuming that an appropriate repository is in place, you must provide two types of information:
+When designing Harmony Core, we defined various options you can pick and choose from to produce a RESTful web service that meets your needs. Assuming that a suitable repository is in place, you must provide two types of information:
 
 * Which repository (data) structures are to be exposed by the RESTful web service
 * Which Harmony Core options are to be used
@@ -27,9 +27,9 @@ You provide this information by setting options in the Harmony Core GUI tool.
    harmonycore gui
    ```
 
-   After briefly displaying a "Loading Solution" message, the Harmony Core GUI tool opens with five labels for the five tab-like screens in the tool: Solution, OData, Structures, Traditional Bridge, and Interfaces. (If you aren't in a directory that contains a solution, attempting to open the GUI tool will cause a "Load error".)
+   After briefly displaying a `Loading Solution` message, the Harmony Core GUI tool opens with five labels for the five tab-like screens in the tool: `Solution`, `OData`, `Structures`, `Traditional Bridge`, and `Interfaces`. (Note that if you aren't in a directory that contains a solution, attempting to open the GUI tool will cause a load error.)
 
-2. Click "Structures". This is where you specify the names of the repository structures associated with the data that you want your RESTful web services to expose.
+2. Click `Structures`. This is where you specify the names of the repository structures associated with the data that you want your RESTful web services to expose.
 
 ![The Structures screen](images/StructuresScreen.png)
 
@@ -43,7 +43,7 @@ You provide this information by setting options in the Harmony Core GUI tool.
 
 Note that Harmony Core is making several assumptions about the state of the repository:
 
-* It assumes that your data structures have meaningful names--in other words, names that make sense to use in the URLs of a RESTful web service. For example, the name CUSTOMERS will probably work reasonably well because it is relatively obvious what the name refers to, whereas CTMMST is not so obvious.
+* It assumes your data structures have meaningful names--in other words, names that make sense to use in the URLs of a RESTful web service. For example, the name CUSTOMERS will probably work reasonably well because it is relatively obvious what the name refers to, whereas CTMMST is not so obvious.
 
 * It assumes that each structure is assigned to exactly one file definition and that the name of that file definition is the same as the name of the structure.
 
@@ -51,27 +51,29 @@ If these assumptions are correct, as indeed they are for the Harmony Core sample
 
 ## Code Generation Options
 
-The Harmony Core GUI tool includes various OData options that determine which source files are generated, which CodeGen templates they are generated from, and in some cases what code is generated within those files. Some of these options are on the OData tab (you'll need to scroll down to see all the options available on this tab):
+The Harmony Core GUI tool includes various OData options that determine which source files are generated, which CodeGen templates they are generated from, and in some cases what code is generated within those files. Some of these options are on the `OData` screen (you'll need to scroll down to see all the options available on this screen):
 
 ![Options on the OData tab](images/OdataOptions.png)
 
-Other options are specific to a structure. These can be accessed by selecting a structure on the Structures tab. For example, in the following, the options in the right-hand pane of the Structures screen are for the Items structure, which is selected in the left-hand pane:
+Other options are specific to a structure. These can be accessed by selecting a structure on this screen. For example, in the following, the options in the right-hand pane are for the ITEMS structure, which is selected in the left-hand pane:
 
 ![Structure-specific options](images/StructureOptions.png)
 
-To create the basic files needed for our web service, we'll need to enable code generation for models, controls, and a few other files needed to run the service and access data.
+To create the basic files needed for our web service, we'll need to enable code generation for models, controls, and some files needed to run the service and access data:
 
-4. On the Structures screen of the Harmony Core GUI tool, select CUSTOMERS in the left pane and then double-click the "Enabled generators" option in the right-hand pane. A screen will open listing the available generators. Select the following to enable these code generators:
-   ODataGenerator
-   ModelGenerator
-   EFCoreGenerator
+4. On the `Structures` screen of the Harmony Core GUI tool, select CUSTOMERS in the left pane and then double-click the "Enabled generators" option in the right-hand pane. A screen will open listing the available generators. Select the following:
+
+   * ODataGenerator
+   * ModelGenerator
+   * EFCoreGenerator
+
 The screen should look like this when these are selected (enabled generators have checkmarks):
 
 ![Enabled generators](images/EnabledGenerators.png)
 
 ## Generating the Initial Code
 
-5. Save the options you set in the Harmony Core GUI tool by selecting File > Save from the menu.
+5. Save the settings you made in the Harmony Core GUI tool by selecting File > Save from the menu.
 
 6. Then select CodeGen > Regen from the menu to generate code based on your settings.
 
@@ -83,16 +85,14 @@ When code generation is finished, you'll see a message like the following indica
 
 Code generation just generated 20 source files into four different locations:
 
-```
-Services.Models
-Services.Controllers
-Services
-Services.Host
-```
+* Services.Models
+* Services.Controllers
+* Services
+* Services.Host
 
 ### In the Services.Models Project Folder
 
-Five model classes were generated in this folder. These classes are used to "wrap" an instance of a Synergy record in an OO way. One model class is produced for each of the repository structures selected for processing.
+Five model classes were generated in this folder. These classes are used to "wrap" an instance of a Synergy record in an OO way. One model class is produced for each of the repository structures selected for processing:
 
 * Customer.dbl
 * Item.dbl
@@ -100,7 +100,7 @@ Five model classes were generated in this folder. These classes are used to "wra
 * OrderItem.dbl
 * Vendor.dbl
 
-Five metadata classes were generated in this folder. These classes provide additional information about the model classes, as well as things like keys and relationships to the Harmony Core environment. One metadata class is produced for each of the repository structures selected for processing.
+Five metadata classes were generated in this folder. These classes provide additional information about the model classes, as well as items such as keys and relationships to the Harmony Core environment. One metadata class is produced for each of the repository structures selected for processing:
 
 * CustomerMetaData.dbl
 * ItemMetaData.dbl
@@ -108,13 +108,13 @@ Five metadata classes were generated in this folder. These classes provide addit
 * OrderItemMetaData.dbl
 * VendorMetaData.dbl
 
-Additionally, a DbContext class was generated in this folder. This class represents the available data, and is used by code elsewhere in the service to access data at runtime.
+Additionally, a `DbContext` class was generated in this folder. This class represents the available data and is used by code elsewhere in the service to access data at runtime.
 
 * DbContext.dbl
 
 ### In the Services.Controllers Project Folder
 
-Five controller classes were generated in the Services.Controllers folder. These web service controllers expose web service endpoints to consumers of the service. Initially these controllers don't have any functionality because no endpoint types have been selected yet. One controller class is produced for each of the repository structures selected for processing.
+Five controller classes were generated in the Services.Controllers folder. These web service controllers expose endpoints to consumers of the service. Initially these controllers don't have any functionality because no endpoint types have been selected yet. One controller class is produced for each of the repository structures selected for processing:
 
 * CustomersController.dbl
 * ItemsController.dbl
@@ -127,27 +127,27 @@ Five controller classes were generated in the Services.Controllers folder. These
 An EDM builder class was generated in this folder. This class builds an `Entity Data Model` for use by the Synergy EF Core provider that is used to access the data.
 * EdmBuilder.dbl
 
-A startup class was generated in this folder. This class contains code to configure the ASP.NET, OData, and EF Core environments at service startup.
+A `Startup` class was generated in this folder. This class contains code to configure the ASP.NET, OData, and EF Core environments at service startup.
 * Startup.dbl
 
 ### In the Services.Host Folder
 
-Two classes were generated in this folder. These classes contain code for the self-hosting program.
+Two classes were generated in this folder. These classes contain code for the self-hosting program:
 
 * SelfHost.dbl
 * SelfHostEnvironment.dbl
 
-We won't do anything with these two files in this tutorial, but in the next tutorial ([Configuring Self Hosting](Tutorial-02-04-Configuring-Self-Hosting)), we'll add this code to the Services.Host project.
+We won't do anything with these two files in this tutorial, but in the next tutorial--[Configuring Self Hosting](Tutorial-02-04-Configuring-Self-Hosting)--we'll add this code to the Services.Host project.
 
 ## Adding the Code to the Visual Studio Projects
 
 The next step is to add the source files that were just generated to the various Visual Studio projects:
 
-7. In Solution Explorer, right-click on the `Services` project and select `Add > Existing Item`. Then, in the "Add Existing Items" window, navigate to the Services project folder, select the `EdmBuilder.dbl` and `Startup.dbl` source files, and click the `Add` button.
+7. In Solution Explorer, right-click on the Services project and select `Add > Existing Item`. Then, in the "Add Existing Items" window, navigate to the Services project folder, select the `EdmBuilder.dbl` and `Startup.dbl` source files, and click the `Add` button.
 
 8. Repeat the process for the Services.Controllers project, adding the five new source files, the names of which all end with `Controller.dbl`.
 
-9. Repeat the process for the Services.Models project, adding eleven new source files--i.e., all the .dbl files except AppSettings.dbl, which is already in the project.
+9. Repeat the process for the Services.Models project, adding eleven new source files--i.e., all the `.dbl` files except `AppSettings.dbl`, which is already in the project.
 
 At this point, it would be a good idea to take a few minutes to review the code that was just added and start to become familiar with it.
 
