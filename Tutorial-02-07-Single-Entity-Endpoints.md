@@ -14,19 +14,19 @@ https://localhost:8086/odata/v1/Customers(CustomerNumber=1)
 
 ## Enabling Single Entity Endpoints
 
-To generate single entity endpoints (i.e., endpoints that expose a single entity by primary key), you must set the "Enable primary key endpoints" option:
+To generate single entity endpoints, you must set the `Enable primary key endpoints` option:
 
-1. In the Harmony Core GUI tool, go to the OData tab, and scroll down to "Enable primary key endpoints" and double-click that option.
+1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go the OData screen, scroll down to the `Enable test file creation` option, and double-click it.
 
-2. In the "Enter new value" screen, click the diamond icon to the right of "Enable primary key endpoints". (The diamond icon will change to a checkmark.) Then click OK.
+2. In the "Enter new value" screen, click the diamond icon to the right of `Enable test file creation`. (The diamond will change to a checkmark.) Then click OK.
 
 ## Generating the Code
 
-3. Save the setting you made by selecting File > Save from the menu of the Harmony Core GUI tool.
+3. Save the settings you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
 
-4. Regenerate code for your solution by selecting Codegen > Regen from the menu.
+4. Regenerate generated code for your solution by selecting `Codegen > Regen` from the menu.
 
-When code generation is finished, a message display listing the files that were generated. Click OK to close the message.
+When code generation is finished, a message will be displayed listing the files that were generated:
 
 ## What Changed
 
@@ -57,13 +57,13 @@ Notice that an `HttpGet` attribute decorates the method:
 {HttpGet("Customers(CustomerNumber={aCustomerNumber})")}
 ```
 
-In this case, the attribute specifies that a parameter named CustomerNumber must be provided in order to access the endpoint, so the URL will look something like this:
+In this case, the attribute specifies that a parameter named `CustomerNumber` must be provided to access the endpoint, so the URL will look something like this:
 
 ```
 https://localhost:8086/odata/v1/Customers(CustomerNumber=aCustomerNumber)
 ```
 
-The method accepts a single parameter named aCustomerNumber, and you will notice that this corresponds to the value specified in the `HttpGet` attribute. This means that the value passed via the CustomerNumber parameter in the URL will be fed into the method by the corresponding method parameter.
+The method accepts a single parameter named `aCustomerNumber`, and you will notice that this corresponds to the value specified in the `HttpGet` attribute. This means that the value passed via the `CustomerNumber` parameter in the URL will be fed into the method by the corresponding method parameter.
 
 You will also notice that the method returns a customer entity (record) that matches that ID. This is signified by the return value of the method, in this case `@SingleResult<Customer>`.
 
@@ -71,7 +71,7 @@ You will find similar code in all your other controller classes.
 
 ## Building the Code
 
-5. Select Build > Rebuild Solution from the Visual Studio menu.
+5. Select `Build > Rebuild Solution` from the Visual Studio menu.
 
 6. Check the Output window. You should see something like this:
 
@@ -87,9 +87,9 @@ You will find similar code in all your other controller classes.
 
 ## Testing the Feature
 
-7. In Visual Studio, press `F5` (Start Debugging) to start the self-hosting application.
+7. In Visual Studio, press F5 (`Start Debugging`) to start the self-hosting application.
 
-Once again you should see the console window appear, with the messages confirming that your service is running.
+Once again you should see the console window appear with a message confirming that your service is running.
 
 8. Open your browser and go to the API documentation page:
    * https://localhost:8086/swagger/index.html
@@ -104,7 +104,7 @@ You should see that the single entity endpoints are now documented:
 
 You should see a JSON response that includes the full record for the specified customer.
 
-10. You should also be able to do the same with the "single entity" endpoints for the other four entity types:
+10. Do the same with the single entity endpoints for the other four entity types:
 
     * https://localhost:8086/Items(ItemNumber=17)
     * https://localhost:8086/Orders(OrderNumber=143)
@@ -117,7 +117,7 @@ You should see a JSON response that includes the full record for the specified c
 
 ## Suppressing Single Entity Endpoints
 
-Enabling single entity endpoints adds endpoints to all your code-generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
+Enabling single entity endpoints adds endpoints to all your code-generated OData controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
 
 ***
 > Next topic: [OData Query Support](Tutorial-02-08-OData-Query-Support)
