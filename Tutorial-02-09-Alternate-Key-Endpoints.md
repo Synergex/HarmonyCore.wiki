@@ -89,6 +89,7 @@ You should be able to interact with the additional endpoints. The new functional
    * https://localhost:8086/odata/v1/Items(FlowerColor='white')
 
 10. Get all vendors with a payment terms code of '30':
+
    * https://localhost:8086/odata/v1/Vendors(PaymentTermsCode='30')
 
 ## Stop the Service
