@@ -6,19 +6,17 @@ The ability to expose and follow relations between entities when querying can be
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/FQ15h0yn6aM/0.jpg)](https://youtu.be/FQ15h0yn6aM)
 
-For example, the Harmony Core sample repository and data has customers, and each customer may have associated orders. Each order has one or more order line items, and each of those items refers to an inventory item, which is associated with a specific vendor.
-
-If enabled, the Harmony Core services allow you to traverse these relationships when constructing queries, the result being the return of hierarchical information from multiple tables.
+For example, the Harmony Core sample repository and data has customers, and each customer may have associated orders. Each order has one or more order line items, and each of those items refers to an inventory item, which is associated with a specific vendor. If enabled, the Harmony Core services allow you to traverse these relationships when constructing queries, the result being the return of hierarchical information from multiple tables.
 
 ## Navigation Properties
 
-The mechanism for traversing a data relationship is via `navigation properties`, which are properties that are added to each data model class to represent the relationship to some other data file. 
+The mechanism for traversing data relationships is navigation properties, which are properties that are added to each data model class to represent relationships to other data files. 
 
 To avoid naming collisions between the actual field properties and navigation properties, the name of each navigation property is prefixed with `REL_`, signifying a relation.
 
-Some navigation properties represent `one-to-one` relationships (e.g., each ITEM is related to a single VENDOR). Other navigation properties represent `one-to-many` relationships (e.g., each VENDOR may be related to any number of ITEMS).
+Some navigation properties represent *one-to-one* relationships (e.g., each ITEM is related to a single VENDOR). Other navigation properties represent *one-to-many* relationships (e.g., each VENDOR may be related to any number of ITEMS).
 
-For example, the CUSTOMERS structure has a one-to-many relationship to the ORDERS structure, with one customer having zero or more orders in the orders file. And there is one-to-one relationship from CUSTOMERS to ITEMS: a customer record contains the item code of the customer's favorite item. In this scenario, you will see two navigation properties added to the customer data object, like this:
+For example, the CUSTOMERS structure has a *one-to-many* relationship to the ORDERS structure, with one customer having zero or more orders in the orders file. And there is a *one-to-one* relationship from CUSTOMERS to ITEMS: a customer record contains the item code of the customer's favorite item. For these, you will see two navigation properties added to the customer data object:
 
 ```
 ;;; <summary>
@@ -42,7 +40,7 @@ To traverse data between two related data files, you use the navigation property
 https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders
 ```
 
-This URL would be used to return all the information for customer 1. And in addition to the properties that represent the data fields in the customer record, you will see an additional property named `REL_Orders` that will contain all the information for all of the orders associated with that company, like this:
+This URL returns all the information for customer 1. In addition to the properties that represent the data fields in the customer record, you will see an additional property named `REL_Orders` with all the information for all of the orders associated with that customer, like this:
 
 ```
 {
@@ -94,7 +92,7 @@ Of course, you can combine the use of `$expand` with the other OData operations 
 https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$select=CustomerNumber,Name&$expand=REL_Orders
 ```
 
-Which would result in data like this:
+Which results in this:
 
 ```
 {
@@ -128,13 +126,13 @@ Which would result in data like this:
     ...
 ```
 
-You could also use those same operations to constrain the data returned for each order. To do so, add a pair of parentheses immediately after the navigation property. Then use the OData operations within the parentheses, like this:
+You can also use those same operations to constrain the data returned for each order. To do so, add a pair of parentheses immediately after the navigation property. Then use the OData operations within the parentheses, like this:
 
 ```
 https://localhost:8086/odata/v1/customers(Customernumber=1)?$select=CustomerNumber,Name&$expand=REL_Orders($select=OrderNumber,CustomerReference)
 ```
 
-Which would result in data like this:
+Which results in this:
 
 ```
 {
@@ -162,7 +160,7 @@ It is also possible to expand multiple relations at the same level, and here is 
 https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders,REL_Item
 ```
 
-And you can also expand multiple hierarchical relationships. This example retrieves data from five separate files:
+And you can expand multiple hierarchical relationships. This example retrieves data from five separate files:
 
 ```
 https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders($expand=REL_OrderItems($expand=REL_Item($expand=REL_Vendor)))
@@ -170,37 +168,35 @@ https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders($
 
 ## Enabling Relation Expansion
 
-To enable the ability to traverse data relationships, you must set the "Enable OData relations" option:
+To enable the ability to traverse data relationships, you must set the `Enable OData relations` option:
 
-1. In the Harmony Core GUI tool, go to the OData tab, and scroll down to "Enable OData relations" and double-click that option.
+1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go to the OData screen, scroll down to the `Enable OData relations` option, and double-click it.
 
-2. In the "Enter new value" screen, click the diamond icon to the right of "Enable OData relations". (The diamond icon will change to a checkmark.) Then click OK.
+2. In the "Enter new value" screen, click the diamond icon to the right of `Enable OData relations`. (The diamond will change to a checkmark.) Then click OK.
 
 ## Generating the Code
 
-3. Save the setting you made by selecting File > Save from the menu of the Harmony Core GUI tool.
+3. Save the settings you made by selecting File > Save from the menu of the Harmony Core GUI tool.
 
-4. Regenerate code for your solution by selecting Codegen > Regen from the menu.
-
-5. When code generation is finished, a message display listing the files that were generated. Click OK to close the message.
+4. Regenerate generated code for your solution by selecting Codegen > Regen from the menu. When code generation is finished, a message display listing the files that were generated. Click OK to close the message.
 
 ## What Changed
 
 Enabling this option does not cause any additional source files to be generated. Rather is causes additional code to be generated into several existing source files, as follows:
 
-* Additional `navigation properties` are added to data model classes to represent relationships to other classes (structures). Some of these properties are defined as collections of entities (representing one-to-many relationships) while others are defined as individual entities (representing one-to-one relationships).
+* Additional navigation properties are added to data model classes to represent relationships to other classes (structures). Some of these properties are defined as collections of entities (representing one-to-many relationships) while others are defined as individual entities (representing one-to-one relationships).
 
 * Additional code is added to the data model metadata classes to declare the presence of the new navigation properties and to initialize them when new data objects are created.
 
-* A new OData option (`builder.Expand()`) is added to the OData configuration code in the Startup class.
+* A new OData option (`builder.Expand()`) is added to the OData configuration code in the `Startup` class.
 
 * Additional parameter options (support for `$expand`) are added to the [API documentation](Tutorial-02-06-API-Documentation) for various operations.
 
 ## Building the Code
 
-6. Select `Build > Rebuild Solution` from the Visual Studio menu.
+5. Select `Build > Rebuild Solution` from the Visual Studio menu.
 
-7. Check the `Output` window, you should see something like this:
+6. Check the Output window, you should see something like this:
 
    ```
    1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
@@ -214,23 +210,22 @@ Enabling this option does not cause any additional source files to be generated.
 
 ## Testing the New Functionality
 
-8. In Visual Studio, press `F5` (Start Debugging) to start the self-hosting application.
-Once again you should see the console window appear with the messages confirming that your service is running.
+7. In Visual Studio, press F5 (`Start Debugging`) to start the self-hosting application. You should see the console window appear with the messages confirming that your service is running.
 
-If you are working with the Harmony Core sample repository and data, these are some of the additional operations that should now be available:
+If you are working with the Harmony Core sample repository and data, you should also be able to do the following:
 
-9. Get customer 1 along with the name of their favorite item.
+8. Get customer 1 along with the name of their favorite item:
     * https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Item($select=CommonName)
 
-10. Get customer 1 along with all associated orders.
+9. Get customer 1 along with all associated orders:
     * https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders
 
-11. Get customer 1 along with all of their orders, and all items for each order.
+10. Get customer 1 along with all of their orders, and all items for each order:
     * https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders($expand=REL_OrderItems)
 
 ## Stop the Service
 
-12. When you are done with your testing, stop the self-hosting application.
+11. When you are done testing, stop the self-hosting application.
 
 ***
 > Next topic: [Postman Tests](Tutorial-02-12-Postman-Tests)
