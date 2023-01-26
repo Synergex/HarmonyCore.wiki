@@ -2,7 +2,7 @@
 
 # Entity Collection Endpoints
 
-Entity collection endpoints allow you to expose collections of entities, such as "all customers", "all orders", etc.
+Entity collection endpoints enable you to expose collections of entities, such as "all customers", "all orders", etc.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/g0xLvnWSemE/0.jpg)](https://youtu.be/g0xLvnWSemE)
 
@@ -16,33 +16,33 @@ Your first reaction might be, "Why would I want to do that? I don't have a use c
 
 ## Enabling the Feature
 
-To generate endpoints that expose entity collections, you must set the "Enable collection endpoints" option. 
+To generate endpoints that expose entity collections, you must set the `Enable collection endpoints` option. 
 
-1. In the Harmony Core GUI tool, go to the OData tab, and scroll down to the "Enable collection endpoints" option. Double-click that option. 
+1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go the OData screen, scroll down to the `Enable test file creation` option, and double-click it.
 
-2. In the "Enter new value" screen, click the diamond icon to the right of "Enable collection endpoints". (The diamond icon will change to a checkmark.) Then click OK.
+2. In the "Enter new value" screen, click the diamond icon to the right of `Enable test file creation`. (The diamond will change to a checkmark.) Then click OK.
 
 ## Generating the Code
 
 3. Save the setting you made by selecting File > Save from the menu of the Harmony Core GUI tool.
 
-4. Regenerate code for your solution by selecting Codegen > Regen from the menu.
+4. Regenerate generated code for your solution by selecting `Codegen > Regen` from the menu.
 
-When code generation is finished, a message display listing the files that were generated. Click OK to close the message.
+When code generation is finished, a message will be displayed listing the files that were generated.
 
 ## What Changed
 
 Enabling this feature causes a GET method to be generated in each of your controller classes. Let's see what this method looks like in `Services.Controllers\CustomersController.dbl`.
 
-5. In Solution Explorer, double click on `Services.Controllers\CustomersController.dbl` to open the file in the editor, and then scroll down to the GetCustomers method declaration. The method accepts no parameters and returns a collection of all customers. You will find similar code in the other controllers.
+5. In Solution Explorer, double click on `Services.Controllers\CustomersController.dbl` to open the file in the editor, and then scroll down to the `GetCustomers` method declaration. The method accepts no parameters and returns a collection of all customers. You will find similar code in the other controllers.
 
-If you examine the GetCustomers method declaration, you will notice it is decorated with attributes that specify the way operations exposed by the controller are accessed. For example, the `{HttpGet("Customers")}` attribute specifies that this endpoint will be accessed by adding “Customers” to the base address of the service: 
+If you examine the `GetCustomers` method declaration, you will notice it is decorated with attributes that specify the way operations exposed by the controller are accessed. For example, the `{HttpGet("Customers")}` attribute specifies that this endpoint will be accessed by adding “Customers” to the base address of the service: 
 
 ```
 https://localhost:8086/odata/v1/Customers
 ```
 
-The other attributes for this method define the type of returned data (application/json), HTTP status codes to be returned, and the maximum depth for the $expand query option (4 levels).
+The other attributes for this method define the type of returned data (application/json), HTTP status codes to be returned, and the maximum depth for the `$expand` query option (4 levels).
 
 ```
 {HttpGet("Customers")}
@@ -108,16 +108,18 @@ This code (constructor, method, etc.) is not new. It was present prior to enabli
 
 ## Testing the Feature
 
-8. In Visual Studio, press `F5` (Start Debugging) to start the self-hosting application.
+8. In Visual Studio, press F5 (`Start Debugging`) to start the self-hosting application.
 
-Once again you should see the console window appear, with the messages confirming that your service is running.
+Once again you should see the console window appear, with a message confirming that your service is running.
 
-9. Go to the "all customers" endpoint:
+9. With your web browser, go to the "all customers" endpoint:
    * https://localhost:8086/odata/v1/Customers
 
-You should see a JSON response that includes the full record for all 38 customers in the sample customer data file. You should also be able to do the same with the "all entities" endpoints for the other four entity types:
+You should see a JSON response that includes the full record for all 38 customers in the sample customer data file. 
 
-10. You can also use the entity collection endpoints for all the other entity types:
+You should also be able to do the same with the "all entities" endpoints for the other four entity types:
+
+10. You can also use the entity collection endpoints for the other entity types:
 
     * https://localhost:8086/odata/v1/Items
     * https://localhost:8086/odata/v1/Orders
@@ -125,14 +127,14 @@ You should see a JSON response that includes the full record for all 38 customer
     * https://localhost:8086/odata/v1/Vendors
 
 The data returned by the Orders and OrderItems endpoints is relatively large and might take a few seconds to render in your browser. REST assured (pun intended), the Harmony Core service returned the data very quickly, but it takes your web browser a few seconds to deal with all that incoming data!
-f
+
 ## Stop the Service
 
-11. When you are done with your testing, stop the self-hosting application.
+11. When you are finished testing the endpoints, stop the self-hosting application.
 
 ## Suppressing Entity Collection Endpoints
 
-Enabling entity collection endpoints adds endpoints to all your code-generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
+Enabling collection endpoints adds endpoints to all your code-generated OData controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
 
 ***
 > Next topic: [API Documentation](Tutorial-02-06-API-Documentation)
