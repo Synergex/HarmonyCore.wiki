@@ -10,17 +10,17 @@ Some of these endpoints may result in a single entity being returned. For exampl
 
 ## Enabling Alternate Key Endpoints
 
-To generate endpoints that expose entities via alternate keys, you must set the "Enable alt endpoints" option:
+To generate endpoints that expose entities via alternate keys, you must set the `Enable alt endpoints` option:
 
-1. In the Harmony Core GUI tool, go to the OData tab, and scroll down to "Enable alt endpoints" and double-click that option.
+1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go the OData screen, scroll down to the `Enable alt endpoints` option, and double-click it.
 
-2. In the "Enter new value" screen, click the diamond icon to the right of "Enable alt endpoints". (The diamond icon will change to a checkmark.) Then click OK.
+2. In the "Enter new value" screen, click the diamond icon to the right of `Enable alt endpoints`. (The diamond will change to a checkmark.) Then click OK.
 
 ## Generating the Code
 
-3. Save the setting you made by selecting File > Save from the menu of the Harmony Core GUI tool.
+3. Save the settings you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
 
-4. Regenerate code for your solution by selecting Codegen > Regen from the menu.
+4. Regenerate generated code for your solution by selecting `Codegen > Regen` from the menu.
 
 When code generation is finished, a message display listing the files that were generated. Click OK to close the message.
 
@@ -60,9 +60,9 @@ endmethod
 
 ## Building the Code
 
-6. Select `Build > Rebuild Solution` from the Visual Studio menu.
+5. Select `Build > Rebuild Solution` from the Visual Studio menu.
 
-7. Check the `Output` window, you should see something like this:
+6. Check the Output window. You should see something like this:
 
    ```
    1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
@@ -76,28 +76,28 @@ endmethod
 
 ## Testing the New Functionality
 
-8. In Visual Studio, press F5 (Start Debugging) to start the self-hosting application.
+7. In Visual Studio, press F5 (`Start Debugging`) to start the self-hosting application.
 
 Once again you should see the console window appear with the messages confirming that your service is running.
 
-You should be able to interact with the additional endpoints. The new functionality comes in the form of additional GET methods in controllers. For example, if you are working with the Harmony Core sample repository and data, these are some of the additional operations that should now be available:
+You should be able to interact with the additional endpoints. The new functionality comes in the form of additional GET methods in controllers. For example, if you are working with the Harmony Core sample repository and data, these are some of the additional operations that should now be available.
 
-9. Get all customers in the state of Washington.
+8. Get all customers in the state of Washington:
    * https://localhost:8086/odata/v1/customers(State='WA')
 
-10. Get all items with white flowers.
-    * https://localhost:8086/odata/v1/Items(FlowerColor='white')
+9. Get all items with white flowers:
+   * https://localhost:8086/odata/v1/Items(FlowerColor='white')
 
-11. Get all vendors with a payment terms code of '30'.
-    * https://localhost:8086/odata/v1/Vendors(PaymentTermsCode='30')
+10. Get all vendors with a payment terms code of '30':
+   * https://localhost:8086/odata/v1/Vendors(PaymentTermsCode='30')
 
 ## Stop the Service
 
-12. When you are done with your testing, stop the self-hosting application.
+11. When you are done with your testing, stop the self-hosting application.
 
 ## Suppressing Alternate Key Endpoints
 
-Enabling alternate key endpoints adds endpoints to all of your code-generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
+Enabling alternate key endpoints adds endpoints to all your code-generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
 
 ***
 > Next topic: [Expanding Relations](Tutorial-02-11-Expanding-Relations)
