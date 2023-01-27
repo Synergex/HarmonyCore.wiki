@@ -138,7 +138,7 @@ Postman will again execute the request, wait for a response, parse the response,
 
 Notice that the primary key in the entity's body was set to the value passed in the request URL. Also notice that the HTTP response was `201 (Created)`, indicating that on this occasion the PUT operation resulted in a new entity being created.
 
-16. In the `Response` tab set, click on the `Headers` tab. You should see something like this:
+16. In the responser tab set, click on the `Headers` tab. You should see something like this:
 
 ![Post Response Headers](images/PostmanPutCreatedResponseHeaders.png)
 
