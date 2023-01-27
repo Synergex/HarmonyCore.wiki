@@ -64,13 +64,13 @@ The one line of code that was not removed from the procedure division in the abo
 
 You will find similar new code in the other controllers.
 
-If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests), a new POST request is added to the folder for each entity type, but you will need to import the newly generated tests into Postman. You'll do this in a subsequent step below.
+If you are generating [Postman tests](Tutorial-02-12-Postman-Tests), a new POST request is added to the folder for each entity type, but you will need to import the newly generated tests into Postman. You'll do this in a subsequent step below.
 
 ## Building the Code
 
-6. In Visual Studio, select `Build > Rebuild Solution` from the menu.
+5. In Visual Studio, select `Build > Rebuild Solution` from the menu.
 
-7. Check the Output window, you should see something like this:
+6. Check the Output window, you should see something like this:
 
    ```
    1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
@@ -84,25 +84,25 @@ If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests), a new POST 
 
 ## Testing the New Functionality
 
-8. In Visual Studio, press F5 (`Start Debugging`) to start the self-hosting application. Once again, you should see the console window appear with a message confirming that your service is running.
+7. In Visual Studio, press F5 (`Start Debugging`) to start the self-hosting application. Once again, you should see the console window appear with a message confirming that your service is running.
 
 It is not possible to test the functionality of the new endpoints using a web browser because the functionality to be tested involves issuing an HTTP POST request. Browsers can issue POST requests, but only via the use of an HTML form or some client-side JavaScript code. So you will need to use some other tool, and our tool of choice is Postman.
 
-9. Start Postman and close any request tabs that may be open.
+8. Start Postman and close any request tabs that may be open.
 
-10. Select `File > Import` from the Postman menu or click the `Import` button.
+9. Select `File > Import` from the Postman menu or click the `Import` button.
 
-11. In the Import dialog, click the `Choose Files` button, which opens the Open dialog.
+10. In the Import dialog, click the `Choose Files` button, which opens the Open dialog.
 
-12. Browse to your main solution folder, select the `PostManTests.postman_collection.json` file, and then click the `Open` button.
+11. Browse to your main solution folder, select the `PostManTests.postman_collection.json` file, and then click the `Open` button.
 
-13. On the Import Elements tab, click the `Import` button.
+12. On the Import Elements tab, click the `Import` button.
 
-14. In the COLLECTION EXISTS dialog, click the `Replace` button.
+13. In the COLLECTION EXISTS dialog, click the `Replace` button.
 
 Postman will now reload the tests in the "Harmony Core Sample API" collection. Notice that the total number of tests increases.
 
-15. Open the Customer Tests folder and select the `POST Create customer (auto assign key)` request.
+14. Open the Customer Tests folder and select the `POST Create customer (auto assign key)` request.
 
 Notice the following:
 
@@ -113,7 +113,7 @@ Notice the following:
 
 The JSON data includes a `CustomerNumber` property, but as mentioned earlier, this value will be discarded and replaced with a server-generated value. Remove the property from the data if you wish.
 
-16. Click the big blue `Send` button.
+15. Click the big blue `Send` button.
 
 Postman will execute the request and then wait for a response, parse the response, and display the details of the response in the UI. The response body should look something like this:
 
@@ -121,7 +121,7 @@ Postman will execute the request and then wait for a response, parse the respons
 
 Notice that the primary key of the entity created was set on the server side, likely to a value of 39. Remember that the data in the sample environment is reset to a known state each time you start the service, which you just did.
 
-17. In the response tab set, click on the `Headers` tab. You should see something like this:
+16. In the response tab set, click on the `Headers` tab. You should see something like this:
 
 ![Post Response Headers](images/PostmanPostResponseHeaders.png)
 
@@ -141,7 +141,7 @@ You should see that the GET endpoint was able to retrieve the entity you just cr
 
 ## Suppressing Create Endpoints
 
-Enabling create endpoints adds endpoints to all your code-generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
+Enabling create endpoints adds endpoints to all your code-generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [Structure-Specific Endpoint Control](Repository-Setup#structure-specific-endpoint-control).
 
 
 ***
