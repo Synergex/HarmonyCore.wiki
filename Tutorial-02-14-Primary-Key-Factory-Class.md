@@ -48,7 +48,7 @@ endnamespace
 
 When you started this tutorial, you created your development solution based on a project template named `harmonycore` that provides a pre-configured project hierarchy, but without any preexisting code. You may remember that there is also a project template named `harmonydemo` that provides a fully implemented environment and includes a preconfigured primary key factory class. To save some time, you will be copying that same class into your project.
 
-2. Select and copy all the following code:
+3. Select and copy all the following code:
 
 ```
 ;;*****************************************************************************
@@ -164,11 +164,11 @@ namespace Services
 endnamespace
 ```
 
-3. In Visual Studio, select all the code in the new source file that you recently added, and replace it with the code copied from this page.
+4. In Visual Studio, select all the code in the new source file that you recently added, and replace it with the code copied from this page.
 
-4. Save the changes to the source file.
+5. Save the changes to the source file.
 
-5. Right-click on the Services project, and select `Build`. Check the Output window to ensure that the build was successful.
+6. Right-click on the Services project, and select `Build`. Check the Output window to ensure that the build was successful.
 
 ```
 1>------ Build started: Project: Services, Configuration: Debug Any CPU ------
@@ -201,9 +201,9 @@ In order for the custom primary key factory to become available and active in th
 
 Harmony Core has many extensibility points, and one of the patterns that is frequently used to enable you to plug in custom code is the use of partial classes and partial methods. You will use one of those extensibility points now. Essentially what you are about to do is add some custom code into the `Startup.ConfigureServices` method, but without having to edit the source file that contains the actual method (`Startup.dbl`) because that file is code-generated. If you were to edit the actual file, your changes would be lost the next time that code is re-generated for the project. By providing the custom code in a partial method in a partial class, you overcome that problem.
 
-6. In the Visual Studio Solution Explorer, right-click on the Services project and select `Add > Class`.
+7. In the Visual Studio Solution Explorer, right-click on the Services project and select `Add > Class`.
 
-7. In the "Add New Item - Services" dialog, set the name of the new file to `StartupCustom.dbl`, and then click the `Add` button.
+8. In the "Add New Item - Services" dialog, set the name of the new file to `StartupCustom.dbl`, and then click the `Add` button.
 
 The new class should look like this:
 
@@ -223,17 +223,17 @@ The new class should look like this:
 
 Depending on what you need to do in your custom startup code, you may need to use classes from many and varied namespaces, just like the code in the main `Startup` class does. Because of this, it is generally best to start with the same collection of import statements that are used in the main part of the class.
 
-8. Open `Startup.dbl` and copy all the import statements from near to the top of the file.
+9. Open `Startup.dbl` and copy all the import statements from near to the top of the file.
 
-9. Switch back to `StartupCustom.dbl`, select any existing import statements, and replace them with the import statements copied from the main class.
+10. Switch back to `StartupCustom.dbl`, select any existing import statements, and replace them with the import statements copied from the main class.
 
-10. Change the statement that declares the name of the class by adding the `partial` keyword, and change the name of the class to `Startup` like this:
+11. Change the statement that declares the name of the class by adding the `partial` keyword, and change the name of the class to `Startup` like this:
 
-   ```
-   public partial class Startup
-   ```
+    ```
+    public partial class Startup
+    ```
 
-11. Add the following code between the `class` and `endclass` statements to declare the partial method:
+12. Add the following code between the `class` and `endclass` statements to declare the partial method:
 
     ```
     partial method ConfigureServicesCustom, void
@@ -245,7 +245,7 @@ Depending on what you need to do in your custom startup code, you may need to us
 
 The final step is to tell Harmony Core about the existence of your custom primary key factory class so that it can start using it.
 
-12. Finally, add the following code to the new partial method that you recently added:
+13. Finally, add the following code to the new partial method that you recently added:
 
     ```
     services.AddScoped<IPrimaryKeyFactory,PrimaryKeyGenerator>()
@@ -315,9 +315,9 @@ The code in your source file should now look like this:
     endnamespace
     ```
 
-13. Save the changes to the source file.
+14. Save the changes to the source file.
 
-14. Right-click on the Services project and select `Build`. Check the Output window to ensure that the build was successful.
+15. Right-click on the Services project and select `Build`. Check the Output window to ensure that the build was successful.
 
    ```
    1>------ Build started: Project: Services, Configuration: Debug Any CPU ------
@@ -328,9 +328,9 @@ The code in your source file should now look like this:
 
 There is one final thing that you need to do before your primary key factory is complete, but this applies only to this sample environment. You would not want to do this in a production environment. The remaining task is to copy in a fresh copy of the "next available" data file each time the service starts. Remember that the code in the sample hosting environment does a similar thing for the actual entity data files.
 
-15. Once again, open the `StartupCustom.dbl` source file that you recently added to the Services project.
+16. Once again, open the `StartupCustom.dbl` source file that you recently added to the Services project.
 
-16. Add the following code to the procedure division of the existing `ConfigureServicesCustom` partial method.
+17. Add the following code to the procedure division of the existing `ConfigureServicesCustom` partial method.
 
     ```
     ;;Create a new parameter file
@@ -354,9 +354,9 @@ There is one final thing that you need to do before your primary key factory is 
     endtry
     ```
 
-17. Save the changes to the source file.
+18. Save the changes to the source file.
 
-18. Right-click on the Services project and select `Build`. Check the Output window to ensure that the build was successful.
+19. Right-click on the Services project and select `Build`. Check the Output window to ensure that the build was successful.
 
     ```
     1>------ Build started: Project: Services, Configuration: Debug Any CPU ------
