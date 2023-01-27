@@ -6,13 +6,13 @@ Create operations cause a new entity to be created and are invoked when a client
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/hCU-FZHkrf4/0.jpg)](https://youtu.be/hCU-FZHkrf4)
 
-When performing an HTTP POST, there are several requirements that the client must comply with in order for a new entity to be created. The client must
+When performing an HTTP POST, there are several requirements that the client must comply with in order for a new entity to be created: 
 
-* include in the body of the HTTP request the data representing the new entity, in JSON format, excluding primary key information, but including at least valid data for any other required fields.
+* The body of the HTTP request must include JSON data for the new entity, excluding primary key information, but including valid data for any other required fields.
 
-* include an HTTP request header named `Content-Type` that identifies the type of data being sent in the request body as being of type `application/json`.
+* An HTTP request header named `Content-Type` that identifies the type of data being sent in the request body as `application/json`.
 
-* include an HTTP request header named `Content-Length` that specifies the length of the data (in bytes) being sent in the request body. Note that some client tools, including Postman, will add this header automatically based on the data you pass.
+* An HTTP request header named `Content-Length` that specifies the length of the data (in bytes) being sent in the request body. Note that some client tools, including Postman, will automatically add this header based on the data you pass.
 
 If you need to create a new entity, but the client provides the primary key value for the new entity, use an [upsert operation](Tutorial-02-16-Adding-Upsert-Endpoints) instead.
 
