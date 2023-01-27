@@ -1,18 +1,18 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Creating a Primary Key Factory
+# Adding a Primary Key Factory
 
-If you want your service to support creating entities via `POST` operations to your main collection endpoints, where the primary key values for new entities are generated on the server-side, you must add a custom `primary key factory` class, and you must tell Harmony Core about the class.
+If you want your Harmony Core service to support creating entities via POST operations to your main collection endpoints, where the primary key values for new entities are generated on the server, you must add a custom primary key factory class, and you must tell Harmony Core about the class.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/eEPO5-BSRgM/0.jpg)](https://youtu.be/eEPO5-BSRgM)
 
-It is your job as a developer to provide whatever custom code is necessary to determine the appropriate primary key value for the entity being created. Frequently, as in the example that we will follow here, those primary key values are determined by reading the "next available" value from some application configuration file, but that is not a requirement.
+It is your job as a developer to provide whatever custom code is necessary to determine the appropriate primary key value for an entity being created. Frequently, as in the example that we will follow here, those primary key values are determined by reading the "next available" value from some application configuration file, but that is not a requirement.
 
 The Harmony Core framework provides most of the "plumbing" code to make all of this happen. That code is provided in a class named `Harmony.Core.FileIO.RecordPrimaryKeyFactory`. Your primary key factory method must inherit from that class and then provide a custom implementation for various methods.
 
 ## The Sample Environment
 
-The Harmony Core sample environment includes a file that provides "next available" key values for all entity types via a simple relative file that initially contains the following data:
+The Harmony Core sample environment provides "next available" key values for all entity types via a simple relative file that initially has the following data:
 
 ```
 Next customer number          000039
@@ -21,12 +21,12 @@ Next order number             004725
 Next item number              000122
 ```
 
-But this data file is provided as a text file. Later in this exercise you will add some custom code to copy the file to a relative file each time the service starts. This guarantees that, as with the actual sample data files, the values of all "next available" keys will be the same each and every time the service starts.
+But this data file is provided as a text file. Later in this exercise you will add custom code to copy the file to a relative file each time the service starts. This guarantees that, as with the actual sample data files, the values of all "next available" keys will be the same each time the service starts.
 
 ## Adding a Primary Key Factory Class
 
-1. In the Visual Studio Solution Explorer, right-click on the `Services` project and select `Add > Class`.
-2. In the `Add New Item - Services` dialog, set the name of the new file to `PrimaryKeyGenerator.dbl` then click the `Add` button.
+1. In Visual Studio Solution Explorer, right-click on the Services project and select `Add > Class`.
+2. In the `Add New Item - Services` dialog, set the name of the new file to `PrimaryKeyGenerator.dbl`. Then click the `Add` button.
 
 The new class should look like this:
 
@@ -46,9 +46,9 @@ endnamespace
 
 ## Copy in Example Code
 
-When you started this tutorial, you created your development solution based on a project template named `harmonycore` that provides a pre-configured project hierarchy, but without any preexisting code. You may remember that there is also a project template named `harmonydemo` that provides a fully-implemented environment and includes a preconfigured Primary Key Factory class. To save some time, you will be importing that same class into your project.
+When you started this tutorial, you created your development solution based on a project template named `harmonycore` that provides a pre-configured project hierarchy, but without any preexisting code. You may remember that there is also a project template named `harmonydemo` that provides a fully implemented environment and includes a preconfigured primary key factory class. To save some time, you will be copying that same class into your project.
 
-2. Select and copy all of the following code:
+2. Select and copy all the following code:
 
 ```
 ;;*****************************************************************************
@@ -58,7 +58,7 @@ When you started this tutorial, you created your development solution based on a
 ;; Description: Provides primary key values for create (POST) operations.
 ;;
 ;;*****************************************************************************
-;; THIS CODE WAS HAND CRAFTED
+;; THIS CODE WAS HANDCRAFTED
 ;;*****************************************************************************
 
 import System
@@ -164,11 +164,11 @@ namespace Services
 endnamespace
 ```
 
-3. In Visual Studio, select all of the code in the new source file that you recently added, and replace it with the code copied from this page.
+3. In Visual Studio, select all the code in the new source file that you recently added, and replace it with the code copied from this page.
 
 4. Save the changes to the source file.
 
-5. Right-click on the `Services` project, and select `Build`. Check the `Output` window to ensure that the build was successful.
+5. Right-click on the Services project, and select `Build`. Check the Output window to ensure that the build was successful.
 
 ```
 1>------ Build started: Project: Services, Configuration: Debug Any CPU ------
@@ -179,17 +179,13 @@ endnamespace
 
 Take a few minutes to examine the code that you just copied in, and try to understand how it works. Here are the basics:
 
-* This is a class called PrimaryKeyGenerator that inherits functionality from the Harmony Core base class Harmony.Core.FileIO.RecordPrimaryKeyFactory.
+* This is a class called `PrimaryKeyGenerator` that inherits functionality from the Harmony Core base class `Harmony.Core.FileIO.RecordPrimaryKeyFactory`.
 
 * Various private variables are declared to hold various values, including a channel number and the "next available" key values for our various entity types. In our sample environment, this information is stored in a relative file: `DAT:sysparams.ddf`.
 
-* A constructor method `PrimaryKeyGenerator` is used to receive an instance of an `IFileChannelManager`, which is a service that Harmony Core has made available via dependency injection and can be used to open channels to data files. After saving a reference to the IFileChannelManager for use later, the constructor then uses it to open the data file that contains the various "next key value" records. The "next available" fields are also initialized to known (zero in this case) values.
+* A constructor method `PrimaryKeyGenerator` is used to receive an instance of an `IFileChannelManager`, which is a service that Harmony Core has made available via dependency injection and can be used to open channels to data files. After saving a reference to the `IFileChannelManager` for use later, the constructor then uses it to open the data file that contains the various "next key value" records. The "next available" fields are also initialized to known (zero in this case) values.
 
-The class contains three other methods, all of which are `overrides` of methods in the base class that will be called by Harmony Core at specific times.
-
-Before we describe those times, it is important that you understand the lifetime of instances of the class that you are looking at. An instance of this class is created for each TRANSACTION that occurs in the Entity Framework provider. In the case of a simple POST operation, that will mean that an instance of the class will be created for each operation, and the transaction for that operation will then be either committed or rolled-back if there is a problem.
-
-But in other scenarios, perhaps in custom code endpoints that might be added to a service, it is possible that a transaction could be used to create many different records of different types, and in that case, a single instance of this class would be used to service all the operations within that transaction.
+The class has three other methods, all of which are overrides of methods in the base class that will be called by Harmony Core at specific times. However, before we describe those times, it is important that you understand the lifetime of instances of the class that you are looking at. An instance of this class is created for each transaction that occurs in the Entity Framework provider. In the case of a simple POST operation, that will mean that an instance of the class will be created for each operation, and the transaction for that operation will then be either committed or rolled-back if there is a problem. But in other scenarios, perhaps in custom code endpoints that might be added to a service, it is possible that a transaction could be used to create many different records of different types, and in that case, a single instance of this class would be used to service all the operations within that transaction.
 
 * The first override method is `IncrementKeyImplementation`. It is called whenever Harmony Core needs a primary key value for a new record being created via a POST operation. As you can see, the code receives a `DataObjectMetadataBase` object, which contains, amongst other things, the name of the repository structure that is associated with the record that is being created. The code uses this information to determine which "next available" record to read from the `DAT:sysparams.ddf` data file, reads that record, returns the "next available" number, and increments the value in memory. These updated values are not saved back to the data file until the end of the transaction, which is discussed below.
 
@@ -201,15 +197,13 @@ But in other scenarios, perhaps in custom code endpoints that might be added to 
 
 ## Making the Code Available as a Service
 
-In order for the custom Primary Key Factory to become available and active in the environment at runtime, it is necessary to provide some custom code that will be executed as your Harmony Core service starts up.
+In order for the custom primary key factory to become available and active in the environment at runtime, it is necessary to provide some custom code that will be executed as your Harmony Core service starts up.
 
-Harmony Core has many extensibility points, and one of the patterns that we frequently use to allow you to plug in custom code is to make use of `partial classes` and `partial methods`. You will use one of those extensibility points now. Essentially what you are about to do is add some custom code into the `Startup.ConfigureServices` method, but without having to edit the source file that contains the actual method (Startup.dbl) because that file is code-generated.
+Harmony Core has many extensibility points, and one of the patterns that is frequently used to enable you to plug in custom code is the use of partial classes and partial methods. You will use one of those extensibility points now. Essentially what you are about to do is add some custom code into the `Startup.ConfigureServices` method, but without having to edit the source file that contains the actual method (`Startup.dbl`) because that file is code-generated. If you were to edit the actual file, your changes would be lost the next time that code is re-generated for the project. By providing the custom code in a partial method in a partial class, you overcome that problem.
 
-If you were to edit the actual file, your changes would be lost the next time that code is re-generated for the project. By providing the custom code in a partial method in a partial class, you overcome that problem.
+6. In the Visual Studio Solution Explorer, right-click on the Services project and select `Add > Class`.
 
-6. In the Visual Studio Solution Explorer, right-click on the `Services` project and select `Add > Class`.
-
-7. In the `Add New Item - Services` dialog, set the name of the new file to `StartupCustom.dbl`, and then click the `Add` button.
+7. In the "Add New Item - Services" dialog, set the name of the new file to `StartupCustom.dbl`, and then click the `Add` button.
 
 The new class should look like this:
 
@@ -227,11 +221,11 @@ The new class should look like this:
    endnamespace
    ```
 
-Depending on what you need to do in your custom startup code, you may need to use classes from many and varied namespaces, just like the code in the main `Startup` class does. Because of this, it is generally best to start with the same collection of `import` statements that are used in the main part of the class.
+Depending on what you need to do in your custom startup code, you may need to use classes from many and varied namespaces, just like the code in the main `Startup` class does. Because of this, it is generally best to start with the same collection of import statements that are used in the main part of the class.
 
-8. Open `Startup.dbl` and copy all the 'import' statements from near to the top of the file.
+8. Open `Startup.dbl` and copy all the import statements from near to the top of the file.
 
-9. Switch back to `StartupCustom.dbl`, select any existing import statements, and replace them with the statements copied from the main class.
+9. Switch back to `StartupCustom.dbl`, select any existing import statements, and replace them with the import statements copied from the main class.
 
 10. Change the statement that declares the name of the class by adding the `partial` keyword, and change the name of the class to `Startup` like this:
 
@@ -239,7 +233,7 @@ Depending on what you need to do in your custom startup code, you may need to us
    public partial class Startup
    ```
 
-11. Add the following code between the class and endclass statements, to declare the partial method:
+11. Add the following code between the `class` and `endclass` statements to declare the partial method:
 
     ```
     partial method ConfigureServicesCustom, void
@@ -323,7 +317,7 @@ The code in your source file should now look like this:
 
 13. Save the changes to the source file.
 
-14. Right-click on the `Services` project and select `Build`. Check the `Output` window to ensure that the build was successful.
+14. Right-click on the Services project and select `Build`. Check the Output window to ensure that the build was successful.
 
    ```
    1>------ Build started: Project: Services, Configuration: Debug Any CPU ------
@@ -332,9 +326,9 @@ The code in your source file should now look like this:
 
 ## Adding Custom Code to Provide the Relative File
 
-There is one final thing that you need to do before your Primary Key Factory is complete, but this only applies to this sample environment. You would not want to do this in a production environment. The remaining task is to copy in a fresh copy of the "next available" data file each time the service starts. Remember that the code in the sample hosting environment does a similar thing for the actual entity data files.
+There is one final thing that you need to do before your primary key factory is complete, but this applies only to this sample environment. You would not want to do this in a production environment. The remaining task is to copy in a fresh copy of the "next available" data file each time the service starts. Remember that the code in the sample hosting environment does a similar thing for the actual entity data files.
 
-15. Once again, open the `StartupCustom.dbl` source file that you recently added to the `Services` project.
+15. Once again, open the `StartupCustom.dbl` source file that you recently added to the Services project.
 
 16. Add the following code to the procedure division of the existing `ConfigureServicesCustom` partial method.
 
@@ -362,7 +356,7 @@ There is one final thing that you need to do before your Primary Key Factory is 
 
 17. Save the changes to the source file.
 
-18. Right-click on the `Services` project and select `Build`. Check the `Output` window to ensure that the build was successful.
+18. Right-click on the Services project and select `Build`. Check the Output window to ensure that the build was successful.
 
     ```
     1>------ Build started: Project: Services, Configuration: Debug Any CPU ------
@@ -371,7 +365,7 @@ There is one final thing that you need to do before your Primary Key Factory is 
 
 ## Review
 
-Your service now includes a custom primary key factory class that is capable of generating appropriate primary key values for the five data files that are exposed by your service, and it is plugged in and ready for use whenever `POST` requests are received.
+Your service now includes a custom primary key factory class that is capable of generating primary key values for the five data files that are exposed by your service. And it is plugged in and ready for use whenever POST requests are received.
 
 ***
 > Next topic: [Adding Create Endpoints](Tutorial-02-15-Adding-Create-Endpoints)
