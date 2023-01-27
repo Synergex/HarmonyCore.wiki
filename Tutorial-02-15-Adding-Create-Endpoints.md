@@ -10,9 +10,9 @@ When performing an HTTP POST, there are several requirements that the client mus
 
 * The body of the HTTP request must include JSON data for the new entity, excluding primary key information, but including valid data for any other required fields.
 
-* An HTTP request header named `Content-Type` that identifies the type of data being sent in the request body as `application/json`.
+* The HTTP request must have a header named `Content-Type` that identifies the type of data being sent in the request body as `application/json`.
 
-* An HTTP request header named `Content-Length` that specifies the length of the data (in bytes) being sent in the request body. Note that some client tools, including Postman, will automatically add this header based on the data you pass.
+* The HTTP request must have a header named `Content-Length` that specifies the length of the data (in bytes) being sent in the request body. Note that some client tools, including Postman, will automatically add this header based on the data you pass.
 
 If you need to create a new entity, but the client provides the primary key value for the new entity, use an [upsert operation](Tutorial-02-16-Adding-Upsert-Endpoints) instead.
 
