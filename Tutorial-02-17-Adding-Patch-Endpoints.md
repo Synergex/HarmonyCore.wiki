@@ -76,7 +76,7 @@ The little bit of code that we left in the procedure division in the example abo
 
 You will find similar new code in the other controllers.
 
-If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests), a new PATCH request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. The instructions will walk you through doing this later.
+If you are generating [Postman tests](Tutorial-02-12-Postman-Tests), a new PATCH request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. The instructions will walk you through doing this later.
 
 ## Building the Code
 
