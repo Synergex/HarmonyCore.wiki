@@ -2,43 +2,27 @@
 
 # Adding Delete Endpoints
 
-When enabled, deleting an entity is one of the simplest operations, because all that is required is an `HTTP DELETE` method to be executed against a specific entity endpoint; no data is required in the request body, and no additional HTTP headers are required.
+When enabled, deleting an entity is one of the simplest operations, because all that is required is an HTTP DELETE method to be executed against a specific entity endpoint. No data is required in the request body, and no additional HTTP headers are required.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/1bOlb5h1t_I/0.jpg)](https://youtu.be/1bOlb5h1t_I)
 
 ## Enabling Delete Endpoints
 
-To generate endpoints that allow clients to delete entities via `HTTP DELETE` operations, you must enable the `ENABLE_DELETE` option:
+To generate endpoints that allow clients to delete entities via HTTP DELETE operations, you must set the `Enable DELETE endpoints` option:
 
-1. Edit `regen.bat` and remove the rem comment from the beginning of the line, like this:
+1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go to the OData screen, scroll down to the `Enable DELETE endpoints` option, and double-click it.
 
-   ```
-   set ENABLE_DELETE=-define ENABLE_DELETE
-   ```
+2. In the "Enter new value" screen, click the diamond icon to the right of `Enable DELETE endpoints`. (The diamond will change to a checkmark.) Then click OK.
 
 ## Generating the Code
 
-2. Save your changes to `regen.bat`.
+3. Save the settings you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
 
-3. If you don't already have a command prompt open in the solution folder, use the `Tools > Command Prompt (x64)` menu option to open a Windows command prompt and type the following command:
-
-   ```
-   cd ..
-   ```
-
-4. Type the following command to regenerate your code:
-
-   ```
-   regen
-   ```
-
-As the batch file executes, you will see various messages confirming which source files are being generated.
-
-5. Look for the word `DONE` to indicate that all code generation tasks completed successfully.
+4. Regenerate generated code for your solution by selecting `Codegen > Regen` from the menu. When code generation is finished, a message displays listing the files that were generated. Click OK to close the message.
 
 ## What Changed
 
-Enabling the `ENABLE_DELETE` option causes an additional endpoint method to be added to each of the generated OData controller classes. The new method looks something like this:
+Enabling the `Enable DELETE endpoints` option causes an additional endpoint method to be added to each of the generated OData controller classes. The new method looks like this:
 
 ```
         {HttpDelete("Customers(CustomerNumber={aCustomerNumber})")}
@@ -70,23 +54,25 @@ Enabling the `ENABLE_DELETE` option causes an additional endpoint method to be a
 
 ```
 
-The sample code above was taken from `CustomersController.dbl`, and as you can see, the code accepts a single parameter, which is the primary key value for the entity to be deleted.
+The sample code above was taken from `CustomersController.dbl`. And as you can see, the code accepts a single parameter, which is the primary key value for the entity to be deleted.
 
-Note that the parameter is decorated with an attribute `{FromODataUri}`, indicating that the data must be provided via a URL parameter of the HTTP request.
+Note the following:
 
-If the entities primary key included multiple segments, additional parameters would be present.
+* The parameter is decorated with an attribute `{FromODataUri}`, indicating that the data must be provided via a URL parameter of the HTTP request.
 
-Notice that on successful completion the code returns a value of `NoContent()`, which will result in an `HTTP 204 No Content` response to the client.
+* If the entities primary key included multiple segments, additional parameters would be present.
 
-You will find similar new code in all of your other controllers.
+* On successful completion, the code returns a value of `NoContent()`, which will result in an `HTTP 204 No Content` response to the client.
 
-If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests), a new DELETE request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. The instructions will walk you through doing this later.
+You will find similar new code in the other controllers.
+
+If you are generating [Postman tests](Tutorial-02-12-Postman-Tests), a new DELETE request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. You'll do this in a subsequent step below.
 
 ## Building the Code
 
-6. Select `Build > Rebuild Solution` from the Visual Studio menu.
+5. In Visual Studio, select `Build > Rebuild Solution` from the menu.
 
-7. Check the `Output` window. You should see something like this:
+6. Check the Output window. You should see something like this:
 
    ```
    1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
@@ -100,46 +86,44 @@ If you are generating [Postman Tests](Tutorial-02-12-Postman-Tests), a new DELET
 
 ## Testing the New Functionality
 
-8. In Visual Studio, press `F5` (Start Debugging) to start the self-hosting application. Once again, you should see the console window appear with the messages confirming that your service is running.
+7. In Visual Studio, press F5 (`Start Debugging`) to start the self-hosting application. Once again, you should see the console window appear with the messages confirming that your service is running.
 
-It is not possible to test the functionality of the new endpoints using a web browser because the functionality to be tested involves issuing an HTTP DELETE request. Our tool of choice for issuing `PATCH` requests is Postman.
+It is not possible to test the functionality of the new endpoints using a web browser because the functionality to be tested involves issuing an HTTP DELETE request. Our tool of choice for issuing PATCH requests is Postman.
 
-9. Start `Postman` and close any request tabs that may be open.
+8. Start Postman and close any request tabs that may be open.
 
-10. Select `File > Import` from the Postman menu.
+9. Select `File > Import` from the Postman menu or click the `Import` button.
 
-11. In the `IMPORT` dialog, click the `Choose Files` button.
+10. In the Import dialog, click the `Choose Files` button, which opens the Open dialog.
 
-12. Browse to your main solution folder, select the `PostManTests.postman_collection.json` file, and then click the `Open` button.
+11. Browse to your main solution folder, select the `PostManTests.postman_collection.json` file, and then click the `Open` button.
 
-13. Back in the `IMPORT` dialog, click the `Import` button.
+12. On the Import Elements tab, click the `Import` button.
 
-14. In the `COLLECTION EXISTS` dialog, click the `Replace` button.
+13. In the COLLECTION EXISTS dialog, click the `Replace` button.
 
-Postman will now reload the tests in the `Harmony Core Sample API` collection. Notice that the total number of tests increases.
+Postman will now reload the tests in the "Harmony Core Sample API" collection. Notice that the total number of tests increases.
 
-15. Open the `Customer Tests` folder and select the `DEL Delete customer` request.
+14. Open the `Customer Tests` folder and select the `DEL Delete customer` request.
 
-You will notice that:
+Notice the following:
 
-* The HTTP method is set to `DELETE`.
+* The HTTP method is set to DELETE.
 * The URL is set to `{{ServerBaseUri}}/{{ODataPath}}/v{{ApiVersion}}/Customers(CustomerNumber=123)`
 
-16. Change the value of the `CustomerNumber` parameter in the URL to `1`, and then click the big blue `Send` button.
+15. Change the value of the `CustomerNumber` parameter in the URL to 1, and then click the big blue `Send` button. You should see a `204 No Content` response, indicating that the entity was deleted.
 
-You should see a `204 No Content` response, indicating that the entity was deleted.
-
-17. Click the big blue `Send` button again.
+16. Click the blue `Send` button again.
 
 Now you should see a `404 Not Found` response because you are trying to delete an entity that has already been deleted!
 
 ## Stop the Service
 
-18. When you are done with your testing, stop the self-hosting application.
+17. When you are done testing, stop the self-hosting application.
 
 ## Suppressing Delete Endpoints
 
-Enabling delete endpoints adds endpoints to all of your code-generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
+Enabling delete endpoints adds endpoints to all your code-generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [Structure-Specific Endpoint Control](Repository-Setup#structure-specific-endpoint-control).
 
 ***
 > Next topic: [Basic Service Tutorial Review](Basic-Service-Tutorial-Review)
