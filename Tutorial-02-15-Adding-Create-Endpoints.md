@@ -32,7 +32,7 @@ To generate endpoints that allow clients to create new entities via POST operati
 
 3. Save the settings you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
 
-4. Regenerate generated code for your solution by selecting `Codegen > Regen` from the menu. When code generation is finished, a message display listing the files that were generated. Click OK to close the message.
+4. Regenerate generated code for your solution by selecting `Codegen > Regen` from the menu. When code generation is finished, a message displays listing the files that were generated. Click OK to close the message.
 
 ## What Changed
 
