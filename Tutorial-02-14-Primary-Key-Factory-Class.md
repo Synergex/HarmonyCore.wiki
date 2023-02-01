@@ -6,13 +6,13 @@ If you want your Harmony Core service to support creating entities via POST oper
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/eEPO5-BSRgM/0.jpg)](https://youtu.be/eEPO5-BSRgM)
 
-It is your job as a developer to provide whatever custom code is necessary to determine the appropriate primary key value for an entity being created. Frequently, as in the example that we will follow here, those primary key values are determined by reading the "next available" value from some application configuration file, but that is not a requirement.
+It is your job as a developer to provide whatever custom code is necessary to determine the appropriate primary key value for an entity being created. Frequently, as in the example that we will work with here, those primary key values are determined by reading the "next available" value from some application configuration file, but that is not a requirement.
 
 The Harmony Core framework provides most of the "plumbing" code to make all of this happen. That code is provided in a class named `Harmony.Core.FileIO.RecordPrimaryKeyFactory`. Your primary key factory method must inherit from that class and then provide a custom implementation for various methods.
 
 ## The Sample Environment
 
-The Harmony Core sample environment provides "next available" key values for all entity types via a simple relative file that initially has the following data:
+The Harmony Core sample environment provides "next available" key values for all entity types via a simple relative file. The following is the initial data for that file:
 
 ```
 Next customer number          000039
@@ -21,12 +21,12 @@ Next order number             004725
 Next item number              000122
 ```
 
-But this data file is provided as a text file. Later in this exercise you will add custom code to copy the file to a relative file each time the service starts. This guarantees that, as with the actual sample data files, the values of all "next available" keys will be the same each time the service starts.
+But this data is provided as a text file. Later in this exercise you will add custom code to copy the file to a relative file each time the service starts. This guarantees that, as with the actual sample data files, the values of all "next available" keys will be the same each time the service starts.
 
 ## Adding a Primary Key Factory Class
 
 1. In Visual Studio Solution Explorer, right-click on the Services project and select `Add > Class`.
-2. In the `Add New Item - Services` dialog, set the name of the new file to `PrimaryKeyGenerator.dbl`. Then click the `Add` button.
+2. In the "Add New Item - Services" dialog, set the name of the new file to `PrimaryKeyGenerator.dbl`. Then click the `Add` button.
 
 The new class should look like this:
 
@@ -44,7 +44,7 @@ namespace Services
 endnamespace
 ```
 
-## Copy in Example Code
+## Copying in Example Code
 
 When you started this tutorial, you created your development solution based on a project template named `harmonycore` that provides a pre-configured project hierarchy, but without any preexisting code. You may remember that there is also a project template named `harmonydemo` that provides a fully implemented environment and includes a preconfigured primary key factory class. To save some time, you will be copying that same class into your project.
 
@@ -164,7 +164,7 @@ namespace Services
 endnamespace
 ```
 
-4. In Visual Studio, select all the code in the new source file that you recently added, and replace it with the code copied from this page.
+4. In Visual Studio, select all the code in the new source file that you just added, and replace it with the code copied from this page.
 
 5. Save the changes to the source file.
 
@@ -177,7 +177,7 @@ endnamespace
 
 ## Examining the Code
 
-Take a few minutes to examine the code that you just copied in, and try to understand how it works. Here are the basics:
+Take a few minutes to examine the code that you just copied in and try to understand how it works. Here are the basics:
 
 * This is a class called `PrimaryKeyGenerator` that inherits functionality from the Harmony Core base class `Harmony.Core.FileIO.RecordPrimaryKeyFactory`.
 
@@ -191,7 +191,7 @@ The class has three other methods, all of which are overrides of methods in the 
 
 * The next override method is `CommitImplementation`. It is called whenever the transaction that the instance is associated with is being committed. The code saves any "next available" values that have been incremented during the current transaction back to the `DAT:sysparams.ddf` data file, and then hands the channel to the file back to the channel manager service.
 
-* The final override method is `Abort`. It is called if the transaction that the instance is associated with is rolled back. All this code does is hand the channel to the data file back to the channel manager.
+* The final override method is `Abort`. It is called if the transaction that the instance is associated with is rolled back. All this code does is hand the data file channel back to the channel manager.
 
 **Note:** When a channel to a data file is handed back to the channel manager, the channel is not necessarily closed. Most likely it will be returned to a pool of available open channels that can be used again as needed to access the same file in the same mode.
 
