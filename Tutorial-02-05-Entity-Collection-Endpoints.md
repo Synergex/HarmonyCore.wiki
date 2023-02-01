@@ -28,13 +28,13 @@ To generate endpoints that expose entity collections, you must set the `Enable c
 
 4. Regenerate generated code for your solution by selecting `Codegen > Regen` from the menu.
 
-When code generation is finished, a message will be displayed listing the files that were generated.
+When code generation is finished, a message will list the files that were generated.
 
 ## What Changed
 
 Enabling this feature causes a GET method to be generated in each of your controller classes. Let's see what this method looks like in `Services.Controllers\CustomersController.dbl`.
 
-5. In Solution Explorer, double click on `Services.Controllers\CustomersController.dbl` to open the file in the editor, and then scroll down to the `GetCustomers` method declaration. The method accepts no parameters and returns a collection of all customers. You will find similar code in the other controllers.
+5. In Visual Studio Solution Explorer, double-click `Services.Controllers\CustomersController.dbl` to open the file in the editor, and then scroll down to the `GetCustomers` method declaration. The method accepts no parameters and returns a collection of all customers. You will find similar code in the other controllers.
 
 If you examine the `GetCustomers` method declaration, you will notice it is decorated with attributes that specify the way operations exposed by the controller are accessed. For example, the `{HttpGet("Customers")}` attribute specifies that this endpoint will be accessed by adding “Customers” to the base address of the service: 
 
@@ -119,8 +119,6 @@ You should see a JSON response that includes the full record for all 38 customer
 
 You should also be able to do the same with the "all entities" endpoints for the other four entity types:
 
-10. You can also use the entity collection endpoints for the other entity types:
-
     * https://localhost:8086/odata/v1/Items
     * https://localhost:8086/odata/v1/Orders
     * https://localhost:8086/odata/v1/OrderItems
@@ -130,11 +128,11 @@ The data returned by the Orders and OrderItems endpoints is relatively large and
 
 ## Stop the Service
 
-11. When you are finished testing the endpoints, stop the self-hosting application.
+10. When you are finished testing the endpoints, stop the self-hosting application.
 
 ## Suppressing Entity Collection Endpoints
 
-Enabling collection endpoints adds endpoints to all your code-generated OData controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
+Enabling collection endpoints adds endpoints to all your code-generated OData controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [Structure-Specific Endpoint Control](Repository-Setup#structure-specific-endpoint-control).
 
 ***
 > Next topic: [API Documentation](Tutorial-02-06-API-Documentation)
