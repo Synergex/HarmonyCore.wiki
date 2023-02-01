@@ -26,7 +26,7 @@ You should see the API documentation home page, which at this point in the tutor
 
 If you scroll down this page, you'll see there are section headings for each of the main entity types. And below those headings are colored lines that represent the endpoints that are available for the entity types.
 
-Currently, you'll see only two operations for each entity. One is a GET operation (e.g., /Items) to retrieve the entire collection of entities. The other is a GET operation for $count, which is not operational (Because we haven't set the `Enable collection count endpoints` option in the Harmony Core GUI tool).
+Currently, you'll see only two operations for each entity. One is a GET operation (e.g., /Items) to retrieve the entire collection of entities. The other is a GET operation for `$count`, which is not operational (because we haven't set the `Enable collection count endpoints` option in the Harmony Core GUI tool).
 
 3. Click the blue `GET` button immediately below `Customers`.
 
@@ -44,7 +44,7 @@ This causes the API documentation web app to issue an HTTP GET request to the en
 
 ![API Documentation Response](images/ApiDocsGetAllCustomersResponse.png)
 
-Under the Curl label, you'll see the CURL command you could use to make the same request from the command line. This is followed by the URL of the endpoint being accessed. Under that, you will see the actual response from the web service endpoint--HTTP 200 (OK) in this case--along with the data that was returned. And notice that at the lower right corner of the data window is a download button that enables you to download the raw data in a JSON file.
+Under the `Curl` label, you'll see the curl command you could use to make the same request from the command line. This is followed by the URL of the endpoint being accessed. And under that, you will see the actual response from the web service endpoint&mdash;HTTP 200 (OK) in this case&mdash;along with the data that was returned. Notice that at the lower right corner of the data window is a download button that enables you to download the raw data in a JSON file.
 
 Below the data, you can also see the HTTP response headers that were returned with the data.
 
