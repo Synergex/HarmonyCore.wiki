@@ -8,9 +8,9 @@ The term "upsert" is used to describe an operation where an entity is "UPdated" 
 
 In Harmony Core, as in many other RESTful web service implementations, an HTTP PUT operation is used to perform an upsert operation for an entity.
 
-When performing an HTTP PUT there are several requirements that the client must comply with in order for an entity to be upserted:
+When performing an HTTP PUT, there are several requirements that the client must comply with in order for an entity to be upserted:
 
-* The body of the HTTP request must include JSON data for the entity, including valid data for primary properties and any required fields.
+* The body of the HTTP request must include JSON data for the entity. This must include valid data for primary properties and any required fields.
 
 * The HTTP request must have a header named `Content-Type` that identifies the type of data being sent in the request body as `application/json`.
 
@@ -30,7 +30,7 @@ To generate endpoints that allow clients to upsert entities via HTTP PUT operati
 
 3. Save the settings you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
 
-4. Regenerate generated code for your solution by selecting `Codegen > Regen` from the menu. When code generation is finished, a message will display listing the files that were generated. Click OK to close the message.
+4. Generate code for your solution by selecting `Codegen > Regen` from the menu. When code generation is finished, a message lists the files that were generated. Click OK to close the message.
 
 ## What Changed
 
@@ -81,7 +81,7 @@ The little bit of code at the top of the procedure division shown above does two
 
 You will find similar new code in the other controllers.
 
-If you are generating [Postman tests](Tutorial-02-12-Postman-Tests) then a new PUT request is added to the folder for each entity type, but you will need to import the newly generated tests into Postman. You'll do this in a subsequent step below.
+If you are generating [Postman tests](Tutorial-02-12-Postman-Tests), a new PUT request is added to the folder for each entity type, but you will need to import the newly generated tests into Postman. You'll do this in a subsequent step.
 
 ## Building the Code
 
@@ -121,9 +121,9 @@ Postman will now re-load the tests in the "Harmony Core Sample API" collection. 
 
 14. Open the Customer Tests folder and select the `PUT Create or update customer` request.
 
-Notice the following:
+Note the following:
 
-* The HTTP method is set to `PUT`.
+* The HTTP method is set to PUT.
 * The URL is set to `{{ServerBaseUri}}/{{ODataPath}}/v{{ApiVersion}}/Customers(CustomerNumber=123)`.
 * If you click on the `Headers` tab, you will see that the `Content-Type` header is set to `application/json`.
 * If you click on the `Body` tab, you will see that the request contains JSON data for a sample customer.
@@ -138,7 +138,7 @@ Postman will again execute the request, wait for a response, parse the response,
 
 Notice that the primary key in the entity's body was set to the value passed in the request URL. Also notice that the HTTP response was `201 (Created)`, indicating that on this occasion the PUT operation resulted in a new entity being created.
 
-16. In the responser tab set, click on the `Headers` tab. You should see something like this:
+16. In the response tab set, click on the `Headers` tab. You should see something like this:
 
 ![Post Response Headers](images/PostmanPutCreatedResponseHeaders.png)
 
@@ -150,7 +150,7 @@ As with a POST operation, you will notice that the service returned a header nam
 
 You just re-executed the PUT operation for the same customer, so this time the operation resulted in an existing entity (the one you just created) being updated. Notice that the HTTP response this time is a `204 (No content)`. This response indicates a successful update to an existing entity. It is not necessary to return the data for the updated entity to the client, because the client just provided it to the server in the request!
 
-18. Click on the `GET Read Customer` request and make sure the parameter value in the URL is set to 123 before clicking the blue `Send` button.
+18. Click the `GET Read Customer` request and make sure the parameter value in the URL is set to 123 before clicking the blue `Send` button.
 
 You should see that the GET endpoint was able to retrieve the entity that you just created and updated.
 
