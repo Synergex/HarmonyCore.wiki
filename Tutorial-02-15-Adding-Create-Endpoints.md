@@ -8,7 +8,7 @@ Create operations cause a new entity to be created and are invoked when a client
 
 When performing an HTTP POST, there are several requirements that the client must comply with in order for a new entity to be created: 
 
-* The body of the HTTP request must include JSON data for the new entity, excluding primary key information, but including valid data for any other required fields.
+* The body of the HTTP request must include JSON data for the new entity. This must exclude primary key information, but include valid data for any other required fields.
 
 * The HTTP request must have a header named `Content-Type` that identifies the type of data being sent in the request body as `application/json`.
 
@@ -32,7 +32,7 @@ To generate endpoints that allow clients to create new entities via POST operati
 
 3. Save the settings you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
 
-4. Regenerate generated code for your solution by selecting `Codegen > Regen` from the menu. When code generation is finished, a message displays listing the files that were generated. Click OK to close the message.
+4. Generate code for your solution by selecting `Codegen > Regen` from the menu. When code generation is finished, a message lists the files that were generated. Click OK to close the message.
 
 ## What Changed
 
@@ -60,11 +60,11 @@ endmethod
 
 The sample code above was taken from `CustomersController.dbl`. As you can see, the code accepts a single `Customer` object that contains the data for the customer to be created. Notice that the `aCustomer` parameter is decorated with an attribute `{FromBody}`, indicating that the data must be provided via the body of the HTTP request.
 
-The one line of code that was not removed from the procedure division in the above example--`ModelState.Remove("CustomerNumber")`--ensures that any primary key value provided by the client is removed. Remember that with POST operations, the primary key will be provided by the custom [primary key factory class](Tutorial-02-14-Primary-Key-Factory-Class).
+The one line of code that was not removed from the procedure division in the above example&mdash;`ModelState.Remove("CustomerNumber")`&mdash;ensures that any primary key value provided by the client is removed. Remember that with POST operations, the primary key will be provided by the custom [primary key factory class](Tutorial-02-14-Primary-Key-Factory-Class).
 
 You will find similar new code in the other controllers.
 
-If you are generating [Postman tests](Tutorial-02-12-Postman-Tests), a new POST request is added to the folder for each entity type, but you will need to import the newly generated tests into Postman. You'll do this in a subsequent step below.
+If you are generating [Postman tests](Tutorial-02-12-Postman-Tests), a new POST request is added to the folder for each entity type, but you will need to import the newly generated tests into Postman. You'll do this in a subsequent step.
 
 ## Building the Code
 
@@ -106,14 +106,14 @@ Postman will now reload the tests in the "Harmony Core Sample API" collection. N
 
 Notice the following:
 
-* The HTTP method is set to `POST`.
+* The HTTP method is set to POST.
 * The URL is set to `{{ServerBaseUri}}/{{ODataPath}}/v{{ApiVersion}}/Customers`.
 * If you click on the `Headers` tab, you will see that the `Content-Type` header is set to `application/json`.
 * If you click on the `Body` tab, you will see that the request contains JSON data for a sample customer.
 
 The JSON data includes a `CustomerNumber` property, but as mentioned earlier, this value will be discarded and replaced with a server-generated value. Remove the property from the data if you wish.
 
-15. Click the big blue `Send` button.
+15. Click the blue `Send` button.
 
 Postman will execute the request and then wait for a response, parse the response, and display the details of the response in the UI. The response body should look something like this:
 
@@ -129,7 +129,7 @@ Notice that amongst the various HTTP headers that were returned by the service i
 
 17. Click the blue `Send` button again.
 
-You just created another new customer, and you should notice that the customer number was incremented again.
+You just created another new customer. Notice that the customer number was incremented again.
 
 18. Click the `GET Read Customer` request and change the parameter value in the URL to a value of 39. Then click the blue `Send` button.
 
@@ -137,7 +137,7 @@ You should see that the GET endpoint was able to retrieve the entity you just cr
 
 ## Stop the Service
 
-19. When you are done with your testing, stop the self-hosting application.
+19. When you are done testing, stop the self-hosting application.
 
 ## Suppressing Create Endpoints
 
