@@ -8,7 +8,7 @@ When enabled, deleting an entity is one of the simplest operations, because all 
 
 ## Enabling Delete Endpoints
 
-To generate endpoints that allow clients to delete entities via HTTP DELETE operations, you must set the `Enable DELETE endpoints` option:
+To generate endpoints that enable clients to delete entities via HTTP DELETE operations, you must set the `Enable DELETE endpoints` option:
 
 1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go to the OData screen, scroll down to the `Enable DELETE endpoints` option, and double-click it.
 
@@ -18,7 +18,7 @@ To generate endpoints that allow clients to delete entities via HTTP DELETE oper
 
 3. Save the settings you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
 
-4. Regenerate generated code for your solution by selecting `Codegen > Regen` from the menu. When code generation is finished, a message displays listing the files that were generated. Click OK to close the message.
+4. Generate code for your solution by selecting `Codegen > Regen` from the menu. When code generation is finished, a message lists the files that were generated. Click OK to close the message.
 
 ## What Changed
 
@@ -60,13 +60,13 @@ Note the following:
 
 * The parameter is decorated with an attribute `{FromODataUri}`, indicating that the data must be provided via a URL parameter of the HTTP request.
 
-* If the entities primary key included multiple segments, additional parameters would be present.
+* If the entity's primary key included multiple segments, additional parameters would be present.
 
 * On successful completion, the code returns a value of `NoContent()`, which will result in an `HTTP 204 No Content` response to the client.
 
 You will find similar new code in the other controllers.
 
-If you are generating [Postman tests](Tutorial-02-12-Postman-Tests), a new DELETE request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. You'll do this in a subsequent step below.
+If you are generating [Postman tests](Tutorial-02-12-Postman-Tests), a new DELETE request is added to the folder for each entity type, but you will need to re-import the newly generated tests into Postman. You'll do this in one of the steps below.
 
 ## Building the Code
 
@@ -88,7 +88,7 @@ If you are generating [Postman tests](Tutorial-02-12-Postman-Tests), a new DELET
 
 7. In Visual Studio, press F5 (`Start Debugging`) to start the self-hosting application. Once again, you should see the console window appear with the messages confirming that your service is running.
 
-It is not possible to test the functionality of the new endpoints using a web browser because the functionality to be tested involves issuing an HTTP DELETE request. Our tool of choice for issuing PATCH requests is Postman.
+It is not possible to test the functionality of the new endpoints using a web browser because the functionality to be tested involves issuing an HTTP DELETE request. Our tool of choice for issuing DELETE requests is Postman.
 
 8. Start Postman and close any request tabs that may be open.
 
@@ -106,12 +106,12 @@ Postman will now reload the tests in the "Harmony Core Sample API" collection. N
 
 14. Open the `Customer Tests` folder and select the `DEL Delete customer` request.
 
-Notice the following:
+Note the following:
 
 * The HTTP method is set to DELETE.
 * The URL is set to `{{ServerBaseUri}}/{{ODataPath}}/v{{ApiVersion}}/Customers(CustomerNumber=123)`
 
-15. Change the value of the `CustomerNumber` parameter in the URL to 1, and then click the big blue `Send` button. You should see a `204 No Content` response, indicating that the entity was deleted.
+15. Change the value of the `CustomerNumber` parameter in the URL to 1, and then click the blue `Send` button. You should see a `204 No Content` response, indicating that the entity was deleted.
 
 16. Click the blue `Send` button again.
 
