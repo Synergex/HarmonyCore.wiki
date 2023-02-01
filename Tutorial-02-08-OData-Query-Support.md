@@ -14,7 +14,7 @@ OData queries enable the consumers of a REST API to use
 * `$top` to constrain the number of entities returned.
 * `$skip` (in conjunction with `$top`) to access data "pages" with a size of their choosing.
 
-By using one or more of these capabilities, it is possible for client applications to focus in on exactly the data they need and to obtain that data with optimal performance--all without the developer of a service having to predict the needs of the consumers of the REST API.
+By using one or more of these capabilities, it is possible for client applications to focus in on exactly the data they need and to obtain that data with optimal performance&mdash;all without the developer of a service having to predict the needs of the consumers of the REST API.
 
 Without the capabilities of OData queries, a large-scale REST API might need hundreds of endpoints, with each endpoint designed for a specific use case. With OData queries, APIs typically expose significantly fewer endpoints and are therefore easier and faster to build and maintain and are less prone to errors.
 
@@ -32,9 +32,9 @@ In the Harmony Core environment, each of the query features mentioned above can 
 
 4. Save the settings you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
 
-5. Regenerate generated code for your solution by selecting `Codegen > Regen` from the menu.
+5. Regenerate code for your solution by selecting `Codegen > Regen` from the menu.
 
-When code generation is finished, a message will be displayed listing the files that were generated.
+When code generation is finished, a message will list the files that were generated.
 
 ## What Changed
 
@@ -45,7 +45,7 @@ The OData query options do not cause any additional files to be generated, but t
 
 ## Building the Code
 
-6. Select `Build > Rebuild Solution` from the Visual Studio menu.
+6. In Visual Studio, select `Build > Rebuild Solution` from the menu.
 
 7. Check the Output window, you should see something like this:
 
@@ -63,7 +63,7 @@ The OData query options do not cause any additional files to be generated, but t
 
 8. In Visual Studio, press F5 (`Start Debugging`) to start the self-hosting application.
 
-9. Try using `$select` with any GET query, and try using `$filter`, `$orderby`, `$top` and `$skip` with any endpoint that returns multiple entities. For example, if you are using the Harmony Core sample data and have the `Enable collection endpoints` option enabled, you should be able to use the following URLs:
+9. Try using `$select` with any GET query, and try using `$filter`, `$orderby`, `$top` and `$skip` with any endpoint that returns multiple entities. For example:
 
 * Get the customer number and name for customer 1:
   * https://localhost:8086/odata/v1/Customers(CustomerNumber=1)?$select=CustomerNumber,Name
