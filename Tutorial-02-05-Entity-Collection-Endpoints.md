@@ -24,7 +24,7 @@ To generate endpoints that expose entity collections, you must set the `Enable c
 
 ## Generating the Code
 
-3. Save the setting you made by selecting File > Save from the menu of the Harmony Core GUI tool.
+3. Save the setting you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
 
 4. Regenerate generated code for your solution by selecting `Codegen > Regen` from the menu.
 
