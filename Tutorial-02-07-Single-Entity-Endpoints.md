@@ -2,7 +2,7 @@
 
 # Single Entity Endpoints
 
-A single entity endpoint enables you to get a single instance of an entity via its primary key. For example, it enables you to get one customer, one order, etc.
+A "single entity" endpoint enables you to get a single instance of an entity via its primary key. For example, it enables you to get one customer, one order, etc.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/xS1x-QaUp7Q/0.jpg)](https://youtu.be/xS1x-QaUp7Q)
 
@@ -16,9 +16,9 @@ https://localhost:8086/odata/v1/Customers(CustomerNumber=1)
 
 To generate single entity endpoints, you must set the `Enable primary key endpoints` option:
 
-1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go the OData screen, scroll down to the `Enable test file creation` option, and double-click it.
+1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution and type `harmonycore gui`.) Then go the OData screen, scroll down to the `Enable primary key endpoints` option, and double-click it.
 
-2. In the "Enter new value" screen, click the diamond icon to the right of `Enable test file creation`. (The diamond will change to a checkmark.) Then click OK.
+2. In the "Enter new value" screen, click the diamond icon to the right of `Enable primary key endpoints`. (The diamond will change to a checkmark.) Then click OK.
 
 ## Generating the Code
 
@@ -26,11 +26,11 @@ To generate single entity endpoints, you must set the `Enable primary key endpoi
 
 4. Regenerate generated code for your solution by selecting `Codegen > Regen` from the menu.
 
-When code generation is finished, a message will be displayed listing the files that were generated:
+When code generation is finished, a message will be list the files that were generated.
 
 ## What Changed
 
-Enabling this option causes an additional GET method to be generated in each of your controller classes. Here is what the new method looks like in `Services.Controllers\CustomersController.dbl`.
+Enabling this option causes an additional GET method to be generated in each of your controller classes. Here is what the new method looks like in `Services.Controllers\CustomersController.dbl`:
 
 ```
 {HttpGet("Customers(CustomerNumber={aCustomerNumber})")}
@@ -51,7 +51,7 @@ proc
 endmethod
 ```
 
-Notice that an `HttpGet` attribute decorates the method:
+Notice that the method is decorated with an `HttpGet` attribute:
 
 ```
 {HttpGet("Customers(CustomerNumber={aCustomerNumber})")}
@@ -67,7 +67,7 @@ The method accepts a single parameter named `aCustomerNumber`, and you will noti
 
 You will also notice that the method returns a customer entity (record) that matches that ID. This is signified by the return value of the method, in this case `@SingleResult<Customer>`.
 
-You will find similar code in all your other controller classes.
+You will find similar code in the other controller classes.
 
 ## Building the Code
 
@@ -117,7 +117,7 @@ You should see a JSON response that includes the full record for the specified c
 
 ## Suppressing Single Entity Endpoints
 
-Enabling single entity endpoints adds endpoints to all your code-generated OData controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [structure specific endpoint control](Repository-Setup#structure-specific-endpoint-control).
+Enabling single entity endpoints adds endpoints to all your code-generated OData controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [Structure-Specific Endpoint Control](Repository-Setup#structure-specific-endpoint-control).
 
 ***
 > Next topic: [OData Query Support](Tutorial-02-08-OData-Query-Support)
