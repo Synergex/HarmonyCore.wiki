@@ -18,9 +18,9 @@ Your first reaction might be, "Why would I want to do that? I don't have a use c
 
 To generate endpoints that expose entity collections, you must set the `Enable collection endpoints` option. 
 
-1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go the OData screen, scroll down to the `Enable test file creation` option, and double-click it.
+1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go the OData screen, scroll down to the `Enable collection endpoints` option, and double-click it.
 
-2. In the "Enter new value" screen, click the diamond icon to the right of `Enable test file creation`. (The diamond will change to a checkmark.) Then click OK.
+2. In the "Enter new value" screen, click the diamond icon to the right of `Enable collection endpoints`. (The diamond will change to a checkmark.) Then click OK.
 
 ## Generating the Code
 
