@@ -33,7 +33,7 @@ You provide this information by setting options in the Harmony Core GUI tool.
 
 ![The Structures screen](images/StructuresScreen.png)
 
-3. Click "Add structures" at the bottom of the screen (or press CTRL+A), which opens the "Add structures" screen. Then highlight a structure you want to include and click OK or press ENTER to add it. Repeat the process until the following structures have been added:
+3. Click `Add structures` at the bottom of the screen (or press CTRL+A), which opens the "Add structures" screen. Then highlight a structure you want to include and click OK or press ENTER to add it. Repeat the process until the following structures have been added:
 
    * CUSTOMERS 
    * ITEMS 
@@ -43,7 +43,7 @@ You provide this information by setting options in the Harmony Core GUI tool.
 
 Note that Harmony Core is making several assumptions about the state of the repository:
 
-* It assumes your data structures have meaningful names--in other words, names that make sense to use in the URLs of a RESTful web service. For example, the name CUSTOMERS will probably work reasonably well because it is relatively obvious what the name refers to, whereas CTMMST is not so obvious.
+* It assumes your data structures have meaningful names&mdash;in other words, names that make sense to use in the URLs of a RESTful web service. For example, the name CUSTOMERS will probably work reasonably well because it is relatively obvious what the name refers to, whereas CTMMST is not so obvious.
 
 * It assumes that each structure is assigned to exactly one file definition and that the name of that file definition is the same as the name of the structure.
 
@@ -51,7 +51,7 @@ If these assumptions are correct, as indeed they are for the Harmony Core sample
 
 ## Code Generation Options
 
-The Harmony Core GUI tool includes various OData options that determine which source files are generated, which CodeGen templates they are generated from, and in some cases what code is generated within those files. Some of these options are on the `OData` screen (you'll need to scroll down to see all the options available on this screen):
+The Harmony Core GUI tool includes various OData options that determine which source files are generated, which CodeGen templates they are generated from, and in some cases what code is generated within those files. Some of these options are on the OData screen (you'll need to scroll down to see all the options available on this screen):
 
 ![Options on the OData tab](images/OdataOptions.png)
 
@@ -61,7 +61,7 @@ Other options are specific to a structure. These can be accessed by selecting a 
 
 To create the basic files needed for our web service, we'll need to enable code generation for models, controls, and some files needed to run the service and access data:
 
-4. On the `Structures` screen of the Harmony Core GUI tool, select CUSTOMERS in the left pane and then double-click the "Enabled generators" option in the right-hand pane. A screen will open listing the available generators. Select the following:
+4. On the Structures screen of the Harmony Core GUI tool, select CUSTOMERS in the left pane and then double-click the `Enabled generators` option in the right-hand pane. A screen will open listing the available generators. Select the following:
 
    * ODataGenerator
    * ModelGenerator
@@ -71,19 +71,19 @@ The screen should look like this when these are selected (enabled generators hav
 
 ![Enabled generators](images/EnabledGenerators.png)
 
-5. Do the same for the other structures--i.e., add the ODataGenerator, ModelGenerator, and EFCore Generator for ITEMS, ORDERS, ORDER_ITEMS, and VENDORS.
+5. Do the same for the other structures&mdash;i.e., add the ODataGenerator, ModelGenerator, and EFCore Generator for ITEMS, ORDERS, ORDER_ITEMS, and VENDORS.
 
 ## Generating the Initial Code
 
-6. Save the settings you made in the Harmony Core GUI tool by selecting File > Save from the menu.
+6. Save the settings you made in the Harmony Core GUI tool by selecting `File > Save` from the menu.
 
-7. Then select CodeGen > Regen from the menu to generate code based on your settings.
+7. Then select `CodeGen > Regen` from the menu to generate code based on your settings.
 
 When code generation is finished, you'll see a message like the following indicating which source files were generated:
 
 ![CodeGen complete message](images/RegenFinishMessage.png)
 
-## What Code was Generated
+## What Code Was Generated
 
 Code generation just generated 20 source files into four different locations:
 
@@ -126,7 +126,7 @@ Five controller classes were generated in the Services.Controllers folder. These
 
 ### In the Services Project Folder
 
-An EDM builder class was generated in this folder. This class builds an `Entity Data Model` for use by the Synergy EF Core provider that is used to access the data.
+An EDM builder class was generated in this folder. This class builds an Entity Data Model for use by the Synergy EF Core provider that is used to access the data.
 * EdmBuilder.dbl
 
 A `Startup` class was generated in this folder. This class contains code to configure the ASP.NET, OData, and EF Core environments at service startup.
@@ -149,7 +149,7 @@ The next step is to add the source files that were just generated to the various
 
 9. Repeat the process for the Services.Controllers project, adding the five new source files, the names of which all end with `Controller.dbl`.
 
-10. Repeat the process for the Services.Models project, adding eleven new source files--i.e., all the `.dbl` files except `AppSettings.dbl`, which is already in the project.
+10. Repeat the process for the Services.Models project, adding eleven new source files--i.e., all the .dbl files except `AppSettings.dbl`, which is already in the project.
 
 At this point, it would be a good idea to take a few minutes to review the code that was just added and start to become familiar with it.
 
