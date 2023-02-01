@@ -14,7 +14,7 @@ The Harmony Core [solution templates](Solution-Templates) provide a project for 
 
 ## Generating a Self-Hosting Program
 
-In the previous tutorial ([Enabling OData Support](Tutorial-02-03-Enabling-OData-Support)), we opted to generate self-hosting code by selecting ODataGenerator as one of the "Enabled generators" for each included structure. And when we subsequently generated code, CodeGen created the source files for this. In this tutorial, we'll add those files to the project, but first we need to set up some data for the service to work with.
+In the previous tutorial ([Enabling OData Support](Tutorial-02-03-Enabling-OData-Support)), we opted to generate self-hosting code by selecting `ODataGenerator` as one of the `Enabled generators` for each included structure. And when we subsequently generated code, CodeGen created the source files for this. In this tutorial, we'll add those files to the project, but first we need to set up some data for the service to work with.
 
 
 ## Generating Harmony Core Sample Data
@@ -25,9 +25,9 @@ This mechanism is designed to ensure that you will have consistent test data eac
 
 This functionality is unlocked by selecting another option:
 
-1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go the `OData` screen, scroll down to the "Enable test file creation" option, and double-click it. 
+1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go the OData screen, scroll down to the `Enable test file creation` option, and double-click it. 
 
-2. In the "Enter new value" screen, click the diamond icon to the right of "Enable test file creation". (The diamond will change to a checkmark.) Then click OK. 
+2. In the "Enter new value" screen, click the diamond icon to the right of `Enable test file creation`. (The diamond will change to a checkmark.) Then click OK. 
 
 **VERY IMPORTANT:** Do not select this option unless you are working with the **Harmony Core sample data** and wish to create and delete your data files each time your services start and stop. If you enable this option in a production environment, **IT WILL CAUSE YOUR DATA FILES TO BE DELETED!**
 
@@ -37,9 +37,9 @@ This functionality is unlocked by selecting another option:
 
 If you are working with your own repository and data files, it is still possible to use the auto-create/auto-delete mechanism to create your own data files as the service starts and ends. To do this, 
 
-3. Provide a sequential file containing the data to be loaded. The file must be in the same location and have the same file name as the actual data file, but with a `.txt` file extension.
+3. Provide a sequential file containing the data to be loaded. The file must be in the same location and have the same file name as the actual data file, but with a .txt file extension.
 
-4. Provide an XDL file for the data file, again in the same location and with the same name, but with a file extension of `.xdl`.
+4. Provide an XDL file for the data file, again in the same location and with the same name, but with a file extension of .xdl.
 
 ## Setting Logical Names for Data File Access
 
@@ -56,13 +56,13 @@ In most cases, however, you will likely want to access your data files from thei
 
 > Skip this section if you are working through the **Building a Service from Scratch** tutorial.
 
-5. To prevent the startup code from setting data access environment variables to point to the SampleData folder, enable the "Disable file logicals" option on the OData screen in the Harmony Core GUI tool. (Scroll down to the option, double-click it, and click the diamond icon to the right of "Disable file logicals" to turn the diamond into a checkmark. Then click OK.)
+5. To prevent the startup code from setting data access environment variables to point to the SampleData folder, enable the `Disable file logicals` option on the OData screen in the Harmony Core GUI tool. (Scroll down to the option, double-click it, and click the diamond icon to the right of `Disable file logicals` to change the diamond into a checkmark. Then click OK.)
 
 ## Customizing Environment Variables
 
 > Skip this section if you are working through the **Building a Service from Scratch** tutorial.
 
-If you suppress automatic environment variable setting, you will need to ensure that your services are able to access your data files by setting those environment variables in some other way. Exactly how to do this depends on your exact requirements. You will find several options by reviewing:
+If you suppress automatic environment variable setting, you will need to ensure that your services are able to access your data files by setting those environment variables in some other way. Exactly how to do this depends on your exact requirements. You will find several options by reviewing the following:
 
 * [Environment Variables](Environment-Variables)
 * [Custom File Specs](Custom-File-Specs)
@@ -70,11 +70,11 @@ If you suppress automatic environment variable setting, you will need to ensure 
 
 ## Generating the Updated Code
 
-6. Save the settings you made by selecting File > Save from the menu of the Harmony Core GUI tool.
+6. Save the settings you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
 
-7. Regenerate generated code for your solution by selecting Codegen > Regen from the menu.
+7. Regenerate generated code for your solution by selecting `Codegen > Regen` from the menu.
 
-When code generation is finished, a message will be displayed listing the files that were generated:
+When code generation is finished, a message will list the files that were generated:
 
 ![CodeGen Complete message](images/CodeGenCompleteMessage.png)
 
@@ -82,9 +82,9 @@ When code generation is finished, a message will be displayed listing the files 
 
 The next step is to add the generated self-hosting source files to the Visual Studio project:
 
-8. In Visual Studio Solution Explorer, right-click on the `Services.Host` project and select `Add > Existing Item`.
+8. In Visual Studio Solution Explorer, right-click on the Services.Host project and select `Add > Existing Item`.
 
-9. Select the two new source files (SelfHost.dbl and SelfHostEnvironment.dbl) and click the `Add` button.
+9. Select the two new source files (`SelfHost.dbl` and `SelfHostEnvironment.dbl`) and click the `Add` button.
 
 ## Building the Code
 
@@ -113,11 +113,11 @@ The entire solution should now be in a buildable and runnable state, although yo
 
 ## Running the Code
 
-12. In Visual Studio Solution Explorer, right-click on the `Services.Host` project, and then select `Set as Startup Project`.
+12. In Visual Studio Solution Explorer, right-click on the Services.Host project, and then select `Set as Startup Project` from the context menu.
 
 The name of the project file should now be displayed in bold in Solution Explorer.
 
-13. Press `F5` (start debugging) to start the self-hosting application.
+13. Press F5 (`Start Debugging`) to start the self-hosting application.
 
 You should see a console window appear with text like this:
 
@@ -129,7 +129,7 @@ Now listening on: https://localhost:8086
 Application started. Press Ctrl+C to shut down.
    ```
 
-14. Look in the `SampleData` folder. You should find that five ISAM files have been created and loaded with data. These data files will be deleted when the hosting program closes.
+14. Look in the SampleData folder. You should find that five ISAM files have been created and loaded with data. These data files will be deleted when the hosting program closes.
 
 ## Interacting with the Service
 
@@ -157,13 +157,13 @@ You should see something like this:
 
 This lists the data types that the service knows about. But we haven't yet implemented any operations for any of those types, so the information is not currently useful to us.
 
-If you see something that looks more like this:
+If you see something that looks more like the following, it's the same thing, but your browser doesn't know how to format JSON data. 
 
 ```
 {"@odata.context":"https://localhost:8086/odata/v1/$metadata","value":[{"name":"Customers","kind":"EntitySet","url":"Customers"},{"name":"Items","kind":"EntitySet","url":"Items"},{"name":"Orders","kind":"EntitySet","url":"Orders"},{"name":"OrderItems","kind":"EntitySet","url":"OrderItems"},{"name":"Vendors","kind":"EntitySet","url":"Vendors"}]}
 ```
 
-It's the same thing, but your browser doesn't know how to format JSON data. If your browser supports extensions, check its app store for an extension that formats JSON data.
+If your browser supports extensions, check its app store for an extension that formats JSON data.
 
 ## Viewing the OData Metadata Document
 
@@ -173,7 +173,7 @@ You should see something like this:
 
 ![Harmony Core Logo](images/ODataMetaData.png)
 
-This XML document currently defines the data types that are going to be exposed by the service. But again, there is not yet any information about service endpoints because none have been created yet.
+This XML document currently defines the data types that are going to be exposed by the service. But again, there is no information about service endpoints because none have been created yet.
 
 ## Viewing the API Documentation
 
@@ -189,7 +189,7 @@ You will learn more about [API Documentation](Tutorial-02-06-API-Documentation) 
 
 ## Stop the Service
 
-19. Either switch focus back to Visual Studio and press Shift + F5 (`Stop Debugging`), or switch focus to the console window of the self-hosting application and press Ctrl + C.
+19. Either switch focus back to Visual Studio and press Shift + F5 (`Stop Debugging`), or switch focus to the console window of the self-hosting application and press Ctrl+C.
 
 20. Check the SampleData folder. You should find that the five ISAM files have been deleted.
 
