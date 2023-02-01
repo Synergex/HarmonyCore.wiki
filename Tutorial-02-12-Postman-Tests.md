@@ -8,31 +8,31 @@
 
 In Harmony Core development environments, if you choose to generate OData endpoints, you also have the option of generating Postman tests for those endpoints. These tests provide a quick and easy way to validate whether your APIs are behaving as expected.
 
-Within Postman, developers work within *workspaces*, and those workspaces contain *collections*. Each collection is like a root folder within the workspace and is typically used to collect the various requests for a particular application or API. Within collections, you can optionally use folders to further organize your requests within the collection. Each Request represents a single HTTP operation. For example, a request may define an HTTP GET operation to a specific URL, perhaps the URL of your "get all customers" endpoint.
+Within Postman, developers work within *workspaces*, and those workspaces contain *collections*. Each collection is like a root folder within the workspace and is typically used to collect the various requests for a particular application or API. Within collections, you can optionally use folders to further organize your requests within the collection. Each request represents a single HTTP operation. For example, a request may define an HTTP GET operation to a specific URL, perhaps the URL of your "get all customers" endpoint.
 
 ![Harmony Core Logo](images/PostmanOverview.png)
 
-Developers can manually create workspaces, collections, folders, and tests, and can optionally export the information about these to a JSON file that can be version controlled or shared with other developers.
+Developers can manually create workspaces, collections, folders, and tests, and can optionally export the information about these to a JSON file that can be version-controlled or shared with other developers.
 
-When you enable the generation of Postman tests within a Harmony Core environment, CodeGen generates a JSON file that has the same format as a Postman export file for a collection. The developer can then simply import this file into a Postman workspace to get access to all included requests.
+When you enable the generation of Postman tests within a Harmony Core environment, CodeGen generates a JSON file that has the same format as a Postman export file for a collection. You can then simply import this file into a Postman workspace to get access to all included requests.
 
 ## Generating Postman Tests
 
-To enable the generation of a Postman tests export file, you must set the `Enable postman test generation` option:
+To enable the generation of a Postman tests export file, you must set the `Enable Postman test generation` option:
 
-1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go to the OData screen, scroll down to the `Enable postman test generation` option, and double-click it.
+1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go to the OData screen, scroll down to the `Enable Postman test generation` option, and double-click it.
 
-2. In the "Enter new value" screen, click the diamond icon to the right of `Enable postman test generation`. (The diamond will change to a checkmark.) Then click OK.
+2. In the "Enter new value" screen, click the diamond icon to the right of `Enable Postman test generation`. (The diamond will change to a checkmark.) Then click OK.
 
 ## Generating the Code
 
 3. Save the settings you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
 
-4. Regenerate generated code for your solution by selecting `Codegen > Regen` from the menu. When code generation is finished, a message display listing the files that were generated. Click OK to close the message. 
+4. Generate code for your solution by selecting `Codegen > Regen` from the menu. When code generation is finished, a message lists the files that were generated. Click OK to close the message. 
 
 ## What Changed
 
-Having enabled this new option, you will find that these two additional files are generated in your main solution directory:
+Two additional files are generated in your main solution directory:
 
 ```
 PostMan_ODataTests.postman_collection.json
@@ -45,53 +45,61 @@ Postman_LocalDevelopment.postman_environment.json
 
 6. Select `File > Import` or click `Import` (near the top left corner of the application) to load the test and environment files.
 
+7. In the Import dialog, click the `Choose Files` button, which opens the Open dialog.
+
+8. Browse to your main solution folder, select the `PostManTests.postman_collection.json` file, and then click the `Open` button.
+
+9. On the `Import Elements` tab, click `Import`.
+
+10. If the COLLECTION EXISTS dialog opens, click `Replace`.
+
 Having imported the test file, you should see a new collection named `Harmony Core Sample API (OData)`. The collection will contain a folder for each entity type, and within each folder, you will find the individual requests that can be used to test each of the OData endpoints of your service.
 
-You should also see a new environment, `LocalDevelopment`, which defines a number of environment variables used by the tests in the new collection. 
+11. Repeat the import process to import the `Postman_LocalDevelopment.postman_environment.json` file, which is also in the main solution folder. You should then also see a new environment in Postman: `LocalDevelopment`, which defines a number of environment variables used by the tests in the new collection. 
 
 ## Selecting the Environment
 
 The tests in the `Harmony Core Sample API (OData)` collection rely on environment variable settings in the `LocalDevelopment` environment you just imported, so this environment must be set as the active environment for Postman:
 
-7. Use the environment selector at the top right of the Postman UI to select `LocalDevelopment`. (The first time you use Postman, this option will be set to `No Environment`.)
+12. Use the `Environment` selector at the top right of the Postman UI to select `LocalDevelopment`. (The first time you use Postman, this option will be set to `No Environment`.)
 
 ## Configuring Postman to Allow Self-Signed Certificates
 
-The first time you start Postman, you will need to allow communication with web sites that are using self-signed TLS certificates:
+The first time you use Postman, you will need to allow communication with web sites that are using self-signed TLS certificates:
 
-8. Select `File > Settings` from the Postman menu.
+13. Select `File > Settings` from the Postman menu.
 
-9. In the 'General' tab of the SETTINGS dialog, look for a switch control labeled `SSL Certificate Verification` and ensure that that option is turned `OFF`.
+14. In the `General` tab of the SETTINGS dialog, look for a switch control labeled `SSL Certificate Verification` and ensure that that option is turned `OFF`.
 
-10. Close the SETTINGS dialog.
+15. Close the SETTINGS dialog.
 
 ## Testing an Endpoint
 
-11. In Visual Studio, press F5 (`Start Debugging`) to start the self-hosting application. Once again, you should see the console window appear, with a message confirming that your service is running.
+16. In Visual Studio, press F5 (`Start Debugging`) to start the self-hosting application. Once again, you should see the console window appear, with a message confirming that your service is running.
 
-12. Back in Postman, under `Collections`, expand the `Harmony Core Sample API` collection, and then expand the `Customer Tests` folder.
+17. Back in Postman, under `Collections`, expand the `Harmony Core Sample API` collection, and then expand the `Customer Tests` folder.
 
-13. Select the `GET Read Customers` request. 
+18. Select the `GET Read Customers` request. 
 
 This will open a new tab in the main body of the application. The title of the tab will be "GET Read Customers", and it should look like this:
 
-![Postmand Read Customers request](images/PostmanReadCustomersRequest.png)
+![Postman Read Customers request](images/PostmanReadCustomersRequest.png)
 
-Just below the Requests tab, you will see the HTTP method that will be used for the request (GET in this case), as well as the URL of the request that will be executed. The URL will look something like this:
+Below the tab for requests, you will see the HTTP method that will be used for the request (GET in this case), as well as the URL of the request that will be executed. The URL will look something like this:
 
    ```
    {{ServerBaseUri}}/{{ODataPath}}/v{{ApiVersion}}/Customers?$top=3
    ```
 
-   The items in double curly brackets brackets reference environment variables defined in the `LocalDevelopment` environment. For example, `{{ServerBaseUri}}` is a reference to an environment variable defined in `LocalDevelopment`. If you examine the settings in `LocalDevelopment`, you will see that `{{ServerBaseUri}}` is set to the base URL of your test service (`https://localhost:8086`). Defining environment variables in an environment like this makes it easy to change the base URL of the service in one place, thus updating all the requests in the collection.
+The items in double curly brackets reference environment variables defined in the `LocalDevelopment` environment. For example, `{{ServerBaseUri}}` is a reference to an environment variable defined in `LocalDevelopment`. If you examine the settings in `LocalDevelopment`, you will see that `{{ServerBaseUri}}` is set to the base URL of your test service (`https://localhost:8086`). Defining environment variables in an environment like this makes it easy to change the base URL of the service in one place, thus updating all the requests in the collection.
 
-14. Click the big blue `Send` button that you will see to the right of the URL.
+19. Click the blue `Send` button to the right of the URL.
 
 Clicking `Send` causes Postman to issue the HTTP request to your service, wait for and receive whatever response comes back from the service, parse that response, and display the details in the UI. The response should look something like this:
 
 ![Harmony Core Logo](images/PostmanReadCustomersResponse.png)
 
-You will notice that within the main tab that represents the entire request, there are two embedded tab sets:
+You will notice that two tab sets are embedded in the main tab that represents the entire request:
 
 * The first tab set contains tabs for `Params`, `Authorization`, `Headers`, `Body`, `Pre-request Script`, `Tests`, and `Settings`. This represents the REQUEST to the service.
 
@@ -105,31 +113,31 @@ Status: 200 OK   Time: 17 ms    Size: 1.18 KB
 
 ## Requests Requiring URL Parameters
 
-When the Postman export file is generated, sample values are inserted for the values of the various keys in some of the URLs. The value `123` is used for the value of numeric fields, and the value `ABC` is used for the value of alpha fields. You will need to replace these values in the URLs of the various test operations before attempting to execute each test.
+When the Postman export file is generated, sample values are inserted for the values of the various keys in some of the URLs. The value 123 is used for the value of numeric fields, and the value ABC is used for the value of alpha fields. You will need to replace these values in the URLs of the various test operations before attempting to execute each test.
 
-15. Click on the `Read Customer` request.
+20. Click the `Read Customer` request.
 
-Notice that this request requires that a value be passed to a `CustomerNumber` parameter, but the arbitrary value `123` has been inserted when the Postman tests were generated:
+Notice that this request requires that a value be passed to a `CustomerNumber` parameter, but the arbitrary value 123 has been inserted when the Postman tests were generated:
 
    ```
    {{ServerBaseUri}}/{{ODataPath}}/v{{ApiVersion}}/Customers(CustomerNumber=123)
    ```
 
-16. Click the big blue `Send` button.
+21. Click the blue `Send` button.
 
 The service should respond with an HTTP `404 (Not Found)` response. This is because there is no customer with that customer number.
 
-17. Change the parameter value from `123` to a valid customer number (between `1` and `38`), then click `Send` again.
+22. Change the parameter value from 123 to a valid customer number (between 1 and 38), then click `Send` again.
 
 This time you should once again see a `200 OK` response, and you should see the data for the customer you requested.
 
 ## Stop the Service
 
-18. When you are done with your testing, stop the self-hosting application.
+23. When you are done testing, stop the self-hosting application.
 
 ## Learning Postman
 
-This is only intended to be a very brief introduction to Postman, which is an extensive and powerful tool. We recommend that you learn all about the application and how to use it. Here is the [Postman Documentation](https://learning.postman.com/docs/postman/launching-postman/introduction).
+This is only intended to be a very brief introduction to Postman, which is an extensive and powerful tool. We recommend that you learn all about the application and how to use it. Here is the [Postman documentation](https://learning.postman.com/docs/postman/launching-postman/introduction).
 
 ***
 > Next topic: [Supporting CRUD Operations](Tutorial-02-13-Supporting-CRUD-Operations)
