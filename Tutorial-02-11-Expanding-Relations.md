@@ -2,7 +2,7 @@
 
 # Expanding Relations
 
-The ability to expose and follow relations between entities when querying can be an extremely powerful feature of OData services--if your repository metadata supports it by including information about relations between structures.
+The ability to expose and follow relations between entities when querying can be an extremely powerful feature of OData services&mdash;if your repository metadata supports it by including information about relations between structures.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/FQ15h0yn6aM/0.jpg)](https://youtu.be/FQ15h0yn6aM)
 
@@ -10,7 +10,7 @@ For example, the Harmony Core sample repository and data has customers, and each
 
 ## Navigation Properties
 
-The mechanism for traversing data relationships is navigation properties, which are properties that are added to each data model class to represent relationships to other data files. 
+The mechanism for traversing data relationships is navigation properties, which are properties added to each data model class to represent relationships to other data files. 
 
 To avoid naming collisions between the actual field properties and navigation properties, the name of each navigation property is prefixed with `REL_`, signifying a relation.
 
@@ -40,7 +40,7 @@ To traverse data between two related data files, you use the navigation property
 https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders
 ```
 
-This URL returns all the information for customer 1. In addition to the properties that represent the data fields in the customer record, you will see an additional property named `REL_Orders` with all the information for all of the orders associated with that customer, like this:
+This URL returns all the information for customer 1. In addition to the properties that represent the data fields in the customer record, you will see an additional property named `REL_Orders` with all the information for all of the orders associated with that customer.
 
 ```
 {
@@ -154,7 +154,7 @@ Which results in this:
     ...
 ```
 
-It is also possible to expand multiple relations at the same level, and here is an example of doing so:
+It is also possible to expand multiple relations at the same level, as in this example:
 
 ```
 https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders,REL_Item
@@ -178,7 +178,7 @@ To enable the ability to traverse data relationships, you must set the `Enable O
 
 3. Save the settings you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
 
-4. Regenerate generated code for your solution by selecting `Codegen > Regen` from the menu. When code generation is finished, a message will display listing the files that were generated. Click OK to close the message.
+4. Generate code for your solution by selecting `Codegen > Regen` from the menu. When code generation is finished, a message lists the files that were generated. Click OK to close the message.
 
 ## What Changed
 
@@ -194,7 +194,7 @@ Enabling this option does not cause any additional source files to be generated.
 
 ## Building the Code
 
-5. Select `Build > Rebuild Solution` from the Visual Studio menu.
+5. In Visual Studio, select `Build > Rebuild Solution` from the menu.
 
 6. Check the Output window, you should see something like this:
 
@@ -212,7 +212,7 @@ Enabling this option does not cause any additional source files to be generated.
 
 7. In Visual Studio, press F5 (`Start Debugging`) to start the self-hosting application. You should see the console window appear with the messages confirming that your service is running.
 
-If you are working with the Harmony Core sample repository and data, you should also be able to do the following:
+If you are working with the Harmony Core sample repository and data, you should also be able to do the following.
 
 8. Get customer 1 along with the name of their favorite item:
     * https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Item($select=CommonName)
