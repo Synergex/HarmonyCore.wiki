@@ -71,11 +71,13 @@ The screen should look like this when these are selected (enabled generators hav
 
 ![Enabled generators](images/EnabledGenerators.png)
 
+5. Do the same for the other structures--i.e., add the ODataGenerator, ModelGenerator, and EFCore Generator for ITEMS, ORDERS, ORDER_ITEMS, and VENDORS.
+
 ## Generating the Initial Code
 
-5. Save the settings you made in the Harmony Core GUI tool by selecting File > Save from the menu.
+6. Save the settings you made in the Harmony Core GUI tool by selecting File > Save from the menu.
 
-6. Then select CodeGen > Regen from the menu to generate code based on your settings.
+7. Then select CodeGen > Regen from the menu to generate code based on your settings.
 
 When code generation is finished, you'll see a message like the following indicating which source files were generated:
 
@@ -143,11 +145,11 @@ We won't do anything with these two files in this tutorial, but in the next tuto
 
 The next step is to add the source files that were just generated to the various Visual Studio projects:
 
-7. In Solution Explorer, right-click on the Services project and select `Add > Existing Item`. Then, in the "Add Existing Items" window, navigate to the Services project folder, select the `EdmBuilder.dbl` and `Startup.dbl` source files, and click the `Add` button.
+8. In Solution Explorer, right-click on the Services project and select `Add > Existing Item`. Then, in the "Add Existing Items" window, navigate to the Services project folder, select the `EdmBuilder.dbl` and `Startup.dbl` source files, and click the `Add` button.
 
-8. Repeat the process for the Services.Controllers project, adding the five new source files, the names of which all end with `Controller.dbl`.
+9. Repeat the process for the Services.Controllers project, adding the five new source files, the names of which all end with `Controller.dbl`.
 
-9. Repeat the process for the Services.Models project, adding eleven new source files--i.e., all the `.dbl` files except `AppSettings.dbl`, which is already in the project.
+10. Repeat the process for the Services.Models project, adding eleven new source files--i.e., all the `.dbl` files except `AppSettings.dbl`, which is already in the project.
 
 At this point, it would be a good idea to take a few minutes to review the code that was just added and start to become familiar with it.
 
@@ -155,9 +157,9 @@ At this point, it would be a good idea to take a few minutes to review the code 
 
 You don't have a fully working solution yet, but to check that things are in good shape, you can attempt to build the service.
 
-10. From the Visual Studio menu, select `Build > Rebuild Solution`.
+11. From the Visual Studio menu, select `Build > Rebuild Solution`.
 
-10. Check the Output window, where you should see something like this:
+12. Check the Output window, where you should see something like this:
 
     ```
     1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
