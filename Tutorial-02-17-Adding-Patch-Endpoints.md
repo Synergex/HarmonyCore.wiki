@@ -28,7 +28,7 @@ To generate endpoints that allow clients to patch entities via HTTP PATCH operat
 
 3. Save the settings you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
 
-4. Regenerate generated code for your solution by selecting `Codegen > Regen` from the menu. When code generation is finished, a message displays listing the files that were generated. Click OK to close the message.
+4.  Generate code for your solution by selecting `Codegen > Regen` from the menu. When code generation is finished, a message lists the files that were generated. Click OK to close the message.
 
 ## What Changed
 
@@ -68,7 +68,7 @@ This sample code was taken from `CustomersController.dbl`, and as you can see, t
 
 * A parameter named `aCustomer`, which is a JSON patch document of type `Customer`, containing the change instructions that are to be applied to the existing customer entity. Notice that this parameter is decorated with an attribute, `{FromBody}`, which indicates that the patch document must be provided via the body of the HTTP request.
 
-The little bit of code that we left in the procedure division in the example above does two things:
+The little bit of code shown in the procedure division in the example above does two things:
 
 * It checks the value of `ModelState.IsValid` and returns an error if it's false. Code that has already been executed in the ASP.NET Core pipeline has already inspected the inbound data from the client, and if that data is determined to be invalid for any reason, `ModelState.IsValid` is set to false. By returning `ValidationHelper.ReturnValidationError(ModelState)`, we ensure that the client will receive an `HTTP 400 (bad request)` response, and also that information about the invalid data will be included in the body of the response to the client.
 
@@ -219,7 +219,7 @@ Notice that the values of the `Street`, `City`, and `ZipCode` properties have be
 
 ## Suppressing Patch Endpoints
 
-Enabling patch endpoints adds endpoints to all your code-generated OData Controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [Structure-Specific Endpoint Control](Repository-Setup#structure-specific-endpoint-control).
+Enabling patch endpoints adds endpoints to all your code-generated OData controllers, but it is possible to prevent the generation of these endpoints for certain structures. This capability is documented in [Structure-Specific Endpoint Control](Repository-Setup#structure-specific-endpoint-control).
 
 
 ***
