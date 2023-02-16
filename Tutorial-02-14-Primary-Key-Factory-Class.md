@@ -253,7 +253,7 @@ The final step is to tell Harmony Core about the existence of your custom primar
 
 The code in your source file should now look like this:
 
-    ```
+ ```
     import Harmony.AspNetCore
     import Harmony.AspNetCore.Context
     import Harmony.Core
@@ -313,7 +313,7 @@ The code in your source file should now look like this:
         endclass
 
     endnamespace
-    ```
+```
 
 14. Save the changes to the source file.
 
