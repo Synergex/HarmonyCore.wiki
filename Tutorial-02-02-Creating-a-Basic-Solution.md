@@ -17,7 +17,7 @@ To create a new solution:
 2. Use the following `dotnet` command to make sure the Harmony Core templates (including `harmonycore`) are installed on your machine and that you have the latest version of these templates:
 
    ```
-   dotnet new -i Harmony.Core.ProjectTemplates
+   dotnet new install Harmony.Core.ProjectTemplates
    ```
 
 If the Harmony Core project templates are not already installed on your machine, you should see a series of messages starting with `Restore completed in...`. 
