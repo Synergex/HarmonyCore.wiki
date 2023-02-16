@@ -129,7 +129,7 @@ Now listening on: https://localhost:8086
 Application started. Press Ctrl+C to shut down.
    ```
 
-14. Look in the SampleData folder. You should find that five ISAM files have been created and loaded with data. These data files will be deleted when the hosting program closes.
+14. Look in the SampleData folder for the project. You should find that five ISAM files have been created and loaded with data. These data files will be deleted when the hosting program closes.
 
 ## Interacting with the Service
 
