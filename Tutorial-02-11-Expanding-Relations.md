@@ -212,20 +212,15 @@ Enabling this option does not cause any additional source files to be generated.
 
 7. In Visual Studio, press F5 (`Start Debugging`) to start the self-hosting application. You should see the console window appear with the messages confirming that your service is running.
 
-If you are working with the Harmony Core sample repository and data, you should also be able to do the following.
+8. If you are working with the Harmony Core sample repository and data, you should also be able to do the following:
 
-8. Get customer 1 along with the name of their favorite item:
-    * https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Item($select=CommonName)
-
-9. Get customer 1 along with all associated orders:
-    * https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders
-
-10. Get customer 1 along with all of their orders, and all items for each order:
-    * https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders($expand=REL_OrderItems)
+   * Get customer 1 along with the name of their favorite item: https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Item($select=CommonName)
+   * Get customer 1 along with all associated orders: https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders
+   * Get customer 1 along with all of their orders, and all items for each order: https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders($expand=REL_OrderItems)
 
 ## Stop the Service
 
-11. When you are done testing, stop the self-hosting application.
+9. When you are done testing, stop the self-hosting application.
 
 ***
 > Next topic: [Postman Tests](Tutorial-02-12-Postman-Tests)
