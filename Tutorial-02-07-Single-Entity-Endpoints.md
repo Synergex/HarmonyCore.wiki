@@ -26,7 +26,7 @@ To generate single entity endpoints, you must set the `Enable primary key endpoi
 
 4. Regenerate generated code for your solution by selecting `Codegen > Regen` from the menu.
 
-When code generation is finished, a message will be list the files that were generated.
+When code generation is finished, a message will list the files that were generated.
 
 ## What Changed
 
@@ -71,7 +71,7 @@ You will find similar code in the other controller classes.
 
 ## Building the Code
 
-5. Select `Build > Rebuild Solution` from the Visual Studio menu.
+5. In Visual Studio, select `Build > Rebuild Solution` from the menu.
 
 6. Check the Output window. You should see something like this:
 
