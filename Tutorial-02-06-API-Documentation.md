@@ -18,8 +18,8 @@ You should see the console window appear, with the messages confirming that your
 
 2. Open a web browser and navigate to the API documentation URL:
 
-   * localhost:8086/swagger/index.html
-
+   * https://localhost:8086/swagger/index.html
+f
 You should see the API documentation home page, which at this point in the tutorial should look something like this:
 
 ![API Documentation](images/ApiDocsWithGetAll.png)
@@ -30,7 +30,7 @@ Currently, you'll see only two operations for each entity. One is a GET operatio
 
 3. Click the blue `GET` button immediately below `Customers`.
 
-You should see the operation expand, and information about response types for the operation should be displayed:
+You should see the operation expand, and information about response types for the operation should be displayed (you may need to scroll down to this this):
 
 ![API Documentation Responses](images/ApiDocsResponses.png)
 
