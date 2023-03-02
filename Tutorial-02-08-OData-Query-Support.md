@@ -20,9 +20,9 @@ Without the capabilities of OData queries, a large-scale REST API might need hun
 
 ## Enabling OData Query Support
 
-In the Harmony Core environment, each of the query features mentioned above can be individually enabled, as necessary. This is done by setting options in the Harmony Core GUI tool:
+In the Harmony Core environment, each of the query features mentioned above can be individually enabled, as necessary. This is done by setting options in the Harmony Core CLI tool:
 
-1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go the OData screen, scroll down to the `Enable OData select` option, and double-click it.
+1. At a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`. Then, when the GUI for the Harmony Core CLI tool opens, go to the OData screen, scroll down to the `Enable OData select` option, and double-click it.
 
 2. In the "Enter new value" screen, click the diamond icon to the right of `Enable OData select`. (The diamond will change to a checkmark.) Then click OK.
 
@@ -30,7 +30,7 @@ In the Harmony Core environment, each of the query features mentioned above can 
 
 ## Generating the Code
 
-4. Save the settings you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
+4. Save the settings you made by selecting `File > Save` from the menu.
 
 5. Regenerate code for your solution by selecting `Codegen > Regen` from the menu.
 
