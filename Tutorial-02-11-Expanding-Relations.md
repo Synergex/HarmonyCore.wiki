@@ -40,7 +40,7 @@ To traverse data between two related data files, you use the navigation property
 https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders
 ```
 
-This URL returns all the information for customer 1. In addition to the properties that represent the data fields in the customer record, you will see an additional property named `REL_Orders` with all the information for all of the orders associated with that customer.
+This URL returns all the information for customer 1. In addition to the properties that represent the data fields in the customer record, you will see an additional property named `REL_Orders` with all the information for all the orders associated with that customer.
 
 ```
 {
@@ -170,13 +170,13 @@ https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders($
 
 To enable the ability to traverse data relationships, you must set the `Enable OData relations` option:
 
-1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go to the OData screen, scroll down to the `Enable OData relations` option, and double-click it.
+1. At a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then, when the GUI for the Harmony Core CLI tool opens, go to the OData screen, scroll down to the `Enable OData relations` option, and double-click it.
 
 2. In the "Enter new value" screen, click the diamond icon to the right of `Enable OData relations`. (The diamond will change to a checkmark.) Then click OK.
 
 ## Generating the Code
 
-3. Save the settings you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
+3. Save the settings you made by selecting `File > Save` from the menu.
 
 4. Generate code for your solution by selecting `Codegen > Regen` from the menu. When code generation is finished, a message lists the files that were generated. Click OK to close the message.
 
@@ -216,7 +216,7 @@ Enabling this option does not cause any additional source files to be generated.
 
    * Get customer 1 along with the name of their favorite item: https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Item($select=CommonName)
    * Get customer 1 along with all associated orders: https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders
-   * Get customer 1 along with all of their orders, and all items for each order: https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders($expand=REL_OrderItems)
+   * Get customer 1 along with all their orders, and all items for each order: https://localhost:8086/odata/v1/customers(CustomerNumber=1)?$expand=REL_Orders($expand=REL_OrderItems)
 
 ## Stop the Service
 
