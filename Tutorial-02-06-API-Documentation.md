@@ -19,14 +19,14 @@ You should see the console window appear, with the messages confirming that your
 2. Open a web browser and navigate to the API documentation URL:
 
    * https://localhost:8086/swagger/index.html
-f
+
 You should see the API documentation home page, which at this point in the tutorial should look something like this:
 
 ![API Documentation](images/ApiDocsWithGetAll.png)
 
-If you scroll down this page, you'll see there are section headings for each of the main entity types. And below those headings are colored lines that represent the endpoints that are available for the entity types.
+If you scroll down this page, you'll see there are section headings for each of the main entity types. And below those headings are colored blocks that represent the endpoints that are available for the entity types.
 
-Currently, you'll see only two operations for each entity. One is a GET operation (e.g., /Items) to retrieve the entire collection of entities. The other is a GET operation for `$count`, which is not operational (because we haven't set the `Enable collection count endpoints` option in the Harmony Core GUI tool).
+Currently, you'll see only two operations for each entity. One is a GET operation (e.g., /Items) to retrieve the entire collection of entities. The other is a GET operation for `$count`, which is not operational (because we haven't set the `Enable collection count endpoints` option in the Harmony Core CLI tool).
 
 3. Click the blue `GET` button immediately below `Customers`.
 
