@@ -12,7 +12,7 @@ In the following steps, you’ll create a solution from the `harmonydemo` templa
 
 To create a new solution,
 
-1. Open a Windows command prompt and move to the location where you would like the solution to be created. A subfolder would be created in this location in a subsequent step, and files and folders for the new solution will be added to that subfolder.
+1. Open a Windows command prompt and move to the location where you would like the solution to be created. In a subsequent step a subfolder will be created in this location, and files and folders for the new solution will be added to that subfolder.
 
 2. Use the following `dotnet` command to make sure the Harmony Core templates (including `harmonydemo`) are installed on your machine and that you have the latest version of these templates:
 
@@ -28,7 +28,7 @@ The command line `dotnet` tool can also be used to create new projects and solut
 dotnet new harmonydemo [-o <folderName>] [-n <solutionName>]
 ```
 
-The `-o <folderName>` option allows you to create a new subfolder for the solution. Without it, the solution will be created in the current folder.
+The `-o <folderName>` option enables you to create a new subfolder for the solution. Without it, the solution will be created in the current folder.
 
 By default, the name of the new solution will be based on the name of the containing folder, but you can use the `-n <solutionName>` option to provide a custom name for the solution.
 
@@ -190,7 +190,7 @@ Application started. Press Ctrl+C to shut down.
 
 ## Testing the Web Service
 
-If you read the output from the hosting program, you will notice that part of the information is the URL that your web service is listening at. By default, this will be
+If you read the output from the hosting program, you will notice that it includes the URL that your web service is listening at. By default, this will be
 
 ```
 https://localhost:8086
