@@ -20,13 +20,13 @@ When you enable the generation of Postman tests within a Harmony Core environmen
 
 To enable the generation of a Postman tests export file, you must set the `Enable Postman test generation` option:
 
-1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go to the OData screen, scroll down to the `Enable Postman test generation` option, and double-click it.
+1. At a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`. Then, when the GUI for the Harmony Core CLI tool opens, go to the OData screen, scroll down to the `Enable Postman test generation` option, and double-click it.
 
 2. In the "Enter new value" screen, click the diamond icon to the right of `Enable Postman test generation`. (The diamond will change to a checkmark.) Then click OK.
 
 ## Generating the Code
 
-3. Save the settings you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
+3. Save the settings you made by selecting `File > Save` from the menu.
 
 4. Generate code for your solution by selecting `Codegen > Regen` from the menu. When code generation is finished, a message lists the files that were generated. Click OK to close the message. 
 
@@ -34,10 +34,8 @@ To enable the generation of a Postman tests export file, you must set the `Enabl
 
 Two additional files are generated in your main solution directory:
 
-```
-PostMan_ODataTests.postman_collection.json
-Postman_LocalDevelopment.postman_environment.json
-```
+* PostMan_ODataTests.postman_collection.json
+* Postman_LocalDevelopment.postman_environment.json
 
 ## Importing the Generated Test and Environment Files
 
@@ -65,7 +63,7 @@ The tests in the `Harmony Core Sample API (OData)` collection rely on environmen
 
 ## Configuring Postman to Allow Self-Signed Certificates
 
-The first time you use Postman, you will need to allow communication with web sites that are using self-signed TLS certificates:
+The first time you use Postman, you will need to set a Postman option to allow communication with web sites that use self-signed TLS certificates:
 
 13. Select `File > Settings` from the Postman menu.
 
@@ -75,7 +73,7 @@ The first time you use Postman, you will need to allow communication with web si
 
 ## Testing an Endpoint
 
-16. In Visual Studio, press F5 (`Start Debugging`) to start the self-hosting application. Once again, you should see the console window appear, with a message confirming that your service is running.
+16. In Visual Studio, press F5 (`Start Debugging`) to start the self-hosting application. Once again, you should see the console window appear with a message confirming that your service is running.
 
 17. Back in Postman, under `Collections`, expand the `Harmony Core Sample API` collection, and then expand the `Customer Tests` folder.
 
