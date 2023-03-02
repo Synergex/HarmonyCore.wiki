@@ -10,14 +10,14 @@ Data-centric Harmony Core OData services rely heavily on the automatic generatio
 
 * Information about your data structures and files, which is obtained from your repository.
 * Information about how to do certain things, which is predefined in various CodeGen template files.
-* Information on your goals and objectives for the service, which is specified using Harmony Core settings (set in the Harmony Core GUI tool).
+* Information on your goals and objectives for the service, which is specified using Harmony Core settings (set with the Harmony Core CLI tool).
 
 When designing Harmony Core, we defined various options you can pick and choose from to produce a RESTful web service that meets your needs. Assuming that a suitable repository is in place, you must provide two types of information:
 
 * Which repository (data) structures are to be exposed by the RESTful web service
 * Which Harmony Core options are to be used
 
-You provide this information by setting options in the Harmony Core GUI tool.
+You provide this information by setting options with the Harmony Core CLI tool.
 
 ## Selecting the Structure(s) to Include
 
@@ -27,13 +27,13 @@ You provide this information by setting options in the Harmony Core GUI tool.
    harmonycore gui
    ```
 
-   After briefly displaying a `Loading Solution` message, the Harmony Core GUI tool opens with five labels for the five tab-like screens in the tool: `Solution`, `OData`, `Structures`, `Traditional Bridge`, and `Interfaces`. (Note that if you aren't in a directory that contains a solution, attempting to open the GUI tool will cause a load error.)
+   After briefly displaying a `Loading Solution` message, the GUI for the Harmony Core CLI tool opens with five labels for its five tab-like screens: `Solution`, `OData`, `Structures`, `Traditional Bridge`, and `Interfaces`. (Note that if you aren't in a directory that contains a solution, you will get a load error.)
 
 2. Click `Structures`. This is where you specify the names of the repository structures associated with the data that you want your RESTful web services to expose.
 
 ![The Structures screen](images/StructuresScreen.png)
 
-3. Click `Add structures` at the bottom of the screen (or press CTRL+A), which opens the "Add structures" screen. Then highlight a structure you want to include and click OK or press ENTER to add it. Repeat the process until the following structures have been added:
+3. Click `Add structures` at the bottom of the screen (or press CTRL+A), which opens the "Add structures" screen. Then highlight a structure you want to include and click OK, or press ENTER to add it. Repeat the process until the following structures have been added:
 
    * CUSTOMERS 
    * ITEMS 
@@ -51,7 +51,7 @@ If these assumptions are correct, as indeed they are for the Harmony Core sample
 
 ## Code Generation Options
 
-The Harmony Core GUI tool includes various OData options that determine which source files are generated, which CodeGen templates they are generated from, and in some cases what code is generated within those files. Some of these options are on the OData screen (you'll need to scroll down to see all the options available on this screen):
+The Harmony Core CLI tool includes various OData options that determine which source files are generated, which CodeGen templates they are generated from, and in some cases what code is generated within those files. Some of these options are on the OData screen (you'll need to scroll down to see all the options available on this screen):
 
 ![Options on the OData tab](images/OdataOptions.png)
 
@@ -61,7 +61,7 @@ Other options are specific to a structure. These can be accessed by selecting a 
 
 To create the basic files needed for our web service, we'll need to enable code generation for models, controls, and some files needed to run the service and access data:
 
-4. On the Structures screen of the Harmony Core GUI tool, select CUSTOMERS in the left pane and then double-click the `Enabled generators` option in the right-hand pane. A screen will open listing the available generators. Select the following:
+4. On the Structures screen, select CUSTOMERS in the left pane and then double-click the `Enabled generators` option in the right-hand pane. A screen will open listing the available generators. Select the following:
 
    * ODataGenerator
    * ModelGenerator
@@ -77,7 +77,7 @@ The screen should look like this when these are selected (enabled generators hav
 
 ## Generating the Initial Code
 
-7. Save the settings you made in the Harmony Core GUI tool by selecting `File > Save` from the menu.
+7. Save the settings you made by selecting `File > Save` from the menu.
 
 8. Then select `CodeGen > Regen` from the menu to generate code based on your settings.
 
@@ -118,7 +118,7 @@ Additionally, a `DbContext` class was generated in this folder. This class repre
 
 ### In the Services.Controllers Project Folder
 
-Five controller classes were generated in the Services.Controllers folder. These web service controllers expose endpoints to consumers of the service. Initially these controllers don't have any functionality because no endpoint types have been selected yet. One controller class is produced for each of the repository structures selected for processing:
+Five controller classes were generated in the Services.Controllers folder. These web service controllers expose endpoints to consumers of the service. Initially these controllers will not have any functionality because no endpoint types have been selected yet. One controller class is produced for each of the repository structures selected for processing:
 
 * CustomersController.dbl
 * ItemsController.dbl
