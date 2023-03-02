@@ -8,7 +8,7 @@ Using the [harmonycore](Solution-Templates#the-harmonycore-template) template is
 
 ## Creating a Solution
 
-In the following steps, you will create a new Visual Studio solution from the `harmonycore` template. This template provides the overall solution and project infrastructure needed to create a custom Harmony Core service, and it includes all the project and NuGet package references you might need. But initially it has no pre-generated code, and Harmony Core Settings (set with the Harmony Core GUI tool) are all at their defaults.
+In the following steps, you will create a new Visual Studio solution from the `harmonycore` template. This template provides the overall solution and project infrastructure needed to create a custom Harmony Core service, and it includes all the project and NuGet package references you might need. But initially it has no pre-generated code, and Harmony Core settings (set with the Harmony Core CLI tool) are all at their defaults.
 
 To create a new solution:
 
