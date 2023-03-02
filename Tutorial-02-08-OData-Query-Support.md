@@ -69,7 +69,7 @@ The OData query options do not cause any additional files to be generated, but t
   * https://localhost:8086/odata/v1/Customers(CustomerNumber=1)?$select=CustomerNumber,Name
 
 * Get all customers in the state of Washington:
-  * https://localhost:8086/odata/v1/Customers?%24filter=State+eq+%27WA%27
+  * https://localhost:8086/odata/v1/Customers?%24filter=State+eq+'WA'
 
 * Get all customers ordered by highest credit limit:
   * https://localhost:8086/odata/v1/Customers?$orderby=CreditLimit+desc
