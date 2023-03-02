@@ -12,19 +12,19 @@ Here is an example of an entity collection endpoint URL for all customers:
 https://localhost:8086/odata/v1/Customers
 ```
 
-Your first reaction might be, "Why would I want to do that? I don't have a use case for exposing everything at once."  But remember, you're building an OData service, and with OData, the developers writing applications to interact with your service will use OData query URLs to specify the data that they need. So exposing all entities in a collection is completely normal. In fact, it is the most common thing that OData services do.
+Your first reaction might be, "Why would I want to do that? I don't have a use case for exposing everything at once."  But remember, you're building an OData service, and with OData, the developers writing applications to interact with your service will use OData query URLs to specify the data they need. So exposing all entities in a collection is completely normal. In fact, it is the most common thing that OData services do.
 
 ## Enabling the Feature
 
 To generate endpoints that expose entity collections, you must set the `Enable collection endpoints` option. 
 
-1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go the OData screen, scroll down to the `Enable collection endpoints` option, and double-click it.
+1. At a Windows prompt, move to the directory with your Harmony Core solution and type `harmonycore gui`. When the GUI for the Harmony Core CLI tool opens, go the OData screen, scroll down to the `Enable collection endpoints` option, and double-click it.
 
 2. In the "Enter new value" screen, click the diamond icon to the right of `Enable collection endpoints`. (The diamond will change to a checkmark.) Then click OK.
 
 ## Generating the Code
 
-3. Save the setting you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
+3. Save the setting you made by selecting `File > Save` from the menu.
 
 4. Regenerate generated code for your solution by selecting `Codegen > Regen` from the menu.
 
@@ -86,7 +86,7 @@ endmethod
 
 What you see here in this constructor method is the dependency injection pattern. The service's startup code registers several useful services and makes them available throughout the environment via dependency injection. Classes in the web service can receive instances of those services, as needed, by declaring specifically-typed parameters on their constructor methods.
 
-In this case, the constructor method doesn't need to use these services directly, so it saves away references to the service objects in local class variables. This way they will be accessible to other code in the class that may need to use them later.
+In this case, the constructor method doesn't need to use these services directly, so it saves references to the service objects in local class variables. This way they will be accessible to other code in the class that may need to use them later.
 
 This code (constructor, method, etc.) is not new. It was present prior to enabling the entity collection endpoints. But it is useful to have an overall understanding of what the code is doing.
 
