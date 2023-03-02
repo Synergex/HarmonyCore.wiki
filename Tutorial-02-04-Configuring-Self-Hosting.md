@@ -10,7 +10,7 @@ The term "self-hosting" refers to the fact that in .NET Core environments, web a
 
 Of course, you are not expected to implement the functionality of a web server yourself. That functionality is provided by the ASP.NET Core environment in the form of a web server called [Kestrel](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel). You simply write an application that uses Kestrel to host an instance of your web site and/or services.
 
-The Harmony Core [solution templates](Solution-Templates) provide a project for creating a self-hosting console application. The project is called Services.Host, but by default it doesn't contain any code. This is because the code that will be needed in the self-hosting application will depend on the types of endpoints and other options that you select in the Harmony Core GUI tool. Several options cause additional code to be generated into the self-hosting program.
+The Harmony Core [solution templates](Solution-Templates) provide a project for creating a self-hosting console application. The project is called Services.Host, but by default it doesn't contain any code. This is because the code that will be needed in the self-hosting application will depend on the types of endpoints and other options that you select in the Harmony Core CLI tool. Several options cause additional code to be generated into the self-hosting program.
 
 ## Generating a Self-Hosting Program
 
@@ -25,7 +25,7 @@ This mechanism is designed to ensure that you will have consistent test data eac
 
 This functionality is unlocked by selecting another option:
 
-1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go the OData screen, scroll down to the `Enable test file creation` option, and double-click it. 
+1. At a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`. When the GUI for the Harmony Core CLI tool opens, go the OData screen, scroll down to the `Enable test file creation` option, and double-click it. 
 
 2. In the "Enter new value" screen, click the diamond icon to the right of `Enable test file creation`. (The diamond will change to a checkmark.) Then click OK. 
 
@@ -56,7 +56,7 @@ In most cases, however, you will likely want to access your data files from thei
 
 > Skip this section if you are working through the **Building a Service from Scratch** tutorial.
 
-5. To prevent the startup code from setting data access environment variables to point to the SampleData folder, enable the `Disable file logicals` option on the OData screen in the Harmony Core GUI tool. (Scroll down to the option, double-click it, and click the diamond icon to the right of `Disable file logicals` to change the diamond into a checkmark. Then click OK.)
+5. To prevent the startup code from setting data access environment variables to point to the SampleData folder, enable the `Disable file logicals` option on the OData screen in the Harmony Core CLI tool. (Double-click this option on the OData screen, click the diamond icon to the right of `Disable file logicals` to change the diamond into a checkmark, and then click OK.)
 
 ## Customizing Environment Variables
 
@@ -70,7 +70,7 @@ If you suppress automatic environment variable setting, you will need to ensure 
 
 ## Generating the Updated Code
 
-6. Save the settings you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
+6. Save the settings you made by selecting `File > Save` from the menu.
 
 7. Regenerate generated code for your solution by selecting `Codegen > Regen` from the menu.
 
@@ -133,7 +133,7 @@ Application started. Press Ctrl+C to shut down.
 
 ## Interacting with the Service
 
-Your web service currently has very limited functionality because you have not yet enabled the options to create any data-centric endpoints. But there is *some* functionality present. Your service should currently expose the following:
+Your web service currently has very limited functionality because you have not yet enabled the options to create data-centric endpoints. But there is *some* functionality present. Your service should currently expose the following:
 
 * An OData service document that lists the OData entities that the service knows about
 * An OData metadata document that defines the operations and data types exposed by the service
@@ -189,7 +189,7 @@ You will learn more about [API Documentation](Tutorial-02-06-API-Documentation) 
 
 ## Stop the Service
 
-19. Either switch focus back to Visual Studio and press Shift + F5 (`Stop Debugging`), or switch focus to the console window of the self-hosting application and press Ctrl+C.
+19. Switch focus to the console window of the self-hosting application and press Ctrl+C.
 
 20. Check the SampleData folder. You should find that the five ISAM files have been deleted.
 
