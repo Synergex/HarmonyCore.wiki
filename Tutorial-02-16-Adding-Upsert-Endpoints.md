@@ -20,15 +20,15 @@ If you need to create a new entity but have the primary key value for the new en
 
 ## Enabling Upsert Endpoints
 
-To generate endpoints that allow clients to upsert entities via HTTP PUT operations, you must set the `Enable PUT endpoints` option in the Harmony Core GUI tool:
+To generate endpoints that allow clients to upsert entities via HTTP PUT operations, you must set the `Enable PUT endpoints` option in the Harmony Core CLI tool:
 
-1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go to the OData screen, scroll down to the `Enable PUT endpoints` option and double-click it.
+1. At a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`. Then, when the GUI for the Harmony Core CLI tool opens, go to the OData screen, scroll down to the `Enable PUT endpoints` option and double-click it.
 
 2. In the "Enter new value" screen, click the diamond icon to the right of `Enable PUT endpoints`. (The diamond will change to a checkmark.) Then click OK.
 
 ## Generating the Code
 
-3. Save the settings you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
+3. Save the settings you made by selecting `File > Save` from the menu.
 
 4. Generate code for your solution by selecting `Codegen > Regen` from the menu. When code generation is finished, a message lists the files that were generated. Click OK to close the message.
 
