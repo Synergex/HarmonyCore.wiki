@@ -25,7 +25,7 @@ This mechanism is designed to ensure that you will have consistent test data eac
 
 This functionality is unlocked by selecting another option:
 
-1. At a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`. When the GUI for the Harmony Core CLI tool opens, go the OData screen, scroll down to the `Enable test file creation` option, and double-click it. 
+1. At a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`. When the GUI for the Harmony Core CLI tool opens, go to the OData screen, scroll down to the `Enable test file creation` option, and double-click it. 
 
 2. In the "Enter new value" screen, click the diamond icon to the right of `Enable test file creation`. (The diamond will change to a checkmark.) Then click OK. 
 
