@@ -8,15 +8,15 @@ When enabled, deleting an entity is one of the simplest operations, because all 
 
 ## Enabling Delete Endpoints
 
-To generate endpoints that enable clients to delete entities via HTTP DELETE operations, you must set the `Enable DELETE endpoints` option:
+To generate endpoints that enable clients to delete entities via HTTP DELETE operations, you must set the `Enable DELETE endpoints` option in the Harmony Core CLI tool:
 
-1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go to the OData screen, scroll down to the `Enable DELETE endpoints` option, and double-click it.
+1. At a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`. Then, when the GUI for the Harmony Core CLI tool opens, go to the OData screen, scroll down to the `Enable DELETE endpoints` option, and double-click it.
 
 2. In the "Enter new value" screen, click the diamond icon to the right of `Enable DELETE endpoints`. (The diamond will change to a checkmark.) Then click OK.
 
 ## Generating the Code
 
-3. Save the settings you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
+3. Save the settings you made by selecting `File > Save` from the menu.
 
 4. Generate code for your solution by selecting `Codegen > Regen` from the menu. When code generation is finished, a message lists the files that were generated. Click OK to close the message.
 
