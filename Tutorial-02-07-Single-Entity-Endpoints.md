@@ -16,7 +16,7 @@ https://localhost:8086/odata/v1/Customers(CustomerNumber=1)
 
 To generate single entity endpoints, you must set the `Enable primary key endpoints` option:
 
-1. At a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`. Then, when the GUI for the Harmony Core CLI tool opens, go the OData screen, scroll down to the `Enable primary key endpoints` option, and double-click it.
+1. At a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`. Then, when the GUI for the Harmony Core CLI tool opens, go to the OData screen, scroll down to the `Enable primary key endpoints` option, and double-click it.
 
 2. In the "Enter new value" screen, click the diamond icon to the right of `Enable primary key endpoints`. (The diamond will change to a checkmark.) Then click OK.
 
