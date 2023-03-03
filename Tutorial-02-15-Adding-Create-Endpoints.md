@@ -8,7 +8,7 @@ Create operations cause a new entity to be created and are invoked when a client
 
 When performing an HTTP POST, there are several requirements that the client must comply with in order for a new entity to be created: 
 
-* The body of the HTTP request must include JSON data for the new entity. This must exclude primary key information, but include valid data for any other required fields.
+* The body of the HTTP request must include JSON data for the new entity. This must exclude primary key information but include valid data for any other required fields.
 
 * The HTTP request must have a header named `Content-Type` that identifies the type of data being sent in the request body as `application/json`.
 
@@ -22,15 +22,15 @@ If you need to create a new entity, but the client provides the primary key valu
 **IMPORTANT**: Before enabling create endpoints, you MUST have completed the steps in both [Postman Tests](Tutorial-02-12-Postman-Tests) and [Adding a Primary Key Factory](Tutorial-02-14-Primary-Key-Factory-Class).
 ***
 
-To generate endpoints that allow clients to create new entities via POST operations, you must set the `Enable POST endpoints` option in the Harmony Core GUI tool:
+To generate endpoints that allow clients to create new entities via POST operations, you must set the `Enable POST endpoints` option in the Harmony Core CLI tool:
 
-1. Open the Harmony Core GUI tool. (I.e., at a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`.) Then go to the OData screen, scroll down to the `Enable POST endpoints` option, and double-click it.
+1. At a Windows prompt, move to the directory with your Harmony Core solution, and type `harmonycore gui`. Then, when the GUI for the Harmony Core CLI tool opens, go to the OData screen, scroll down to the `Enable POST endpoints` option, and double-click it.
 
 2. In the "Enter new value" screen, click the diamond icon to the right of `Enable POST endpoints`. (The diamond will change to a checkmark.) Then click OK.
 
 ## Generating the Code
 
-3. Save the settings you made by selecting `File > Save` from the menu of the Harmony Core GUI tool.
+3. Save the settings you made by selecting `File > Save` from the menu.
 
 4. Generate code for your solution by selecting `Codegen > Regen` from the menu. When code generation is finished, a message lists the files that were generated. Click OK to close the message.
 
@@ -70,7 +70,7 @@ If you are generating [Postman tests](Tutorial-02-12-Postman-Tests), a new POST 
 
 5. In Visual Studio, select `Build > Rebuild Solution` from the menu.
 
-6. Check the Output window, you should see something like this:
+6. Check the Output window. You should see something like this:
 
    ```
    1>------ Rebuild All started: Project: Repository, Configuration: Debug Any CPU ------
