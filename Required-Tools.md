@@ -31,13 +31,13 @@ For Harmony Core development, you will need the following components installed o
   * Templates to help you get up and running quickly within a recommended pre-configured development environment.
   * Ensure you have the latest templates installed by running this command:
     ```
-    dotnet new -i Harmony.Core.ProjectTemplates
+    dotnet new install Harmony.Core.ProjectTemplates
     ```
 
 * [Harmony Core Solution Upgrade Tool](Updating-Harmony-Core#obtaining-the-upgrade-tool)
   * A command-line tool that upgrades projects created with earlier versions of Harmony Core.
     * Updates NuGet package references for Harmony Core and dependencies.
-    * Updates CodeGen templates to the match your Harmony Core version.
+    * Updates CodeGen templates to match your Harmony Core version.
     * Updates your [TraditionalBridge](Traditional-Bridge) library code, if present.
   * To find out if you have the tool installed, use this command and look for harmony.core.clitool:
     ```
