@@ -34,7 +34,7 @@ The next step is to make sure that you have the latest Harmony Core [Solution Te
 4. Type the following command:
 
    ```
-   dotnet new -i Harmony.Core.ProjectTemplates
+   dotnet new install Harmony.Core.ProjectTemplates
    ```
 
    After the latest templates are installed, you will see a list of all of the templates that are installed on your system.
