@@ -99,7 +99,7 @@ In some cases, the CodeGen templates that are distributed with the Harmony Core 
 
 Each Harmony Core release also includes updated project templates that go along with that release. You should download and install the latest version of the project templates by executing the following command:
   ```
-  dotnet new -i Harmony.Core.ProjectTemplates
+  dotnet new install Harmony.Core.ProjectTemplates
   ```
 
 ### Re-generate your code.
