@@ -2,7 +2,7 @@
 
 # Creating a Basic Solution
 
-Using the [harmonycore](Solution-Templates#the-harmonycore-template) template is a quick way to create a basic development environment for a Harmony Core service that you can easily customize to meet your exact needs.
+Using the [harmonycore](Solution-Templates#the-harmonycore-template) template is a quick way to create a basic development environment for a Harmony Core service that you can customize to meet your needs, and it is the starting point for this tutorial, which takes you through the process of building a fully functional Harmony Core service, step by step.
 
 [![VIDEO: Creating a Basic Solution](https://img.youtube.com/vi/XzYK0zuRzn8/0.jpg)](https://youtu.be/XzYK0zuRzn8)
 
@@ -22,7 +22,7 @@ To create a new solution:
 
 If the Harmony Core project templates are not already installed on your machine, you should see a series of messages starting with `Restore completed in...`. 
 
-The command line `dotnet` tool is also used to create new projects and solutions from pre-installed templates by using a command like this:
+The command line `dotnet` tool is also used to create new projects and solutions from pre-installed templates when used with this syntax:
 
 ```
 dotnet new harmonycore [-o <folderName>] [-n <solutionName>]
@@ -96,7 +96,7 @@ You should see something like this:
 
 ## Customizing the Service
 
-You have just created a "shell" environment into which you can start adding various types of data-centric or code-centric RESTful web service endpoints. The direction you take from this point will depend on your requirements, but to get a good basic understanding of how Harmony Core services are built and work, we recommend going through the remaining sections of this tutorial step-by-step.
+You have just created a "shell" environment into which you can start adding various types of data-centric or code-centric RESTful web service endpoints. The direction you take from this point will depend on your requirements, but to get a good basic understanding of how Harmony Core services are built and work, we recommend going through the remaining sections of this tutorial step by step.
 
 ***
 > Next topic: [Enabling OData Support](Tutorial-02-03-Enabling-OData-Support)
