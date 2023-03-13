@@ -2,7 +2,7 @@
 
 # Tutorial 2: Building a Service from Scratch
 
-This tutorial is recommended for anyone who is new to Harmony Core. It will take you through the process of building a fully functional Harmony Core service step-by-step. The tutorial will explain what is happening at each step of the process, and you will test each new piece of functionality before moving on to implement the next.
+This tutorial is recommended for anyone who is new to Harmony Core. It will take you through the process of building a fully functional Harmony Core service, step by step. The tutorial will explain what is happening at each step of the process, and you will test each new piece of functionality before moving on to implement the next.
 
 This tutorial is divided into the following:
 
@@ -23,7 +23,7 @@ This tutorial is divided into the following:
 * [Adding Patch Endpoints](Tutorial-02-17-Adding-Patch-Endpoints)
 * [Adding Delete Endpoints](Tutorial-02-18-Adding-Delete-Endpoints)
 
-**Note:** Throughout this tutorial, numbered lists (1., 2., 3., etc.) are used to indicate specific steps that you should complete.
+**Note:** Throughout this tutorial, items in numbered lists (1., 2., 3., etc.) are used to indicate specific steps that you should complete.
 
 ***
 > Next topic: [Creating a Basic Solution](Tutorial-02-02-Creating-a-Basic-Solution)
