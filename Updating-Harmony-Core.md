@@ -28,12 +28,12 @@ We recommend checking for a new version of the upgrade tool each time you need t
 
 ### Verify your .NET Core SDK Version
 
-Before upgrading your Harmony Core environment we recommend verifying that you are running the latest released version of the .NET Core SDK. You can check your current version with the following command:
+Before upgrading your Harmony Core environment we recommend verifying that you are running the latest released version of the .NET SDK. You can check your current version with the following command:
 
   ```
   dotnet --version
   ``` 
-You should compare this version to the [latest released version](https://dotnet.microsoft.com/download) of the .NET Core SDK from Microsoft. At the time of writing (late March 2020) the latest version is 3.1.201.
+You should compare this version to the [latest released version](https://dotnet.microsoft.com/download) of the .NET Core SDK from Microsoft. At the time of writing (May 2023) the latest supported version is 6.0.408.
 
 ### Backup Your Code
 
