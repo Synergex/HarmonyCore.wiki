@@ -40,17 +40,17 @@ There are two ways to implement Traditional Bridge. Depending on your requiremen
 In either case, the following will need to be added to your Harmony Core solution to create a Traditional Bridge environment: 
 
   * On the traditional Synergy side, the following will need to be added:
-    * [A Traditional Bridge project](Tutorial-04-02-Add-Traditional-Bridge-Project) and [Traditional Bridge library code](Tutorial-04-03-Add-Traditional-Bridge-Library-Code) by using the `Add Traditional Bridge` feature in the Harmony Core GUI tool.
-    * [Traditional Synergy routines](Tutorial-04-04-Add-Traditional-Bridge-Routines).
-    * [Dispatcher classes](Tutorial-04-05-Add-Dispatcher-Classes).
-    * [A main dispatcher class](Tutorial-04-06-Add-Main-Dispatcher-Class).
-    * [A Traditional Bridge host](Tutorial-04-07-Add-Traditional-Bridge-Host).
+    * [A Traditional Bridge project](Tutorial-04-02-Add-Traditional-Bridge-Project) and [Traditional Bridge library code](Tutorial-04-03-Add-Traditional-Bridge-Library-Code) by using the `Add Traditional Bridge` feature in the Harmony Core GUI tool
+    * [Traditional Synergy routines](Tutorial-04-04-Add-Traditional-Bridge-Routines)
+    * [Dispatcher classes](Tutorial-04-05-Add-Dispatcher-Classes)
+    * [A main dispatcher class](Tutorial-04-06-Add-Main-Dispatcher-Class)
+    * [A Traditional Bridge host](Tutorial-04-07-Add-Traditional-Bridge-Host)
   * On the .NET Core side, the following will need to be added:
-    * [A helper service class](Tutorial-04-08-Add-Helper-Service-Class).
-    * [A controller class](Tutorial-04-09-Add-Controller-Class).
+    * [A helper service class](Tutorial-04-08-Add-Helper-Service-Class)
+    * [A controller class](Tutorial-04-09-Add-Controller-Class)
   * Additionally, you will need to 
-    * [Configure the Traditional Bridge environment](Tutorial-04-10-Configure-Traditional-Bridge-Environment).
-    * [Test Traditional Bridge](Tutorial-04-11-Test-Traditional-Bridge).
+    * [configure the Traditional Bridge environment](Tutorial-04-10-Configure-Traditional-Bridge-Environment).
+    * [test Traditional Bridge](Tutorial-04-11-Test-Traditional-Bridge).
 
 This tutorial uses xfServerPlus migration, but it describes all the components you would need to add to create a custom implementation.
 
