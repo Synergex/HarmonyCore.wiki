@@ -63,125 +63,124 @@ Next, we'll set up xfServerPlus Migration, which generates Traditional Bridge co
 
 10. Copy the following code and paste it into the file you just made, replacing the code that was added to the file by default.
 
-    ```
-    <?xml version='1.0'?>
-    <component name="MethodDefinitions" repository="D:\HarmonyCoreProjectTemplates\ProjectTemplates\dotnet-new-harmonydemo-synergy\Repository\bin\Debug" smc="D:\HarmonyCoreProjectTemplates\ProjectTemplates\dotnet-new-harmonydemo-synergy\TraditionalBridge\MethodCatalog" smcrev="5">
-	<structure name="Customers" size="161">
-		<primarykey segments="1">
-			<segment field="Customer_number"/>
-		</primarykey>
-		<field name="Customer_number" type="decimal" size="6">
-			<comment>
-				<line1>Customer number</line1>
-			</comment>
-		</field>
-		<field name="Name" type="alpha" size="30">
-			<comment>
-				<line1>Customer name</line1>
-			</comment>
-		</field>
-		<field name="Street" type="alpha" size="25">
-			<comment>
-				<line1>Street address</line1>
-			</comment>
-		</field>
-		<field name="City" type="alpha" size="20">
-			<comment>
-				<line1>City</line1>
-			</comment>
-		</field>
-		<field name="State" type="alpha" size="2">
-			<comment>
-				<line1>State</line1>
-			</comment>
-		</field>
-		<field name="Zip_code" type="decimal" size="9">
-			<comment>
-				<line1>Zip code</line1>
-			</comment>
-		</field>
-		<field name="Contact" type="alpha" size="25">
-			<comment>
-				<line1>Contact name</line1>
-			</comment>
-		</field>
-		<field name="Phone" type="decimal" size="10" heading="Phone Number">
-			<comment>
-				<line1>Phone number</line1>
-			</comment>
-		</field>
-		<field name="Fax" type="decimal" size="10" heading="Phone Number">
-			<comment>
-				<line1>Fax number</line1>
-			</comment>
-		</field>
-		<field name="Favorite_item" type="decimal" size="6">
-			<comment>
-				<line1>Customers favorite item</line1>
-			</comment>
-		</field>
-		<field name="Payment_terms_code" type="alpha" size="2">
-			<comment>
-				<line1>Payment terms code</line1>
-			</comment>
-		</field>
-		<field name="Tax_id" type="decimal" size="9">
-			<comment>
-				<line1>Customers tax ID number</line1>
-			</comment>
-		</field>
-		<field name="Credit_limit" type="decimal" size="7" precision="2">
-			<comment>
-				<line1>Credit limit</line1>
-			</comment>
-		</field>
-	</structure>
-	<interface name="BridgeMethods">
-		<method name="AddTwoNumbers" id="AddTwoNumbers" routine="AddTwoNumbers" elb="EXE:BridgeMethods">
-			<comment>
-				<line1>Add two numbers</line1>
-			</comment>
-			<param name="number1" type="decimal" size="28" precision="10">
-				<comment>
-					<line1>First number</line1>
-				</comment>
-			</param>
-			<param name="number2" type="decimal" size="28" precision="2">
-				<comment>
-					<line1>Second number</line1>
-				</comment>
-			</param>
-			<param name="result" type="decimal" size="28" precision="10" dir="out">
-				<comment>
-					<line1>Resulting number</line1>
-				</comment>
-			</param>
-		</method>
-		<method name="GetEnvironment" id="GetEnvironment" routine="GetEnvironment" elb="EXE:BridgeMethods">
-			<comment>
-				<line1>Get environment string</line1>
-			</comment>
-			<methodresult type="string" size="0">
-				<comment>
-					<line1>Returned environment string</line1>
-				</comment>
-			</methodresult>
-		</method>
-		<method name="GetLogicalName" id="GetLogicalName" routine="GetLogicalName" elb="EXE:BridgeMethods">
-			<comment>
-				<line1>Get a logical names value</line1>
-			</comment>
-			<methodresult type="string" size="0"/>
-			<param name="aLogicalName" type="string" size="0">
-				<comment>
-					<line1>Logical name</line1>
-				</comment>
-			</param>
-		</method>
+```
+ <?xml version='1.0'?>
+ <component name="MethodDefinitions" repository="D:\HarmonyCoreProjectTemplates\ProjectTemplates\dotnet-new-harmonydemo-synergy\Repository\bin\Debug" smc="D:\HarmonyCoreProjectTemplates\ProjectTemplates\dotnet-new-harmonydemo-synergy\TraditionalBridge\MethodCatalog" smcrev="5">
+   <structure name="Customers" size="161">
+      <primarykey segments="1">
+         <segment field="Customer_number"/>
+      </primarykey>
+   <field name="Customer_number" type="decimal" size="6">
+      <comment>
+         <line1>Customer number</line1>
+      </comment>
+   </field>
+      <field name="Name" type="alpha" size="30">
+         <comment>
+            <line1>Customer name</line1>
+         </comment>
+      </field>
+      <field name="Street" type="alpha" size="25">
+         <comment>
+            <line1>Street address</line1>
+         </comment>
+      </field>
+      <field name="City" type="alpha" size="20">
+         <comment>
+            <line1>City</line1>
+         </comment>
+      </field>
+      <field name="State" type="alpha" size="2">
+         <comment>
+            <line1>State</line1>
+         </comment>
+      </field>
+      <field name="Zip_code" type="decimal" size="9">
+         <comment>
+            <line1>Zip code</line1>
+         </comment>
+      </field>
+      <field name="Contact" type="alpha" size="25">
+         <comment>
+            <line1>Contact name</line1>
+         </comment>
+      </field>
+      <field name="Phone" type="decimal" size="10" heading="Phone Number">
+         <comment>
+            <line1>Phone number</line1>
+         </comment>
+      </field>
+      <field name="Fax" type="decimal" size="10" heading="Phone Number">
+         <comment>
+            <line1>Fax number</line1>
+         </comment>
+      </field>
+      <field name="Favorite_item" type="decimal" size="6">
+         <comment>
+            <line1>Customers favorite item</line1>
+         </comment>
+      </field>
+      <field name="Payment_terms_code" type="alpha" size="2">
+         <comment>
+            <line1>Payment terms code</line1>
+            </comment>
+      </field>
+      <field name="Tax_id" type="decimal" size="9">
+         <comment>
+               <line1>Customers tax ID number</line1>
+         </comment>
+      </field>
+      <field name="Credit_limit" type="decimal" size="7" precision="2">
+         <comment>
+            <line1>Credit limit</line1>
+         </comment>
+      </field>
+   </structure>
+   <interface name="BridgeMethods">
+      <method name="AddTwoNumbers" id="AddTwoNumbers" routine="AddTwoNumbers" elb="EXE:BridgeMethods">
+         <comment>
+            <line1>Add two numbers</line1>
+         </comment>
+         <param name="number1" type="decimal" size="28" precision="10">
+            <comment>
+               <line1>First number</line1>
+            </comment>
+         </param>
+         <param name="number2" type="decimal" size="28" precision="2">
+            <comment>
+               <line1>Second number</line1>
+            </comment>
+         </param>
+         <param name="result" type="decimal" size="28" precision="10" dir="out">
+            <comment>
+               <line1>Resulting number</line1>
+            </comment>
+         </param>
+      </method>
+      <method name="GetEnvironment" id="GetEnvironment" routine="GetEnvironment" elb="EXE:BridgeMethods">
+         <comment>
+            <line1>Get environment string</line1>
+         </comment>
+         <methodresult type="string" size="0">
+            <comment>
+               <line1>Returned environment string</line1>
+            </comment>
+         </methodresult>
+      </method>
+      <method name="GetLogicalName" id="GetLogicalName" routine="GetLogicalName" elb="EXE:BridgeMethods">
+         <comment>
+            <line1>Get a logical names value</line1>
+         </comment>
+         <methodresult type="string" size="0"/>
+         <param name="aLogicalName" type="string" size="0">
+            <comment>
+               <line1>Logical name</line1>
+            </comment>
+         </param>
+      </method>
 	</interface>
 </component>
-
-    ```
+```
 
 11. Save the `MethodDefinitions.xml` file.
 
