@@ -10,7 +10,7 @@ But if you followed the steps in [Tutorial 2: Building a Service from Scratch](T
 
 ## Traditional Bridge Components
 
-Traditional Bridge is made up of several parts, some of which are added to your solution when you use the `Add Traditional Bridge` feature of the Harmony Core GUI tool (which you will do later in this tutorial). This feature adds a project named TraditionalBridge to your solution, along with the components listed below. Once you've used this feature to add Traditional Bridge to your solution, you can use the Harmony Core Project Upgrade Tool to keep the Traditional Bridge components up to date. 
+Traditional Bridge is made up of several parts, some of which are added to your solution when you use the `Add Traditional Bridge` feature of the Harmony Core GUI tool (which you will do later in this tutorial). This feature adds a project named TraditionalBridge to your solution, along with the following components:  
 
 * Traditional Synergy library code. This code is primarily concerned with sending and receiving messages via the [Dynamic Call Protocol](Dynamic-Call-Protocol), serializing and deserializing JSON data, and providing you with useful helper methods for receiving and returning parameters, as well as returning values on the traditional Synergy side.
 
@@ -22,6 +22,8 @@ Traditional Bridge is made up of several parts, some of which are added to your 
 
   * https://github.com/Synergex/HarmonyCore/tree/master/Templates/TraditionalBridge
   * https://github.com/Synergex/HarmonyCore/tree/master/Templates/SignalR
+
+Once you've added Traditional Bridge to your solution, you can use the Harmony Core Project Upgrade Tool to keep the Traditional Bridge components up to date.
 
 ## Implementing Traditional Bridge
 
