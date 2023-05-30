@@ -1,32 +1,19 @@
 ![Harmony Core Logo](images/logo.png)
 
 # Tutorial 4: Add Traditional Bridge Library Code
+At this point we're going to use the [Harmony Core Upgrade Tool](Updating-Harmony-Core) to make sure the Traditional Bridge project, including templates and Traditional Bridge library code, is up to date. The Harmony Core upgrade tool will do three things:
 
-Having added a Traditional Bridge project to your Harmony Core solution, the next step is to add the Traditional Bridge library code to the new project. This library code is a collection of pre-written helper code that is provided by Harmony Core to help you with JSON data, to help you receive, parse, construct, and send JSON-RPC messages, and more.
-
-As you work through this tutorial, you will be adding various types of code into the TraditionalBridge project, so it's a good idea to use folders to segregate the different types of code.
-
-1. In `Solution Explorer`, right-click the `TraditionalBridge` project, select `Add > New Folder`, and name the folder `Bridge`.
-
-We're going to use the [Harmony Core Upgrade Tool](Updating-Harmony-Core) to supply the Traditional Bridge library code into our new project. But we need to give it a hint as to where we want it to put the code. We'll do this by creating a source file that it is coded to look for.
-
-2. Right-click on the new `Bridge` folder, select `Add > Class`, name the class `RoutineDispatcher.dbl`, and click the `Add` button to add the new file.
-
-3. In Visual Studio, select `File > Save All` or press `Ctrl+Shift+S`.
-
-Now you can use the project upgrade tool, which will do three things:
-
-* Check all of your projects and make sure you are are using the latest released version of Harmony Core and appropriate versions of all dependencies.
+* Check all of your projects and make sure you are using the latest released version of Harmony Core and appropriate versions of all dependencies.
 
 * Provide updated versions of all CodeGen templates.
 
 * Add Traditional Bridge library code into your new `Bridge` folder.
 
-4. Use `Tools > Command Prompt (x64)` to open a command prompt window.
+1. In Visual Studio select `Tools > Command Prompt (x64)` to open a command prompt window.
 
-5. In Visual Studio, use `File > Close Solution` to close the Visual Studio solution.
+5. Then select `File > Close Solution` from the Visual Studio menu to close the Harmony Core solution.
 
-6. Back in the command prompt window, move up one level to your main solution directory and execute the following command:
+6. In the command prompt window, move up one level to your main solution directory and execute the following command:
 
    ```
    cd ..
@@ -54,26 +41,7 @@ Now you can use the project upgrade tool, which will do three things:
 
 If your solution was using an earlier version of Harmony Core, it will have been updated to the latest version, and the upgrade tool should have provided the latest version of the Traditional Bridge library code into your new `Bridge` folder.
 
-7. Close the command prompt, and then return to Visual Studio and re-open the solution.
-
-8. In `Solution Explorer`, right-click on the `Bridge` folder and select `Add > Existing Item`.
-
-9. Drill into the `Bridge` folder and select all of the DBL files. Then click `Add` to add the files to the project.
-
-   ![Harmony Core Logo](images/BridgeLibraryCode.png)
-
-## Build the Code
-
-Before we move on, let's make sure the project builds:
-
-10. Right-click on the `TraditionalBridge` project and select `Build`.
-
-11. Check the `Output` window and verify that the build was successful.
-
-   ```
-   1>------ Build started: Project: TraditionalBridge, Configuration: Debug x64 ------
-   ========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
-   ```
+7. Close the command prompt, and then return to Visual Studio and open the solution.
 
 ***
 > Next topic: [Add Traditional Bridge Routines](Tutorial-04-04-Add-Traditional-Bridge-Routines)
