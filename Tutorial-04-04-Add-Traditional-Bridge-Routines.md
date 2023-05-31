@@ -8,13 +8,11 @@ The next step in the process is to add the traditional Synergy routines that you
 
 The first routine we will add has no parameters, but is a function that returns an alpha value. The return value will be the output from the Synergy `%versn` routine.
 
-1. In `Solution Explorer` right-click on the `TraditionalBridge` project, select `Add > New Folder`, and name the folder `Methods`.
+1. In `Solution Explorer` right-click on the Methods folder (`TraditionalBridge > Source > Methods`) and select `Add > New Item` from the context menu.
 
-2. Right-click on the `Methods` folder, select `Add > New Item...`.
+2. In the Add New Item dialog, select `Code File`, and set the name of the file to `GetEnvironment.dbl`. Then click `Add`.
 
-3. In the `Add New Item` dialog, select `Code File`, and set the name of the file to `GetEnvironment.dbl`. Then click `Add`.
-
-4. Copy and paste the following code into the new source file:
+3. Copy and paste the following code into the new source file:
 
    ```
    ;;*****************************************************************************
@@ -32,17 +30,17 @@ The first routine we will add has no parameters, but is a function that returns 
    endfunction
    ```
 
-5. Save the file.
+4. Save the file.
 
 ## Add GetLogicalName.dbl
 
 Now let's add a second routine. This one will be a little more complicated because it is a function with a single `in` parameter that will be used to pass the name of a logical. The return value of the function will be the translation of that logical name in the traditional Synergy environment.
 
-6. Right-click on the `Methods` folder, select `Add > New Item...`.
+5. Right-click on the Methods folder and select `Add > New Item`.
 
-7. In the `Add New Item` dialog, select `Code File`, and set the name of the file to `GetLogicalName.dbl`. Then click `Add`.
+6. In the Add New Item dialog, select `Code File`, and set the name of the file to `GetLogicalName.dbl`. Then click `Add`.
 
-8. Copy and paste the following code into the new source file:
+7. Copy and paste the following code into the new source file:
 
    ```
    ;;*****************************************************************************
@@ -71,17 +69,17 @@ Now let's add a second routine. This one will be a little more complicated becau
    endfunction
    ```
 
-9. Save the file.
+8. Save the file.
 
 ## Add AddTwoNumbers.dbl
 
 The third routine we will add will be a subroutine with three parameters. The first two parameters will be `in` parameters and will be used to pass numeric values. The third parameter will be an `out` parameter. The routine will add the values of the first two parameters and store the resulting value in the third parameter.
 
-10. Right-click on the `Methods` folder, select `Add > New Item...`.
+9. Right-click the Methods folder and select `Add > New Item`.
 
-11. In the `Add New Item` dialog, select `Code File`, and set the name of the file to `AddTwoNumbers.dbl`. Then click `Add`.
+10. In the Add New Item dialog, select `Code File`, set the name of the file to `AddTwoNumbers.dbl`. Then click `Add`.
 
-12. Copy and paste the following code into the new source file:
+11. Copy and paste the following code into the new source file:
 
     ```
     ;;*****************************************************************************
@@ -103,24 +101,29 @@ The third routine we will add will be a subroutine with three parameters. The fi
     endsubroutine   
     ```
 
-13. Save the file.
+12. Save the file.
 
-Your `Methods` folder should now contain three files:
+The Methods folder should now contain three files:
 
-![Harmony Core Logo](images/BridgeMethodCode.png)
+![Methods folder](images/BridgeMethodCode.png)
 
-## Build the Code
+## Add the BridgeMethods Interface
 
-Before we move on, let's make sure the project builds:
+Next, we'll add the BridgeMethods interface from the SMC. This interface defines the three routines we just added.
 
-14. Right-click on the `TraditionalBridge` project and select `Build`.
+13. Open a Windows command prompt and navigate to the directory with the .sln file for your Harmony Core solution. Then enter the following command to open the Harmony Core GUI tool:
 
-15. Check the `Output` window and verify that the build was successful.
+    ```
+    harmonycore gui
+    ```
 
-   ```
-   1>------ Build started: Project: TraditionalBridge, Configuration: Debug x64 ------
-   ========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
-   ```
+14. When the "Loading Solution" message disappears, select `Interfaces` to open the Interfaces screen, and then click `Add interfaces` in the status bar.
+
+15. In the "Add interfaces" dialog, select `BridgeMethods` and then click `OK`. `BridgeMethods` will now be displayed on the Interfaces screen:
+
+    ![BridgeMethods interface](images/BridgeMethodsInterface.png)
+
+16. Select `File > Save` from the menu to save the setting you just added. 
 
 ***
 > Next topic: [Add Dispatcher Classes](Tutorial-04-05-Add-Dispatcher-Classes)
