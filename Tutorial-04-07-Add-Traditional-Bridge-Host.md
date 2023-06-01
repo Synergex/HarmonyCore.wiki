@@ -37,8 +37,6 @@ The host program typically performs these steps:
 
 If any code in this environment fails, we want to trap and log the exception and exit gracefully. So notice that most of the code is wrapped in one big TRY/CATCH statement:
 
-3. Add the following code to the procedure division:
-
    ```
    try
    begin
@@ -137,9 +135,9 @@ For this reason, we generally recommend having Harmony Core launch a batch file 
 
 2. In Solution Explorer, open `launch.bat` in the `TraditionalBridge` folder. 
 
-Notice that the script in the file defaults to calling `dblvars64.bat`, which should be in line with the way that you configured your build environment earlier.
+   Notice that the script in the file defaults to calling `dblvars64.bat`, which should be in line with the way that you configured your build environment earlier.
 
-Also notice that by default the file launches the `TraditionalBridgeHost.dbr` using the `dbs` runtime, but there is an alternate command that uses the `dbr` runtime, and also includes the `-dv -rd 4444:60` command line options. This command can be used as an alternative if you want to start the host program in remote debugging mode and then attach to it using the Visual Studio debugger.
+   Also notice that by default the file launches the `TraditionalBridgeHost.dbr` using the `dbs` runtime, but there is an alternate command that uses the `dbr` runtime, and also includes the `-dv -rd 4444:60` command line options. This command can be used as an alternative if you want to start the host program in remote debugging mode and then attach to it using the Visual Studio debugger.
 
     ```
     @echo off
@@ -163,9 +161,9 @@ Also notice that by default the file launches the `TraditionalBridgeHost.dbr` us
     ```
 
 
-Note that this Harmony Core environment expects to find `launch.bat` alongside the host program. To make this happen, the value of the `Copy to Output Directory` property should be set to `Copy always`. (You can check this by right-clicking the `launch.bat` file and selecting `Properties` from the context menu. Then, in the `Properties` dialog, you'll find the `Copy to Output Directory` property setting.)
+   Note that this Harmony Core environment expects to find `launch.bat` alongside the host program. To make this happen, the value of the `Copy to Output Directory` property should be set to `Copy always`. (You can check this by right-clicking the `launch.bat` file and selecting `Properties` from the context menu. Then, in the `Properties` dialog, you'll find the `Copy to Output Directory` property setting.)
 
-This  ensures that the batch file is copied to the appropriate `Bin` folder when running in the Visual Studio development environment, and also ensures that the file becomes part of the distribution when you `publish` your completed application. You will see how this batch file comes into play later when you configure the Harmony Core environment.
+   This ensures that the batch file is copied to the appropriate `Bin` folder when running in the Visual Studio development environment, and also ensures that the file becomes part of the distribution when you `publish` your completed application. You will see how this batch file comes into play later when you configure the Harmony Core environment.
 
 ***
 > Next topic: [Add Helper Service Class](Tutorial-04-08-Add-Helper-Service-Class)

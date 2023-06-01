@@ -55,7 +55,7 @@ Here is an example of using the helper to extract the value of an alpha function
 data retval = ArgumentHelper.Argument<string>(0,returnTuple)
 ```
 
-And here is an example of using the helper to extract the numeric value of out or inout parameter 3:
+And here is an example of using the helper to extract the numeric value of `out` or `inout` parameter 3:
 
 ```
 data param3value = ArgumentHelper.Argument<decimal>(3,returnTuple)
