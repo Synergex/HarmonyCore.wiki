@@ -127,6 +127,19 @@ In both cases, the log file is closed and the application is terminated due to t
    stop
    ```
 
+## Change the Way the Main Dispatcher Is Instantiated
+
+2. in Visual Studio, open the `host.dbl` file, update line that instantiates SuperRoutineDispatcher as follows, and save the file. Change the following  
+
+   ```
+   dispatcher = new SuperRoutineDispatcher(MethodDispatcher.GetDispatchers()) 
+   ```
+   to 
+   ```
+   dispatcher = new SuperRoutineDispatcher(new RoutineDispatcher[#] { new BridgeMethodsDispatcher() }); 
+   ```
+This change is necessary because for this tutorial we are exposing methods from only one interface. If you create a Traditional Bridge implementation that exposes methods from multiple interfaces, you would not make this change.
+
 ## Launch.bat
 
 If your Traditional Bridge host application will run on Windows, regardless of whether in a local or remote process, you will need to provide an appropriate environment for the program to be able to run. The Synergy environment on Windows is generally configured by calling `"%SYNERGYDE32%dbl\dblvars32.bat"` (for a 32-bit environment) or `"%SYNERGYDE64%dbl\dblvars64.bat"` for 64-bit. But you may also need to configure additional environment variables, or other things, based on the requirements of your code.
