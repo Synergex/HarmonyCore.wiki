@@ -270,6 +270,18 @@ The code in this example is very similar to the preceding example, except for th
 
 The code in this example is similar to the previous examples, except that there are now two inbound parameters, and the underlying traditional Synergy routine exposes a third parameter, which is an `out` parameter. In this scenario we must pass  a variable to `CallMethod`, a variable that indicates the type of the additional parameter that is expected to be returned. Note that this variable is not updated with the actual returned value by `CallMethod`. As in previous examples `out`, parameters are encoded into the returned tuple.
 
+## Build the Code
+
+Before moving on, make sure the project builds:
+
+7. Right-click on the Services.Controllers project and select `Build`.
+
+8. Check the Output window and verify that the build was successful.
+
+    ```
+    1>------ Build started: Project: Services.Controllers, Configuration: Any CPU ------
+    ========== Build: 1 succeeded, 0 failed, 2 up-to-date, 0 skipped ==========
+    ```
 
 That's all you can do for now because you don't yet have any code that attempts to call the helper methods. Later you will add some code to the `Startup` class to register your `TraditionalBridgeService` as a `Service` within the `Dependency Injection` container.
 
