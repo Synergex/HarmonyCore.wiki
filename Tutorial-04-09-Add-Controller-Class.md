@@ -2,154 +2,160 @@
 
 # Exposing Endpoints for Traditional Bridge Routines 
 
-You're almost there, only two more steps to go, the next of which is to actually expose your Traditional Bridge routines as endpoints of your web service. 
+You're almost there! Only two more steps to go, the next of which is to actually expose your Traditional Bridge routines as endpoints of your web service. 
 
-There are several ways that you might choose to do this, depending on what your routines do, and how they may or may not relate to existing functionality exposed by existing controllers in your service.
-
+There are several ways this could be implemented, depending on what the routines do and how they may or may not relate to existing functionality exposed by existing controllers in your service.
 For example, if your service is exposing OData endpoints for Orders, and your Traditional Bridge routines also expose functionality related to Orders, you may choose to expose them via custom endpoint methods on your existing OrdersController class.
 
-But it may be that your Traditional Bridge functions are not related to other controllers in your service. In that case, it probably makes sense to simply add a new custom controller class. That's the approach we'll take here.
+But it may be that your Traditional Bridge functions are not related to other controllers in your service. In that case, it probably makes sense to simply add a new custom controller class. This is what happens when you use xfServerPlus migration, which is what we're using for this tutorial.
 
-## Add a Custom Controller Class
+## Add the Controller Class
 
-1. In `Solution Explorer`, right-click on the `Services.Controllers` class and select `Add > Class`.
+When we used the Harmony Core GUI tool to generate code for our solution after selecting an interface from our Synergy method catalog (SMC), code generation created a controller class for the solution. All we need to do at this point is add it to the Services.Controllers project.
 
-2. Name the new class source file `TraditionalBridgeController.dbl` and click the `Add` button.
+1. In Solution Explorer, right-click on the Services.Controllers project and select `Add > Existing Item`.
 
-3. Copy and paste the following code into the new class, replacing the default code:
+2. In the Add Existing Item dialog, navigate to the Services.Controllers folder, select `BridgeMethodsController.dbl`, and click `Add`.
 
-   ```
-   ;;*****************************************************************************
-   ;;
-   ;; Title:       TraditionalBridgeController.dbl
-   ;;
-   ;; Description: WebAPI controller to expose example Traditional Bridge Routines
-   ;;
-   ;;*****************************************************************************
-
-   import Microsoft.AspNetCore.Authorization
-   import Microsoft.AspNetCore.Mvc
-   import Microsoft.Extensions.Configuration
-   import Microsoft.Extensions.Options
-   import Newtonsoft.Json
-   import System
-   import System.Collections.Generic
-   import System.Linq
-   import System.Text
-   import System.Threading.Tasks
-
-   import Services.Controllers
-   import Services.Models
-
-   namespace Services.Controllers
-
-       ;{Authorize}
-       {Route("TraditionalBridge")}
-       public partial class TraditionalBridgeController extends ControllerBase
-
-           ;; Services provided via dependency injection
-           private _TraditionalBridgeService, @TraditionalBridgeService
-
-           public method TraditionalBridgeController
-               aTraditionalBridgeService, @TraditionalBridgeService
-           proc
-               _TraditionalBridgeService = aTraditionalBridgeService
-           endmethod
-
-
-
-       endclass
-
-   endnamespace
+3. Open `BridgeMethodsController.dbl` in the Visual Studio editor and note the following
+   * The new class inherits from a base class named `ControllerBase` (actually `Microsoft.AspNetCore.Mvc.ControllerBase`), which means that it is an MVC controller (previously referred to as a "WebAPI controller").
+   * The [dependency injection](Dependency-Injection) pattern is again being used, this time to get hold of an instance of a class named `BridgeMethodsService`. Does that sound familiar? It should; it's the class that you wrote in the previous module of this tutorial, the one that exposes "wrapper" methods for your Traditional Bridge routines. Yes, it's all starting to come together!
+   * The controller class is also decorated with a `{Route("BridgeMethods")}`. This specifies that the endpoints in the controller will be available at the base address of the service, which on this occasion will NOT include the `/odata/v1` part, because this controller is an MVC controller, not an OData controller. 
+   
+4. The class is not decorated with an `{Authorize}` attribute, but it must have this attribute if authentication is enabled in your environment. So, if your environment uses custom authentication, add the `{Authorize}` attribute to the class:
 
    ```
-
-As you can see, the new class inherits from a base class named ControllerBase (actually Microsoft.AspNetCore.Mvc.ControllerBase), which in a nutshell means that it is an MVC Controller (previously referred to as a WebAPI controller).
-
-Again, the [dependency injection](Dependency-Injection) pattern is being used, this time to get hold of an instance of a class named `TraditionalBridgeService`. Does that sound familiar? It should; it's the class that you wrote in the previous module of this tutorial, the one that exposes "wrapper" methods for your Traditional Bridge routines. Yes, it's all starting to come together!
-
-Notice also that the class is decorated with an `{Authorize}` attribute, but it is commented out. You should change this if authentication is enabled in your environment.
-
-4. If your environment uses authentication (or custom authentication) then remove the comment from the `{Authorize}` attribute.
-
-Notice also that the controller class is also decorated with a `{Route("TraditionalBridge")}`. This specifies that the endpoints in the controller will be available at the base address of the service, which on this occasion will NOT include the `/odata/v1` part, because this controller is an MVC controller, not an OData controller. 
-
-5. Save the code
+    {Authorize}
+    {Produces("application/json")}
+    {Route("BridgeMethods")}
+    ;;; <summary>
+    ;;; BridgeMethods
+    ;;; </summary>
+    ;;; <remarks>
+    ;;; Custom coded endpoints for interface BridgeMethods
+    ;;; </remarks>
+    public partial class BridgeMethodsController extends ControllerBase
+    ...
+   ```
+   Then Save the file.
 
 ## Adding Endpoint Methods
 
-Similar to when you built the `TraditionalBridgeService` class, the next task is to add an endpoint method for each of the three Traditional Bridge routines being exposed:
+Similar to the `BridgeMethodService` class, an endpoint is added method for each of the three Traditional Bridge routines being exposed.
 
-### Adding the GetEnvironment Endpoint Method
+### The GetEnvironment Endpoint Method
 
-6. Copy and paste the following code into the `TraditionalBridgeController` class, between the endmethod and endclass statements:
-
-   ```
-   {Route("GetEnvironment")}
-   public async method GetEnvironment, @Task<IActionResult>
-   proc
-       mreturn ok(await _TraditionalBridgeService.GetEnvironment())
-   endmethod
-   ```
-
-As you can see, this endpoint is available at the URL `TraditionalBridge/GetEnvironment`, and it simply makes a call to the appropriate service wrapper method, returning to the client whatever string value comes back, embedded in a `200 OK` response. In this case that's really all that is needed. There really are no other valid response codes, and if there is a serious failure of any kind, MVC will trap the exception and return an HTTP 500 Internal Server Error to the client.
-
-7. Save the code
-
-### Adding the GetLogicalName Endpoint Method
-
-8. Copy and paste the following code into the `TraditionalBridgeController` class, between the endmethod and endclass statements:
+5. Examine the `GetEnvironment` method:
 
    ```
-   {Route("GetLogicalName/{aLogicalName}")}
-   public async method GetLogicalName, @Task<IActionResult>
-       required in aLogicalName, string
-   proc
-       mreturn ok(await _TraditionalBridgeService.GetLogicalName(aLogicalName))
-   endmethod
-   ```
-
-This endpoint method is very similar. The URL route is different of course, and there is now a parameter. This means that requests to the service must look something like this:
-
-   ```
-   TraditionalBridge/GetLogicalName/DBLDIR
-   ```
-
-   Where `DBLDIR` is the name of the server-side logical name that we wish to retrieve the value for.
-
-9. Save the code
-
-### Adding the AddTwoNumbers Endpoint Method
-
-10. Copy and paste the following code into the `TraditionalBridgeController` class, between the endmethod and endclass statements:
+    {HttpGet}
+    {Route("GetEnvironment")}
+    {Consumes(MediaTypeNames.Application.Json)}
+    {Produces("application/json")}
+    ;;; <summary>
+    ;;;   Get environment string
+    ;;; </summary>
+    ;;; <remarks>
+    ;;;   The functionality of this endpoint is based on custom code in the underlying application. 
+    ;;; </remarks>
+    ;;; <response code="200">OK. The operation completed successfully.</response>
+    ;;; <response code="400">Bad request. The request was malformed or contained inappropriate content.</response>
+    ;;; <response code="500">Internal server error. Report the issue to the API maintainer.</response>
+    ;;; <returns>Returned environment string</returns>
+    public async method GetEnvironment, @Task<ActionResult<GetEnvironment_Response>>
+    proc
+        mreturn ok(await _BridgeMethodsService.GetEnvironment())
+    endmethod
 
    ```
-   {Route("AddTwoNumbers/{aNumber1}/{aNumber2}")}
-   public async method GetAddTwoNumbers, @Task<IActionResult>
-       required in aNumber1, decimal
-       required in aNumber2, decimal
-   proc
-       mreturn ok(await _TraditionalBridgeService.AddTwoNumbers(aNumber1,aNumber2))
-   endmethod
-   ```
 
-And again, this third endpoint method is similar. Of course there is a different URL route, and this time there are two parameters, meaning that requests need to look something like this:
+As you can see, this endpoint is available at the URL `BridgeMethods/GetEnvironment`, and it simply makes a call to the appropriate service wrapper method, returning to the client whatever string value comes back, embedded in a `200 OK` response. In this case that's really all that is needed. 
+
+### The GetLogicalName Endpoint Method
+
+6. Now take a look at the `GetLogicalName` method:
 
    ```
-   TraditionalBridge/AddTwoNumbers/1.1/2.2
+    {HttpPost}
+    {Route("GetLogicalName")}
+    {Consumes(MediaTypeNames.Application.Json)}
+    {Produces("application/json")}
+    ;;; <summary>
+    ;;;   Get a logical names value
+    ;;; </summary>
+    ;;; <remarks>
+    ;;;   The functinality of this endpoint is based on custom code in the underlying application. 
+    ;;; </remarks>
+    ;;; <response code="200">OK. The operation completed successfully.</response>
+    ;;; <response code="400">Bad request. The request was malformed or contained inappropriate content.</response>
+    ;;; <response code="500">Internal server error. Report the issue to the API maintainer.</response>
+    ;;; <returns></returns>
+    public async method GetLogicalName, @Task<ActionResult<GetLogicalName_Response>>
+        {FromBody}
+        required in aRequest, @GetLogicalName_Request
+    proc
+        if (!ModelState.IsValid)
+            mreturn BadRequest()
+        mreturn ok(await _BridgeMethodsService.GetLogicalName(aRequest))
+    endmethod
+
    ```
 
-   Where `1.1` and `2.2` are the numbers that we wish to add together.
+This endpoint method is very similar. The URL route is different of course, and there is now a parameter decorated with `{FromBody}`. This means that the body of each `/GetLogicalName` request to the service must look something like this:
 
-11. Save the code
+   ```
+    {
+        "aLogicalName":"DBLDIR"
+    }
+   ```
+### The AddTwoNumbers Endpoint Method
+
+7. Now take a look at the `AddTwoNumbers` method:
+
+   ```
+    {HttpPost}
+    {Route("AddTwoNumbers")}
+    {Consumes(MediaTypeNames.Application.Json)}
+    {Produces("application/json")}
+    ;;; <summary>
+    ;;;   Add two numbers
+    ;;; </summary>
+    ;;; <remarks>
+    ;;;   The functionality of this endpoint is based on custom code in the underlying application. 
+    ;;; </remarks>
+    ;;; <response code="200">OK. The operation completed successfully.</response>
+    ;;; <response code="400">Bad request. The request was malformed or contained inappropriate content.</response>
+    ;;; <response code="500">Internal server error. Report the issue to the API maintainer.</response>
+    ;;; <returns></returns>
+    public async method AddTwoNumbers, @Task<ActionResult<AddTwoNumbers_Response>>
+        {FromBody}
+        required in aRequest, @AddTwoNumbers_Request
+    proc
+        if (!ModelState.IsValid)
+            mreturn BadRequest()
+        mreturn ok(await _BridgeMethodsService.AddTwoNumbers(aRequest))
+    endmethod
+   ```
+
+Another similar endpoint. Of course there is a different URL route, and this time there are two parameters along with the `{FromBody}` attribute, meaning that the body of a request to `/AdddTwoNumbers` should look like this:
+
+   ```
+    {
+        "number1":1.1,
+        "number2":2.2
+    }
+   ```
+
+   Where `1.1` and `2.2` are the numbers that will be added together.
+
 
 ## Build the Code
 
 Before moving on, make sure the project builds:
 
-12. Right-click on the `Services.Controllers` project and select `Build`.
+8. Right-click on the `Services.Controllers` project and select `Build`.
 
-13. Check the `Output` window and verify that the build was successful.
+9. Check the `Output` window and verify that the build was successful.
 
     ```
     1>------ Build started: Project: Services.Controllers, Configuration: Any CPU ------
