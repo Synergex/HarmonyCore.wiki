@@ -2,87 +2,40 @@
 
 # Add a Helper Service Class
 
-For each routine that you expose through Traditional Bridge on the traditional Synergy side, you will need to write a `client-callable wrapper` method back in Harmony Core on the .NET side. Ultimately, you're going to expose your routines as endpoints of your web service. Or put another way, you're going to expose them as `Methods` in a `Controller` class in your `Services.Controllers` project. So that's where we'll create the wrappers.
+For each routine that you expose through Traditional Bridge on the traditional Synergy side, there needs to be a client-callable wrapper method on the .NET side of the Harmony Core solution. Ultimately, the Synergy routines must be exposed as web service endpoints. Or put another way, they need to be exposed as  methods in a controller class in your Services.Controllers project, so that's where the wrappers need to be added.
 
-## Create the Service Class
+## Add the Service Class
 
-To get started, you will need to create a class that inherits from the class `Harmony.Core.Context.DynamicCallProvider`. This class contains the types and code necessary to be a client to a Traditional Bridge host application, by marshaling method calls into JSON-RPC requests, sending the request, receiving and decoding the response, and then handing appropriate response data back to the calling routine. For the purposes of this tutorial, we will name this class `TraditionalBridgeService`.
+The service class must inherit from the class `Harmony.Core.Context.DynamicCallProvider`. This class contains the types and code necessary to be a client to a Traditional Bridge host application, by marshaling method calls into JSON-RPC requests, sending the request, receiving and decoding the response, and then handing appropriate response data back to the calling routine. This class was generated for us when we generated code after adding the BridgeMethods interface, so it is named `BridgeMethodsService`.
 
-1. In `Solution Explorer`, right-click on the `Services.Controllers` class and select `Add > Class`.
+1. In `Solution Explorer`, right-click Services.Controllers and select `Add > Existing Item` from the context menu.
 
-2. Name the new class source file `TraditionalBridgeService.dbl` and click the `Add` button.
+2. In the Add Existing Item dialog, navigate to the Services.Controllers folder, select `BridgeMethodsService.dbl`, and click `Add`.
 
-3. Copy and paste the following code into the new class, replacing the default code:
+3. Open the `BridgeMethodsService.dbl` in Visual Studio and notice that the code includes a constructor method that takes advantage of the [Dependency Injection](Dependency-Injection) environment that is provided by Harmony Core. In this case, the method requests an instance of `IDynamicCallConnection`, which represents a connection from Harmony Core to a Traditional Bridge host application, which is passed directly into the base class via a constructor initializer.
 
-   ```
-   ;;*****************************************************************************
-   ;;
-   ;; Title:       TraditionalBridgeService.dbl
-   ;;
-   ;; Description: Exposes example traditional Synergy routines via Traditional
-   ;;              Bridge JSON-RPC calls.
-   ;;
-   ;;*****************************************************************************
-
-   import Harmony.Core
-   import Harmony.Core.Context
-   import Harmony.Core.Interface
-   import Harmony.Core.EF.Extensions
-   import Harmony.OData
-   import Harmony.OData.Adapter
-   import System.Threading.Tasks
-   import System
-   import System.Collections.Generic
-   import System.Text
-   import Services
-   import Services.Models
-   import Microsoft.AspNetCore.Mvc
-   import Microsoft.AspNet.OData
-   import Microsoft.AspNetCore.Authorization
-   import Newtonsoft.Json.Linq
-   import System.Linq
-
-   import Services.Controllers
-   import Services.Models
-
-   namespace Services.Controllers
-
-       public partial class TraditionalBridgeService extends DynamicCallProvider
-
-           ;;; <summary>
-           ;;; Constructor
-           ;;; </summary>
-           public method TraditionalBridgeService
-               connection, @IDynamicCallConnection
-               parent(connection)
-           proc
-            
-           endmethod
-
-
-
-       endclass
-
-   endnamespace
-   ```
-
-4. Save the code.
-
-You will notice that the code includes a constructor method that takes advantage of the [Dependency Injection](Dependency-Injection) environment that is provided by Harmony Core. In this case, the method requests an instance of `IDynamicCallConnection`, which represents a connection from Harmony Core to a Traditional Bridge host application, which is passed directly into the base class via a constructor initializer.
+    ```
+    public method BridgeMethodsService
+        connection, @IDynamicCallConnection
+        endparams
+        parent(connection)
+    proc
+        if(!IsInitialized)
+            throw new Exception("cctor missing")
+    endmethod
+    ```
 
 ## Helper Methods
 
-The task now is to add a helper method for each of the routines exposed by your Traditional Bridge environment. The basic idea is that when code in a controller class wants to call a Traditional Bridge routine, it will obtain a copy of this class via dependency injection and call the appropriate wrapper method.
-
-All helper methods must be `public async` methods.
+Note that the code also includes a helper method for each of the routines exposed by your Traditional Bridge environment. The basic idea is that when code in a controller class calls a Traditional Bridge routine, it will obtain a copy of this class via dependency injection and call the appropriate wrapper method. Note that all helper methods must be `public async` methods.
 
 ### Parameters
 
-Helper methods should have parameters that match the parameters of the underlying traditional Synergy routine. Remember that we're in .NET here, and we're ultimately calling a traditional Synergy routine, so the parameter data types are often not a direct match. For example, you would generally use a `string` parameter in .NET when interacting with an `alpha` field in traditional Synergy.
+Helper methods must have parameters that match the parameters of the underlying traditional Synergy routine. Remember that we're in .NET here, and the code is calling a traditional Synergy routine, so the parameter data types are often not a direct match. For example, you would generally use a `string` parameter in .NET when interacting with an `alpha` field in traditional Synergy.
 
 ### Return Value
 
-Because an async pattern is being used here, all helper methods must return a `Task` object. If the underlying traditional Synergy routine is a subroutine, the return value of the helper method should be defined as `@Task`.
+Because an async pattern is being used in this class, all helper methods must return a `Task` object. If the underlying traditional Synergy routine is a subroutine, the return value of the helper method should be defined as `@Task`.
 
 If the underlying traditional Synergy routine is a function, the return value of the helper method should be defined as `@Task<T>`, with the generic type T being based on the return value type of the function. Again, appropriate mappings between traditional Synergy and .NET need to be used.
 
@@ -90,11 +43,11 @@ If the underlying traditional Synergy routine is a function, the return value of
 
 The actual call to the underlying traditional Synergy routine is done by calling an inherited method named `CallMethod`, and the return value of this method is a tuple. A tuple is a data structure that has a specific number and sequence of elements, and those elements can be of different types. An example of a tuple is a data structure with three elements. Item 1 might be an integer, item 2 a decimal, and item 3 a string. When dealing with a tuple, the items are always named `Item1`, `Item2`, and so on.
 
-It's not important that you know how this particular tuple is structured, because Harmony Core provides a static helper class named `ArgumentHelper` to assist you in decoding returned parameters and function return values. The helper class has a generic method named `Argument`, and it accepts two parameters:
+It's not important that you know how this particular tuple is structured because Harmony Core provides a static helper class named `ArgumentHelper` to assist you in decoding returned parameters and function return values. The helper class has a generic method named `Argument`, and it accepts two parameters:
 
 * The first parameter is the return value or argument number, where 0 is the function return value, 1 is argument 1, 2 is argument 2, and so on.
 
-* The second parameter is the Tuple that's was returned by `CallMethod`.
+* The second parameter is the Tuple returned by `CallMethod`.
 
 Here is an example of using the helper to extract the value of an alpha function return value:
 
@@ -110,13 +63,13 @@ data param3value = ArgumentHelper.Argument<decimal>(3,returnTuple)
 
 ## Sample Wrapper Code
 
-Each client-callable wrapper is a `public async method` in the `TraditionalBridgeService` class. Client-callable wrappers
+Notice that each client-callable wrapper is a `public async method` in the `BridgeMethodsService` class. Client-callable wrappers 
 
 * return an @Task or @Task<T> value.
 * call the traditional Synergy routine.
 * translate argument types from the types used in the OData calls to the Synergy types used in the traditional Synergy routine. If a traditional Synergy routine has more than one argument type, the client-callable wrapper must translate each one.
 
-The following sections describe these translations:
+These translations are described in the sections that follow:
 
 * [Wrapper Code for Primitive Types](#wrapper-code-for-primitive-data-types)
 * [Wrapper Code for Structures](#wrapper-code-for-structures)
@@ -147,17 +100,19 @@ endmethod
 
 To support structure arguments in Traditional Bridge, you must have matching [data object](Data-and-MetaData-Objects#data-objects) classes (classes that extend `DataObjectBase`) on the server (traditional Synergy code) and the client (Synergy .NET code). Start by generating the client-side data object classes:
 
-* Add the structure names to the `set BRIDGE_SRUCTURE=` line in regen.bat, and optionally specify aliases for the structures (see comments in regen.bat for details). For the client-side, CodeGen uses the same data object templates used elsewhere in .NET code: ODataMetadata.tpl and ODataModel.tpl.
+* In the Harmony Core GUI tool, do the following:
 
-* Remove `rem` from the following line in regen.bat: `rem set ENABLE_TRADITIONAL_BRIDGE_GENERATION=YES`
+   * Add the structures in the Structures screen of the Harmony Core GUI tool (see [Selecting the Structure(s) to Include](Tutorial-02-03-Enabling-OData-Support#selecting-the-structures-to-include)). For the client-side, CodeGen uses the same data object templates used elsewhere in .NET code: ODataMetadata.tpl and ODataModel.tpl.
 
-* If your traditional Synergy routines have optional parameters (see [Wrapper Code for Optional Parameters](#rrapper-code-for-optional-parameters) below), remove `rem` from the following line in regen.bat: `rem set ENABLE_BRIDGE_OPTIONAL_PARAMETERS=YES` 
+   * Make sure the `Enable Traditional Bridge` option is set for the project. This option is on the Traditional Bridge screen of the Harmony Core GUI tool.
 
-* Run regen.bat to generate the code. 
+   * If your traditional Synergy routines have optional parameters (see [Wrapper Code for Optional Parameters](#rrapper-code-for-optional-parameters) below), set the `Enable optional parameters` option on the Traditional Bridge screen in the Harmony Core GUI tool. 
 
-See [Code Generation](Code-Generation) for more information. 
+3. Save these changes by selecting `File > Save` from the menu. 
 
-Once client-side data object classes are generated, use these classes in the client-side wrapper (`TraditionalBridgeService`), in the same way you would pass a primitive argument type. For example, the following passes the Customer data object:
+4. Generate code for the solution by selecting `Codegen > Regen` from the menu.
+
+Once client-side data object classes are generated, use these classes in the client-side wrapper (which is `BridgeMethodsService` for this tutorial), in the same way you would pass a primitive argument type. For example, the following passes the Customer data object:
 
 ```
 public async method ProcessCustomerStructure, @Task<Customer>
@@ -193,7 +148,7 @@ endmethod
 
 ### Wrapper Code for Optional Parameters
 
-For optional parameters, Traditional Bridge supports the primitive arguments a, d, i, and n. This approximates the type support for xfNetLink COM. Traditional Synergy code written for xfNetLink COM access frequently uses optional parameters, so if your code was originally written for xfNetLink COM, you may need to add code for optional parameters. The following example shows how this is done:
+For optional parameters, Traditional Bridge supports the primitive arguments a, d, i, and n. This approximates the type support for xfNetLink COM. Traditional Synergy code written for xfNetLink COM access frequently uses optional parameters, so if your code was originally written for xfNetLink COM, there may need to be code for optional parameters. The following is an example of this:
 
 ```
 public partial class TraditionalBridgeService extends DynamicCallProvider
@@ -201,13 +156,13 @@ public partial class TraditionalBridgeService extends DynamicCallProvider
     public async method Arbitrario_Optional, @Task<ArbitrarioOptionalReturnType>
         parm, @ArbitrarioOptionalParameter
 proc
-        ;;calls to ArgumentHelper.MaybeOptional translate null's into not passed data types under the hood
+        ;;calls to ArgumentHelper.MaybeOptional translate nulls into not-passed data types under the hood.
         data resultTpl = await CallMethod("arbitrario_optional", parm.p1, ArgumentHelper.MaybeOptional(parm.p2), ArgumentHelper.MaybeOptional(parm.p3), ArgumentHelper.MaybeOptional(parm.p4))
         data resultArray = resultTpl.Item2.ToList()
         data returnValue = new ArbitrarioOptionalReturnType()
         returnValue.p3 = ^as(resultArray[2], string)
 
-        ;;If a value type is optional, like the int below, you will need to define it as nullable to allow an un-passed value
+        ;;If a value type is optional, like the int below, you will need to define it as nullable to allow an un-passed value.
 
         returnValue.p4 = ^as(resultArray[3], Nullable<int>)
 
@@ -234,94 +189,87 @@ endclass
 
 ### Wrapper Code for GetEnvironment
 
-5. Copy and paste the following code into the `TraditionalBridgeService` class, between the `endmethod` and `endclass` statements:
+4. Examine the wrapper code for the GetEnvironment routine:
 
    ```
-   public async method GetEnvironment, @Task<string>
-   proc
-       ;; Call the method
-       data resultTuple = await CallMethod("GetEnvironment")
-
-       ;; Extract the return value
-       data returnToken = ArgumentHelper.Argument<string>(0,resultTuple)
-
-       ;; And return it
-       mreturn returnToken
-
-   endmethod
+    ;;; <summary>
+    ;;; Get environment string
+    ;;; </summary>
+    public async method GetEnvironment, @Task<BridgeMethods.GetEnvironment_Response>
+    proc
+        ;;Prepare the response object
+        data response = new BridgeMethods.GetEnvironment_Response()
+        ;;Make the JSON-RPC call the traditional Synergy routine
+        data resultTuple = await CallMethod("GetEnvironment"
+        &   )
+            ;;Set the return value in the return data
+        ArgumentHelper.Argument(0, resultTuple, response.ReturnValue)
+        ;;Return the response
+        mreturn response
+    endmethod
    ```
 
-6. Save the file.
-
-The first statement calls the underlying traditional Synergy routine, assigning the information returned by the routine into a Tuple named `resultTuple`.
-
-The second statement extracts `Item1` (the return value) from the `Tuple`, casting it as a `string` type, because the underlying traditional Synergy routine returns an alpha, and that value is then returned to the calling routine.
+Note that the second statement calls the underlying traditional Synergy routine, assigning the information returned by the routine into a Tuple named `resultTuple`. And the second statement extracts the first item from the tuple (the return value) and returns it to the calling routine.
 
 ### Wrapper Code for GetLogicalName
 
-7. Copy and paste the following code into the `TraditionalBridgeService` class, between the `endmethod` and `endclass` statements:
+5. Next, examine the wrapper code fot the GetLogicalName routine:
 
    ```
-   public async method GetLogicalName, @Task<string>
-       required in aLogicalName, string
-   proc
-       ;; Call the method
-       data resultTuple = await CallMethod("GetLogicalName",aLogicalName)
-
-       ;; Extract the return value
-       data returnToken = ArgumentHelper.Argument<string>(0,resultTuple)
-
-       ;; And return it
-       mreturn returnToken
-
-   endmethod
+    ;;; <summary>
+    ;;; Get a logical names value
+    ;;; </summary>
+    public async method GetLogicalName, @Task<BridgeMethods.GetLogicalName_Response>
+        required in args, @BridgeMethods.GetLogicalName_Request
+    proc
+        ;;Prepare the response object
+        data response = new BridgeMethods.GetLogicalName_Response()
+        ;;Make the JSON-RPC call the traditional Synergy routine
+        data resultTuple = await CallMethod("GetLogicalName"
+        &   ,args.aLogicalName
+        &   )
+            ;;Set the return value in the return data
+        ArgumentHelper.Argument(0, resultTuple, response.ReturnValue)
+        ;;Return the response
+        mreturn response
+    endmethod
    ```
 
-8. Save the file.
-
-The code in this example is very similar to the preceding example, except for the addition of a single inbound parameter. In this case the parameter is already defined as a string, which is already an appropriate type to pass along to the underlying traditional Synergy routine (which expects an alpha), so the parameter value is passed directly to the `CallMethod` method.
+The code in this example is very similar to the preceding example, except for the addition of a single inbound parameter.
 
 ### Wrapper Code for AddTwo numbers
 
-9. Copy and paste the following code into the `TraditionalBridgeService` class, between the `endmethod` and `endclass` statements:
+6. Finally, take a look at the wrapper code for the AddTwo numbers routine:
 
    ```
-   public async method AddTwoNumbers, @Task<decimal>
-       required in aNumber1, decimal
-       required in aNumber2, decimal
-   proc
-       ;; Prepare a variable indicating the type of the returned third parameter
-       data sum, decimal
+    ;;; <summary>
+    ;;; Add two numbers
+    ;;; </summary>
+    public async method AddTwoNumbers, @Task<BridgeMethods.AddTwoNumbers_Response>
+        required in args, @BridgeMethods.AddTwoNumbers_Request
+    proc
+        ;;Prepare the response object
+        data response = new BridgeMethods.AddTwoNumbers_Response()
 
-       ;; Call the method passing parameters and return value type
-       data resultTuple = await CallMethod("AddTwoNumbers",aNumber1,aNumber2,sum)
+        ;;Make the JSON-RPC call the traditional Synergy routine
+        data resultTuple = await CallMethod("AddTwoNumbers"
+        &   ,args.number1
+        &   ,args.number2
+        &   ,response.result
+        &   )
 
-       ;; Extract the result from parameter 3
-       sum = ArgumentHelper.Argument<decimal>(3,resultTuple)
+        ArgumentHelper.Argument(3, resultTuple, response.result)
 
-       ;; And return it
-       mreturn sum 
+        ;;Return the response
+        mreturn response
 
-   endmethod
+    endmethod
+
 
    ```
 
-10. Save the file.
+The code in this example is similar to the previous examples, except that there are now two inbound parameters, and the underlying traditional Synergy routine exposes a third parameter, which is an `out` parameter. In this scenario we must pass  a variable to `CallMethod`, a variable that indicates the type of the additional parameter that is expected to be returned. Note that this variable is not updated with the actual returned value by `CallMethod`. As in previous examples `out`, parameters are encoded into the returned tuple.
 
-The code in this example is again similar, except that there are now two inbound parameters, and the underlying traditional Synergy routine exposes a third parameter, which is also an `out` parameter. In that scenario we must pass to `CallMethod` a variable that indicates the type of the additional parameter that we expect to be returned. Note that this variable is not updated with the actual returned value by `CallMethod`, as in previous examples `out` parameters are encoded into the returned tuple.
-
-## Build the Code
-
-11. Before moving on, make sure the project builds:
-
-12. Right-click on the `Services.Controllers` project and select `Build`.
-
-Check the `Output` window and verify that the build was successful.
-
-```
-1>------ Build started: Project: Services.Controllers, Configuration: Any CPU ------
-========== Build: 1 succeeded, 0 failed, 2 up-to-date, 0 skipped ==========
-```
 
 That's all you can do for now because you don't yet have any code that attempts to call the helper methods. Later you will add some code to the `Startup` class to register your `TraditionalBridgeService` as a `Service` within the `Dependency Injection` container.
 
