@@ -2,59 +2,56 @@
 
 # Test Traditional Bridge
 
-Finally, you have all the pieces in place and you should be able to now start up your service and test the new endpoints that are associated with your Traditional Bridge functions.
+Finally, you have all the pieces in place, and you should now be able to start up your service and test the new endpoints that are associated with your Traditional Bridge functions.
 
-## Start the Service
+## Start the Service and Postman
 
 1. In Visual Studio, press `F5` (start debugging) to start the self-hosting application. You should see the console window appear, with the messages confirming that your service is running.
 
-## Start Postman and Obtain an Access Token
-
 2. Start the Postman utility.
-
-## Obtain an Access Token
-
-3. If you do not have authentication enabled in your service, skip to the next section.
-
-4. In Postman, use your "Authenticate and Get JWT" request to obtain a valid JSON Web Token.
-
-5. Copy the JSON Web Token to the clipboard.
 
 ## Create new Postman Collection
 
-6. In Postman, Create a new Collection named `Traditional Bridge Tests`.
+3. In Postman, create a new collection named `Traditional Bridge Tests`.
 
-7. Edit the properties of the collection and in the `COLLECTION PROPERTIES` dialog, go to the `Authorization` tab, set `TYPE` to `Bearer Token` and paste the JSON Web Token into the `Token` field.
+4. Go to the `Variables` tab, create a new variable 'ServerBaseUrl' and set to `https://localhost:8086`. 
 
-8. Go to the `Variables` tab, create a new variable 'ServerBaseUrl' and set to `https://localhost:8086`.
-
-9. Click the `Update` button to save and close the `EDIT COLLECTION` dialog.
+    ![Variables tab](images/VariablesTab.png)
 
 ## Test GetEnvironment
 
-10. Right-click on the `Traditional Bridge Tests` collection, select `Add Request`, set `Request name` to `GetEnvironment`, and click the `Save to Traditional Bridge Tests` button.
+5. Right-click on the `Traditional Bridge Tests` collection, select `Add Request`, and set `Request name` to `GetEnvironment`.
 
-11. In the collection, select the `GetEnvironment` request.
+6. Set the URL to `{{ServerBaseUrl}}/BridgeMethods/GetEnvironment`, and make sure the dropdown to the left of the URL is set to `GET`.
 
-12. Set the URL to `{{ServerBaseUrl}}/TraditionalBridge/GetEnvironment`
+    ![GetEnvironment URL](images/GetEnvironmentURL.png)
 
-13. Click the big blue `Send` button.
+11. Click `Save` and then the big blue `Send` button.
 
 If all is well, you should see an `HTTP 200 OK` response and the response body should contain something like:
 
 ```
-DBL/MS-WINDOWS Version 11.1.1c
+DBL/MS-WINDOWS Version 12.1.1
 ```
 
 ## Test GetLogicalName
 
-14. Right-click on the `Traditional Bridge Tests` collection, select `Add Request`, set `Request name` to `GetLogicalName`, and click the `Save to Traditional Bridge Tests` button.
+8. Right-click the `Traditional Bridge Tests` collection, select `Add Request`, and set `Request name` to `GetLogicalName`.
 
-15. In the collection, select the `GetLogicalName` request.
+9. Set the URL to `{{ServerBaseUrl}}/BridgeMethods/GetLogicalName`, and in the dropdown to the left of the URL, select `POST`.
 
-16. Set the URL to `{{ServerBaseUrl}}/TraditionalBridge/GetLogicalName/DBLDIR`
+10. Under the URL, select `Body`, `Raw`, and `JSON`. Then, in the pane below those settings, add the following JSON code:
 
-17. Click the big blue `Send` button.
+   ```
+   {
+       "aLogicalName":"DBLDIR"
+   }
+  
+   ```
+
+   ![GetLogicalName body](images/GetLogicalNameBody.png)
+
+11. Click `Save` and then the big blue `Send` button.
 
 If all is well, you should see an `HTTP 200 OK` response and the response body should contain something like:
 
@@ -64,19 +61,26 @@ C:\Program Files\Synergex\SynergyDE\dbl
 
 ## Test AddTwoNumbers
 
-18. Right-click on the `Traditional Bridge Tests` collection, select `Add Request`, set `Request name` to `AddTwoNumbers`, and click the `Save to Traditional Bridge Tests` button.
+12. Right-click on the `Traditional Bridge Tests` collection, select `Add Request`, and set `Request name` to `AddTwoNumbers`.
 
-19. In the collection, select the `AddTwoNumbers` request.
+13. Set the URL to `{{ServerBaseUrl}}/TraditionalBridge/AddTwoNumbers/` and select `POST` in the dropdown to the left of the URL.
 
-20. Set the URL to `{{ServerBaseUrl}}/TraditionalBridge/AddTwoNumbers/1.1/2.2`
+14. Under the URL, select `Body`, `Raw`, and `JSON`. Then, in the pane below the `Raw` and `JSON` settings, add the following JSON code:
 
-21. Click the big blue `Send` button.
+   ```
+    {
+        "number1":1.1,
+        "number2":2.2
+    }
+   ```
 
-If all is well, you should see an `HTTP 200 OK` response and the response body should contain something like:
+15. Click `Save` and then the big blue `Send` button.
+
+If all is well, you should see an `HTTP 200 OK` response and the response body should contain something like this:
 
 ```
 3.3
 ```
 
-That's it, you have successfully implemented a Harmony Core Traditional Bridge environment.
+That's it! You have successfully implemented a Harmony Core Traditional Bridge environment.
 
