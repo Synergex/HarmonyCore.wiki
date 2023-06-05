@@ -1,16 +1,16 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Tutorial 4: Add Traditional Bridge Routines
+# Tutorial 4: Add Traditional Synergy Routines
 
 The next step in the process is to add the traditional Synergy routines that you want to expose to the TraditionalBridge project. In your actual environment, you may have existing routines in existing libraries, in which case you would add references to those libraries in the TraditionalBridge project so that the TraditionalBridgeHost program would be linked against those libraries. But for the purpose of this tutorial, we will start by adding the code for a single routine directly in the TraditionalBridge project.
 
 ## Add GetEnvironment.dbl
 
-The first routine we will add has no parameters, but is a function that returns an alpha value. The return value will be the output from the Synergy `%versn` routine.
+The first routine we will add has no parameters, but is a function that returns an alpha value. The return value will be the output from the Synergy `%versn` function.
 
 1. In `Solution Explorer` right-click on the Methods folder (`TraditionalBridge > Source > Methods`) and select `Add > New Item` from the context menu.
 
-2. In the Add New Item dialog, select `Code File`, and set the name of the file to `GetEnvironment.dbl`. Then click `Add`.
+2. In the Add New Item dialog, select `Code File`, and then set the name of the file to `GetEnvironment.dbl`. Then click `Add`.
 
 3. Copy and paste the following code into the new source file:
 
@@ -34,11 +34,11 @@ The first routine we will add has no parameters, but is a function that returns 
 
 ## Add GetLogicalName.dbl
 
-Now let's add a second routine. This one will be a little more complicated because it is a function with a single `in` parameter that will be used to pass the name of a logical. The return value of the function will be the translation of that logical name in the traditional Synergy environment.
+Now let's add a second routine. This one will be a little more complicated because it has an `in` parameter that will be used to pass in the name of a logical. The return value of the function will be the translation of that logical name in the traditional Synergy environment.
 
-5. Right-click on the Methods folder and select `Add > New Item`.
+5. Right-click the Methods folder and select `Add > New Item`.
 
-6. In the Add New Item dialog, select `Code File`, and set the name of the file to `GetLogicalName.dbl`. Then click `Add`.
+6. In the Add New Item dialog, select `Code File`, set the name of the file to `GetLogicalName.dbl`, and then click `Add`.
 
 7. Copy and paste the following code into the new source file:
 
@@ -73,11 +73,11 @@ Now let's add a second routine. This one will be a little more complicated becau
 
 ## Add AddTwoNumbers.dbl
 
-The third routine we will add will be a subroutine with three parameters. The first two parameters will be `in` parameters and will be used to pass numeric values. The third parameter will be an `out` parameter. The routine will add the values of the first two parameters and store the resulting value in the third parameter.
+Now we'll add a third routine, which will be a subroutine with three parameters. The first two parameters will be `in` parameters and will be used to pass numeric values. The third parameter will be an `out` parameter. The routine will add the values of the first two parameters and store the resulting value in the third parameter.
 
 9. Right-click the Methods folder and select `Add > New Item`.
 
-10. In the Add New Item dialog, select `Code File`, set the name of the file to `AddTwoNumbers.dbl`. Then click `Add`.
+10. In the Add New Item dialog, select `Code File`, set the name of the file to `AddTwoNumbers.dbl`, and then click `Add`.
 
 11. Copy and paste the following code into the new source file:
 
