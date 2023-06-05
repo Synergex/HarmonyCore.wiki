@@ -2,9 +2,9 @@
 
 # Tutorial 4: Add Main Dispatcher Class
 
-In addition to adding dispatcher classes for all your individual traditional Synergy routines, you must add the generated master dispatcher class that is responsible for registering your routine dispatcher classes with the Traditional Bridge library code, enabling them to be dispatched to as needed. 
+In addition to a dispatcher class for each traditional Synergy routine you want Traditional Bridge to expose, your Traditional Bridge implementation must have a master dispatcher class that registers the individual routine dispatcher classes with the Traditional Bridge library code, enabling them to be dispatched to as needed. We recommend placing the master dispatcher class in the same folder and namespace as your routine dispatcher classes.
 
-This is what generic code for the master dispatcher class looks like, where <interface_name> is the name of the SMC interface with the definitions for the traditional Synergy routines you are exposing:
+This is what generic code for the master dispatcher class looks like. The following includes  <interface_name> placeholders that represent the name of the SMC interface that has the definitions for the traditional Synergy routines you are exposing:
 
 ```
 ;;*****************************************************************************
@@ -34,13 +34,11 @@ namespace TraditionalBridge.Dispatchers
 endnamespace
 ```
 
-We recommend placing the master dispatcher class in the same folder and namespace as your routine dispatcher classes.
-
 1. In Solution Explorer, right-click the Dispatchers folder (`TraditionalBridge > Sources > Dispatchers`) and select `Add > Existing Item` from the context menu.
 
 2. In the Add Existing Item dialog, navigate to the Dispatchers folder, select `BridgeMethodsDispatcher.dbl`, and then click Add. 
 
-3. Open the `BridgeMethodsDispatcher.dbl` file, which will look like this:
+3. Open the `BridgeMethodsDispatcher.dbl` file, which should look like this:
 
 ```
 ;;*****************************************************************************
