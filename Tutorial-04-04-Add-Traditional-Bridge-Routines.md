@@ -109,9 +109,9 @@ The Methods folder should now contain three files:
 
 ## Add the BridgeMethods Interface
 
-Next, we'll add the BridgeMethods interface from the SMC. This interface defines the three routines we just added.
+Now that we have traditional Synergy code, let's add the SMC definitions for that code. These definitions are all in the the `BridgeMethods` interface in the SMC we added in [Add Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project). 
 
-13. Open a Windows command prompt and navigate to the directory with the .sln file for your Harmony Core solution. Then enter the following command to open the Harmony Core GUI tool:
+13. Open a Windows command prompt and navigate to the directory with the `.sln` file for your Harmony Core solution. Then enter the following command to open the Harmony Core GUI tool:
 
     ```
     harmonycore gui
