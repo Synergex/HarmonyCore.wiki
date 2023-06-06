@@ -4,14 +4,14 @@
 
 You're almost there! Only two more steps to go, the next of which is to actually expose your Traditional Bridge routines as endpoints of your web service. 
 
-There are several ways this could be implemented, depending on what the routines do and how they may or may not relate to existing functionality exposed by existing controllers in your service.
+There are several ways this can be implemented, depending on what the routines do and how they may or may not relate to existing functionality exposed by existing controllers in your service.
 For example, if your service is exposing OData endpoints for Orders, and your Traditional Bridge routines also expose functionality related to Orders, you may choose to expose them via custom endpoint methods on your existing OrdersController class.
 
-But it may be that your Traditional Bridge functions are not related to other controllers in your service. In that case, it probably makes sense to simply add a new custom controller class. This is what happens when you use xfServerPlus migration, which is what we're using for this tutorial.
+But it may be that your Traditional Bridge functions are not related to other controllers in your service. In that case, it probably makes sense to simply add a new custom controller class. This is what happens when you use xfServerPlus migration, as we are doing in this tutorial.
 
 ## Add the Controller Class
 
-When we used the Harmony Core GUI tool to generate code for our solution after selecting an interface from our Synergy method catalog (SMC), code generation created a controller class for the solution. All we need to do at this point is add it to the Services.Controllers project.
+When we used the Harmony Core GUI tool to generate code for our solution after selecting an interface from our Synergy method catalog (SMC), a controller class was generated for the Traditional Bridge routine in the solution. Now we need to add this controller to the Services.Controllers project.
 
 1. In Solution Explorer, right-click on the Services.Controllers project and select `Add > Existing Item`.
 
@@ -22,7 +22,7 @@ When we used the Harmony Core GUI tool to generate code for our solution after s
    * The [dependency injection](Dependency-Injection) pattern is again being used, this time to get hold of an instance of a class named `BridgeMethodsService`. Does that sound familiar? It should; it's the class that you wrote in the previous module of this tutorial, the one that exposes "wrapper" methods for your Traditional Bridge routines. Yes, it's all starting to come together!
    * The controller class is also decorated with a `{Route("BridgeMethods")}`. This specifies that the endpoints in the controller will be available at the base address of the service, which on this occasion will NOT include the `/odata/v1` part, because this controller is an MVC controller, not an OData controller. 
    
-4. The class is not decorated with an `{Authorize}` attribute, but it must have this attribute if authentication is enabled in your environment. So, if your environment uses custom authentication, add the `{Authorize}` attribute to the class:
+4. The class is not decorated with an `{Authorize}` attribute, but it must have this attribute if authentication is enabled in your environment. So, if your environment uses custom authentication, add the `{Authorize}` attribute to the class and save the fill:
 
    ```
     {Authorize}
@@ -37,15 +37,14 @@ When we used the Harmony Core GUI tool to generate code for our solution after s
     public partial class BridgeMethodsController extends ControllerBase
     ...
    ```
-   Then Save the file.
 
-## Adding Endpoint Methods
+## Endpoint Methods
 
 Similar to the `BridgeMethodService` class, an endpoint is added method for each of the three Traditional Bridge routines being exposed.
 
 ### The GetEnvironment Endpoint Method
 
-5. Examine the `GetEnvironment` method:
+5. Scroll down to the `GetEnvironment` method and take a few minutes to familiarize yourself with the code:
 
    ```
     {HttpGet}
@@ -66,10 +65,9 @@ Similar to the `BridgeMethodService` class, an endpoint is added method for each
     proc
         mreturn ok(await _BridgeMethodsService.GetEnvironment())
     endmethod
-
    ```
 
-As you can see, this endpoint is available at the URL `BridgeMethods/GetEnvironment`, and it simply makes a call to the appropriate service wrapper method, returning to the client whatever string value comes back, embedded in a `200 OK` response. In this case that's really all that is needed. 
+As you can see, this endpoint is available at the URL `BridgeMethods/GetEnvironment`, and it simply makes a call to the appropriate service wrapper method, returning to the client the returned string value embedded in a `200 OK` response. In this case, that's all that is needed. 
 
 ### The GetLogicalName Endpoint Method
 
@@ -101,7 +99,7 @@ As you can see, this endpoint is available at the URL `BridgeMethods/GetEnvironm
 
    ```
 
-This endpoint method is very similar. The URL route is different of course, and there is now a parameter decorated with `{FromBody}`. This means that the body of each `/GetLogicalName` request to the service must look something like this:
+This endpoint method is similar to the endpoint for `GetEnvironment`. The URL route is different, of course, and there is now a parameter decorated with `{FromBody}`. This means that the body of each `/GetLogicalName` request to the service must include the parameter for the method, like this:
 
    ```
     {
