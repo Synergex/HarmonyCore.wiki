@@ -1,8 +1,8 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Tutorial 4: Add Traditional Bridge Host
+# Tutorial 4: Configuring the Traditional Bridge Host Program
 
-The traditional Synergy side of your Traditional Bridge environment is almost complete. But before we go any further, let's look at the Traditional Bridge host program that was created when Traditional Bridge was added to the Harmony Core solution.
+The traditional Synergy side of your Traditional Bridge environment is almost complete. But before we go any further, let's look at the Traditional Bridge host program that was generated when Traditional Bridge was added to the Harmony Core solution.
 
 The host program typically performs these steps:
 
@@ -33,7 +33,7 @@ The host program typically performs these steps:
    import TraditionalBridge.Dispatchers
    ```
 
-## Establish Exception Handling
+## Exception Handling
 
 If any code in this environment fails, we want to trap and log the exception and exit gracefully. So notice that most of the code is wrapped in one big TRY/CATCH statement:
 
@@ -49,17 +49,17 @@ If any code in this environment fails, we want to trap and log the exception and
    endtry
    ```
 
-Harmony Core will send us JSON-RPC request messages on STDIN, and it expects us to respond by sending JSON-RPC response messages on STDOUT. In traditional Synergy, these are both represented by a terminal channel. So the code opens a terminal, and configure the environment:
+Harmony Core will send JSON-RPC request messages on STDIN, and it expects Traditional Bridge to respond by sending JSON-RPC response messages on STDOUT. In traditional Synergy, both are represented by a terminal channel. So the code opens a terminal and configures the environment:
 
    ```
-      ;;Configure the environment and open the terminal chanel.
+      ;;Configure the environment and open the terminal channel.
       ;; - STDIN  is the mechanism by which Harmony Core sends us requests
       ;; - STDOUT is the mechanism by which we will issue responses
       xcall flags(1907050020)
       open(ttChan=0,o,"TT:")
    ```
 
-Although it is possible to debug both sides of a Traditional Bridge environment using Visual Studio, logging is always a valuable debugging tool, particularly in client/server environments. Traditional Bridge incorporates a comprehensive logging subsystem that is configurable to operate at six levels. (Normal logging is considered to be level 2, and full verbose logging is achieved at level 6.) So the code includes the following in the try block:
+Although it is possible to debug both sides of a Traditional Bridge environment using Visual Studio, logging is always a valuable debugging tool, particularly in client/server environments. Traditional Bridge incorporates a comprehensive logging subsystem that is configurable to operate at six levels. (Level 2 is considered Normal logging, and level 6 is full verbose logging.) So the code includes the following in the try block:
 
    ```
       ;;Does the environment define the logging level?
@@ -80,7 +80,7 @@ Although it is possible to debug both sides of a Traditional Bridge environment 
       ;;Initiate logging
       Logger.Instance = new Logger(logFileName, logLevel, false)
    ```
-And it includes the following in the catch block. (If anything goes wrong the program should deal with it gracefully; that's what the catch block is for.)
+And it includes the following in the catch block. (If anything goes wrong, the program should deal with it gracefully. That's what the catch block is for.)
 
    ```
       ;;If anything failed, log an error if we can
@@ -92,7 +92,7 @@ And it includes the following in the catch block. (If anything goes wrong the pr
 
 ## Configure and Start the Dispatcher
 
-And at the heart of this program, the code also creates an instance of the master dispatcher class:
+The code also creates an instance of the master dispatcher class:
 
    ```
       ;;Create a new instance of the main "dispatcher" class
@@ -106,16 +106,30 @@ And at the heart of this program, the code also creates an instance of the maste
       dispatcher.Dispatch(ttChan)
    ```
 
-   As you can see, this is where the action happens. The code creates an instance of the `MethodDispatcher` class, tells Harmony Core that it's ready to go, and hands control over to the `Dispatch` method.
+As you can see, this is where the action happens. The code creates an instance of the `MethodDispatcher` class, informs Harmony Core that it's ready to go, and hands control over to the `Dispatch` method. 
 
-   From this point on, The Traditional Bridge library code will take care of receiving requests, dispatching to routines, and issuing responses.
+From this point on, Traditional Bridge library code will take care of receiving requests, dispatching to routines, and issuing responses.
 
-There are two scenarios that can cause the program to terminate:
+## Change the Way the Main Dispatcher Is Instantiated
 
-* The master dispatcher exits from the `Dispatch()` method.
+The main dispatcher class is instantiated in a way that works for Traditional Bridge implementation that exposes methods defined in multiple interfaces (i.e., it passes the `MethodDispatcher.GetDispatchers()` method which is available in generated code only when there are methods from multiple interfaces). In this tutorial, however, our Traditional Bridge implementation exposes methods from only one interface. So we need to change the way the main dispatcher class is instantiated: 
+
+2. Find the line in `host.dbl` that instantiates `SuperRoutineDispatcher` and change it to the following:
+
+   ```
+   dispatcher = new SuperRoutineDispatcher(new RoutineDispatcher[#] { new BridgeMethodsDispatcher() })
+   ```
+
+3. Save `host.dbl`.
+
+## Program Termination 
+
+Finally, note that there are two scenarios that can cause the host program to terminate:
+
+* The master dispatcher exits.
 * An exception is trapped and logged.
 
-In both cases, the log file is closed and the application is terminated due to the following code, which follows the `TRY/CATCH` block:
+In both cases, the log file is closed, and the application is terminated by the following code, which follows the `TRY/CATCH` block:
 
    ```
    ;;Close the log
@@ -126,19 +140,6 @@ In both cases, the log file is closed and the application is terminated due to t
 
    stop
    ```
-
-## Change the Way the Main Dispatcher Is Instantiated
-
-2. in Visual Studio, open the `host.dbl` file, update line that instantiates SuperRoutineDispatcher as follows, and save the file. Change the following  
-
-   ```
-   dispatcher = new SuperRoutineDispatcher(MethodDispatcher.GetDispatchers()) 
-   ```
-   to 
-   ```
-   dispatcher = new SuperRoutineDispatcher(new RoutineDispatcher[#] { new BridgeMethodsDispatcher() }); 
-   ```
-This change is necessary because for this tutorial we are exposing methods from only one interface. If you create a Traditional Bridge implementation that exposes methods from multiple interfaces, you would not make this change.
 
 ## Launch.bat
 
@@ -174,7 +175,7 @@ For this reason, we generally recommend having Harmony Core launch a batch file 
     ```
 
 
-   Note that this Harmony Core environment expects to find `launch.bat` alongside the host program. To make this happen, the value of the `Copy to Output Directory` property should be set to `Copy always`. (You can check this by right-clicking the `launch.bat` file and selecting `Properties` from the context menu. Then, in the `Properties` dialog, you'll find the `Copy to Output Directory` property setting.)
+   Note that this Harmony Core implementation expects to find `launch.bat` alongside the host program. To make this happen, the value of the `Copy to Output Directory` property should be set to `Copy always`. (You can check this by right-clicking the `launch.bat` file in Solution Explorer and selecting `Properties` from the context menu. Then, in the `Properties` dialog, you'll find the `Copy to Output Directory` property setting.)
 
    This ensures that the batch file is copied to the appropriate `Bin` folder when running in the Visual Studio development environment, and also ensures that the file becomes part of the distribution when you `publish` your completed application. You will see how this batch file comes into play later when you configure the Harmony Core environment.
 
