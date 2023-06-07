@@ -17,12 +17,12 @@ When we used the Harmony Core GUI tool to generate code for our solution after s
 
 2. In the Add Existing Item dialog, navigate to the Services.Controllers folder, select `BridgeMethodsController.dbl`, and click `Add`.
 
-3. Open `BridgeMethodsController.dbl` in the Visual Studio editor and note the following
+3. Open `BridgeMethodsController.dbl` in the Visual Studio editor and note the following:
    * The new class inherits from a base class named `ControllerBase` (actually `Microsoft.AspNetCore.Mvc.ControllerBase`), which means that it is an MVC controller (previously referred to as a "WebAPI controller").
    * The [dependency injection](Dependency-Injection) pattern is again being used, this time to get hold of an instance of a class named `BridgeMethodsService`. Does that sound familiar? It should; it's the class that you wrote in the previous module of this tutorial, the one that exposes "wrapper" methods for your Traditional Bridge routines. Yes, it's all starting to come together!
-   * The controller class is also decorated with a `{Route("BridgeMethods")}`. This specifies that the endpoints in the controller will be available at the base address of the service, which on this occasion will NOT include the `/odata/v1` part, because this controller is an MVC controller, not an OData controller. 
+   * The controller class is decorated with `{Route("BridgeMethods")}`. This specifies that the endpoints in the controller will be available at the base address of the service. 
    
-4. The class is not decorated with an `{Authorize}` attribute, but it must have this attribute if authentication is enabled in your environment. So, if your environment uses custom authentication, add the `{Authorize}` attribute to the class and save the fill:
+4. As generated, the class is not decorated with an `{Authorize}` attribute, but it must have this attribute if authentication is enabled in your environment. So, if your environment uses custom authentication, add the `{Authorize}` attribute to the class and save the file:
 
    ```
     {Authorize}
@@ -31,16 +31,12 @@ When we used the Harmony Core GUI tool to generate code for our solution after s
     ;;; <summary>
     ;;; BridgeMethods
     ;;; </summary>
-    ;;; <remarks>
-    ;;; Custom coded endpoints for interface BridgeMethods
-    ;;; </remarks>
-    public partial class BridgeMethodsController extends ControllerBase
     ...
    ```
 
 ## Endpoint Methods
 
-Similar to the `BridgeMethodService` class, an endpoint is added method for each of the three Traditional Bridge routines being exposed.
+Similar to the `BridgeMethodService` class, an endpoint method is added for each of the three Traditional Bridge routines being exposed.
 
 ### The GetEnvironment Endpoint Method
 
@@ -82,7 +78,7 @@ As you can see, this endpoint is available at the URL `BridgeMethods/GetEnvironm
     ;;;   Get a logical names value
     ;;; </summary>
     ;;; <remarks>
-    ;;;   The functinality of this endpoint is based on custom code in the underlying application. 
+    ;;;   The functionality of this endpoint is based on custom code in the underlying application. 
     ;;; </remarks>
     ;;; <response code="200">OK. The operation completed successfully.</response>
     ;;; <response code="400">Bad request. The request was malformed or contained inappropriate content.</response>
@@ -135,7 +131,7 @@ This endpoint method is similar to the endpoint for `GetEnvironment`. The URL ro
     endmethod
    ```
 
-Another similar endpoint. Of course there is a different URL route, and this time there are two parameters along with the `{FromBody}` attribute, meaning that the body of a request to `/AdddTwoNumbers` should look like this:
+This endpoint is also similar. Of course, there is a different URL route, and this time there are two parameters, along with the `{FromBody}` attribute, specifying that the body of a request to `/AdddTwoNumbers` should look like this (where `1.1` and `2.2` are the numbers that will be added together):
 
    ```
     {
@@ -143,9 +139,6 @@ Another similar endpoint. Of course there is a different URL route, and this tim
         "number2":2.2
     }
    ```
-
-   Where `1.1` and `2.2` are the numbers that will be added together.
-
 
 ## Build the Code
 
