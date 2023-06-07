@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Tutorial 4: Add Main Dispatcher Class
+# Tutorial 4: Adding the Main Dispatcher Class
 
 In addition to a dispatcher class for each traditional Synergy routine you want Traditional Bridge to expose, your Traditional Bridge implementation must have a master dispatcher class that registers the individual routine dispatcher classes with the Traditional Bridge library code, enabling them to be dispatched to as needed. We recommend placing the master dispatcher class in the same folder and namespace as your routine dispatcher classes.
 

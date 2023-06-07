@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Configure Traditional Bridge Environment
+# Tutorial 4: Configuring the Traditional Bridge Environment
 
 All the individual pieces are now in place, and all that remains is to plug some custom code into the service startup pipeline to tell Harmony Core about the Traditional Bridge service and controller that are now available.
 
@@ -8,11 +8,11 @@ We'll be providing the necessary custom startup code via a partial implementatio
 
 ## Add Custom Startup Code
 
-1. In the `Services` project, edit the file `StartupCustom.dbl`.
+1.  Edit the `StartupCustom.dbl` file (in the `Services` project).
 
 ### Determine the Traditional Bridge Directory
 
-2. Scroll to the BOTTOM of the `ConfigureServicesCustom` method, and add this code immediately before the `endmethod` statement.
+2. Scroll to the bottom of the `ConfigureServicesCustom` method and add this code immediately before the `endmethod` statement.
 
    ```
    ;;----------------------------------------------
@@ -51,7 +51,7 @@ This code determines the command that will be used to launch the Traditional Bri
 4. Now add this code immediately below the code you just added:
 
    ```
-   data contextPool, @ExternalContextPool<TraditionalBridgeService>, new ExternalContextPool<TraditionalBridgeService>
+   data contextPool, @ExternalContextPool<BridgeMethodsService>, new ExternalContextPool<BridgeMethodsService>
    &    (
    &    launchCommand,
    &    "optional_command_parameters",
@@ -63,15 +63,15 @@ This code determines the command that will be used to launch the Traditional Bri
 
 This code establishes a `context pool` capable of starting, hosting, allocating, and reusing Traditional Bridge client instances associated with your Traditional Bridge service and environment. 
 
-5. Finally add this code immediately below the code you just added:
+5. Finally, add this code immediately below the code you just added:
 
    ```
-   ;; Make 'TraditionalBridgeService' available as a DI service
-   services.AddSingleton<IContextFactory<TraditionalBridgeService>>(contextPool)
-   services.AddContextPool<TraditionalBridgeService>()        
+   ;; Make 'BridgeMethodsService' available as a DI service
+   services.AddSingleton<IContextFactory<BridgeMethodsService>>(contextPool)
+   services.AddContextPool<BridgeMethodsService>()        
    ```
 
-And this code completes the puzzle. It registers the `context pool` and `TraditionalBridgeService` as services in the DI container, making them available for use by controllers as needed.
+This code completes the puzzle. It registers the `context pool` and `TraditionalBridgeService` as services in the DI container, making them available for use by controllers as needed.
 
 6. Save the file.
 

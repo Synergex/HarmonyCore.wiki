@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Test Traditional Bridge
+# Tutorial 4: Testing Traditional Bridge
 
 Finally, you have all the pieces in place, and you should now be able to start up your service and test the new endpoints that are associated with your Traditional Bridge functions.
 
@@ -10,7 +10,7 @@ Finally, you have all the pieces in place, and you should now be able to start u
 
 2. Start the Postman utility.
 
-## Create new Postman Collection
+## Create a new Postman Collection
 
 3. In Postman, create a new collection named `Traditional Bridge Tests`.
 

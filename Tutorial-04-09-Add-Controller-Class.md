@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Exposing Endpoints for Traditional Bridge Routines 
+# Tutorial 4: Exposing Endpoints for Traditional Bridge Routines 
 
 You're almost there! Only two more steps to go, the next of which is to actually expose your Traditional Bridge routines as endpoints of your web service. 
 

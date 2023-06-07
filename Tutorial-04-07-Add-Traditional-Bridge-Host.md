@@ -90,7 +90,7 @@ And it includes the following in the catch block. (If anything goes wrong, the p
       end
    ```
 
-## Configure and Start the Dispatcher
+## Configuring and Starting the Dispatcher
 
 The code also creates an instance of the master dispatcher class:
 
