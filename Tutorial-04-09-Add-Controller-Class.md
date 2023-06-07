@@ -140,13 +140,98 @@ This endpoint is also similar. Of course, there is a different URL route, and th
     }
    ```
 
+## Add Request and Response Model Classes
+
+When we generated code after adding the BridgeMethods interface, a `BridgeMethodsServiceModels.dbl` file was created in the Services.Models folder in the TraditionalBridge project. This file has request and response model classes--i.e., classes that define the shape of requests and responses sent to and from the Traditional Bridge routines. 
+
+8. In Solution Explorer, right-click the `Models.Services` project and select `Add > Existing Item` from the context menu.
+
+
+9. In the Add Existing Item dialog,  navigate to the Models.Services folder, select the `BridgeMethodsServiceModels.dbl` file, and click Add.
+
+10. Now, open the file in the Visual Studio editor and scroll down to the `GetEnvironment_Response` model class. For the GetEnvironment routine, we only need a response class because the routine has no input, just a return value:
+
+    ```
+    ;;--------------------------------------------------------------------------------
+    ;; GetEnvironment
+    ;; This method has no in parameters
+
+    {JsonObject(MemberSerialization.OptIn)}
+    ;;; <summary>
+    ;;; Represents OUT parameters and return value for method BridgeMethods.GetEnvironment.
+    ;;; </summary>
+    public class GetEnvironment_Response
+
+        {JsonProperty}
+        ;;; <summary>
+        ;;; Return value
+        ;;; </summary>
+        public ReturnValue, string
+
+    endclass
+
+    ```
+
+Also note that the class has a `JsonObject` attribute, and the field for the return value has a `JsonProperty` attribute.
+
+11. Next, take a look at the code for GetLogicalName. In this case, there are two model classes: one for the return value and one for the input parameter. The model class for the return value is basically identical to the class we just examined for GetEnvironment. However, because GetLogical also takes an input parameter, it has a second class:
+
+    ```
+    {JsonObject(MemberSerialization.OptIn)}
+    ;;; <summary>
+    ;;; Represents IN parameters for method BridgeMethods.GetLogicalName.
+    ;;; </summary>
+    public class GetLogicalName_Request
+
+        {JsonProperty}
+        {Required(ErrorMessage="aLogicalName is required")}
+        ;;; <summary>
+        ;;; Parameter 1 (REQUIRED IN string)
+        ;;; Logical name
+        ;;; </summary>
+        public aLogicalName, string
+
+    endclass
+    ```
+Because the input parameter for GetLogicalName is required, the field has a Required attribute that specifies an error message. 
+
+12. Finally, scroll to the classes for `AddTwoNumbers`. The response class is similar to what we've seen in the other response model classes (though the result field is a decimal). And the request model class is also similar to what we've already seen, accepts that it has two input fields, both of which are decimal.
+
+    ```
+    {JsonObject(MemberSerialization.OptIn)}
+    ;;; <summary>
+    ;;; Represents IN parameters for method BridgeMethods.AddTwoNumbers.
+    ;;; </summary>
+    public class AddTwoNumbers_Request
+
+        {JsonProperty}
+        {Required(ErrorMessage="number1 is required")}
+        ;;; <summary>
+        ;;; Parameter 1 (REQUIRED IN d28.10)
+        ;;; First number
+        ;;; </summary>
+        public number1, decimal
+
+        {JsonProperty}
+        {Required(ErrorMessage="number2 is required")}
+        ;;; <summary>
+        ;;; Parameter 2 (REQUIRED IN d28.2)
+        ;;; Second number
+        ;;; </summary>
+        public number2, decimal
+
+    endclass
+    ```
+
+
+
 ## Build the Code
 
 Before moving on, make sure the project builds:
 
-8. Right-click on the `Services.Controllers` project and select `Build`.
+13. Right-click on the `Services.Controllers` project and select `Build`.
 
-9. Check the `Output` window and verify that the build was successful.
+14. Check the `Output` window and verify that the build was successful.
 
     ```
     1>------ Build started: Project: Services.Controllers, Configuration: Any CPU ------
