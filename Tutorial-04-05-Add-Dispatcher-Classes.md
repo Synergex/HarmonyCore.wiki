@@ -1,6 +1,6 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Tutorial 4: Add Dispatcher Classes for Routines
+# Tutorial 4: Adding Dispatcher Classes for Routines
 
 For each traditional Synergy routine, there must be a dispatcher, which is a class that inherits from the `RoutineStub` class defined in the Traditional Bridge library code. A dispatcher class has helper methods for serializing and deserializing, exception handling, and logging (see [RoutineDispatcher.dbl](https://github.com/Synergex/HarmonyCore/blob/da120b82f639c13c984281ba9927ac33c86a6111/TraditionalBridge/RoutineDispatcher.dbl) for more information). Each method dispatcher class:
 
@@ -93,7 +93,7 @@ As you can see in the code sample above, the `arguments` variable is used to rep
 
 TODO: Document all the helper methods and provide example code here.
 
-## Adding Dispatcher Classes
+## Add Dispatcher Classes
 
 As mentioned above, with xfServerPlus migration, code generation generates dispatcher classes from definitions in an SMC. We've selected an interface from our sample SMC (in [Add Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project)), so now we'll invoke code generation:
 
@@ -165,7 +165,7 @@ This code essentially adds the return value to the JSON-RPC response that will b
 
 ### Examining GetLogicalName_Dispatcher
 
-in this case, the routine being called has one inbound parameter and is a function that returns an `alpha` value. This means the dispatcher class must
+In this case, the routine being called has one inbound parameter and is a function that returns an `alpha` value. This means the dispatcher class must
 
 * declare variables for the logical name (to pass to the function) and for the function's return value.
 * call the function, passing the parameter variable and assigning the return value to the return value variable.
