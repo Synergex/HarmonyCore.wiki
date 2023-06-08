@@ -1,22 +1,18 @@
 ![Harmony Core Logo](images/logo.png)
 
 # Tutorial 4: Updating Traditional Bridge
-At this point we'll use the [Harmony Core Upgrade Tool](Updating-Harmony-Core) to make sure the Traditional Bridge templates and library code are up to date. The Harmony Core upgrade tool does three things:
+Before we go any further, we'll use the [Harmony Core Upgrade Tool](Updating-Harmony-Core) to make sure the Traditional Bridge templates and library code are up to date. The Harmony Core upgrade tool does three things:
 
-* Check all of your projects and make sure you are using the latest released version of Harmony Core and appropriate versions of all dependencies.
+* Checks all your projects, making sure you are using the latest released version of Harmony Core and appropriate versions of all dependencies. This includes updates to Traditional Bridge library code the `Bridge` folder of the TraditionalBridge project.
+* Provides updated versions of all CodeGen templates.
 
-* Provide updated versions of all CodeGen templates.
+1. In Visual Studio, select `Tools > Command Prompt (x64)` to open a command prompt window.
 
-* Add Traditional Bridge library code into your new `Bridge` folder.
+5. In Visual Studio, select `File > Close Solution` from the menu to close the Harmony Core solution.
 
-1. In Visual Studio select `Tools > Command Prompt (x64)` to open a command prompt window.
-
-5. Then select `File > Close Solution` from the Visual Studio menu to close the Harmony Core solution.
-
-6. In the command prompt window, move up one level to your main solution directory and execute the following command:
+6. In the command prompt window, move up one level to your main solution directory (`cd ..`) and execute the following command:
 
    ```
-   cd ..
    harmonycore upgrade-latest
    ```
 
@@ -42,5 +38,5 @@ At this point we'll use the [Harmony Core Upgrade Tool](Updating-Harmony-Core) t
 7. Close the command prompt, and then open the solution in Visual Studio.
 
 ***
-> Next topic: [Add Traditional Bridge Routines](Tutorial-04-04-Add-Traditional-Bridge-Routines)
+> Next topic: [Adding Traditional Bridge Routines](Tutorial-04-04-Add-Traditional-Bridge-Routines)
 ***

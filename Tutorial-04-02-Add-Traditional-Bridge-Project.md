@@ -2,26 +2,23 @@
 
 # Tutorial 4: Adding a Traditional Bridge Project
 
-Adding Traditional Bridge to an existing solution typically involves adding a new traditional Synergy project to the solution, and it involves adding code to several of the existing .NET projects in the solution, specifically Services, Services.Controllers, and perhaps Services.Models.
+Adding Traditional Bridge to an existing solution typically involves adding a new traditional Synergy project with the traditional Synergy routines you want to expose via endpoints, dispatchers, model classes and other components needed to create the endpoints, and a simple console application (DBR) that we refer to as the "Traditional Bridge host program".This is the kind of project we'll create in this tutorial. Note, however, that you can organize and deploy some of this code via additional ELB projects. It really depends on how complex your environment is.
 
-A simple console application (DBR) that we refer to as the "Traditional Bridge host program" is usually used for the traditional Synergy side of a Traditional Bridge implementation (and that is what we'll use in this tutorial). But you can organize and deploy some code via additional ELB projects. It really depends on how complex your environment is.
-
-With this tutorial, the Traditional Bridge host program will
+For this tutorial, the Traditional Bridge host program will
 
 * listen for request messages from Harmony Core, sent via `standard in` (TT:).
 * decode requests to determine which routine is to be called and to determine values for any inbound parameters.
-* execute subroutines and functions as directed, passing all needed parameters.
-* construct a suitable response message based on the return values and/or the value of any out parameters.
+* execute subroutines and functions as directed, passing needed parameters.
+* construct a response message based on the return values and the value of any out parameters.
 * send the response back to Harmony Core via `standard out` (TT:).
 
 The format of the request and response messages is defined by a standard protocol called [JSON RPC 2.0](https://www.jsonrpc.org/specification). This mechanism is described in more detail in the [Dynamic Call Protocol](Dynamic-Call-Protocol) topic.
 
 In this tutorial, the Traditional Bridge environment will be implemented on Windows and in the same solution as the Harmony Core services. But keep in mind that this is not a requirement. Traditional Bridge code can be built and run on Windows, UNIX, Linux, or OpenVMS.
 
-## Add a TraditionalBridge Project and Code
+## Add a Basic TraditionalBridge Project
 
-1. Open a Windows command prompt and navigate to the directory with the `.sln` file for your Visual Studio solution.
-
+1. Open a Windows command prompt and navigate to the directory with the `.sln` file for your Harmony Core solution.
 
 2. Enter the following command to open the Harmony Core GUI tool:
 
@@ -39,11 +36,11 @@ In this tutorial, the Traditional Bridge environment will be implemented on Wind
 
    ![TraditionalBridgeProject](images/TraditionalBridgeProject.png)
 
-   Also notice that Source > Bridge has a number of files. These files comprise the Traditional Bridge library code, which is pre-written helper code to help with JSON data, JSON-RPC messages, and more.   
+   Also notice that Source > Bridge has a number of files. These files contain the Traditional Bridge library code, which is pre-written helper code to help with JSON data, JSON-RPC messages, and more.   
 
    ![TraditionalBridgeLibraryCode](images/TraditionalBridgeLibCode.png)
 
-Unless you have changed them since you followed the steps in [Building a Service from Scratch](Tutorial-02-01-Building-a-Service-From-Scratch), the .NET projects in your solution will be set build for `Any CPU` by default.  However, the TraditionalBridge project that you just added defaults to being built for x86 (32-bit). We'll make sure the environment builds the code for x64 (64-bit):
+   Unless you have changed the .NET projects in your Harmony Core solution since you followed the steps in [Building a Service from Scratch](Tutorial-02-01-Building-a-Service-From-Scratch), these projects will be set build for `Any CPU` by default.  However, the TraditionalBridge project that you just added defaults to being built for x86 (32-bit). We'll make sure the environment builds the code for x64 (64-bit):
 
 5. In `Solution Explorer`, right-click on the solution and select `Configuration Manager`. The Configuration Manager will open:
 
@@ -59,9 +56,9 @@ Your solution now has the basic scaffolding for Traditional Bridge.
 
 ## Specify an SMC and Enable xfServerPlus Migration
 
-Next, we'll set up xfServerPlus migration, which generates Traditional Bridge components from interface definitions in a Synergy method catalog (SMC). 
+Next we'll set up xfServerPlus migration, which generates Traditional Bridge components from interface definitions in a Synergy method catalog (SMC). 
 
-We'll start by creating a sample SMC with an interface that defines three methods:
+We'll start by creating a sample SMC (with an interface that defines three methods):
 
 9. In Solution Explorer, right-click the MethodCatalog folder (in the TraditionalBridge project) and select `Add > Class`. Then in the Add New Item dialog, select `XML File`, name the file `MethodDefinitions.xml`, and click `Add`. This will create a `MethodDefinitions.xml` file in the MethodCatalog folder.
 
@@ -70,76 +67,6 @@ We'll start by creating a sample SMC with an interface that defines three method
 ```
  <?xml version='1.0'?>
  <component name="MethodDefinitions" repository="D:\HarmonyCoreProjectTemplates\ProjectTemplates\dotnet-new-harmonydemo-synergy\Repository\bin\Debug" smc="D:\HarmonyCoreProjectTemplates\ProjectTemplates\dotnet-new-harmonydemo-synergy\TraditionalBridge\MethodCatalog" smcrev="5">
-   <structure name="Customers" size="161">
-      <primarykey segments="1">
-         <segment field="Customer_number"/>
-      </primarykey>
-   <field name="Customer_number" type="decimal" size="6">
-      <comment>
-         <line1>Customer number</line1>
-      </comment>
-   </field>
-      <field name="Name" type="alpha" size="30">
-         <comment>
-            <line1>Customer name</line1>
-         </comment>
-      </field>
-      <field name="Street" type="alpha" size="25">
-         <comment>
-            <line1>Street address</line1>
-         </comment>
-      </field>
-      <field name="City" type="alpha" size="20">
-         <comment>
-            <line1>City</line1>
-         </comment>
-      </field>
-      <field name="State" type="alpha" size="2">
-         <comment>
-            <line1>State</line1>
-         </comment>
-      </field>
-      <field name="Zip_code" type="decimal" size="9">
-         <comment>
-            <line1>Zip code</line1>
-         </comment>
-      </field>
-      <field name="Contact" type="alpha" size="25">
-         <comment>
-            <line1>Contact name</line1>
-         </comment>
-      </field>
-      <field name="Phone" type="decimal" size="10" heading="Phone Number">
-         <comment>
-            <line1>Phone number</line1>
-         </comment>
-      </field>
-      <field name="Fax" type="decimal" size="10" heading="Phone Number">
-         <comment>
-            <line1>Fax number</line1>
-         </comment>
-      </field>
-      <field name="Favorite_item" type="decimal" size="6">
-         <comment>
-            <line1>Customers favorite item</line1>
-         </comment>
-      </field>
-      <field name="Payment_terms_code" type="alpha" size="2">
-         <comment>
-            <line1>Payment terms code</line1>
-            </comment>
-      </field>
-      <field name="Tax_id" type="decimal" size="9">
-         <comment>
-               <line1>Customers tax ID number</line1>
-         </comment>
-      </field>
-      <field name="Credit_limit" type="decimal" size="7" precision="2">
-         <comment>
-            <line1>Credit limit</line1>
-         </comment>
-      </field>
-   </structure>
    <interface name="BridgeMethods">
       <method name="AddTwoNumbers" id="AddTwoNumbers" routine="AddTwoNumbers" elb="EXE:BridgeMethods">
          <comment>
@@ -195,5 +122,5 @@ We'll start by creating a sample SMC with an interface that defines three method
 14. A message will be displayed, indicating that the SMC has been selected. Click `OK` to close the message. Then select `File > Quit` from the menu to close the Harmony Core GUI tool.
 
 ***
-> Next topic: [Add Traditional Bridge Library Code](Tutorial-04-03-Add-Traditional-Bridge-Library-Code)
+> Next topic: [Updating Traditional Bridge](Tutorial-04-03-Add-Traditional-Bridge-Library-Code)
 ***

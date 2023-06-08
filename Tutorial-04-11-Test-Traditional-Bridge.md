@@ -79,7 +79,9 @@ C:\Program Files\Synergex\SynergyDE\dbl
 If all is well, you should see an `HTTP 200 OK` response and the response body should contain something like this:
 
 ```
-3.3
+{
+    "result": 3.3000000000
+}
 ```
 
 That's it! You have successfully implemented and tested a Harmony Core Traditional Bridge environment.

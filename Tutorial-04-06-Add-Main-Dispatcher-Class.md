@@ -2,9 +2,13 @@
 
 # Tutorial 4: Adding the Main Dispatcher Class
 
-In addition to a dispatcher class for each traditional Synergy routine you want Traditional Bridge to expose, your Traditional Bridge implementation must have a master dispatcher class that registers the individual routine dispatcher classes with the Traditional Bridge library code, enabling them to be dispatched to as needed. We recommend placing the master dispatcher class in the same folder and namespace as your routine dispatcher classes.
+In addition to a routine dispatcher class for each traditional Synergy routine you want to expose, your Traditional Bridge implementation must have a master dispatcher class that registers the individual routine dispatchers with the Traditional Bridge library code, enabling them to be dispatched to as needed. We recommend placing the master dispatcher class in the same folder and namespace as your routine dispatcher classes (which happens automatically with xfServerPlus migration).
 
-This is what generic code for the master dispatcher class looks like. The following includes  <interface_name> placeholders that represent the name of the SMC interface that has the definitions for the traditional Synergy routines you are exposing:
+## Generic Master Dispatcher Code
+
+The following is the generic code for the master dispatcher class. Notice that like the routine dispatchers, the class inherits from `RoutineDispatcher`. Also notice that there is a method for the interface, and for each routine there is a statement that adds the routine's dispatcher to the mDispatchStubs dictionary (which is a collection of key value pairs).
+
+Note that the following includes the  <interface_name> and <routine_name> placeholders, which represent the name of the SMC interface and the name of a traditional Synergy routine:
 
 ```
 ;;*****************************************************************************
@@ -34,9 +38,11 @@ namespace TraditionalBridge.Dispatchers
 endnamespace
 ```
 
+## Add the Master Dispatcher
+
 1. In Solution Explorer, right-click the Dispatchers folder (`TraditionalBridge > Sources > Dispatchers`) and select `Add > Existing Item` from the context menu.
 
-2. In the Add Existing Item dialog, navigate to the Dispatchers folder, select `BridgeMethodsDispatcher.dbl`, and then click Add. 
+2. In the Add Existing Item dialog, navigate to the Dispatchers folder, select `BridgeMethodsDispatcher.dbl`, and then click `Add`. 
 
 3. Open the `BridgeMethodsDispatcher.dbl` file, which should look like this:
 
@@ -72,6 +78,24 @@ namespace TraditionalBridge.Dispatchers
 
 endnamespace
 ```
+
+## Updating the Generated Code
+
+Before we go any further, we'll use the [Harmony Core Upgrade Tool](Updating-Harmony-Core) to make sure the Traditional Bridge components, including generated components, are up to date:
+
+4. In Visual Studio, select `Tools > Command Prompt (x64)` to open a command prompt window.
+
+5. In Visual Studio, select `File > Close Solution` from the menu to close the Harmony Core solution.
+
+6. In the command prompt window, move up one level to your main solution directory (`cd ..`) and execute the following command:
+
+   ```
+   harmonycore upgrade-latest
+   ```
+
+   You will be required to enter `YES` to confirm the upgrade.
+
+7. Close the command prompt, and then open the solution in Visual Studio.
 
 ***
 > Next topic: [Add Traditional Bridge Host](Tutorial-04-07-Add-Traditional-Bridge-Host)

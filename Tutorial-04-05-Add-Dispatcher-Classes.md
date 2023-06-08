@@ -2,15 +2,17 @@
 
 # Tutorial 4: Adding Dispatcher Classes for Routines
 
-For each traditional Synergy routine, there must be a dispatcher, which is a class that inherits from the `RoutineStub` class defined in the Traditional Bridge library code. A dispatcher class has helper methods for serializing and deserializing, exception handling, and logging (see [RoutineDispatcher.dbl](https://github.com/Synergex/HarmonyCore/blob/da120b82f639c13c984281ba9927ac33c86a6111/TraditionalBridge/RoutineDispatcher.dbl) for more information). Each method dispatcher class:
+For each traditional Synergy routine exposed by Traditional Bridge, there must be a dispatcher, which is a class that inherits from the `RoutineStub` class. `RoutineStub` is defined in Traditional Bridge library code and has helper methods for serializing and deserializing, exception handling, and logging (see [RoutineDispatcher.dbl](https://github.com/Synergex/HarmonyCore/blob/da120b82f639c13c984281ba9927ac33c86a6111/TraditionalBridge/RoutineDispatcher.dbl)). Each routine dispatcher class must do the following:
 
-* deserializes `in` and `inout` parameters from JSON-RPC request messages into suitable variables and prepares variables for `out` parameters and function return values.
-* calls the underlying subroutine or function, passing parameter variables.
-* serializes `inout` parameters, `out` parameters, and the function return value into a JSON-RPC response message.
+* Deserialize `in` and `inout` parameters from JSON-RPC request messages into suitable variables and prepares variables for `out` parameters and function return values
+* Call the underlying traditional Synergy subroutine or function, passing parameter variables
+* Serialize `inout` parameters, `out` parameters, and the function return value into a JSON-RPC response message
 
-If you were creating a Traditional Bridge environment from scratch, you would write these classes. But with xfServerPlus migration, code generation generates them for you, as we'll see in the steps that follow. Note that we recommend organizing all dispatcher classes in a project folder and a namespace path.
+If you create a custom Traditional Bridge environment from scratch, you will need to write routine dispatcher classes. But with xfServerPlus migration, code generation creates these classes for you, as we'll see in the steps that follow. Additionally, We recommend organizing all dispatcher classes in a project folder and a namespace path, which happens automatically with xfServerPlus migration.
 
-This is what generic code for a dispatcher class looks like for a method with two `in` parameters and one `out` parameter. In this code, there are some placeholders: "<type>" represents the data type for a parameter (e.g., d28.10), "<routine_name>" represents the name of the traditional Synergy routine that the dispatcher is for, and "<interface_name>" represents the name of the (SMC) interface that includes definitions for the Synergy routine:
+## Generic Dispatcher Code
+
+The following is generic code for a dispatcher class for a Synergy routine with two `in` parameters and one `out` parameter. This code includes some placeholders: "<type>" represents the data type for a parameter (e.g., d28.10), "<routine_name>" represents the name of the traditional Synergy routine that the dispatcher is for, and "<interface_name>" represents the name of the (SMC) interface that includes definitions for the Synergy routine.
 
 ```
 import Json
@@ -89,13 +91,13 @@ endnamespace
 
 ## Code for Inbound Parameters
 
-As you can see in the code sample above, the `arguments` variable is used to represent the arguments that were passed to the routine and is populated by the code `arguments = callFrame.GetProperty("params")`. You can use one of several helper methods that are provided by the `RoutineDispatcher` class (represented here by the `dispatcher` variable) to access the data associated with each parameter.
+As you can see in the generic code above, the `arguments` variable is used to represent the arguments that are passed to the routine and is populated by the code `arguments = callFrame.GetProperty("params")`. You can use one of several helper methods that are provided by the `RoutineDispatcher` class (represented here by the `dispatcher` variable) to access the data associated with each parameter.
 
 TODO: Document all the helper methods and provide example code here.
 
 ## Add Dispatcher Classes
 
-As mentioned above, with xfServerPlus migration, code generation generates dispatcher classes from definitions in an SMC. We've selected an interface from our sample SMC (in [Add Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project)), so now we'll invoke code generation:
+With xfServerPlus migration, dispatcher classes are generated from definitions in an SMC. In [Add Traditional Synergy Routines](Tutorial-04-02-Add-Traditional-Bridge-Project), we selected an interface from our sample SMC, so now the code generation feature of the Harmony Core GUI tool will generate dispatchers from methods in the selected interface.
 
 1. Open a Windows command prompt and navigate to the directory with the `.sln` file for your Harmony Core solution. Then enter the following command to open the Harmony Core GUI tool:
 
@@ -109,11 +111,13 @@ As mentioned above, with xfServerPlus migration, code generation generates dispa
 
 4. In the Add Existing Item window, navigate to the Dispatchers folder, select the `BridgeMethodsMethodDispatchers.dbl` file, and click `Add`.
 
-5. In Visual Studio open the `BridgeMethodsMethodDispatchers.dbl` file. This file has one class for each traditional Synergy method in the Methods folder (`TraditionalBridge > Source > Methods`).  
+## Examining the Generated Routine Dispatchers
 
-### Examining GetEnvironment_Dispatcher
+5. Now open `BridgeMethodsMethodDispatchers.dbl` in the Visual Studio editor. Notice that this file has one dispatcher class for each method in the `BridgeMethods` interface, which means it has a dispatcher for each of our traditional Synergy routines (in `TraditionalBridge > Source > Methods`).  
 
-Let's take a look at GetEnvironment_Dispatcher (which you'll need to scroll down to). This is a good place to start because the `GetEnvironment`routine has no parameters. It is a function that simply returns an `alpha` value, which means the dispatcher class must 
+### GetEnvironment_Dispatcher
+
+6. Let's start by scrolling down to  the `GetEnvironment_Dispatcher` class. This is a good dispatcher to look at first because the traditional Synergy routine it is for (`GetEnvironment`) has no parameters. `GetEnvironment` is a function that simply returns an `alpha` value, which means the dispatcher class must 
 
 * declare a variable to store the return value from the function.
 * call the function and assign the return value to the variable.
@@ -121,24 +125,24 @@ Let's take a look at GetEnvironment_Dispatcher (which you'll need to scroll down
 
 Notice that the data division of the `DispatchInternal` method has a new `string` variable named `returnValue`:
 
-   ```
-       returnValue,        string
-   ```
+```
+returnValue,        string
+```
 This method also includes a call to the Synergy function:
 
-   ```
-   returnValue = %GetEnvironment
-   ```
+```
+returnValue = %GetEnvironment
+```
 
 And there is code to serialize outbound return values:
 
-   ```
-    ;;--------------------------------------------------------------------------------
-    ;;Argument 3 (REQUIRED OUT result d28.10)        
-    serializer.ArgumentData(3,arg3,FieldDataType.ImpliedDecimalField,28,10,false)
-   ```
+```
+;;--------------------------------------------------------------------------------
+;;Argument 3 (REQUIRED OUT result d28.10)        
+serializer.ArgumentData(3,arg3,FieldDataType.ImpliedDecimalField,28,10,false)
+```
 
-This code essentially adds the return value to the JSON-RPC response that will be returned to the caller. The parameters to the ArgumentData method are the following:
+This code essentially adds the return value to the JSON-RPC response that will be returned to the caller. The parameters to the `ArgumentData` method are the following:
 
 * The argument number, 0, representing the return value of the function
 * The actual value to be returned
@@ -163,7 +167,7 @@ This code essentially adds the return value to the JSON-RPC response that will b
 * The number of decimal places (for implied decimal fields)
 * A Boolean value indicating whether the value contains any binary data
 
-### Examining GetLogicalName_Dispatcher
+### GetLogicalName_Dispatcher
 
 In this case, the routine being called has one inbound parameter and is a function that returns an `alpha` value. This means the dispatcher class must
 
@@ -173,32 +177,32 @@ In this case, the routine being called has one inbound parameter and is a functi
 
 Notice that in the data division of the `DispatchInternal` method, there is an `alpha` variable named `logicalName` and a `string` variable named `returnValue`:
 
-   ```
-    logicalName,        a256
-    returnValue,        string
-   ```
+```
+logicalName,        a256
+returnValue,        string
+```
 
 The method also has code to extract the value of the inbound parameter from the received JSON-RPC message and store the value in `logicalName`:
 
-   ```
-    logicalName = dispatcher.GetText(arguments[1])
-   ```
+```
+logicalName = dispatcher.GetText(arguments[1])
+```
 
 There is code to call to the Synergy function:
 
-   ```
-    returnValue = %GetLogicalName(logicalName)
-   ```
+```
+returnValue = %GetLogicalName(logicalName)
+```
 
 And there is code to serialize any outbound return value and/or parameters:
 
-   ```
-    serializer.ArgumentData(0, returnValue,FieldDataType.AlphaField,returnValue.Length,0,true)
-   ```
+```
+serializer.ArgumentData(0, returnValue,FieldDataType.AlphaField,returnValue.Length,0,true)
+```
 
-### Examining AddTwoNumbers_Dispatcher
+### AddTwoNumbers_Dispatcher
 
-The AddTwoNumbers routine has three parameters, all defined as `numeric`, and there are two `in` parameters and one `out` parameter. This means the dispatcher class needs to
+The `AddTwoNumbers` routine has three parameters, all defined as `numeric`, and there are two `in` parameters and one `out` parameter. This means the dispatcher class needs to
 
 * declare variables for the three parameter values.
 * call the subroutine.
@@ -206,47 +210,47 @@ The AddTwoNumbers routine has three parameters, all defined as `numeric`, and th
 
 In the data division of the `DispatchInternal` method, there are three `decimal` variables (`arg1`, `arg2` and `arg3`):
 
-   ```
-    record
-        requestId,          int
-        arguments,          JSON_ELEMENT
-        argumentDefinition, @ArgumentDataDefinition
+```
+record
+    requestId,          int
+    arguments,          JSON_ELEMENT
+    argumentDefinition, @ArgumentDataDefinition
 
-        ;;Argument 1 (REQUIRED IN number1 d28.10)
-        arg1,               d28.10
-        ;;Argument 2 (REQUIRED IN number2 d28.2)
-        arg2,               d28.2
-        ;;Argument 3 (REQUIRED OUT result d28.10)
-        arg3,               d28.10
-    endrecord
-   ```
-The method also code to extract the values of the inbound parameters from the received JSON-RPC message and store the values in the `arg1` and `arg2` variables:
-
-    ```
     ;;Argument 1 (REQUIRED IN number1 d28.10)
-
-    arg1 = dispatcher.GetImplied(arguments[1])
-
+    arg1,               d28.10
     ;;Argument 2 (REQUIRED IN number2 d28.2)
+    arg2,               d28.2
+    ;;Argument 3 (REQUIRED OUT result d28.10)
+    arg3,               d28.10
+endrecord
+```
+The method also has code to extract the values of the inbound parameters from the received JSON-RPC message and store the values in the `arg1` and `arg2` variables:
 
-    arg2 = dispatcher.GetImplied(arguments[2])
-    ```
+```
+;;Argument 1 (REQUIRED IN number1 d28.10)
+
+arg1 = dispatcher.GetImplied(arguments[1])
+
+;;Argument 2 (REQUIRED IN number2 d28.2)
+
+arg2 = dispatcher.GetImplied(arguments[2])
+```
 
 There is code to call to the underlying subroutine:
 
-    ```
-    xcall AddTwoNumbers(arg1,arg2,arg3)
-    ```
+```
+xcall AddTwoNumbers(arg1,arg2,arg3)
+```
 
 And there is code to serialize the outbound return value:
 
-    ```
-    ;;--------------------------------------------------------------------------------
-    ;;Argument 3 (REQUIRED OUT result d28.10)
-            
-    serializer.ArgumentData(3,arg3,FieldDataType.ImpliedDecimalField,28,10,false)
-    ```
+```
+;;--------------------------------------------------------------------------------
+;;Argument 3 (REQUIRED OUT result d28.10)
+        
+serializer.ArgumentData(3,arg3,FieldDataType.ImpliedDecimalField,28,10,false)
+```
 
 ***
-> Next topic: [Add Main Dispatcher Class](Tutorial-04-06-Add-Main-Dispatcher-Class)
+> Next topic: [Adding the Main Dispatcher Class](Tutorial-04-06-Add-Main-Dispatcher-Class)
 ***

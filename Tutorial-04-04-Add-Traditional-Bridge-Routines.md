@@ -1,16 +1,16 @@
 ![Harmony Core Logo](images/logo.png)
 
-# Tutorial 4: Add Traditional Synergy Routines
+# Tutorial 4: Adding Traditional Synergy Routines
 
-The next step in the process is to add the traditional Synergy routines that you want to expose to the TraditionalBridge project. In your actual environment, you may have existing routines in existing libraries, in which case you would add references to those libraries in the TraditionalBridge project so that the TraditionalBridgeHost program would be linked against those libraries. But for the purpose of this tutorial, we will start by adding the code for a single routine directly in the TraditionalBridge project.
+The next step in the process is to add the traditional Synergy routines that you want to expose as enpoints via Traditional Bridge. In your actual environment, you may have existing routines in existing libraries, in which case you would add references to those libraries in the TraditionalBridge project so that the TraditionalBridgeHost program would be linked against those libraries. But for this tutorial, we will add the code for sample routines directly in the TraditionalBridge project.
 
 ## Add GetEnvironment.dbl
 
 The first routine we will add has no parameters, but is a function that returns an alpha value. The return value will be the output from the Synergy `%versn` function.
 
-1. In `Solution Explorer` right-click on the Methods folder (`TraditionalBridge > Source > Methods`) and select `Add > New Item` from the context menu.
+1. In Visual Studio Solution Explorer, right-click the Methods folder (`TraditionalBridge > Source > Methods`) and select `Add > New Item` from the context menu.
 
-2. In the Add New Item dialog, select `Code File`, and then set the name of the file to `GetEnvironment.dbl`. Then click `Add`.
+2. In the Add New Item dialog, select `Code File`. Then set the name of the file to `GetEnvironment.dbl` and click `Add`.
 
 3. Copy and paste the following code into the new source file:
 
@@ -73,7 +73,7 @@ Now let's add a second routine. This one will be a little more complicated becau
 
 ## Add AddTwoNumbers.dbl
 
-Now we'll add a third routine, which will be a subroutine with three parameters. The first two parameters will be `in` parameters and will be used to pass numeric values. The third parameter will be an `out` parameter. The routine will add the values of the first two parameters and store the resulting value in the third parameter.
+Now we'll add a third routine, which will have three parameters. The first two parameters are `in` parameters and are used to pass numeric values. The third parameter is an `out` parameter. The routine adds the values of the first two parameters and stores the resulting value in the third parameter.
 
 9. Right-click the Methods folder and select `Add > New Item`.
 
@@ -109,7 +109,7 @@ The Methods folder should now contain three files:
 
 ## Add the BridgeMethods Interface
 
-Now that we have traditional Synergy code, let's add the SMC definitions for that code. These definitions are all in the the `BridgeMethods` interface in the SMC we added in [Add Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project). 
+Now that we have traditional Synergy routines, let's add the SMC definitions for that code. These definitions are in the the `BridgeMethods` interface in the SMC we added in [Add Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project). 
 
 13. Open a Windows command prompt and navigate to the directory with the `.sln` file for your Harmony Core solution. Then enter the following command to open the Harmony Core GUI tool:
 
