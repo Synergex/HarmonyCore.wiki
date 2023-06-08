@@ -8,7 +8,7 @@ For each traditional Synergy routine exposed by Traditional Bridge, there must b
 * Call the underlying traditional Synergy subroutine or function, passing parameter variables
 * Serialize `inout` parameters, `out` parameters, and the function return value into a JSON-RPC response message
 
-If you create a custom Traditional Bridge environment from scratch, you will need to write routine dispatcher classes. But with xfServerPlus migration, code generation creates these classes for you, as we'll see in the steps that follow. Additionally, We recommend organizing all dispatcher classes in a project folder and a namespace path, which happens automatically with xfServerPlus migration.
+If you create a custom Traditional Bridge environment from scratch, you will need to write routine dispatcher classes. But with xfServerPlus migration, code generation creates these classes for you, as we'll see in the steps that follow. Additionally, we recommend organizing all dispatcher classes in a project folder and a namespace path, which happens automatically with xfServerPlus migration.
 
 ## Generic Dispatcher Code
 

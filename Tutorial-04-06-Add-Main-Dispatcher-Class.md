@@ -79,9 +79,9 @@ namespace TraditionalBridge.Dispatchers
 endnamespace
 ```
 
-## Updating the Generated Code
+## Update the Generated Code
 
-Before we go any further, we'll use the [Harmony Core Upgrade Tool](Updating-Harmony-Core) to make sure the Traditional Bridge components, including generated components, are up to date:
+Now we'll use the Harmony Core Upgrade Tool to update generated code (along with other Traditional Bridge components, as discussed in [Updating Traditional Bridge](Tutorial-04-03-Add-Traditional-Bridge-Library-Code)):
 
 4. In Visual Studio, select `Tools > Command Prompt (x64)` to open a command prompt window.
 

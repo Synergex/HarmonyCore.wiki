@@ -2,11 +2,11 @@
 
 # Tutorial 4: Adding Traditional Synergy Routines
 
-The next step in the process is to add the traditional Synergy routines that you want to expose as enpoints via Traditional Bridge. In your actual environment, you may have existing routines in existing libraries, in which case you would add references to those libraries in the TraditionalBridge project so that the TraditionalBridgeHost program would be linked against those libraries. But for this tutorial, we will add the code for sample routines directly in the TraditionalBridge project.
+The next step in the process is to add the traditional Synergy routines that you want to expose as endpoints via Traditional Bridge. In your actual environment, you may have existing routines in existing libraries, in which case you would add references to those libraries in the TraditionalBridge project so that the TraditionalBridgeHost program would be linked against those libraries. But for this tutorial, we will add the code for sample routines directly in the TraditionalBridge project.
 
 ## Add GetEnvironment.dbl
 
-The first routine we will add has no parameters, but is a function that returns an alpha value. The return value will be the output from the Synergy `%versn` function.
+The first routine we will add has no parameters. It is a function that simply returns an alpha value. The return value will be the output from the Synergy `%versn` function.
 
 1. In Visual Studio Solution Explorer, right-click the Methods folder (`TraditionalBridge > Source > Methods`) and select `Add > New Item` from the context menu.
 
@@ -109,7 +109,7 @@ The Methods folder should now contain three files:
 
 ## Add the BridgeMethods Interface
 
-Now that we have traditional Synergy routines, let's add the SMC definitions for that code. These definitions are in the the `BridgeMethods` interface in the SMC we added in [Add Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project). 
+Now that we have traditional Synergy routines, let's add the SMC definitions for that code. These definitions are in the `BridgeMethods` interface in the SMC we added in [Add Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project). 
 
 13. Open a Windows command prompt and navigate to the directory with the `.sln` file for your Harmony Core solution. Then enter the following command to open the Harmony Core GUI tool:
 

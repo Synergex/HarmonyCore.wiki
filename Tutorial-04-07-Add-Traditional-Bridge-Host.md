@@ -4,15 +4,15 @@
 
 The traditional Synergy side of your Traditional Bridge environment is almost complete. But before we go any further, let's look at the Traditional Bridge host program that was generated when Traditional Bridge was added to the Harmony Core solution.
 
-The host program typically performs these steps:
+The host program performs these steps:
 
-* Opens and configures the terminal channel environment.
-* Configures and initializes logging.
-* Creates an instance of the master dispatcher class.
-* Sends a "READY" message on STDOUT to tell Harmony Core that the host program is running.
-* Instructs the master dispatcher class to start listening for and dispatching messages.
-* Closes the log file when the master dispatcher exits.
-* Gracefully deals with any unexpected exceptions.
+* Opens and configures the terminal channel environment
+* Configures and initializes logging
+* Creates an instance of the master dispatcher class
+* Sends a "READY" message on STDOUT to tell Harmony Core that the host program is running
+* Instructs the master dispatcher class to start listening for and dispatching messages
+* Closes the log file when the master dispatcher exits
+* Gracefully handles unexpected exceptions
 
 1. In Solution Explorer, open `TraditionalBridgeHost.dbl` (in the `TraditionalBridge > Source` folder). Notice that because this program manipulates classes from several namespaces, those namespaces are imported to make the classes easier to access.
 
@@ -35,86 +35,86 @@ The host program typically performs these steps:
 
 ## Exception Handling
 
-If any code in this environment fails, we want to trap and log the exception and exit gracefully. So notice that most of the code is wrapped in one big TRY/CATCH statement:
+If any code in this environment fails, we want to trap and log the exception and exit gracefully, so most of the code is wrapped in one big TRY/CATCH statement:
 
-   ```
-   try
-   begin
-   ...
-   end
-   catch(ex, @Exception)
-   begin
-   ...
-   end
-   endtry
-   ```
+```
+try
+begin
+...
+end
+catch(ex, @Exception)
+begin
+...
+end
+endtry
+```
 
-Harmony Core will send JSON-RPC request messages on STDIN, and it expects Traditional Bridge to respond by sending JSON-RPC response messages on STDOUT. In traditional Synergy, both are represented by a terminal channel. So the code opens a terminal and configures the environment:
+Harmony Core sends JSON-RPC request messages on STDIN, and it expects Traditional Bridge to respond by sending JSON-RPC response messages on STDOUT. In traditional Synergy, both are represented by a terminal channel. So the code opens a terminal and configures the environment:
 
-   ```
-      ;;Configure the environment and open the terminal channel.
-      ;; - STDIN  is the mechanism by which Harmony Core sends us requests
-      ;; - STDOUT is the mechanism by which we will issue responses
-      xcall flags(1907050020)
-      open(ttChan=0,o,"TT:")
-   ```
+```
+;;Configure the environment and open the terminal channel.
+;; - STDIN  is the mechanism by which Harmony Core sends us requests
+;; - STDOUT is the mechanism by which we will issue responses
+xcall flags(1907050020)
+open(ttChan=0,o,"TT:")
+```
 
-Although it is possible to debug both sides of a Traditional Bridge environment using Visual Studio, logging is always a valuable debugging tool, particularly in client/server environments. Traditional Bridge incorporates a comprehensive logging subsystem that is configurable to operate at six levels. (Level 2 is considered Normal logging, and level 6 is full verbose logging.) So the code includes the following in the try block:
+Although it is possible to debug both sides of a Traditional Bridge environment using Visual Studio, logging is always a valuable debugging tool, particularly in client/server environments. Traditional Bridge incorporates a comprehensive logging subsystem that is configurable to operate at six levels. (Level 2 is considered normal logging, and level 6 is full verbose logging.) So the following is in the try block:
 
-   ```
-      ;;Does the environment define the logging level?
-      getlog("HARMONY_LOG_LEVEL", tmpa, length)
-      if (length) then
-      begin
-         logLevel = %integer(tmpa)
-      end
-      else
-      begin
-         ;Levels are 1 to 6, 2 is normal logging, 6 is highest logging
-         logLevel = 2
-      end
-      
-      ;;Define the log file name
-      logFileName = "BRIDGE_" + %string(%jbno) + ".LOG"
+```
+;;Does the environment define the logging level?
+getlog("HARMONY_LOG_LEVEL", tmpa, length)
+if (length) then
+begin
+   logLevel = %integer(tmpa)
+end
+else
+begin
+   ;Levels are 1 to 6, 2 is normal logging, 6 is highest logging
+   logLevel = 2
+end
 
-      ;;Initiate logging
-      Logger.Instance = new Logger(logFileName, logLevel, false)
-   ```
-And it includes the following in the catch block. (If anything goes wrong, the program should deal with it gracefully. That's what the catch block is for.)
+;;Define the log file name
+logFileName = "BRIDGE_" + %string(%jbno) + ".LOG"
 
-   ```
-      ;;If anything failed, log an error if we can
-      if (Logger.Instance != ^null)
-      begin
-         Logger.Instance.Log("DISPATCHER EXITED with exception" + ex.ToString())
-      end
-   ```
+;;Initiate logging
+Logger.Instance = new Logger(logFileName, logLevel, false)
+```
+And the following is in the catch block. (If anything goes wrong, the program should deal with it gracefully; that's what the catch block is for.)
+
+```
+;;If anything failed, log an error if we can
+if (Logger.Instance != ^null)
+begin
+   Logger.Instance.Log("DISPATCHER EXITED with exception" + ex.ToString())
+end
+```
 
 ## Configuring and Starting the Dispatcher
 
 The code also creates an instance of the master dispatcher class:
 
-   ```
-      ;;Create a new instance of the main "dispatcher" class
-      dispatcher = new SuperRoutineDispatcher(MethodDispatcher.GetDispatchers())
-         
-      ;;Issue the "READY" message.
-      ;;Harmony Core looks for this and considers the connection active when it sees it
-      puts(ttChan, "READY" + %char(13)+ %char(10))
+```
+;;Create a new instance of the main "dispatcher" class
+dispatcher = new SuperRoutineDispatcher(MethodDispatcher.GetDispatchers())
+   
+;;Issue the "READY" message.
+;;Harmony Core looks for this and considers the connection active when it sees it
+puts(ttChan, "READY" + %char(13)+ %char(10))
 
-      ;;Start dispatching requests
-      dispatcher.Dispatch(ttChan)
-   ```
+;;Start dispatching requests
+dispatcher.Dispatch(ttChan)
+```
 
-As you can see, this is where the action happens. The code creates an instance of the `MethodDispatcher` class, informs Harmony Core that it's ready to go, and hands control over to the `Dispatch` method. 
+As you can see, this is where the action happens. The code creates an instance of the `MethodDispatcher` class, lets Harmony Core know it's ready to go, and hands control over to the `Dispatch` method. 
 
 From this point on, Traditional Bridge library code will take care of receiving requests, dispatching to routines, and issuing responses.
 
 ## Change the Way the Main Dispatcher Is Instantiated
 
-The main dispatcher class is instantiated in a way that works for Traditional Bridge implementation that exposes methods defined in multiple interfaces (i.e., it passes the `MethodDispatcher.GetDispatchers()` method which is available in generated code only when there are methods from multiple interfaces). In this tutorial, however, our Traditional Bridge implementation exposes methods from only one interface. So we need to change the way the main dispatcher class is instantiated: 
+The main dispatcher class is instantiated in a way that works for a Traditional Bridge implementation that exposes methods defined in multiple interfaces (i.e., it passes the `MethodDispatcher.GetDispatchers()` method which is available in generated code only when there are methods from multiple interfaces). In this tutorial, however, our Traditional Bridge implementation exposes methods from only one interface. So we need to change the way the main dispatcher class is instantiated: 
 
-2. Find the line in `host.dbl` that instantiates `SuperRoutineDispatcher` and change it to the following:
+2. Find the line in `host.dbl` that instantiates `SuperRoutineDispatcher` (the `dispatcher = new SuperRoutineDispatcher...` line) and change it to the following:
 
    ```
    dispatcher = new SuperRoutineDispatcher(new RoutineDispatcher[#] { new BridgeMethodsDispatcher() })
@@ -126,20 +126,20 @@ The main dispatcher class is instantiated in a way that works for Traditional Br
 
 Finally, note that there are two scenarios that can cause the host program to terminate:
 
-* The master dispatcher exits.
-* An exception is trapped and logged.
+* The master dispatcher exits
+* An exception is trapped and logged
 
 In both cases, the log file is closed, and the application is terminated by the following code, which follows the `TRY/CATCH` block:
 
-   ```
-   ;;Close the log
-   if (Logger.Instance != ^null)
-   begin
-      Logger.Instance.CloseLog()
-   end
+```
+;;Close the log
+if (Logger.Instance != ^null)
+begin
+   Logger.Instance.CloseLog()
+end
 
-   stop
-   ```
+stop
+```
 
 ## Launch.bat
 
@@ -177,5 +177,5 @@ For this reason, for Windows we generally recommend having Harmony Core launch a
 Also note that our Harmony Core implementation for this tutorial expects to find `launch.bat` alongside the host program. To make this happen, the value of the `Copy to Output Directory` property for `launch.bat` should be set to `Copy always`. (You can check this setting by right-clicking `launch.bat` in Solution Explorer and selecting `Properties` from the context menu. Then, in the `Properties` dialog, you'll see the `Copy to Output Directory` setting.) This setting ensures that the batch file is copied to the appropriate `Bin` folder when running in the Visual Studio development environment, and it also ensures that the file will become part of the distribution when you `publish` your completed application. You will see how this batch file comes into play later when you configure the Harmony Core environment.
 
 ***
-> Next topic: [Add Helper Service Class](Tutorial-04-08-Add-Helper-Service-Class)
+> Next topic: [Adding a Helper Service Class](Tutorial-04-08-Add-Helper-Service-Class)
 ***

@@ -2,7 +2,7 @@
 
 # Tutorial 4: Adding a Traditional Bridge Project
 
-Adding Traditional Bridge to an existing solution typically involves adding a new traditional Synergy project with the traditional Synergy routines you want to expose via endpoints, dispatchers, model classes and other components needed to create the endpoints, and a simple console application (DBR) that we refer to as the "Traditional Bridge host program".This is the kind of project we'll create in this tutorial. Note, however, that you can organize and deploy some of this code via additional ELB projects. It really depends on how complex your environment is.
+Adding Traditional Bridge to an existing solution typically involves adding a new traditional Synergy project with the traditional Synergy routines you want to expose via endpoints, dispatchers, model classes and other components needed to create the endpoints, and a simple console application (DBR) that we refer to as the "Traditional Bridge host program". This is the kind of project we'll create in this tutorial. Note, however, that you can organize and deploy some of this code via additional ELB projects. It really depends on how complex your environment is.
 
 For this tutorial, the Traditional Bridge host program will
 
@@ -56,7 +56,7 @@ Your solution now has the basic scaffolding for Traditional Bridge.
 
 ## Specify an SMC and Enable xfServerPlus Migration
 
-Next we'll set up xfServerPlus migration, which generates Traditional Bridge components from interface definitions in a Synergy method catalog (SMC). 
+Next, we'll set up xfServerPlus migration, which generates Traditional Bridge components from interface definitions in a Synergy method catalog (SMC). 
 
 We'll start by creating a sample SMC (with an interface that defines three methods):
 

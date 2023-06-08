@@ -1,7 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
 # Tutorial 4: Updating Traditional Bridge
-Before we go any further, we'll use the [Harmony Core Upgrade Tool](Updating-Harmony-Core) to make sure the Traditional Bridge templates and library code are up to date. The Harmony Core upgrade tool does three things:
+Before we go any further, we'll use the [Harmony Core upgrade tool](Updating-Harmony-Core) to make sure the Traditional Bridge templates and library code are up to date. The Harmony Core upgrade tool does three things:
 
 * Checks all your projects, making sure you are using the latest released version of Harmony Core and appropriate versions of all dependencies. This includes updates to Traditional Bridge library code the `Bridge` folder of the TraditionalBridge project.
 * Provides updated versions of all CodeGen templates.

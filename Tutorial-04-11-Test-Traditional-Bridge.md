@@ -26,9 +26,9 @@ Finally, you have all the pieces in place for a working Traditional Bridge imple
 
     ![GetEnvironment URL](images/GetEnvironmentURL.png)
 
-7. Click `Save` and then the big blue `Send` button.
+7. Click `Save` and then click the big blue `Send` button.
 
-If all is well, you should see an `HTTP 200 OK` response and the response body should contain something like:
+If all is well, you should see an `HTTP 200 OK` response, and the response body should contain something like:
 
 ```
 DBL/MS-WINDOWS Version 12.1.1
@@ -53,7 +53,7 @@ DBL/MS-WINDOWS Version 12.1.1
 
 11. Click `Save` and then click the big blue `Send` button.
 
-If all is well, you should see an `HTTP 200 OK` response and the response body should contain something like:
+If all is well, you should see an `HTTP 200 OK` response, and the response body should contain something like:
 
 ```
 C:\Program Files\Synergex\SynergyDE\dbl
@@ -76,7 +76,7 @@ C:\Program Files\Synergex\SynergyDE\dbl
 
 15. Click `Save` and then click the big blue `Send` button.
 
-If all is well, you should see an `HTTP 200 OK` response and the response body should contain something like this:
+If all is well, you should see an `HTTP 200 OK` response, and the response body should contain something like this:
 
 ```
 {

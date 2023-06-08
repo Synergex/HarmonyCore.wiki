@@ -4,25 +4,24 @@
 
 You're almost there! Only two more steps to go, the next of which is to actually expose your Traditional Bridge routines as endpoints of your web service. 
 
-There are several ways this can be implemented, depending on what the routines do and how they may or may not relate to existing functionality exposed by existing controllers in your service.
-For example, if your service is exposing OData endpoints for Orders, and your Traditional Bridge routines also expose functionality related to Orders, you may choose to expose them via custom endpoint methods on your existing OrdersController class.
+There are several ways this can be implemented, depending on what the routines do and how they may or may not relate to existing functionality exposed by existing controllers in your service. For example, if your service is exposing OData endpoints for Orders, and your Traditional Bridge routines also expose functionality related to Orders, you may choose to expose them via custom endpoint methods on your existing OrdersController class.
 
-But it may be that your Traditional Bridge functions are not related to other controllers in your service. In that case, it probably makes sense to simply add a new custom controller class. This is what happens when you use xfServerPlus migration, as we are doing in this tutorial.
+But it may be that your Traditional Bridge functions are not related to other controllers in your service. In that case, it probably makes sense to simply add a new custom controller class. This is what is created when you use xfServerPlus migration (as we are doing in this tutorial).
 
 ## Add the Controller Class
 
-When we used the Harmony Core GUI tool to generate code for our solution after selecting an interface from our Synergy method catalog (SMC), a controller class was generated for the Traditional Bridge routine in the solution. Now we need to add this controller to the Services.Controllers project.
+When we used the Harmony Core GUI tool to generate code for our solution after selecting an interface from our Synergy method catalog (SMC), a controller class was generated for the Traditional Bridge routines in the solution. Now we need to add this controller to the Services.Controllers project.
 
-1. In Solution Explorer, right-click on the Services.Controllers project and select `Add > Existing Item`.
+1. In Solution Explorer, right-click the Services.Controllers project and select `Add > Existing Item`.
 
 2. In the Add Existing Item dialog, navigate to the Services.Controllers folder, select `BridgeMethodsController.dbl`, and click `Add`.
 
 3. Open `BridgeMethodsController.dbl` in the Visual Studio editor and note the following:
    * The new class inherits from a base class named `ControllerBase` (actually `Microsoft.AspNetCore.Mvc.ControllerBase`), which means that it is an MVC controller (previously referred to as a "WebAPI controller").
-   * The [dependency injection](Dependency-Injection) pattern is again being used, this time to get hold of an instance of a class named `BridgeMethodsService`. Does that sound familiar? It should; it's the class that you wrote in the previous module of this tutorial, the one that exposes "wrapper" methods for your Traditional Bridge routines. Yes, it's all starting to come together!
+   * The [dependency injection](Dependency-Injection) pattern is again being used, this time to get an instance of a class named `BridgeMethodsService`. Does that sound familiar? It should; it's the class that you wrote in the previous module of this tutorial, the one that exposes "wrapper" methods for your Traditional Bridge routines. Yes, it's all starting to come together!
    * The controller class is decorated with `{Route("BridgeMethods")}`. This specifies that the endpoints in the controller will be available at the base address of the service. 
    
-4. As generated, the class is not decorated with an `{Authorize}` attribute, but it must have this attribute if authentication is enabled in your environment. So, if your environment uses custom authentication, add the `{Authorize}` attribute to the class and save the file:
+4. As generated, the class is not decorated with an `{Authorize}` attribute, but it must have this attribute if authentication is enabled in your environment. So, if your environment uses custom authentication, add the `{Authorize}` attribute to the class and save the file. 
 
    ```
     {Authorize}
@@ -36,7 +35,7 @@ When we used the Harmony Core GUI tool to generate code for our solution after s
 
 ## Endpoint Methods
 
-Similar to the `BridgeMethodService` class, an endpoint method is added for each of the three Traditional Bridge routines being exposed.
+Similar to the `BridgeMethodService` class, an endpoint method is needed for each of the three Traditional Bridge routines being exposed.
 
 ### The GetEnvironment Endpoint Method
 
@@ -63,7 +62,7 @@ Similar to the `BridgeMethodService` class, an endpoint method is added for each
     endmethod
    ```
 
-As you can see, this endpoint is available at the URL `BridgeMethods/GetEnvironment`, and it simply makes a call to the appropriate service wrapper method, returning to the client the returned string value embedded in a `200 OK` response. In this case, that's all that is needed. 
+As you can see, this endpoint is available at the URL `BridgeMethods/GetEnvironment`, and it simply makes a call to the appropriate service wrapper method and returns the returned string value (embedded in a `200 OK` response) to the client. In this case, that's all that is needed. 
 
 ### The GetLogicalName Endpoint Method
 
@@ -131,7 +130,7 @@ This endpoint method is similar to the endpoint for `GetEnvironment`. The URL ro
     endmethod
    ```
 
-This endpoint is also similar. Of course, there is a different URL route, and this time there are two parameters, along with the `{FromBody}` attribute, specifying that the body of a request to `/AdddTwoNumbers` should look like this (where `1.1` and `2.2` are the numbers that will be added together):
+This endpoint is also similar, but there is a different URL route, and this time there are two parameters, along with the `{FromBody}` attribute. The body of a request to `/AddTwoNumbers` should look like the following, where `1.1` and `2.2` are the numbers that will be added together:
 
    ```
     {
@@ -142,14 +141,13 @@ This endpoint is also similar. Of course, there is a different URL route, and th
 
 ## Add Request and Response Model Classes
 
-When we generated code after adding the BridgeMethods interface, a `BridgeMethodsServiceModels.dbl` file was created in the Services.Models folder in the TraditionalBridge project. This file has request and response model classes--i.e., classes that define the shape of requests and responses sent to and from the Traditional Bridge routines. 
+When we generated code after adding the `BridgeMethods` interface, a `BridgeMethodsServiceModels.dbl` file was created in the Services.Models folder in the TraditionalBridge project. This file has request and response model classes, which are classes that define the shape of requests and responses sent to and from the Traditional Bridge routines. 
 
-8. In Solution Explorer, right-click the `Models.Services` project and select `Add > Existing Item` from the context menu.
+8. In Solution Explorer, right-click the Models.Services project and select `Add > Existing Item` from the context menu.
 
+9. In the Add Existing Item dialog, navigate to the Models.Services folder, select the `BridgeMethodsServiceModels.dbl` file, and click Add.
 
-9. In the Add Existing Item dialog,  navigate to the Models.Services folder, select the `BridgeMethodsServiceModels.dbl` file, and click Add.
-
-10. Now, open the file in the Visual Studio editor and scroll down to the `GetEnvironment_Response` model class. For the GetEnvironment routine, we only need a response class because the routine has no input, just a return value:
+10. Open the file in the Visual Studio editor and scroll down to the `GetEnvironment_Response` model class. For the `GetEnvironment` routine, we only need a response class because the routine has no input, just a return value:
 
     ```
     ;;--------------------------------------------------------------------------------
@@ -174,7 +172,7 @@ When we generated code after adding the BridgeMethods interface, a `BridgeMethod
 
 Also note that the class has a `JsonObject` attribute, and the field for the return value has a `JsonProperty` attribute.
 
-11. Next, take a look at the code for GetLogicalName. In this case, there are two model classes: one for the return value and one for the input parameter. The model class for the return value is basically identical to the class we just examined for GetEnvironment. However, because GetLogical also takes an input parameter, it has a second class:
+11. Next, take a look at the code for `GetLogicalName`. In this case, there are two model classes: one for the return value and one for the input parameter. The model class for the return value is basically identical to the class we just examined for GetEnvironment. However, because GetLogical also takes an input parameter, it has a second class:
 
     ```
     {JsonObject(MemberSerialization.OptIn)}
@@ -193,9 +191,9 @@ Also note that the class has a `JsonObject` attribute, and the field for the ret
 
     endclass
     ```
-Because the input parameter for GetLogicalName is required, the field has a Required attribute that specifies an error message. 
+Because the input parameter for `GetLogicalName` is required, the field has a `Required` attribute that specifies an error message. 
 
-12. Finally, scroll to the classes for `AddTwoNumbers`. The response class is similar to what we've seen in the other response model classes (though the result field is a decimal). And the request model class is also similar to what we've already seen, accepts that it has two input fields, both of which are decimal.
+12. Finally, scroll to the classes for `AddTwoNumbers`. The response class is similar to what we've seen in the other response model classes (though the result field is a decimal). And the request model class is also similar to what we've already seen, except that it has two input fields, both of which are decimal. Here is the request model class:
 
     ```
     {JsonObject(MemberSerialization.OptIn)}
