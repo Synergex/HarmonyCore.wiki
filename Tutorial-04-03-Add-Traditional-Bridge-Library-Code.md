@@ -1,10 +1,7 @@
 ![Harmony Core Logo](images/logo.png)
 
 # Tutorial 4: Updating Traditional Bridge
-Before we go any further, we'll use the [Harmony Core upgrade tool](Updating-Harmony-Core) to make sure the Traditional Bridge templates and library code are up to date. The Harmony Core upgrade tool does three things:
-
-* Checks all your projects, making sure you are using the latest released version of Harmony Core and appropriate versions of all dependencies. This includes updates to Traditional Bridge library code the `Bridge` folder of the TraditionalBridge project.
-* Provides updated versions of all CodeGen templates.
+Before we go any further, we'll use the [Harmony Core upgrade tool](Updating-Harmony-Core) to make sure Traditional Bridge components are up to date. The Harmony Core upgrade tool does three things: it updates Traditional Bridge library code, provides updated versions of all CodeGen templates, and checks all your projects to make sure they are using the latest released version of Harmony Core and appropriate versions of all dependencies.
 
 1. In Visual Studio, select `Tools > Command Prompt (x64)` to open a command prompt window.
 

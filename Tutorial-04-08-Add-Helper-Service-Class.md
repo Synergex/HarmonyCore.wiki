@@ -2,13 +2,13 @@
 
 # Adding a Helper Service Class
 
-For each traditional Synergy routine that you are exposing through Traditional Bridge, there needs to be a client-callable wrapper method on the .NET side of the Harmony Core solution. Ultimately, Synergy routines must be exposed as web service endpoints, which means they need to be exposed as methods in a controller class (i.e., a "helper service class") in your Services.Controllers project. 
+For each traditional Synergy routine that you are exposing through Traditional Bridge, there needs to be a client-callable wrapper method on the .NET side of the Harmony Core solution. Ultimately, Synergy routines must be exposed as web service endpoints, which means they need to be exposed as methods in a controller class&#8212;a "helper service class"&#8212;in your Services.Controllers project. 
 
 The helper service class must inherit from the class `Harmony.Core.Context.DynamicCallProvider`. This class contains the types and code necessary to be a client to a Traditional Bridge host application. It marshals method calls into JSON-RPC requests, sends requests, receives and decodes responses, and hands appropriate response data back to calling routines.
 
 ## Add the Helper Service Class
 
- The helper service class was created for us when we generated code after adding the BridgeMethods interface, and it is named `BridgeMethodsService`. All we need to do now is add it to the solution:
+ The helper service class was created for us when we generated code after adding the `BridgeMethods` interface, and it is named `BridgeMethodsService`. All we need to do now is add it to the solution:
 
 1. In `Solution Explorer`, right-click Services.Controllers and select `Add > Existing Item` from the context menu.
 
@@ -31,23 +31,20 @@ The helper service class must inherit from the class `Harmony.Core.Context.Dynam
 
 As mentioned above, the helper service class must include a client-callable wrapper method for each routine exposed by your Traditional Bridge environment. The basic idea is that when code in a controller class calls a Traditional Bridge routine, it will obtain a copy of the helper service class via dependency injection and call the appropriate wrapper method. 
 
-Before we examine the helper service class we just added to our solution, let's take a look at requirements for wrapper methods. Each wrapper in the helper service class must be a `public async` method. Additionally, each wrapper must call the traditional Synergy routine and must
-
+Before we examine the helper service class we just added to our solution, let's take a look at requirements for wrapper methods. Each wrapper in the helper service class must be a `public async` method. Additionally, each wrapper must call the traditional Synergy routine and
 * __return an @Task or @Task<T> value.__ Because an async pattern is being used in this class, all wrapper methods must return a `Task` object. If the underlying traditional Synergy routine is a subroutine, the return value of the wrapper method should be defined as `@Task`. If the underlying traditional Synergy routine is a function, the return value of the wrapper method should be defined as `@Task<T>`, with the generic type `T` being based on the return value type of the function. Again, appropriate mappings between traditional Synergy and .NET need to be used.
-
 * __include parameters required for the traditional Synergy routine.__ A wrapper method must have parameters that match the parameters of the underlying traditional Synergy routine. Remember that these methods are in .NET code, but that code is calling traditional Synergy routines, so the parameter data types are often not a direct match. For example, you would generally use a `string` parameter in .NET when interacting with an `alpha` field in traditional Synergy.
-
 * __translate argument types.__ Each method must translate argument types from the types used in the OData calls to the Synergy types used in the traditional Synergy routine. If a traditional Synergy routine has more than one argument type, the wrapper must translate each one. These translations are described in [Parameters and Data Types](#parameters-and-data-types) below.
 
 ###Calling a Traditional Synergy Routine with CallMethod
 
-The actual call to the underlying traditional Synergy routine is done by calling an inherited method named `CallMethod`, and the return value of this method is a tuple. A tuple is a data structure that has a specific number and sequence of elements, and those elements can be of different types. For example, a tuple might be a data structure with three elements--e.g., Item 1 that's an integer, item 2 that's a decimal, and item 3 that's a string. When dealing with a tuple, the items are always named `Item1`, `Item2`, and so on.
+The actual call to the underlying traditional Synergy routine is done by calling an inherited method named `CallMethod`, and the return value of this method is a tuple. A tuple is a data structure that has a specific number and sequence of elements, and those elements can be of different types. For example, a tuple might be a data structure with three elements&#8212;e.g., Item 1 that's an integer, item 2 that's a decimal, and item 3 that's a string. When dealing with a tuple, the items are always named `Item1`, `Item2`, and so on.
 
 It is not important that you know how this particular tuple is structured because Harmony Core provides a static helper class named `ArgumentHelper` to assist you in decoding returned parameters and function return values. The helper class has a generic method named `Argument`, and it accepts two parameters:
 
    * The first parameter is the return value or argument number, where 0 is the function return value, 1 is argument 1, 2 is argument 2, and so on.
 
-   * The second parameter is the Tuple returned by `CallMethod`.
+   * The second parameter is the tuple returned by `CallMethod`.
 
    Here is an example of using the helper to extract the value of an alpha function return value:
 
@@ -94,7 +91,7 @@ endmethod
 
 To support structure arguments in Traditional Bridge, you must have matching [data object](Data-and-MetaData-Objects#data-objects) classes (classes that extend `DataObjectBase`) on the server (traditional Synergy code) and the client (Synergy .NET code). Start by generating the client-side data object classes. In the Harmony Core GUI tool, do the following:
 
-   * Add the structures in the Structures screen of the Harmony Core GUI tool (see [Selecting the Structure(s) to Include](Tutorial-02-03-Enabling-OData-Support#selecting-the-structures-to-include)). For the client-side, CodeGen uses the same data object templates used elsewhere in .NET code: ODataMetadata.tpl and ODataModel.tpl.
+   * Add the structures in the Structures screen of the Harmony Core GUI tool (see [Selecting the Structure(s) to Include](Tutorial-02-03-Enabling-OData-Support#selecting-the-structures-to-include)). For the client-side, CodeGen uses the same data object templates used elsewhere in .NET code: `ODataMetadata.tpl` and `ODataModel.tpl`.
 
    * Make sure the `Enable Traditional Bridge` option is set for the project. This option is on the Traditional Bridge screen of the Harmony Core GUI tool.
 
@@ -181,7 +178,7 @@ Now let's look at the wrapper methods that were generated when we selected `Coge
 
 ### Wrapper Code for GetEnvironment
 
-4. Scroll down to the wrapper method for the GetEnvironment routine:
+4. Scroll down to the wrapper method for the `GetEnvironment` routine:
 
    ```
     ;;; <summary>
@@ -209,7 +206,7 @@ Note that the second statement calls the underlying traditional Synergy routine,
 
 ### Wrapper Code for GetLogicalName
 
-5. Next, find the wrapper code for the GetLogicalName routine, which is very similar to the preceding example, except that it has an inbound parameter.
+5. Next, find the wrapper code for the `GetLogicalName` routine, which is very similar to the preceding example, except that it has an inbound parameter.
 
    ```
     ;;; <summary>
@@ -235,9 +232,9 @@ Note that the second statement calls the underlying traditional Synergy routine,
     endmethod
    ```
 
-### Wrapper Code for AddTwo numbers
+### Wrapper Code for AddTwoNumbers
 
-6. Finally, take a look at the wrapper code for the AddTwo numbers routine:
+6. Finally, take a look at the wrapper code for the `AddTwoNumbers` routine:
 
    ```
     ;;; <summary>
@@ -279,7 +276,7 @@ Before moving on, make sure the project builds:
     ========== Build: 1 succeeded, 0 failed, 2 up-to-date, 0 skipped ==========
     ```
 
-That's all you can do for now because you don't yet have code that attempts to call the helper methods. Later you will add some code to the `Startup` class to register your `TraditionalBridgeService` as a `Service` within the `Dependency Injection` container.
+That's all you can do for now because you don't yet have code that attempts to call the helper methods. Soon you will add some code to the `Startup` class to register your `TraditionalBridgeService` as a `Service` within the `Dependency Injection` container.
 
 ***
 > Next topic: [Exposing Endpoints for Traditional Bridge Routines](Tutorial-04-09-Add-Controller-Class)

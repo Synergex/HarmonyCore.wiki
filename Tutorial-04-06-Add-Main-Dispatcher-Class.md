@@ -2,13 +2,13 @@
 
 # Tutorial 4: Adding the Main Dispatcher Class
 
-In addition to a routine dispatcher class for each traditional Synergy routine you want to expose, your Traditional Bridge implementation must have a master dispatcher class that registers the individual routine dispatchers with the Traditional Bridge library code, enabling them to be dispatched to as needed. We recommend placing the master dispatcher class in the same folder and namespace as your routine dispatcher classes (which happens automatically with xfServerPlus migration).
+In addition to a routine dispatcher class for each traditional Synergy routine you want to expose, your Traditional Bridge implementation must have a master dispatcher class that registers the individual routine dispatchers with the Traditional Bridge library code, enabling dispatching to these routines as needed. We recommend placing the master dispatcher class in the same folder and namespace as your routine dispatcher classes.
 
 ## Generic Master Dispatcher Code
 
-The following is the generic code for the master dispatcher class. Notice that like the routine dispatchers, the class inherits from `RoutineDispatcher`. Also notice that there is a method for the interface, and for each routine there is a statement that adds the routine's dispatcher to the mDispatchStubs dictionary (which is a collection of key value pairs).
+The following is the generic code for the master dispatcher class. Notice that like the routine dispatchers, the class inherits from `RoutineDispatcher`. Also notice that there is a method for the interface. And for each routine there is a statement that adds the routine's dispatcher to the mDispatchStubs dictionary (a collection of key value pairs).
 
-Note that the following includes the  <interface_name> and <routine_name> placeholders, which represent the name of the SMC interface and the name of a traditional Synergy routine:
+Note that the following generic code includes the  <interface_name> and <routine_name> placeholders, which represent the name of the interface and the name of a traditional Synergy routine:
 
 ```
 ;;*****************************************************************************
@@ -38,11 +38,11 @@ namespace TraditionalBridge.Dispatchers
 endnamespace
 ```
 
-Also note that the dispatcher method ends with a call to `InitHook()`,  which is an empty method in the inherited `RoutineDispatcher` class. Traditional Synergy does not support partial methods, so this call emulates partial method functionality. It enables you to add logic to the method (which is in generated code) without the risk of losing that code when code is regenerated.
+Notice that the dispatcher method ends with a call to `InitHook()`,  which is an empty method in the inherited `RoutineDispatcher` class. Traditional Synergy does not support partial methods, so this call emulates partial method functionality. It enables you to add logic to the dispatcher method without the risk of losing that code when code is regenerated.
 
 ## Add the Master Dispatcher
 
-1. In Solution Explorer, right-click the Dispatchers folder (`TraditionalBridge > Sources > Dispatchers`) and select `Add > Existing Item` from the context menu.
+1. In Solution Explorer, right-click the Dispatchers folder (`TraditionalBridge\Sources\Dispatchers`) and select `Add > Existing Item` from the context menu.
 
 2. In the Add Existing Item dialog, navigate to the Dispatchers folder, select `BridgeMethodsDispatcher.dbl`, and then click `Add`. 
 

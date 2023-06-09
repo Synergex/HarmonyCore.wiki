@@ -2,13 +2,13 @@
 
 # Tutorial 4: Adding Traditional Synergy Routines
 
-The next step in the process is to add the traditional Synergy routines that you want to expose as endpoints via Traditional Bridge. In your actual environment, you may have existing routines in existing libraries, in which case you would add references to those libraries in the TraditionalBridge project so that the TraditionalBridgeHost program would be linked against those libraries. But for this tutorial, we will add the code for sample routines directly in the TraditionalBridge project.
+The next step in the process is to add the traditional Synergy routines that you want exposed as endpoints. In your actual environment, you may have existing routines in existing libraries, in which case you would add references to those libraries in the TraditionalBridge project so that the Traditional Bridge host program (which we'll discuss later) would be linked against those libraries. For this tutorial, however, we'll add the code for sample routines directly in the TraditionalBridge project.
 
 ## Add GetEnvironment.dbl
 
 The first routine we will add has no parameters. It is a function that simply returns an alpha value. The return value will be the output from the Synergy `%versn` function.
 
-1. In Visual Studio Solution Explorer, right-click the Methods folder (`TraditionalBridge > Source > Methods`) and select `Add > New Item` from the context menu.
+1. In Visual Studio Solution Explorer, right-click the Methods folder (`TraditionalBridge\Source\Methods`) and select `Add > New Item` from the context menu.
 
 2. In the Add New Item dialog, select `Code File`. Then set the name of the file to `GetEnvironment.dbl` and click `Add`.
 
@@ -34,7 +34,7 @@ The first routine we will add has no parameters. It is a function that simply re
 
 ## Add GetLogicalName.dbl
 
-Now let's add a second routine. This one will be a little more complicated because it has an `in` parameter that will be used to pass in the name of a logical. The return value of the function will be the translation of that logical name in the traditional Synergy environment.
+Now we'll add a second routine. This one will be a little more complicated. It has an `in` parameter that will be used to pass in the name of a logical. The return value of the function will be the translation of that logical name in the traditional Synergy environment.
 
 5. Right-click the Methods folder and select `Add > New Item`.
 
@@ -73,7 +73,7 @@ Now let's add a second routine. This one will be a little more complicated becau
 
 ## Add AddTwoNumbers.dbl
 
-Now we'll add a third routine, which will have three parameters. The first two parameters are `in` parameters and are used to pass numeric values. The third parameter is an `out` parameter. The routine adds the values of the first two parameters and stores the resulting value in the third parameter.
+Now we'll add a routine with three parameters. The first two parameters are `in` parameters and are used to pass numeric values. The third parameter is an `out` parameter. The routine adds the values of the first two parameters and stores the resulting value in the third parameter.
 
 9. Right-click the Methods folder and select `Add > New Item`.
 
@@ -109,7 +109,7 @@ The Methods folder should now contain three files:
 
 ## Add the BridgeMethods Interface
 
-Now that we have traditional Synergy routines, let's add the SMC definitions for that code. These definitions are in the `BridgeMethods` interface in the SMC we added in [Add Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project). 
+Now that we have traditional Synergy routines, let's add the SMC definitions for those routines. The definitions are in the `BridgeMethods` interface in the SMC we added in [Add Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project), so we'll add that interface. 
 
 13. Open a Windows command prompt and navigate to the directory with the `.sln` file for your Harmony Core solution. Then enter the following command to open the Harmony Core GUI tool:
 
@@ -117,7 +117,7 @@ Now that we have traditional Synergy routines, let's add the SMC definitions for
     harmonycore gui
     ```
 
-14. When the "Loading Solution" message disappears, select `Interfaces` to open the Interfaces screen, and then click `Add interfaces` in the status bar.
+14. When the "Loading Solution" message disappears, select `Interfaces` to open the Interfaces screen and then click `Add interfaces` in the status bar.
 
 15. In the "Add interfaces" dialog, select `BridgeMethods` and then click `OK`. `BridgeMethods` will now be displayed on the Interfaces screen:
 

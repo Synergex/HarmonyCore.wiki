@@ -2,15 +2,15 @@
 
 # Tutorial 4: Adding a Traditional Bridge Project
 
-Adding Traditional Bridge to an existing solution typically involves adding a new traditional Synergy project with the traditional Synergy routines you want to expose via endpoints, dispatchers, model classes and other components needed to create the endpoints, and a simple console application (DBR) that we refer to as the "Traditional Bridge host program". This is the kind of project we'll create in this tutorial. Note, however, that you can organize and deploy some of this code via additional ELB projects. It really depends on how complex your environment is.
+Adding Traditional Bridge to an existing solution typically involves adding a new traditional Synergy project that includes traditional Synergy routines (the routines you want to expose via endpoints), dispatchers, model classes and other components needed to create the endpoints, along with a simple console application (DBR) that we refer to as the "Traditional Bridge host program". This is the kind of project we'll create in this tutorial. You can, however, organize and deploy some of this code via additional ELB projects. It really depends on how complex your environment is.
 
 For this tutorial, the Traditional Bridge host program will
 
 * listen for request messages from Harmony Core, sent via `standard in` (TT:).
 * decode requests to determine which routine is to be called and to determine values for any inbound parameters.
 * execute subroutines and functions as directed, passing needed parameters.
-* construct a response message based on the return values and the value of any out parameters.
-* send the response back to Harmony Core via `standard out` (TT:).
+* construct response messaged based on return values and the values of any out parameters.
+* send responses back to Harmony Core via `standard out` (TT:).
 
 The format of the request and response messages is defined by a standard protocol called [JSON RPC 2.0](https://www.jsonrpc.org/specification). This mechanism is described in more detail in the [Dynamic Call Protocol](Dynamic-Call-Protocol) topic.
 
@@ -36,14 +36,14 @@ In this tutorial, the Traditional Bridge environment will be implemented on Wind
 
    ![TraditionalBridgeProject](images/TraditionalBridgeProject.png)
 
-   Also notice that Source > Bridge has a number of files. These files contain the Traditional Bridge library code, which is pre-written helper code to help with JSON data, JSON-RPC messages, and more.   
+   Also notice that the Bridge folder (in the Source folder of this project) has a number of files. These files contain Traditional Bridge library code, which is pre-written helper code to help with JSON data, JSON-RPC messages, and more.   
 
    ![TraditionalBridgeLibraryCode](images/TraditionalBridgeLibCode.png)
 
 ## Adjust Project Settings
-   Unless you have changed the .NET projects in your Harmony Core solution since you followed the steps in [Building a Service from Scratch](Tutorial-02-01-Building-a-Service-From-Scratch), these projects will be set build for `Any CPU` by default.  However, the TraditionalBridge project that you just added defaults to being built for x86 (32-bit). We'll make sure the environment builds the code for x64 (64-bit):
+   Unless you have changed the .NET projects in your Harmony Core solution since you followed the steps in [Building a Service from Scratch](Tutorial-02-01-Building-a-Service-From-Scratch), these projects will be set to build for `Any CPU` by default. However, the TraditionalBridge project that you just added defaults to being built for x86 (32-bit). We'll make sure the environment builds the code for x64 (64-bit):
 
-5. In `Solution Explorer`, right-click on the solution and select `Configuration Manager`. Configuration Manager will open:
+5. In `Solution Explorer`, right-click the solution node (the topmost node) and select `Configuration Manager`. Configuration Manager will open:
 
     ![Configuration Manager](images/ConfigurationManager.png)
 
@@ -62,11 +62,11 @@ In this tutorial, the Traditional Bridge environment will be implemented on Wind
     ```
     $(SolutionDir)TBEXE\$(Configuration)
     ```
-    The `Build` screen should look like this:
+    The Build screen should look like this:
 
     ![Build page](images/TbProjectBuildPage.png)
 
-11. Now select the `Common Properties` tab and notice that the `EXEDIR` setting matches the setting we just use for `Output path`. (You'll see `EXE` again later in this tutorial in [Determine the Traditional Bridge Directory](Tutorial-04-10-Configure-Traditional-Bridge-Environment#determine-the-traditional-bridge-directory).) 
+11. Save your changes to the Build screen and then select the `Common Properties` tab. Notice that the `EXEDIR` setting matches the path you just set `Output path` to. (You'll see `EXE` again later in this tutorial in [Determine the Traditional Bridge Directory](Tutorial-04-10-Configure-Traditional-Bridge-Environment#determine-the-traditional-bridge-directory).) 
 
     ![Common Properties](images/TbCommonProps.png)
 
@@ -74,13 +74,11 @@ Your Harmony Core solution now has the basic scaffolding for Traditional Bridge.
 
 ## Specify an SMC and Enable xfServerPlus Migration
 
-Next, we'll set up xfServerPlus migration, which generates Traditional Bridge components from interface definitions in a Synergy method catalog (SMC). 
+Now we'll set up xfServerPlus migration, which generates Traditional Bridge components from interface definitions in a Synergy method catalog (SMC). We'll start by creating a sample SMC with an interface that defines three methods:
 
-We'll start by creating a sample SMC (with an interface that defines three methods):
+12. In Solution Explorer, right-click the MethodCatalog folder (in the TraditionalBridge project) and select `Add > Class`. Then, in the Add New Item dialog, select `XML File`, name the file `MethodDefinitions.xml`, and click `Add`. This will create a `MethodDefinitions.xml` file in the MethodCatalog folder.
 
-9. In Solution Explorer, right-click the MethodCatalog folder (in the TraditionalBridge project) and select `Add > Class`. Then in the Add New Item dialog, select `XML File`, name the file `MethodDefinitions.xml`, and click `Add`. This will create a `MethodDefinitions.xml` file in the MethodCatalog folder.
-
-10. Copy the following code and paste it into the file you just made, replacing the default code for the file.
+13. Copy the following code and paste it into the file you just made, replacing the default code for the file.
 
 ```
  <?xml version='1.0'?>
@@ -131,13 +129,13 @@ We'll start by creating a sample SMC (with an interface that defines three metho
 </component>
 ```
 
-11. Save the file.
+14. Save the file.
 
-12. In the Harmony Core GUI tool, select `Features > Enable SMC Import` from the menu.
+15. In the Harmony Core GUI tool, select `Features > Enable SMC Import` from the menu.
 
-13. In the "Load SMC" dialog, navigate to the MethodCatalog folder (i.e., in the lower pane of the dialog, double-click `/TraditionalBridge`, and then double-click `/MethodCatalog`). Then select the SMC you just created (`MethodDefinitions.xml`) and click `Open`.
+16. In the "Load SMC" dialog, navigate to the MethodCatalog folder (i.e., go to the lower pane of the dialog, double-click `/TraditionalBridge`, and then double-click `/MethodCatalog`). Then select the SMC you just created (`MethodDefinitions.xml`) and click `Open`.
 
-14. A message will be displayed, indicating that the SMC has been selected. Click `OK` to close the message. Then select `File > Quit` from the menu to close the Harmony Core GUI tool.
+17. A message will be displayed, indicating that the SMC has been selected. Click `OK` to close the message. Then select `File > Quit` from the menu to close the Harmony Core GUI tool.
 
 ***
 > Next topic: [Updating Traditional Bridge](Tutorial-04-03-Add-Traditional-Bridge-Library-Code)
