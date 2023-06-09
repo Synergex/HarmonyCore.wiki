@@ -38,6 +38,8 @@ namespace TraditionalBridge.Dispatchers
 endnamespace
 ```
 
+Also note that the dispatcher method ends with a call to `InitHook()`,  which is an empty method in the inherited `RoutineDispatcher` class. Traditional Synergy does not support partial methods, so this call emulates partial method functionality. It enables you to add logic to the method (which is in generated code) without the risk of losing that code when code is regenerated.
+
 ## Add the Master Dispatcher
 
 1. In Solution Explorer, right-click the Dispatchers folder (`TraditionalBridge > Sources > Dispatchers`) and select `Add > Existing Item` from the context menu.
