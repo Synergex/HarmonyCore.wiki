@@ -40,9 +40,10 @@ In this tutorial, the Traditional Bridge environment will be implemented on Wind
 
    ![TraditionalBridgeLibraryCode](images/TraditionalBridgeLibCode.png)
 
+## Adjust Project Settings
    Unless you have changed the .NET projects in your Harmony Core solution since you followed the steps in [Building a Service from Scratch](Tutorial-02-01-Building-a-Service-From-Scratch), these projects will be set build for `Any CPU` by default.  However, the TraditionalBridge project that you just added defaults to being built for x86 (32-bit). We'll make sure the environment builds the code for x64 (64-bit):
 
-5. In `Solution Explorer`, right-click on the solution and select `Configuration Manager`. The Configuration Manager will open:
+5. In `Solution Explorer`, right-click on the solution and select `Configuration Manager`. Configuration Manager will open:
 
     ![Configuration Manager](images/ConfigurationManager.png)
 
@@ -52,7 +53,24 @@ In this tutorial, the Traditional Bridge environment will be implemented on Wind
 
 8. Click the `Close` button to save your changes and close the dialog.
 
-Your solution now has the basic scaffolding for Traditional Bridge. 
+9. Next, right-click the TraditionalBridge project node in Solution Explorer and select `Properties` from the context menu.
+
+    ![Properties menu entry](images/TbPropertiesMenu.png)
+
+10. The TraditionalBridge project properties dialog will open. Select the `Build` tab and set the `Output path` field to the following:
+
+    ```
+    $(SolutionDir)TBEXE\$(Configuration)
+    ```
+    The `Build` screen should look like this:
+
+    ![Build page](images/TbProjectBuildPage.png)
+
+11. Now select the `Common Properties` tab and notice that the `EXEDIR` setting matches the setting we just use for `Output path`. (You'll see `EXE` again later in this tutorial in [Determine the Traditional Bridge Directory](Tutorial-04-10-Configure-Traditional-Bridge-Environment#determine-the-traditional-bridge-directory).) 
+
+    ![Common Properties](images/TbCommonProps.png)
+
+Your Harmony Core solution now has the basic scaffolding for Traditional Bridge. 
 
 ## Specify an SMC and Enable xfServerPlus Migration
 
