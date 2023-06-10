@@ -148,7 +148,7 @@ arg2 = dispatcher.GetImplied(arguments[2])
 
 ;;Argument 3 (REQUIRED OUT result d28.10)
 ```
-As you can see the `arguments` variable is used to represent the arguments that are passed to the routine and is populated by the code `arguments = callFrame.GetProperty("params")`. You can use one of several helper methods that are provided by the `RoutineDispatcher` class (represented here by the `dispatcher` variable) to access the data associated with each parameter. (TODO: Document all the helper methods and provide example code here.)
+And, notice that the `arguments` variable is used to represent the arguments that are passed to the routine and is populated by the code `arguments = callFrame.GetProperty("params")`. You can use one of several helper methods that are provided by the `RoutineDispatcher` class (represented here by the `dispatcher` variable) to access the data associated with each parameter. (TODO: Document all the helper methods and provide example code here.)
 
 There is also code to call to the underlying subroutine:
 

@@ -14,19 +14,9 @@ The host program performs these steps:
 * Closes the log file when the master dispatcher exits
 * Gracefully handles unexpected exceptions
 
-1. In Solution Explorer, open `TraditionalBridgeHost.dbl` (in the `TraditionalBridge > Source` folder). Notice that because this program manipulates classes from several namespaces, those namespaces are imported to make the classes easier to access.
+1. In Solution Explorer, open `host.dbl` (in the `TraditionalBridge\Source` folder). Notice that because this program manipulates classes from several namespaces, those namespaces are imported to make the classes easier to access.
 
    ```
-   ;;*****************************************************************************
-   ;;
-   ;; Title:       TraditionalBridgeHost.dbl
-   ;;
-   ;; Description: A program to host a Harmony Core Traditional Bridge environment
-   ;;              that exposes traditional Synergy business logic to a Harmony
-   ;;              Core RESTful web service
-   ;;
-   ;;*****************************************************************************
-
    import Harmony.TraditionalBridge
    import Json
    import TraditionalBridge
@@ -49,12 +39,9 @@ end
 endtry
 ```
 
-Harmony Core sends JSON-RPC request messages on STDIN, and it expects Traditional Bridge to respond by sending JSON-RPC response messages on STDOUT. In traditional Synergy, both are represented by a terminal channel. So the code opens a terminal and configures the environment:
+Harmony Core sends JSON-RPC request messages on `stdin`, and it expects Traditional Bridge to respond by sending JSON-RPC response messages on `stdout`. In traditional Synergy, both are represented by a terminal channel. So the code opens a terminal and configures the environment:
 
 ```
-;;Configure the environment and open the terminal channel.
-;; - STDIN  is the mechanism by which Harmony Core sends us requests
-;; - STDOUT is the mechanism by which we will issue responses
 xcall flags(1907050020)
 open(ttChan=0,o,"TT:")
 ```
@@ -80,10 +67,9 @@ logFileName = "BRIDGE_" + %string(%jbno) + ".LOG"
 ;;Initiate logging
 Logger.Instance = new Logger(logFileName, logLevel, false)
 ```
-The following is in the catch block. (If anything goes wrong, the program should deal with it gracefully; that's what the catch block is for.)
+The following is in the catch block, so if anything goes wrong, the program will deal with it gracefully.
 
 ```
-;;If anything failed, log an error if we can
 if (Logger.Instance != ^null)
 begin
    Logger.Instance.Log("DISPATCHER EXITED with exception" + ex.ToString())
@@ -112,7 +98,7 @@ From this point on, Traditional Bridge library code will take care of receiving 
 
 ## Change the Way the Main Dispatcher Is Instantiated
 
-The main dispatcher class is instantiated in a way that works for a Traditional Bridge implementation that exposes methods defined in multiple interfaces (i.e., it passes the `MethodDispatcher.GetDispatchers()` method which is available in generated code only when there are methods from multiple interfaces). In this tutorial, however, our Traditional Bridge implementation exposes methods from only one interface. So we need to change the way the main dispatcher class is instantiated: 
+The main dispatcher class is instantiated in a way that works for a Traditional Bridge implementation that uses multiple SMC interfaces. It passes the `MethodDispatcher.GetDispatchers()` method, which is available in generated code only when there are methods from multiple interfaces. In this tutorial, however, our Traditional Bridge implementation exposes methods from only one interface, so we need to change the way the main dispatcher class is instantiated: 
 
 2. Find the line in `host.dbl` that instantiates `SuperRoutineDispatcher` (the `dispatcher = new SuperRoutineDispatcher...` line) and change it to the following:
 
@@ -143,15 +129,11 @@ stop
 
 ## Launch.bat
 
-If your Traditional Bridge host application will run on Windows (in a local or remote process), you will need to provide an environment suited to run the program. The Synergy environment on Windows is generally configured by calling `"%SYNERGYDE32%dbl\dblvars32.bat"` for a 32-bit environment or `"%SYNERGYDE64%dbl\dblvars64.bat"` for 64-bit. But you may also need to configure additional environment variables and so forth, depending on the requirements of your code.
+If your Traditional Bridge host application will run on Windows (in a local or remote process), you will need to provide an environment suited to run the program. The Synergy environment on Windows is generally configured by calling `"%SYNERGYDE32%dbl\dblvars32.bat"` for a 32-bit environment or `"%SYNERGYDE64%dbl\dblvars64.bat"` for 64-bit. But you may also need to configure additional environment variables, etc., depending on the requirements of your code.
 
-For this reason, for Windows we generally recommend having Harmony Core launch a batch file to configure the runtime environment as necessary. (This usually isn't needed on UNIX, Linux, or OpenVMS because you can generally use command shell login scripts on these platforms for any necessary configuration.)
+For this reason, on Windows we generally recommend having Harmony Core launch a batch file to configure the runtime environment as necessary. (This usually isn't needed on UNIX, Linux, or OpenVMS because you can generally use command shell login scripts on these platforms for any necessary configuration.)
 
-4. In Solution Explorer, double-click `launch.bat` (in the `TraditionalBridge` folder) to open the file in the Visual Studio editor. Notice the following:
-
-   * The script in this file defaults to calling `dblvars64.bat`, which should be in line with the way that you configured your build environment earlier.
-
-   * By default, the file launches the `host.dbr` using the `dbs` runtime, but there is an alternative command that uses the `dbr` runtime with the `-dv -rd 4444:60` command line options. Use this command if you want to start the host program in remote debugging mode and then attach to it using the Visual Studio debugger.
+4. In Solution Explorer, double-click `launch.bat` (in the `TraditionalBridge` folder) to open the file in the Visual Studio editor. 
 
       ```
       @echo off
@@ -173,8 +155,13 @@ For this reason, for Windows we generally recommend having Harmony Core launch a
       endlocal
       popd
       ```
+   Notice the following:
 
-Also note that our Harmony Core implementation for this tutorial expects to find `launch.bat` alongside the host program. To make this happen, the value of the `Copy to Output Directory` property for `launch.bat` should be set to `Copy always`. (You can check this setting by right-clicking `launch.bat` in Solution Explorer and selecting `Properties` from the context menu. Then, in the `Properties` dialog, you'll see the `Copy to Output Directory` setting.) This setting ensures that the batch file is copied to the appropriate `bin` folder when running in the Visual Studio development environment, and it also ensures that the file will become part of the distribution when you `publish` your completed application. You will see how this batch file comes into play later when you configure the Harmony Core environment.
+   * The script in this file defaults to calling `dblvars64.bat`, which should be in line with the way that you configured your build environment earlier.
+
+   * By default, the file launches the `host.dbr` using the `dbs` runtime. But there is an alternative command that uses the `dbr` runtime with the `-dv -rd 4444:60` command line options. Use this alternative command if you want to start the host program in remote debugging mode and then attach to it using the Visual Studio debugger.
+
+Also note that the Harmony Core implementation for this tutorial expects to find `launch.bat` alongside the host program. To make this happen, the value of the `Copy to Output Directory` property for `launch.bat` should be set to `Copy always`. (You can check this setting by right-clicking `launch.bat` in Solution Explorer and selecting `Properties` from the context menu. Then, in the `Properties` dialog, you'll see the `Copy to Output Directory` setting.) This setting ensures that the batch file is copied to the appropriate `bin` folder when running in the Visual Studio development environment, and it also ensures that the file will become part of the distribution when you `publish` your completed application. You will see how this batch file comes into play later when you configure the Harmony Core environment.
 
 ***
 > Next topic: [Adding a Helper Service Class](Tutorial-04-08-Add-Helper-Service-Class)
