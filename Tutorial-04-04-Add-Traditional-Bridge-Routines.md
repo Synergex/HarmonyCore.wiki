@@ -126,5 +126,5 @@ Now that we have traditional Synergy routines, we'll add the Synergy method cata
 16. Select `File > Save` from the menu to save the setting you just added. 
 
 ***
-> Next topic: [Add Dispatcher Classes](Tutorial-04-05-Add-Dispatcher-Classes)
+> Next topic: [Adding Dispatcher Classes](Tutorial-04-05-Add-Dispatcher-Classes)
 ***
