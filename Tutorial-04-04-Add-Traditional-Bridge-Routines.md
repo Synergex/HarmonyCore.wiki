@@ -6,7 +6,7 @@ The next step in the process is to add the traditional Synergy routines that you
 
 ## Add GetEnvironment.dbl
 
-The first routine we will add has no parameters. It is a function that simply returns an alpha value. The return value will be the output from the Synergy `%versn` function.
+The first routine we will add has no parameters. It is a function that simply returns an alpha value. The return value is the output from the Synergy `%versn` function.
 
 1. In Visual Studio Solution Explorer, right-click the Methods folder (`TraditionalBridge\Source\Methods`) and select `Add > New Item` from the context menu.
 
@@ -19,7 +19,7 @@ The first routine we will add has no parameters. It is a function that simply re
    ;;
    ;; Title:       GetEnvironment.dbl
    ;;
-   ;; Description: An example routine being exposed by Traditional Bridge.
+   ;; Description: An example routine for Traditional Bridge.
    ;;              Returns the Synergy DBL version number and operating system.
    ;;
    ;;*****************************************************************************
@@ -34,7 +34,7 @@ The first routine we will add has no parameters. It is a function that simply re
 
 ## Add GetLogicalName.dbl
 
-Now we'll add a second routine. This one will be a little more complicated. It has an `in` parameter that will be used to pass in the name of a logical. The return value of the function will be the translation of that logical name in the traditional Synergy environment.
+Now we'll add a second routine. This one is a little more complicated. It has an `in` parameter that is used to pass in the name of a logical. The return value of the function is the translation of that logical name in the traditional Synergy environment.
 
 5. Right-click the Methods folder and select `Add > New Item`.
 
@@ -47,7 +47,7 @@ Now we'll add a second routine. This one will be a little more complicated. It h
    ;;
    ;; Title:       GetLogicalName.dbl
    ;;
-   ;; Description: An example routine being exposed by Traditional Bridge.
+   ;; Description: An example routine for Traditional Bridge.
    ;;              Returns the translation of a logical name.
    ;;
    ;;*****************************************************************************
@@ -86,7 +86,7 @@ Now we'll add a routine with three parameters. The first two parameters are `in`
     ;;
     ;; Title:       AddTwoNumbers.dbl
     ;;
-    ;; Description: An example routine being exposed by Traditional Bridge.
+    ;; Description: An example routine for Traditional Bridge.
     ;;              Calculates and returns the sum of two numbers.
     ;;
     ;;*****************************************************************************
@@ -109,7 +109,7 @@ The Methods folder should now contain three files:
 
 ## Add the BridgeMethods Interface
 
-Now that we have traditional Synergy routines, let's add the SMC definitions for those routines. The definitions are in the `BridgeMethods` interface in the SMC we added in [Add Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project), so we'll add that interface. 
+Now that we have traditional Synergy routines, we'll add the Synergy method catalog (SMC) definitions for those routines. The definitions are in the `BridgeMethods` interface in the SMC we added in [Add Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project), so we'll add that interface. 
 
 13. Open a Windows command prompt and navigate to the directory with the `.sln` file for your Harmony Core solution. Then enter the following command to open the Harmony Core GUI tool:
 
