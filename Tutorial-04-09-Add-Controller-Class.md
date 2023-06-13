@@ -4,7 +4,7 @@
 
 You're almost there! Only two more steps, the next of which is to actually expose your Traditional Bridge routines as endpoints of your web service. 
 
-There are several ways this can be implemented, depending on what the routines do and how they may or may not relate to existing functionality exposed by existing controllers in your service. For example, if your service is exposing OData endpoints for Orders, and your Traditional Bridge routines also expose functionality related to Orders, you may choose to expose them via custom endpoint methods on your existing OrdersController class.
+There are several ways this can be implemented, depending on what the routines do and how they may or may not relate to existing functionality exposed by existing controllers in your service. For example, if your service is exposing OData endpoints for Orders, and your Traditional Bridge routines also expose functionality related to Orders, you may choose to expose them via custom endpoint methods in your existing `OrdersController` class.
 
 But it may be that your Traditional Bridge functions are not related to other controllers in your service. In that case, it probably makes sense to simply add a new custom controller class. This is what is created when you use xfServerPlus migration.
 
@@ -16,7 +16,7 @@ When we used the Harmony Core GUI tool to generate code for our solution after s
 
 2. In the Add Existing Item dialog, navigate to the Services.Controllers folder, select `BridgeMethodsController.dbl`, and click `Add`.
 
-3. Open `BridgeMethodsController.dbl` in the Visual Studio editor and note the following:
+3. Open `BridgeMethodsController.dbl` in the Visual Studio editor and notice the following:
    * The new class inherits from a base class named `ControllerBase` (actually `Microsoft.AspNetCore.Mvc.ControllerBase`), which means that it is an MVC controller (previously referred to as a "WebAPI controller").
    * The [dependency injection](Dependency-Injection) pattern is again being used, this time to get an instance of a class named `BridgeMethodsService`. Does that sound familiar? It should; it's the class that you wrote in the previous module of this tutorial, the one that exposes "wrapper" methods for your Traditional Bridge routines. Yes, it's all starting to come together!
    * The controller class is decorated with `{Route("BridgeMethods")}`. This specifies that the endpoints in the controller will be available at the base address of the service. 
@@ -158,7 +158,7 @@ When we generated code after adding the `BridgeMethods` interface, a `BridgeMeth
 
     ```
 
-Also note that the class has a `JsonObject` attribute, and the field for the return value has a `JsonProperty` attribute.
+Notice that the class has a `JsonObject` attribute, and the field for the return value has a `JsonProperty` attribute.
 
 11. Next, take a look at the code for `GetLogicalName`. In this case, there are two model classes: one for the return value and one for the input parameter. The model class for the return value is basically identical to the class we just examined for `GetEnvironment`. However, because `GetLogicalName` also takes an input parameter, it has a second class:
 
