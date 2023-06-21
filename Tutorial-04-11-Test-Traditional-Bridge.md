@@ -63,7 +63,7 @@ C:\Program Files\Synergex\SynergyDE\dbl
 
 12. Right-click the `Traditional Bridge Tests` collection, select `Add Request`, and set `Request name` to `AddTwoNumbers`.
 
-13. Set the URL to `{{ServerBaseUrl}}/TraditionalBridge/AddTwoNumbers` and select `POST` in the dropdown to the left of the URL.
+13. Set the URL to `{{ServerBaseUrl}}/BridgeMethods/AddTwoNumbers` and select `POST` in the dropdown to the left of the URL.
 
 14. Under the URL, select `Body`, `Raw`, and `JSON`. Then, in the pane below the `Raw` and `JSON` settings, add the following JSON code:
 
