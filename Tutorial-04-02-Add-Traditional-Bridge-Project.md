@@ -36,7 +36,7 @@ In this tutorial, the Traditional Bridge environment will be implemented on Wind
 
    ![TraditionalBridgeProject](images/TraditionalBridgeProject.png)
 
-   Also notice that the Bridge folder (in the Source folder of this project) has a number of files. These files contain Traditional Bridge library code, which is pre-written helper code to help with JSON data, JSON-RPC messages, and more.   
+   Also notice that the Bridge folder (in the Source folder of this project) has several files. These files contain Traditional Bridge library code, which is pre-written helper code to help with JSON data, JSON-RPC messages, and more.   
 
    ![TraditionalBridgeLibraryCode](images/TraditionalBridgeLibCode.png)
 
@@ -47,9 +47,9 @@ In this tutorial, the Traditional Bridge environment will be implemented on Wind
 
     ![Configuration Manager](images/ConfigurationManager.png)
 
-6. Make sure the TraditionalBridge `Platform` is set to `x64` and the checkbox in the `Build` column is selected.
+6. Make sure `Active solution configuration` is set to `Debug`. Then set the `Platform` for TraditionalBridge to `x64`, and make sure the checkbox in the `Build` column is selected for TraditionalBridge.
 
-7. Change the `Active solution configuration` to `Release`, then once again make sure the TraditionalBridge `Platform` is set to `x64` and the checkbox in the `Build` column is selected.
+7. Change `Active solution configuration` to `Release`. Then once again make sure `Platform` for TraditionalBridge  is set to `x64` and checkbox in the `Build` column is selected for TraditionalBridge.
 
 8. Click the `Close` button to save your changes and close the dialog.
 
@@ -76,7 +76,7 @@ Your Harmony Core solution now has the basic scaffolding for Traditional Bridge.
 
 Now we'll set up xfServerPlus migration, which generates Traditional Bridge components from interface definitions in a Synergy method catalog (SMC). We'll start by creating a sample SMC with an interface that defines three methods:
 
-12. In Solution Explorer, right-click the MethodCatalog folder (in the TraditionalBridge project) and select `Add > Class`. Then, in the Add New Item dialog, select `XML File`, name the file `MethodDefinitions.xml`, and click `Add`. This will create a `MethodDefinitions.xml` file in the MethodCatalog folder.
+12. In Solution Explorer, right-click the MethodCatalog folder (in the TraditionalBridge project) and select `Add > Class`. Then, in the Add New Item dialog, select `XML File`, name the file `MethodDefinitions.xml`, and click `Add`. This will create a `MethodDefinitions.xml` file in the MethodCatalog folder. If you are prompted to overwrite the file, click `Yes`.
 
 13. Copy the following code and paste it into the file you just made, replacing the default code for the file.
 
@@ -116,7 +116,7 @@ Now we'll set up xfServerPlus migration, which generates Traditional Bridge comp
       </method>
       <method name="GetLogicalName" id="GetLogicalName" routine="GetLogicalName" elb="EXE:BridgeMethods">
          <comment>
-            <line1>Get a logical names value</line1>
+            <line1>Get a logical name's value</line1>
          </comment>
          <methodresult type="string" size="0"/>
          <param name="aLogicalName" type="string" size="0">
@@ -135,7 +135,18 @@ Now we'll set up xfServerPlus migration, which generates Traditional Bridge comp
 
 16. In the "Load SMC" dialog, navigate to the MethodCatalog folder (i.e., go to the lower pane of the dialog, double-click `/TraditionalBridge`, and then double-click `/MethodCatalog`). Then select the SMC you just created (`MethodDefinitions.xml`) and click `Open`.
 
-17. A message will be displayed, indicating that the SMC has been selected. Click `OK` to close the message. Then select `File > Quit` from the menu to close the Harmony Core GUI tool.
+17. A message will be displayed, indicating that the SMC has been selected. Click `OK` to close the message, and then select `File > Save` to save the changes. 
+
+18. Now select `Traditional Bridge` to switch to the Traditional Bridge screen of the Harmony Core CLI tool:
+
+    ![Traditional Bridge settings](images/TbSettings.png)
+
+    Notice the following settings which have been set automatically by the features we've used in this section of the tutorial:
+
+    * `Enable Traditional Bridge` is set to `True`.
+    * `Enable sample dispatchers` is set to `Yes`. (We'll see the sample dispatchers later in this tutorial.)
+    * `Enable generation from SMC` is set to `Yes`.
+    * `SMC path` is set to the path for the SMC file we selected.
 
 ***
 > Next topic: [Updating Traditional Bridge](Tutorial-04-03-Add-Traditional-Bridge-Library-Code)

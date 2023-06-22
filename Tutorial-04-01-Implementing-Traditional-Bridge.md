@@ -4,9 +4,9 @@
 
 [Traditional Bridge](Traditional-Bridge) is a Harmony Core technology that allows you to execute traditional Synergy code (subroutines and functions) during the execution of .NET-based web service endpoints. In some cases, a traditional Synergy routine may provide all the business logic necessary for an entire web service endpoint. But in other cases, the traditional Synergy routine may simply provide supporting functionality, contributing towards some greater functionality.
 
-If you used the [harmonydemo](Solution-Templates#the-harmonydemo-template) solution template to create a fully configured demo solution, that solution will already contain a Traditional Bridge example (a "TraditionalBridge" project). In that case, you won't be able to follow the steps in this tutorial for that project, though you can still read through this tutorial to understand the code required for a Traditional Bridge solution.
+If you used the [harmonydemo](Solution-Templates#the-harmonydemo-template) solution template to create a fully configured demo solution, that solution will already contain a Traditional Bridge example project named "TraditionalBridge". In that case, you won't be able to follow the steps in this tutorial for that project, though you can still read through this tutorial to understand the code required for a Traditional Bridge solution.
 
-But if you followed the steps in [Tutorial 2: Building a Service from Scratch](Tutorial-02-01-Building-a-Service-From-Scratch), which uses the [harmonycore](Solution-Templates#the-harmonycore-template) solution template to create a Harmony Core solution, the solution created from that template will not contain Traditional Bridge components. In this case, you can follow the steps in this tutorial to add a sample Traditional Bridge implementation to your solution.
+However, if you followed the steps in [Tutorial 2: Building a Service from Scratch](Tutorial-02-01-Building-a-Service-From-Scratch), which uses the [harmonycore](Solution-Templates#the-harmonycore-template) solution template to create a Harmony Core solution, the solution created from that template will not contain Traditional Bridge components. In this case, you can follow the steps in this tutorial to add a sample Traditional Bridge implementation to your solution.
 
 ## Traditional Bridge Components
 
@@ -23,13 +23,13 @@ Traditional Bridge is made up of several parts (.NET and traditional Synergy com
   * https://github.com/Synergex/HarmonyCore/tree/master/Templates/TraditionalBridge
   * https://github.com/Synergex/HarmonyCore/tree/master/Templates/SignalR
 
-Once you've added Traditional Bridge to your solution, you can use the Harmony Core Project Upgrade Tool (discussed in [Updating Traditional Bridge](Tutorial-04-03-Add-Traditional-Bridge-Library-Code)) to keep the Traditional Bridge components up to date.
+Once you've added Traditional Bridge to your solution, you can use the Harmony Core Project Upgrade Tool (discussed in the [Updating Traditional Bridge](Tutorial-04-03-Add-Traditional-Bridge-Library-Code) section of this tutorial) to keep the Traditional Bridge components up to date.
 
 ## Implementing Traditional Bridge
 
 There are two ways to implement Traditional Bridge. Depending on your requirements, you may need to use one or a combination of both:
 
-* __xfServerPlus migration.__ With this method, code for a Traditional Bridge implementation is generated from xfServerPlus methods defined in a Synergy method catalog (SMC).
+* __xfServerPlus migration.__ With this method, code for a Traditional Bridge implementation is generated from xfServerPlus methods defined in a Synergy method catalog (SMC). We'll use this method in this tutorial.
 
 * __Custom implementation.__ With this method, you supply the code needed for your Traditional Bridge implementation. 
 
@@ -49,7 +49,7 @@ Additionally, you will need to
   * [configure the Traditional Bridge environment](Tutorial-04-10-Configure-Traditional-Bridge-Environment).
   * [test Traditional Bridge](Tutorial-04-11-Test-Traditional-Bridge).
 
-The first two components listed above (the Traditional Bridge project and Traditional Bridge library code) can be generated automatically by selecting `Features > Add Traditional Bridge` from the menu of the Harmony Core GUI tool. Dispatcher classes, the Traditional Bridge host, the helper service class, and the controller class can be generated automatically if you use xfServerPlus migration, which is what we'll do in this tutorial.
+The first two components listed above (the Traditional Bridge project and Traditional Bridge library code) can be generated automatically by selecting `Features > Add Traditional Bridge` from the menu of the Harmony Core GUI tool. Dispatcher classes, the Traditional Bridge host, the helper service class, and the controller class are generated automatically if you use xfServerPlus migration, which is what we'll do in this tutorial.
 
 ## Before You Start...
 
