@@ -141,7 +141,7 @@ Now we'll set up xfServerPlus migration, which generates Traditional Bridge comp
 
     ![Traditional Bridge settings](images/TbSettings.png)
 
-    Notice the following settings which have been set automatically by the features we've used in this section of the tutorial:
+    Notice the following settings, which have been set automatically by the features we've used in this section of the tutorial:
 
     * `Enable Traditional Bridge` is set to `True`.
     * `Enable sample dispatchers` is set to `Yes`. (We'll see the sample dispatchers later in this tutorial.)

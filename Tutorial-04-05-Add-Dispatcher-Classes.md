@@ -14,7 +14,7 @@ If you create a Traditional Bridge environment from scratch, you will need to cr
 
 ## Add Dispatcher Classes
 
-With xfServerPlus migration, dispatcher classes are generated from definitions in an Synergy method catalog (SMC). In [Add Traditional Synergy Routines](Tutorial-04-02-Add-Traditional-Bridge-Project), we selected an interface from our sample SMC, so now the code generation feature of the Harmony Core GUI tool will generate dispatcher classes from methods in the selected interface.
+With xfServerPlus migration, dispatcher classes are generated from definitions in a Synergy method catalog (SMC). In [Adding Traditional Synergy Routines](Tutorial-04-04-Add-Traditional-Bridge-Routines), we selected an interface from our sample SMC, so now the code generation feature of the Harmony Core GUI tool will generate dispatcher classes from methods in the selected interface.
 
 1. Open a Windows command prompt and navigate to the directory with the `.sln` file for your Harmony Core solution. Then enter the following command to open the Harmony Core GUI tool:
 
@@ -28,7 +28,7 @@ With xfServerPlus migration, dispatcher classes are generated from definitions i
 
 4. In the Add Existing Item window, navigate to the Dispatchers folder (Which is under `TraditionalBridge\Source`), select the `BridgeMethodsMethodDispatchers.dbl` file, and click `Add`. (You'll also see a `BridgeMethodsDispatcher.dbl` file in this folder. We'll add that file in the next section of this tutorial: [Adding the Main Dispatcher Class](Tutorial-04-06-Add-Main-Dispatcher-Class).)
 
-## Examining the Generated Routine Dispatchers
+## Examine the Generated Routine Dispatchers
 
 5. Now open `BridgeMethodsMethodDispatchers.dbl` in the Visual Studio editor. Notice that this file has one dispatcher class for each method in the `BridgeMethods` interface&#8212;i.e., it has a dispatcher for each of our traditional Synergy routines in the Methods folder.  
 
@@ -148,7 +148,7 @@ arg2 = dispatcher.GetImplied(arguments[2])
 
 ;;Argument 3 (REQUIRED OUT result d28.10)
 ```
-And, notice that the `arguments` variable is used to represent the arguments that are passed to the routine and is populated by the code `arguments = callFrame.GetProperty("params")`. You can use one of several helper methods that are provided by the `RoutineDispatcher` class (represented here by the `dispatcher` variable) to access the data associated with each parameter. (TODO: Document all the helper methods and provide example code here.)
+Also notice that the `arguments` variable is used to represent the arguments that are passed to the routine and is populated by the code `arguments = callFrame.GetProperty("params")`. You can use one of several helper methods that are provided by the `RoutineDispatcher` class (represented here by the `dispatcher` variable) to access the data associated with each parameter. (TODO: Document all the helper methods and provide example code here.)
 
 There is also code to call to the underlying subroutine:
 

@@ -16,7 +16,7 @@ Traditional Bridge is made up of several parts (.NET and traditional Synergy com
 
   * https://github.com/Synergex/HarmonyCore/tree/master/TraditionalBridge
 
-* __.NET library code.__ This code is also primarily concerned with sending and receiving messages via the [Dynamic Call Protocol](Dynamic-Call-Protocol), serializing and deserializing JSON data, and providing helper methods for receiving and returning parameters and return values, but on the .NET side.
+* __.NET library code.__ This code is also primarily concerned with sending and receiving messages via the Dynamic Call Protocol, serializing and deserializing JSON data, and providing helper methods for receiving and returning parameters and return values, but on the .NET side.
 
 * __CodeGen templates.__ CodeGen templates are used to generate various kinds of content, on both the traditional Synergy side and the Synergy .NET side. Most of these templates are related to xfServerPlus migration, which is what we'll use in this tutorial. But some may be useful when manually creating custom solutions, particularly if complex types (records) are being passed between environments.
 
@@ -54,9 +54,9 @@ The first two components listed above (the Traditional Bridge project and Tradit
 ## Before You Start...
 
 Before you start this tutorial, make sure you have the following:
-  * [Required tools for Harmony Core development](Required-Tools)
+  * [Required tools](Required-Tools) for Harmony Core development
   * A Harmony Core solution created by following the steps in [Tutorial 2: Building a Service from Scratch](Tutorial-02-01-Building-a-Service-From-Scratch)
 
 ***
-> Next topic: [Add Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project)
+> Next topic: [Adding a Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project)
 ***

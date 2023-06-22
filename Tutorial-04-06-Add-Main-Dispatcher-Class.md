@@ -103,5 +103,5 @@ Now we'll use the Harmony Core Upgrade Tool to update generated code (along with
 7. Close the command prompt, and then open the solution in Visual Studio.
 
 ***
-> Next topic: [Add Traditional Bridge Host](Tutorial-04-07-Add-Traditional-Bridge-Host)
+> Next topic: [Configuring the Traditional Bridge Host Program](Tutorial-04-07-Add-Traditional-Bridge-Host)
 ***

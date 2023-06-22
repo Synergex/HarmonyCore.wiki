@@ -16,7 +16,11 @@ Before we go any further, we'll use the [Harmony Core upgrade tool](Updating-Har
    You will be required to enter `YES` to confirm the upgrade, and you should see output like this:
 
    ```
-   This utility will make significant changes to projects and other source files in your Harmony Core development environment. Before running this tool we recommend checking the current state of your development environment into your source code repository, taking a backup copy of the environment if you don't use source code control.
+   This utility will make significant changes to projects and other
+   source files in your Harmony Core development environment. Before
+   running this tool, we recommend checking the current state of your
+   development environment into your source code repository, taking a
+   backup copy of the environment if you don't use source code control.
 
    Type YES to proceed:
    YES
@@ -37,5 +41,5 @@ Before we go any further, we'll use the [Harmony Core upgrade tool](Updating-Har
 4. Close the command prompt, and then open the solution in Visual Studio.
 
 ***
-> Next topic: [Adding Traditional Bridge Routines](Tutorial-04-04-Add-Traditional-Bridge-Routines)
+> Next topic: [Adding Traditional Synergy Routines](Tutorial-04-04-Add-Traditional-Bridge-Routines)
 ***

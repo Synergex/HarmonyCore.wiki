@@ -109,7 +109,7 @@ The Methods folder should now contain three files:
 
 ## Add the BridgeMethods Interface
 
-Now that we have traditional Synergy routines, we'll add the Synergy method catalog (SMC) definitions for those routines. The definitions are in the `BridgeMethods` interface in the SMC we added in [Add Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project), so we'll add that interface. 
+Now that we have traditional Synergy routines, we'll add the Synergy method catalog (SMC) definitions for those routines. The definitions are in the `BridgeMethods` interface in the SMC we added in [Adding a Traditional Bridge Project](Tutorial-04-02-Add-Traditional-Bridge-Project), so we'll add that interface. 
 
 13. Open a Windows command prompt and navigate to the directory with the `.sln` file for your Harmony Core solution. Then enter the following command to open the Harmony Core GUI tool:
 
@@ -126,5 +126,5 @@ Now that we have traditional Synergy routines, we'll add the Synergy method cata
 16. Select `File > Save` from the menu to save the setting you just added. 
 
 ***
-> Next topic: [Adding Dispatcher Classes](Tutorial-04-05-Add-Dispatcher-Classes)
+> Next topic: [Adding Dispatcher Classes for Routines](Tutorial-04-05-Add-Dispatcher-Classes)
 ***

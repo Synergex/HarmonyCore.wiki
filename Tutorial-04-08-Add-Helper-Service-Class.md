@@ -176,7 +176,7 @@ endclass
 
 Now let's look at the wrapper methods that were generated when we selected `Cogegen > Regen` after adding the `BridgeMethods` interface. 
 
-Keep in mind that at this point, some lines in the code will be marked with red squiggles. These squiggles will disappear when we add the controller class (`BridgeMethodsController.dbl`) and response model classes (`BridgeMethodsServiceModels.dbl`) in the next part of this tutorial: [Exposing Endpoints for Traditional Bridge Routines](Tutorial-04-09-Add-Controller-Class).
+Remember that at this point some lines in the code will be marked with red squiggles. These squiggles will disappear when we add the controller class (`BridgeMethodsController.dbl`) and response model classes (`BridgeMethodsServiceModels.dbl`) in the next part of this tutorial: [Exposing Endpoints for Traditional Bridge Routines](Tutorial-04-09-Add-Controller-Class).
 
 ### Wrapper Code for GetEnvironment
 
@@ -263,7 +263,7 @@ Note that the second statement calls the underlying traditional Synergy routine,
         endmethod
    ```
 
-The code in this example is similar to the previous examples, but here there are two inbound parameters, and the underlying traditional Synergy routine exposes a third parameter, which is an `out` parameter. In this scenario we must pass a variable to `CallMethod`, a variable that indicates the type of the additional parameter that is expected to be returned. Note that this variable is not updated with the value returned by `CallMethod`. As in previous examples `out`, parameters are encoded into the returned tuple.
+The code in this example is similar to the previous examples, but here there are two inbound parameters, and the underlying traditional Synergy routine exposes a third parameter, which is an `out` parameter. In this scenario we must pass a variable to `CallMethod`, a variable that indicates the type of the additional parameter that is expected to be returned. Note that this variable is not updated with the value returned by `CallMethod`. As in previous examples, `out` parameters are encoded into the returned tuple.
 
 ***
 > Next topic: [Exposing Endpoints for Traditional Bridge Routines](Tutorial-04-09-Add-Controller-Class)

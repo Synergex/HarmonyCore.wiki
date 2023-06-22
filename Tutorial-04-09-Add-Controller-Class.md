@@ -27,7 +27,7 @@ Similar to the `BridgeMethodService` class, an endpoint method is needed for eac
 
 ### The GetEnvironment Endpoint Method
 
-5. Scroll down to the `GetEnvironment` method and take a few minutes to familiarize yourself with the code:
+4. Scroll down to the `GetEnvironment` method and take a few minutes to familiarize yourself with the code:
 
    ```
     {HttpGet}
@@ -54,7 +54,7 @@ As you can see, this endpoint is available at the URL `BridgeMethods/GetEnvironm
 
 ### The GetLogicalName Endpoint Method
 
-6. Now take a look at the `GetLogicalName` method:
+5. Now take a look at the `GetLogicalName` method:
 
    ```
     {HttpPost}
@@ -91,7 +91,7 @@ This endpoint method is similar to the endpoint for `GetEnvironment`. The URL ro
    ```
 ### The AddTwoNumbers Endpoint Method
 
-7. Now take a look at the `AddTwoNumbers` method:
+6. Now take a look at the `AddTwoNumbers` method:
 
    ```
     {HttpPost}
@@ -131,11 +131,11 @@ This endpoint method is similar to the endpoint for `GetEnvironment`. The URL ro
 
 When we generated code after adding the `BridgeMethods` interface, a `BridgeMethodsServiceModels.dbl` file was created in the Services.Models folder in the TraditionalBridge project. This file has request and response model classes, which are classes that define the shape of requests and responses sent to and from the Traditional Bridge routines. 
 
-8. In Solution Explorer, right-click the Models.Services project and select `Add > Existing Item` from the context menu.
+7. In Solution Explorer, right-click the Models.Services project and select `Add > Existing Item` from the context menu.
 
-9. In the Add Existing Item dialog, navigate to the Models.Services folder, select the `BridgeMethodsServiceModels.dbl` file, and click Add.
+8. In the Add Existing Item dialog, navigate to the Models.Services folder, select the `BridgeMethodsServiceModels.dbl` file, and click Add.
 
-10. Open the file in the Visual Studio editor and scroll down to the `GetEnvironment_Response` model class. For the `GetEnvironment` routine, we only need a response class because the routine has no input, just a return value:
+9. Open the file in the Visual Studio editor and scroll down to the `GetEnvironment_Response` model class. For the `GetEnvironment` routine, we only need a response class because the routine has no input, just a return value:
 
     ```
     ;;--------------------------------------------------------------------------------
@@ -160,7 +160,7 @@ When we generated code after adding the `BridgeMethods` interface, a `BridgeMeth
 
 Notice that the class has a `JsonObject` attribute, and the field for the return value has a `JsonProperty` attribute.
 
-11. Next, take a look at the code for `GetLogicalName`. In this case, there are two model classes: one for the return value and one for the input parameter. The model class for the return value is basically identical to the class we just examined for `GetEnvironment`. However, because `GetLogicalName` also takes an input parameter, it has a second class:
+10. Next, take a look at the code for `GetLogicalName`. In this case, there are two model classes: one for the return value and one for the input parameter. The model class for the return value is basically identical to the class we just examined for `GetEnvironment`. However, because `GetLogicalName` also takes an input parameter, it has a second class:
 
     ```
     {JsonObject(MemberSerialization.OptIn)}
@@ -181,7 +181,7 @@ Notice that the class has a `JsonObject` attribute, and the field for the return
     ```
 Because the input parameter for `GetLogicalName` is required, the field has a `Required` attribute that specifies an error message. 
 
-12. Finally, scroll to the classes for `AddTwoNumbers`. The response class is similar to what we've seen in the other response model classes (though the result field is a decimal). And the request model class is also similar to what we've already seen, except that it has two input fields, both of which are decimal. Here is the request model class:
+11. Finally, scroll to the classes for `AddTwoNumbers`. The response class is similar to what we've seen in the other response model classes (though the result field is a decimal). And the request model class is also similar to what we've already seen, except that it has two input fields, both of which are decimal. Here is the request model class:
 
     ```
     {JsonObject(MemberSerialization.OptIn)}
@@ -215,9 +215,9 @@ Because the input parameter for `GetLogicalName` is required, the field has a `R
 
 Before moving on, make sure the project builds:
 
-13. Right-click on the `Services.Controllers` project and select `Build`.
+12. Right-click on the `Services.Controllers` project and select `Build`.
 
-14. Check the Output window and verify that the build was successful.
+13. Check the Output window and verify that the build was successful.
 
     ```
     1>------ Build started: Project: Services.Controllers, Configuration: Any CPU ------
@@ -225,5 +225,5 @@ Before moving on, make sure the project builds:
     ```
 
 ***
-> Next topic: [Configure Traditional Bridge Environment](Tutorial-04-10-Configure-Traditional-Bridge-Environment)
+> Next topic: [Configuring the Traditional Bridge Environment](Tutorial-04-10-Configure-Traditional-Bridge-Environment)
 ***
