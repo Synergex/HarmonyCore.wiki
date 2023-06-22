@@ -26,7 +26,7 @@ The helper service class must inherit from the class `Harmony.Core.Context.Dynam
             throw new Exception("cctor missing")
     endmethod
     ```
-Note that further down in the code you'll probably see lines of code marked with red squiggles. These squiggles will disappear when we add more classes in the next part of this tutorial: [Exposing Endpoints for Traditional Bridge Routines](Tutorial-04-09-Add-Controller-Class).
+Note that further down in the code you'll probably see lines of code marked with red squiggles. (These squiggles will appear when the background build for IntelliSense is complete.) These squiggles will disappear when we add the controller class (`BridgeMethodsController.dbl`) and response model classes (`BridgeMethodsServiceModels.dbl`) in the next part of this tutorial: [Exposing Endpoints for Traditional Bridge Routines](Tutorial-04-09-Add-Controller-Class).
 
 ## Understanding Helper Service Class Methods
 
@@ -176,7 +176,7 @@ endclass
 
 Now let's look at the wrapper methods that were generated when we selected `Cogegen > Regen` after adding the `BridgeMethods` interface. 
 
-Keep in mind that at this point, some lines in the code will be marked with red squiggles. These squiggles will disappear when we add the controller class and the response model classes in the next section of this tutorial ([Exposing Endpoints for Traditional Bridge Routines](Tutorial-04-09-Add-Controller-Class)).
+Keep in mind that at this point, some lines in the code will be marked with red squiggles. These squiggles will disappear when we add the controller class (`BridgeMethodsController.dbl`) and response model classes (`BridgeMethodsServiceModels.dbl`) in the next part of this tutorial: [Exposing Endpoints for Traditional Bridge Routines](Tutorial-04-09-Add-Controller-Class).
 
 ### Wrapper Code for GetEnvironment
 

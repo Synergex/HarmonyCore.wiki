@@ -70,10 +70,12 @@ Logger.Instance = new Logger(logFileName, logLevel, false)
 The following is in the catch block, so if anything goes wrong, the program will deal with it gracefully.
 
 ```
+;;If anything failed, log an error if we can
 if (Logger.Instance != ^null)
 begin
    Logger.Instance.Log("DISPATCHER EXITED with exception" + ex.ToString())
 end
+
 ```
 
 ## Configuring and Starting the Dispatcher

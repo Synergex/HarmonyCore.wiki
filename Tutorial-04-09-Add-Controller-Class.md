@@ -4,13 +4,13 @@
 
 You're almost there! Only two more steps, the next of which is to actually expose your Traditional Bridge routines as endpoints of your web service. 
 
-There are several ways this can be implemented, depending on what the routines do and how they may or may not relate to existing functionality exposed by existing controllers in your service. For example, if your service is exposing OData endpoints for Orders, and your Traditional Bridge routines also expose functionality related to Orders, you may choose to expose them via custom endpoint methods in your existing `OrdersController` class.
+There are several ways this can be implemented, depending on what the routines do and whether they relate to existing functionality exposed by existing controllers in your service. For example, if your service is exposing OData endpoints for Orders, and your Traditional Bridge routines also expose functionality related to Orders, you may choose to expose them via custom endpoint methods in your existing `OrdersController` class.
 
 But it may be that your Traditional Bridge functions are not related to other controllers in your service. In that case, it probably makes sense to simply add a new custom controller class. This is what is created when you use xfServerPlus migration.
 
 ## Add the Controller Class
 
-When we used the Harmony Core GUI tool to generate code for our solution after selecting an interface from our Synergy method catalog (SMC), a controller class was generated for the Traditional Bridge routines in the solution. Now we need to add this controller to the Services.Controllers project.
+When we used the Harmony Core GUI tool to generate code for our solution after selecting an interface from our Synergy method catalog (SMC), a controller class was generated for the Traditional Bridge routines in the solution. Now we need to add this controller to the Services.Controllers project:
 
 1. In Solution Explorer, right-click the Services.Controllers project and select `Add > Existing Item`.
 

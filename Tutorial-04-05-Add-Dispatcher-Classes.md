@@ -22,11 +22,11 @@ With xfServerPlus migration, dispatcher classes are generated from definitions i
     harmonycore gui
     ```
 
-2. When the "Loading Solution" message disappears, select `Codegen > Regen` from the menu to generate code for the solution.
+2. When the "Loading Solution" message disappears, select `Codegen > Regen` from the menu to generate code for the solution. Then, when the "Finished" message appears at the top of the Regen window, click `OK`.
 
 3. In Visual Studio Solution Explorer, right-click the Dispatchers folder in the TraditionalBridge project (`TraditionalBridge\Source\Dispatchers`) and select `Add > Existing Item` from the context menu.
 
-4. In the Add Existing Item window, navigate to the Dispatchers folder, select the `BridgeMethodsMethodDispatchers.dbl` file, and click `Add`.
+4. In the Add Existing Item window, navigate to the Dispatchers folder (Which is under `TraditionalBridge\Source`), select the `BridgeMethodsMethodDispatchers.dbl` file, and click `Add`. (You'll also see a `BridgeMethodsDispatcher.dbl` file in this folder. We'll add that file in the next section of this tutorial: [Adding the Main Dispatcher Class](Tutorial-04-06-Add-Main-Dispatcher-Class).)
 
 ## Examining the Generated Routine Dispatchers
 
@@ -34,7 +34,7 @@ With xfServerPlus migration, dispatcher classes are generated from definitions i
 
 ### GetEnvironment_Dispatcher
 
-Let's start examining these classes by scrolling down to the `GetEnvironment_Dispatcher` class. This is a good place to start because the `GetEnvironment`routine has no parameters. `GetEnvironment` is a function that simply returns an `alpha` value, which means the dispatcher class must 
+Let's start examining these classes by scrolling down to the `GetEnvironment_Dispatcher` class. This is a good place to start because the underlying `GetEnvironment`routine has no parameters. `GetEnvironment` is a function that simply returns an `alpha` value, which means the dispatcher class must 
 
 * declare a variable to store the return value from the function.
 * call the function and assign the return value to the variable.
@@ -54,7 +54,7 @@ returnValue = %GetEnvironment
 And there is code to serialize the outbound return value:
 
 ```
-;;--------------------------------------------------------------------------------
+
 ;;Function return value
 serializer.ArgumentData(0,%atrim(returnValue),FieldDataType.StringField,,0,false)
 ```
@@ -108,7 +108,7 @@ serializer.ArgumentData(0,%atrim(returnValue),FieldDataType.StringField,,0,false
 
 ### AddTwoNumbers_Dispatcher
 
-The `AddTwoNumbers` routine has three parameters, all defined as `numeric`, and there are two `in` parameters and one `out` parameter. This means the dispatcher class needs to
+The traditional Synergy `AddTwoNumbers` routine has three parameters, all defined as `numeric`, and there are two `in` parameters and one `out` parameter. This means the dispatcher class needs to
 
 * declare variables for the three parameter values.
 * call the subroutine.
@@ -153,6 +153,9 @@ And, notice that the `arguments` variable is used to represent the arguments tha
 There is also code to call to the underlying subroutine:
 
 ```
+;;------------------------------------------------------------
+;; Call the underlying routine
+
 xcall AddTwoNumbers(arg1,arg2,arg3)
 ```
 
