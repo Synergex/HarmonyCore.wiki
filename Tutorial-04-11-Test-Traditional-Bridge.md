@@ -2,11 +2,11 @@
 
 # Tutorial 4: Testing Traditional Bridge
 
-Finally, you have all the pieces in place for a working Traditional Bridge implementation. You should now be able to start your service and test the new endpoints that are associated with your Traditional Bridge functions.
+You now have all the pieces in place for a working Traditional Bridge implementation. You should now be able to start your service and test the new endpoints that are associated with your Traditional Bridge functions.
 
 ## Start the Service and Postman
 
-1. In Visual Studio, press `F5` (`Start Debugging`) to start the self-hosting application. You should see the console window appear, with messages confirming that your service is running.
+1. In Visual Studio, press F5 (`Start Debugging`) to start the self-hosting application. You should see the console window appear, with messages confirming that your service is running.
 
 2. Start the Postman utility.
 
@@ -28,7 +28,7 @@ Finally, you have all the pieces in place for a working Traditional Bridge imple
 
 7. Click `Save` and then click the big blue `Send` button.
 
-If all is well, you should see an `HTTP 200 OK` response, and the response body should contain something like:
+If all is well, you should see an `HTTP 200 OK` response, and the response body should contain something like this:
 
 ```
 DBL/MS-WINDOWS Version 12.1.1
@@ -53,7 +53,7 @@ DBL/MS-WINDOWS Version 12.1.1
 
 11. Click `Save` and then click the big blue `Send` button.
 
-If all is well, you should see an `HTTP 200 OK` response, and the response body should contain something like:
+You should see an `HTTP 200 OK` response, and the response body should contain something like this:
 
 ```
 C:\Program Files\Synergex\SynergyDE\dbl
