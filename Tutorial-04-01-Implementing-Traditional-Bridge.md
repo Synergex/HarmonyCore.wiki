@@ -4,7 +4,7 @@
 
 [Traditional Bridge](Traditional-Bridge) is a Harmony Core technology that allows you to execute traditional Synergy code (subroutines and functions) during the execution of .NET-based web service endpoints. In some cases, a traditional Synergy routine may provide all the business logic necessary for an entire web service endpoint. But in other cases, the traditional Synergy routine may simply provide supporting functionality, contributing towards some greater functionality.
 
-If you used the [harmonydemo](Solution-Templates#the-harmonydemo-template) solution template to create a fully configured demo solution, that solution will already contain a Traditional Bridge example project named "TraditionalBridge". In that case, you won't be able to follow the steps in this tutorial for that project, though you can still read through this tutorial to understand the code required for a Traditional Bridge solution.
+If you used the [harmonydemo](Solution-Templates#the-harmonydemo-template) solution template to create a fully configured demo solution, that solution will already contain a Traditional Bridge example project named "TraditionalBridge". In that case, you won't be able to follow the steps in this tutorial for that project, though you can still read through this tutorial to understand the code required for a Traditional Bridge implementation.
 
 However, if you followed the steps in [Tutorial 2: Building a Service from Scratch](Tutorial-02-01-Building-a-Service-From-Scratch), which uses the [harmonycore](Solution-Templates#the-harmonycore-template) solution template to create a Harmony Core solution, the solution created from that template will not contain Traditional Bridge components. In this case, you can follow the steps in this tutorial to add a sample Traditional Bridge implementation to your solution.
 
@@ -18,7 +18,7 @@ Traditional Bridge is made up of several parts (.NET and traditional Synergy com
 
 * __.NET library code.__ This code is also primarily concerned with sending and receiving messages via the Dynamic Call Protocol, serializing and deserializing JSON data, and providing helper methods for receiving and returning parameters and return values, but on the .NET side.
 
-* __CodeGen templates.__ CodeGen templates are used to generate various kinds of content, on both the traditional Synergy side and the Synergy .NET side. Most of these templates are related to xfServerPlus migration, which is what we'll use in this tutorial. But some may be useful when manually creating custom solutions, particularly if complex types (records) are being passed between environments.
+* __CodeGen templates.__ CodeGen templates are used to generate various kinds of content, on both the traditional Synergy and Synergy .NET sides of a Traditional Bridge implementation. Most of these templates are related to xfServerPlus migration, which is what we'll use in this tutorial. But some may be useful when manually creating custom implementations, particularly if complex types (records) are being passed between environments.
 
   * https://github.com/Synergex/HarmonyCore/tree/master/Templates/TraditionalBridge
   * https://github.com/Synergex/HarmonyCore/tree/master/Templates/SignalR

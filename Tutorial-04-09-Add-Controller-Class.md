@@ -82,7 +82,7 @@ As you can see, this endpoint is available at the URL `BridgeMethods/GetEnvironm
 
    ```
 
-This endpoint method is similar to the endpoint for `GetEnvironment`. The URL route is different, of course, and there is now a parameter decorated with `{FromBody}`. This means that the body of each `/GetLogicalName` request to the service must include the parameter for the method, like this:
+This endpoint method is similar to the endpoint for `GetEnvironment`. The URL route is different, of course, and there is now a parameter decorated with `{FromBody}`. This means that the body of each `BridgeMethods/GetLogicalName` request to the service must include the parameter for the method, like this:
 
    ```
     {
@@ -118,7 +118,7 @@ This endpoint method is similar to the endpoint for `GetEnvironment`. The URL ro
     endmethod
    ```
    
-   This endpoint is also similar, but there is a different URL route, and this time there are two parameters, along with the `{FromBody}` attribute. The body of a request to `/AddTwoNumbers` should look like the following, where `1.1` and `2.2` are the numbers that will be added together:
+   This endpoint is also similar, but there is a different URL route, and this time there are two parameters, along with the `{FromBody}` attribute. The body of a request to `BridgeMethods/AddTwoNumbers` should look like the following, where `1.1` and `2.2` are the numbers that will be added together:
 
    ```
     {

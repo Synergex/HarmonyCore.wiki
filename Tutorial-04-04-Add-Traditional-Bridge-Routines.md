@@ -10,7 +10,7 @@ The first routine we will add has no parameters. It is a function that simply re
 
 1. In Visual Studio Solution Explorer, right-click the Methods folder (`TraditionalBridge\Source\Methods`) and select `Add > New Item` from the context menu.
 
-2. In the Add New Item dialog, select `Code File`. (If you don't see a `Code File` option in the Add New Item dialog, click `Show All Templates` to make this option visible.) Then set the name of the file to `GetEnvironment.dbl` and click `Add`.
+2. In the Add New Item dialog, select `Code File`. (If you don't see the `Code File` option in the Add New Item dialog, click `Show All Templates` to make this option visible.) Then set the name of the file to `GetEnvironment.dbl` and click `Add`.
 
 3. Copy and paste the following code into the new source file:
 
@@ -119,7 +119,7 @@ Now that we have traditional Synergy routines, we'll add the Synergy method cata
 
 14. When the "Loading Solution" message disappears, select `Interfaces` to open the Interfaces screen and then click `Add interfaces` in the status bar (at the very bottom of the Interfaces screen), or press CTRL+A.
 
-15. In the "Add interfaces" dialog, select `BridgeMethods` (which is the only interface that will be available to select) and then click `OK`. `BridgeMethods` will now be displayed on the Interfaces screen:
+15. In the "Add interfaces" dialog, select `BridgeMethods` (which is the only interface that will be available to select) and click `OK`. `BridgeMethods` will now be displayed on the Interfaces screen:
 
     ![BridgeMethods interface](images/BridgeMethodsInterface.png)
 

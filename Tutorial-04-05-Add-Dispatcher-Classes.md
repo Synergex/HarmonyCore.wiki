@@ -8,7 +8,7 @@ For each traditional Synergy routine exposed by Traditional Bridge, there must b
 * calls the underlying traditional Synergy subroutine or function, passing parameter variables.
 * serializes `inout` parameters, `out` parameters, and the function return value into a JSON-RPC response message.
 
-Each dispatcher class must inherit from the `RoutineStub` class, which is defined in Traditional Bridge library code and has helper methods for serializing/deserializing, exception handling, and logging (see [RoutineDispatcher.dbl](https://github.com/Synergex/HarmonyCore/blob/da120b82f639c13c984281ba9927ac33c86a6111/TraditionalBridge/RoutineDispatcher.dbl)). Additionally, we recommend organizing all dispatcher classes in a project folder and a namespace path.
+Each dispatcher class must inherit from the `RoutineStub` class, which is defined in Traditional Bridge library code and has helper methods for serializing/deserializing, exception handling, and logging (see [RoutineDispatcher.dbl](https://github.com/Synergex/HarmonyCore/blob/da120b82f639c13c984281ba9927ac33c86a6111/TraditionalBridge/RoutineDispatcher.dbl)). We recommend organizing all dispatcher classes in a project folder and a namespace path.
 
 If you create a Traditional Bridge environment from scratch, you will need to create routine dispatcher classes for your methods. But with xfServerPlus migration, code generation creates these classes, as we'll see in the steps that follow. 
 
@@ -34,7 +34,7 @@ With xfServerPlus migration, dispatcher classes are generated from definitions i
 
 ### GetEnvironment_Dispatcher
 
-Let's start examining these classes by scrolling down to the `GetEnvironment_Dispatcher` class. This is a good place to start because the underlying `GetEnvironment`routine has no parameters. `GetEnvironment` is a function that simply returns an `alpha` value, which means the dispatcher class must 
+Scroll down to the `GetEnvironment_Dispatcher` class. This is a good place to start our examination of dispatchers because the underlying `GetEnvironment`routine has no parameters. `GetEnvironment` is a function that simply returns an `alpha` value, which means this dispatcher class must 
 
 * declare a variable to store the return value from the function.
 * call the function and assign the return value to the variable.
@@ -70,7 +70,7 @@ This code essentially adds the return value to the JSON-RPC response that will b
 
 ### GetLogicalName_Dispatcher
 
-In this case, the routine being called has one inbound parameter and is a function that returns an `alpha` value. This means the dispatcher class must
+In this case, the routine being called has one inbound parameter and is a function that returns an `alpha` value. This means this dispatcher class must
 
 * declare variables for the logical name (to pass to the function) and for the function's return value.
 * call the function, passing the parameter variable and assigning the return value to the return value variable.
@@ -108,9 +108,10 @@ serializer.ArgumentData(0,%atrim(returnValue),FieldDataType.StringField,,0,false
 
 ### AddTwoNumbers_Dispatcher
 
-The traditional Synergy `AddTwoNumbers` routine has three parameters, all defined as `numeric`, and there are two `in` parameters and one `out` parameter. This means the dispatcher class needs to
+The traditional Synergy `AddTwoNumbers` routine has three parameters, all defined as `numeric`. There are two `in` parameters and one `out` parameter. This means this dispatcher class must
 
 * declare variables for the three parameter values.
+* extract the values of the inbound parameters from the received JSON-RPC message.
 * call the subroutine.
 * serialize the `out` parameter into the JSON-RPC response to the caller.
 

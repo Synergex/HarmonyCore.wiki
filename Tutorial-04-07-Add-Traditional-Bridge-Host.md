@@ -131,7 +131,7 @@ stop
 
 ## Launch.bat
 
-If your Traditional Bridge host application will run on Windows (in a local or remote process), you will need to provide an environment suited to run the program. The Synergy environment on Windows is generally configured by calling `"%SYNERGYDE32%dbl\dblvars32.bat"` for a 32-bit environment or `"%SYNERGYDE64%dbl\dblvars64.bat"` for 64-bit. But you may also need to configure additional environment variables, etc., depending on the requirements of your code.
+If your Traditional Bridge host application will run on Windows (in a local or remote process), you will need to provide an environment suited to run the program. The Synergy environment on Windows is generally configured by calling `%SYNERGYDE32%dbl\dblvars32.bat` for a 32-bit environment or `%SYNERGYDE64%dbl\dblvars64.bat` for 64-bit. But you may also need to configure additional environment variables, etc., depending on the requirements of your code.
 
 For this reason, on Windows we generally recommend having Harmony Core launch a batch file to configure the runtime environment as necessary. (This usually isn't needed on UNIX, Linux, or OpenVMS because you can generally use command shell login scripts on these platforms for any necessary configuration.)
 
@@ -161,7 +161,7 @@ For this reason, on Windows we generally recommend having Harmony Core launch a 
 
    * The script in this file defaults to calling `dblvars64.bat`, which should be in line with the way that you configured your build environment earlier.
 
-   * By default, the file launches the `host.dbr` using the `dbs` runtime. But there is an alternative command that uses the `dbr` runtime with the `-dv -rd 4444:60` command line options. Use this alternative command if you want to start the host program in remote debugging mode and then attach to it using the Visual Studio debugger.
+   * By default, the file launches the `host.dbr` using the `dbs` runtime. But there is an alternate command that uses the `dbr` runtime with the `-dv -rd 4444:60` command line options. Use this alternate command if you want to start the host program in remote debugging mode and then attach to it using the Visual Studio debugger.
 
 Also note that the Harmony Core implementation for this tutorial expects to find `launch.bat` alongside the host program. To make this happen, the value of the `Copy to Output Directory` property for `launch.bat` should be set to `Copy always`. (You can check this setting by right-clicking `launch.bat` in Solution Explorer and selecting `Properties` from the context menu. Then, in the `Properties` dialog, you'll see the `Copy to Output Directory` setting.) This setting ensures that the batch file is copied to the appropriate `bin` folder when running in the Visual Studio development environment, and it also ensures that the file will become part of the distribution when you `publish` your completed application. You will see how this batch file comes into play later when you configure the Harmony Core environment.
 
