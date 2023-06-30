@@ -10,23 +10,33 @@ You now have all the pieces in place for a working Traditional Bridge implementa
 
 2. Start the Postman utility.
 
+## Obtain an Access Token
+
+If you do not have custom authentication implemented in your service (see [Tutorial 3: Authentication via Custom Code](Tutorial-03-01-Authentication-via-Custom-Code)), skip to the next section.
+
+3. In Postman, use your Get Token request (created in [Tutorial 3: Authentication via Custom Code](Tutorial-03-01-Authentication-via-Custom-Code)) to obtain a valid JSON Web Token (JWT).
+
 ## Create a new Postman Collection
 
-3. In Postman, create a new collection named `Traditional Bridge Tests`.
+4. In Postman, create a new collection named `Traditional Bridge Tests`.
 
-4. Go to the `Variables` tab, create a new variable `ServerBaseUrl` and set it to `https://localhost:8086`. 
+5. Select the Traditional Bridge Tests collection by clicking it. Then, in the tab that opens, select the `Authorization` tab, set `Type` to `Bearer Token`, and paste the JWT into the `Token` field. 
+
+6. Go to the `Variables` tab, create a new variable `ServerBaseUrl` and set it to `https://localhost:8086`. 
 
     ![Variables tab](images/VariablesTab.png)
 
+7. Save the collection by pressing Ctrl+S
+
 ## Test GetEnvironment
 
-5. Right-click the `Traditional Bridge Tests` collection, select `Add Request`, and set `Request name` to `GetEnvironment`.
+8. Right-click the `Traditional Bridge Tests` collection, select `Add Request`, and set `Request name` to `GetEnvironment`.
 
-6. Set the URL to `{{ServerBaseUrl}}/BridgeMethods/GetEnvironment`, and make sure the dropdown to the left of the URL is set to `GET`.
+9. Set the URL to `{{ServerBaseUrl}}/BridgeMethods/GetEnvironment`, and make sure the dropdown to the left of the URL is set to `GET`.
 
     ![GetEnvironment URL](images/GetEnvironmentURL.png)
 
-7. Click `Save` and then click the big blue `Send` button.
+10. Click `Save` and then click the big blue `Send` button.
 
 If all is well, you should see an `HTTP 200 OK` response, and the response body should contain something like this:
 
@@ -36,11 +46,11 @@ DBL/MS-WINDOWS Version 12.1.1
 
 ## Test GetLogicalName
 
-8. Right-click the `Traditional Bridge Tests` collection, select `Add Request`, and set `Request name` to `GetLogicalName`.
+11. Right-click the `Traditional Bridge Tests` collection, select `Add Request`, and set `Request name` to `GetLogicalName`.
 
-9. Set the URL to `{{ServerBaseUrl}}/BridgeMethods/GetLogicalName`, and in the dropdown to the left of the URL, select `POST`.
+12. Set the URL to `{{ServerBaseUrl}}/BridgeMethods/GetLogicalName`, and in the dropdown to the left of the URL, select `POST`.
 
-10. Under the URL, select `Body`, `Raw`, and `JSON`. Then, in the pane below those settings, add the following JSON code:
+13. Under the URL, select `Body`, `Raw`, and `JSON`. Then, in the pane below those settings, add the following JSON code:
 
    ```
    {
@@ -51,7 +61,7 @@ DBL/MS-WINDOWS Version 12.1.1
 
    ![GetLogicalName body](images/GetLogicalNameBody.png)
 
-11. Click `Save` and then click the big blue `Send` button.
+14. Click `Save` and then click the big blue `Send` button.
 
 You should see an `HTTP 200 OK` response, and the response body should contain something like this:
 
@@ -61,11 +71,11 @@ C:\Program Files\Synergex\SynergyDE\dbl
 
 ## Test AddTwoNumbers
 
-12. Right-click the `Traditional Bridge Tests` collection, select `Add Request`, and set `Request name` to `AddTwoNumbers`.
+15. Right-click the `Traditional Bridge Tests` collection, select `Add Request`, and set `Request name` to `AddTwoNumbers`.
 
-13. Set the URL to `{{ServerBaseUrl}}/BridgeMethods/AddTwoNumbers` and select `POST` in the dropdown to the left of the URL.
+16. Set the URL to `{{ServerBaseUrl}}/BridgeMethods/AddTwoNumbers` and select `POST` in the dropdown to the left of the URL.
 
-14. Under the URL, select `Body`, `Raw`, and `JSON`. Then, in the pane below the `Raw` and `JSON` settings, add the following JSON code:
+17. Under the URL, select `Body`, `Raw`, and `JSON`. Then, in the pane below the `Raw` and `JSON` settings, add the following JSON code:
 
    ```
     {
@@ -74,7 +84,7 @@ C:\Program Files\Synergex\SynergyDE\dbl
     }
    ```
 
-15. Click `Save` and then click the big blue `Send` button.
+18. Click `Save` and then click the big blue `Send` button.
 
     If all is well, you should see an `HTTP 200 OK` response, and the response body should contain something like this:
 

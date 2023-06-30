@@ -26,7 +26,7 @@ The helper service class must inherit from the class `Harmony.Core.Context.Dynam
             throw new Exception("cctor missing")
     endmethod
     ```
-Note that further down in the code you'll probably see code marked with red squiggles. (These squiggles will appear when the background build for IntelliSense is complete.) These squiggles will disappear when we add the controller class (`BridgeMethodsController.dbl`) and response model classes (`BridgeMethodsServiceModels.dbl`) in the next part of this tutorial ([Exposing Endpoints for Traditional Bridge Routines](Tutorial-04-09-Add-Controller-Class)).
+__NOTE:__ Further down in the code you'll probably see code marked with red squiggles. These squiggles will appear when the background build for IntelliSense is complete, andy they  will disappear when we add the controller class (`BridgeMethodsController.dbl`) and response model classes (`BridgeMethodsServiceModels.dbl`). We'll add these in the next part of this tutorial ([Exposing Endpoints for Traditional Bridge Routines](Tutorial-04-09-Add-Controller-Class)).
 
 ## Understanding Helper Service Class Methods
 

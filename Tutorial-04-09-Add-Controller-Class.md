@@ -133,7 +133,7 @@ When we generated code after adding the `BridgeMethods` interface, a `BridgeMeth
 
 7. In Solution Explorer, right-click the Models.Services project and select `Add > Existing Item` from the context menu.
 
-8. In the Add Existing Item dialog, navigate to the Models.Services folder, select the `BridgeMethodsServiceModels.dbl` file, and click Add.
+8. In the Add Existing Item dialog, navigate to the Services.Models folder, select the `BridgeMethodsServiceModels.dbl` file, and click Add.
 
 9. Open the file in the Visual Studio editor and scroll down to the `GetEnvironment_Response` model class. For the `GetEnvironment` routine, we only need a response class because the routine has no input, just a return value:
 

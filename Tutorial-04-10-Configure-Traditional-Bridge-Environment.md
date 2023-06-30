@@ -37,7 +37,7 @@ We'll provide the necessary custom startup code via a partial implementation of 
    end
    ```
 
-   This code specifies the directory where the Traditional Bridge Host application will be executed from, as well as the level of logging that will be performed. Notice that the code uses `_env.IsDevelopment()`, which you won't see defined in the code here. That is because `_env` is a class variable that is present in the main `Startup` class. Wwe have access to it because this is a `PARTIAL` part of that same class.
+   This code specifies the directory where the Traditional Bridge Host application will be executed from, as well as the level of logging that will be performed. Notice that the code uses `_env.IsDevelopment()`, which you won't see defined in the code here. That is because `_env` is a class variable that is present in the main `Startup` class. We have access to it because this is a `PARTIAL` part of that same class.
 
 3. Now add this code immediately below the code you just added:
 
@@ -48,7 +48,7 @@ We'll provide the necessary custom startup code via a partial implementation of 
 
    This code determines the command that will be used to launch the Traditional Bridge host application on the target system, and it also creates a list of environment variables that will be set within the process used to run the Traditional Bridge host application. It is important to note that there are two ways that the host process can be started. In some cases, Harmony Core will establish an SSH tunnel to a remote target system and send the `launchCommand` to the shell processor on that remote system. In the scenario we are using here, however, Harmony Core will launch a new process on the same machine, and it will instruct that process to execute the `launchCommand`.
 
-4. Now add this code immediately below the code you just added:
+4. And add this code immediately below the code you just added:
 
    ```
    data contextPool, @ExternalContextPool<BridgeMethodsService>, new ExternalContextPool<BridgeMethodsService>
@@ -82,15 +82,6 @@ Before moving on, make sure the project builds:
 7. Right-click on the `Services` project and select `Build`.
 
 8. Check the Output window and verify that the build was successful.
-
-   ```
-   Build started...
-   1>------ Build started: Project: Services.Isolated, Configuration: Debug Any CPU ------
-   Restored C:\hc\tutorial4_p2_part2\MyApi\Services.Models\Services.Models.synproj (in 93 ms).
-   Restored C:\hc\tutorial4_p2_part2\MyApi\Services.Controllers\Services.Controllers.synproj (in 93 ms).
-   2>------ Build started: Project: Services, Configuration: Debug Any CPU ------
-   ========== Build: 2 succeeded, 0 failed, 3 up-to-date, 0 skipped ==========
-   ```
 
 ***
 > Next topic: [Testing Traditional Bridge](Tutorial-04-11-Test-Traditional-Bridge)
