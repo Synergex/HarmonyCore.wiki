@@ -78,7 +78,7 @@ end
 
 ```
 
-## Configuring and Starting the Dispatcher
+## Starting the Dispatcher
 
 The code also creates an instance of the master dispatcher class:
 
@@ -102,7 +102,7 @@ From this point on, Traditional Bridge library code will take care of receiving 
 
 The main dispatcher class is instantiated in a way that works for a Traditional Bridge implementation that uses multiple SMC interfaces. It passes the `MethodDispatcher.GetDispatchers()` method, which is available in generated code only when there are methods from multiple interfaces. In this tutorial, however, our Traditional Bridge implementation exposes methods from only one interface, so we need to change the way the main dispatcher class is instantiated: 
 
-2. Find the line in `host.dbl` that instantiates `SuperRoutineDispatcher` (the `dispatcher = new SuperRoutineDispatcher...` line) and change it to the following:
+2. In `host.dbl` (which is in TraditionalBridge\Source), find the line that instantiates `SuperRoutineDispatcher` (the `dispatcher = new SuperRoutineDispatcher...` line) and change it to the following:
 
    ```
    dispatcher = new SuperRoutineDispatcher(new RoutineDispatcher[#] { new BridgeMethodsDispatcher() })

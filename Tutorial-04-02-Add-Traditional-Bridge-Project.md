@@ -28,11 +28,11 @@ In this tutorial, the Traditional Bridge environment will be implemented on Wind
 
    A message will briefly display indicating that the solution is being loaded. 
 
-3. When the "Loading solution" message disappears, select `Features > Add Traditional Bridge` from the menu. (Do not select the `Add Traditional Bridge and SMC` menu entry. We'll specify an SMC and set up xfServerPlus migration in a subsequent step.)
+3. When the "Loading solution" message disappears, select `Features > Add Traditional Bridge` from the menu. (Do not select the `Add Traditional Bridge and SMC` menu entry. We'll specify an SMC and set up xfServerPlus migration in subsequent steps.)
 
    A message will briefly display, indicating that Traditional Bridge is being added to the solution. 
 
-4. Open your Harmony Core solution in Visual Studio and open Solution Explorer (if it's not already open). Notice that there is now a TraditionalBridge project with subfolders:
+4. Open your Harmony Core solution in Visual Studio (and Solution Explorer), and notice that there is now a TraditionalBridge project with subfolders:
 
    ![TraditionalBridge project](images/TraditionalBridgeProject.png)
 

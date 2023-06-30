@@ -24,9 +24,9 @@ With xfServerPlus migration, dispatcher classes are generated from definitions i
 
 2. When the "Loading Solution" message disappears, select `Codegen > Regen` from the menu to generate code for the solution. Then, when the "Finished" message appears at the top of the Regen window, click `OK`.
 
-3. In Visual Studio Solution Explorer, right-click the Dispatchers folder in the TraditionalBridge project (`TraditionalBridge\Source\Dispatchers`) and select `Add > Existing Item` from the context menu.
+3. In Visual Studio Solution Explorer, right-click the Dispatchers folder in the TraditionalBridge project (TraditionalBridge\Source\Dispatchers) and select `Add > Existing Item` from the context menu.
 
-4. In the Add Existing Item window, navigate to the Dispatchers folder (Which is under `TraditionalBridge\Source`), select the `BridgeMethodsMethodDispatchers.dbl` file, and click `Add`. (You'll also see a `BridgeMethodsDispatcher.dbl` file in this folder. We'll add that file in the next section of this tutorial: [Adding the Main Dispatcher Class](Tutorial-04-06-Add-Main-Dispatcher-Class).)
+4. In the Add Existing Item window, navigate to the Dispatchers folder (Which is under TraditionalBridge\Source), select the `BridgeMethodsMethodDispatchers.dbl` file, and click `Add`. (You'll also see a `BridgeMethodsDispatcher.dbl` file in this folder. We'll add that file in the next section of this tutorial: [Adding the Main Dispatcher Class](Tutorial-04-06-Add-Main-Dispatcher-Class).)
 
 ## Examine the Generated Routine Dispatchers
 

@@ -86,7 +86,7 @@ endnamespace
 
 ## Update the Generated Code
 
-Now we'll use the Harmony Core Upgrade Tool to update generated code (along with other Traditional Bridge components, as discussed in [Updating Traditional Bridge](Tutorial-04-03-Add-Traditional-Bridge-Library-Code)):
+Now we'll use the Harmony Core Upgrade Tool to update all generated code (along with other Traditional Bridge components, as discussed in [Updating Traditional Bridge](Tutorial-04-03-Add-Traditional-Bridge-Library-Code)):
 
 4. In Visual Studio, select `Tools > Command Prompt (x64)` to open a command prompt window.
 
