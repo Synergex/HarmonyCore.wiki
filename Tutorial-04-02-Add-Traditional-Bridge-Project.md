@@ -2,14 +2,14 @@
 
 # Tutorial 4: Adding a Traditional Bridge Project
 
-Adding Traditional Bridge to an existing solution typically involves adding a new traditional Synergy project that includes traditional Synergy routines (the routines you want to expose via endpoints), dispatchers, model classes and other components needed to create the endpoints, along with a simple console application (DBR) that we refer to as the "Traditional Bridge host program". This is the kind of project we'll create in this tutorial. You can, however, organize and deploy some of this code via additional ELB projects. It really depends on how complex your environment is.
+Adding Traditional Bridge to a Harmony Core solution typically involves adding a new traditional Synergy project that includes traditional Synergy routines (the routines you want to expose via endpoints), dispatchers, model classes and other components needed to create the endpoints, along with a simple console application (DBR) that we refer to as the "Traditional Bridge host program". This is the kind of project we'll create in this tutorial. You can, however, organize and deploy some of this code via additional ELB projects. It really depends on how complex your environment is.
 
 For this tutorial, the Traditional Bridge host program will
 
 * listen for request messages from Harmony Core, sent via `standard in` (TT:).
 * decode requests to determine which routine is to be called and to determine values for any inbound parameters.
 * execute subroutines and functions as directed, passing needed parameters.
-* construct response messaged based on return values and the values of any out parameters.
+* construct response messages based on return values and the values of any out parameters.
 * send responses back to Harmony Core via `standard out` (TT:).
 
 The format of the request and response messages is defined by a standard protocol called [JSON RPC 2.0](https://www.jsonrpc.org/specification). This mechanism is described in more detail in the [Dynamic Call Protocol](Dynamic-Call-Protocol) topic.
@@ -34,11 +34,11 @@ In this tutorial, the Traditional Bridge environment will be implemented on Wind
 
 4. Open your Harmony Core solution in Visual Studio and open Solution Explorer (if it's not already open). Notice that there is now a TraditionalBridge project with subfolders:
 
-   ![TraditionalBridgeProject](images/TraditionalBridgeProject.png)
+   ![TraditionalBridge project](images/TraditionalBridgeProject.png)
 
    Also notice that in the Source folder of this project there is a Bridge folder that has several files. These files contain Traditional Bridge library code, which is pre-written helper code to help with JSON data, JSON-RPC messages, and more.   
 
-   ![TraditionalBridgeLibraryCode](images/TraditionalBridgeLibCode.png)
+   ![TraditionalBridge library code](images/TraditionalBridgeLibCode.png)
 
 ## Adjust Project Settings
    Unless you have changed the .NET projects in your Harmony Core solution since you followed the steps in [Building a Service from Scratch](Tutorial-02-01-Building-a-Service-From-Scratch), these projects will be set to build for `Any CPU` by default. However, the TraditionalBridge project that you just added defaults to x86 (32-bit). We'll make sure the environment builds the code for x64 (64-bit):

@@ -31,13 +31,13 @@ There are two ways to implement Traditional Bridge. Depending on your requiremen
 
 * __xfServerPlus migration.__ With this method, code for a Traditional Bridge implementation is generated from xfServerPlus methods defined in a Synergy method catalog (SMC). We'll use this method in this tutorial.
 
-* __Custom implementation.__ With this method, you supply the code needed for your Traditional Bridge implementation. 
+* __Custom implementation.__ For a custom implementation, you supply the code needed for your Traditional Bridge implementation. 
 
 In either case, the following must be added to your Harmony Core solution: 
 
   * [A Traditional Bridge project](Tutorial-04-02-Add-Traditional-Bridge-Project) with the following:
       * [Traditional Bridge library code](Tutorial-04-03-Add-Traditional-Bridge-Library-Code)
-      * [Traditional Synergy routines](Tutorial-04-04-Add-Traditional-Bridge-Routines)
+      * [Traditional Synergy routines](Tutorial-04-04-Add-Traditional-Bridge-Routines) (i.e., the Synergy routines you'll expose as endpoints via Traditional Bridge)
       * [Dispatcher classes](Tutorial-04-05-Add-Dispatcher-Classes)
       * [A main dispatcher class](Tutorial-04-06-Add-Main-Dispatcher-Class)
       * [A Traditional Bridge host](Tutorial-04-07-Add-Traditional-Bridge-Host)
