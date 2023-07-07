@@ -116,7 +116,7 @@ Once you’ve created a solution from the `harmonydemo` template, you can use co
 
    As the project builds, you will see various messages, including some warnings, such as DBL-W-BIGIDEN warnings (due to a known issue). You can ignore these. The following sample output shows a couple of these warnings, but most have been removed and replaced by ellipses. However, somewhere near the center of the output, you should see a “Build succeeded” message, which indicates that your Harmony Core application is ready to run.
 
-6. Next, move to the Services.Host directory, which contains the project that defines the self-hosting program for the Harmony Core service. From there, start the self-hosting program by using the `dotnet run` command:
+8. Next, move to the Services.Host directory, which contains the project that defines the self-hosting program for the Harmony Core service. From there, start the self-hosting program by using the `dotnet run` command:
 
    ```
    cd Services.Host
@@ -142,13 +142,13 @@ If you read the output from the hosting program, you will notice that it include
 https://localhost:8086
 ```
 
-7. Open a web browser and navigate to that URL.
+9. Open a web browser and navigate to that URL.
 
    You should see the default home page for the Harmony Core demo service. This is simply a static HTML page that contains links to various things exposed by the service:
 
    ![Harmony Core Demo Home Page](images/HomePage.png)
 
-8. Try out some of the links on the page. For example, if you click on the [Single customer](https://localhost:8086/odata/v1/Customers(CustomerNumber=1)) link you should see a response that looks something like this:
+10. Try out some of the links on the page. For example, if you click on the [Single customer](https://localhost:8086/odata/v1/Customers(CustomerNumber=1)) link you should see a response that looks something like this:
 
    ```
    // 20221116154219
@@ -186,7 +186,7 @@ https://localhost:8086
 
 ## Stopping the Web Service Program
 
-9. When you are finished testing, close your browser and stop the server application by switching focus to the command prompt window and pressing Ctrl+c.
+11. When you are finished testing, close your browser and stop the server application by switching focus to the command prompt window and pressing Ctrl+c.
 
 ***
 > Next topic: [Development Environment Tour](Tutorial-01-03-Development-Environment-Tour)
