@@ -21,7 +21,7 @@ In all cases, even when Harmony Core services will be deployed to a Linux system
 
 The following are the basic steps for Harmony Core development and deployment for Linux: 
 
-1. Develop the Harmony Core application using Visual Studio 2022 on a Windows development machine. Note that any existing Harmony Core 3.x projects must be updated to .NET 6, and Windows-specific code (e.g., Windows paths in configuration files) must be removed. See [Upgrading to .NET 6 and Preparing for Linux](#upgrading-from-harmony-core-3x-and-preparing-for-linux-deployment) below.
+1. Develop the Harmony Core application using Visual Studio 2022 on a Windows development machine. Any existing Harmony Core 3.x projects must be updated to .NET 6, and Windows-specific code (e.g., Windows paths in configuration files) must be removed. See [Upgrading to .NET 6 and Preparing for Linux](#upgrading-from-harmony-core-3x-and-preparing-for-linux-deployment) below.
 
 2. To debug and test the application, deploy it to a Linux machine or a WSL 2 system and use Visual Studio’s remote debugging functionality. See [Publishing, Deploying, and Starting Your Service](#publishing-deploying-and-starting-your-service) and [Debugging a Harmony Core Service on Linux](#debugging-a-harmony-core-service-on-linux) below for more information. See [Setting Up a WSL 2 System](#setting-up-a-wsl-2-aystem) below for information on WSL 2. 
 
@@ -35,7 +35,7 @@ The server system (a Linux machine or WSL 2 Linux distribution) must have the fo
 
 * Linux kernel 3.15 or higher 
 
-* Synergy/DE 12 or higher or the version 12 REV11 licensing upgrade package (LUP) to provide Synergy/DE REV11 licensing for the system. See [Synergy/DE Licensing](https://www.synergex.com/docs/icg/2_Licensing.htm) in the Synergy/DE online documentation for more information.
+* Synergy/DE 12 or higher or the version 12 REV11 licensing upgrade package (LUP) to provide Synergy/DE REV11 licensing for the system. See [Synergy/DE Licensing](https://www.synergex.com/docs/icg/2_Licensing.htm) in the Synergy/DE documentation for more information.
 
 ## Upgrading from Harmony Core 3.x and Preparing for Linux Deployment 
 
@@ -54,7 +54,7 @@ To publish and deploy a Harmony Core service to a Linux system and then start it
     ``` 
     set SolutionDir=%CD%\  
     ``` 
-3. <a name="publish-hc-service-step"></a>Move to the directory for the hosting program, and then use the dotnet publish command to publish the project, specifying `--runtime linux-x64` (or `-r linux-x64`) as the target platform. For example, if you opened a Windows command prompt in the solution directory for the demo solution in the previous step, the following moves to the project directory for the hosting program (Services.Host) and publishes to the specified directory: 
+3. <a name="publish-hc-service-step"></a>Move to the directory for the hosting program, and then use the `dotnet publish` command to publish the project, specifying `--runtime linux-x64` (or `-r linux-x64`) as the target platform. For example, if you opened a Windows command prompt in the solution directory for the demo solution in the previous step, the following moves to the project directory for the hosting program (Services.Host) and publishes to the specified directory: 
 
     ```
     cd Services.Host 
@@ -87,9 +87,9 @@ To publish and deploy a Harmony Core service to a Linux system and then start it
 
    Note that you can set an HTTP endpoint for a Harmony Core service, but it will redirect to the HTTPS endpoint. 
 
-6. If you copied the published files to the Linux system, make sure the hosting program (`Services.Host`) and any Traditional Bridge launch script files are marked as executable. With WSL 2, if the files reside on the host system (i.e., not in the WSL 2 environment), you may need to make sure Windows permissions for the file permit access to and execution of the files. 
+6. If you copied the published files to the Linux system, make sure the hosting program (Services.Host) and any Traditional Bridge launch script files are marked as executable. With WSL 2, if the files reside on the host system (i.e., not in the WSL 2 environment), you may need to make sure Windows permissions for the file permit access to and execution of the files. 
 
-7. If your Harmony Core service accesses data files, make sure the service has access to them. For example, if you published the demo service, you can copy all the data files it accesses (`customers.ism/.is1`, `orders.ism/.is1`, etc.) to the directory that contains Services.Host (e.g., `c:\harmonycore\tut1\distribution\linux\debug`, if that is what you specified in [step 3](#publish-hc-service-step)).
+7. If your Harmony Core service accesses data files, make sure the service has access to these files. For example, if you published the demo service, you can copy all the data files it accesses (`customers.ism/.is1`, `orders.ism/.is1`, etc.) to the directory that contains Services.Host (e.g., c:\harmonycore\tut1\distribution\linux\debug, if that is what you specified in [step 3](#publish-hc-service-step)).
 
 8. <a name="start-hc-service-step"></a>If your Linux system has been set up with REV11 licensing (for example, by installing Synergy/DE and running the setsde script as described in [Installing Synergy/DE for licensing on WSL 2](#installing-synergyde-for-licensing-on-wsl-2) below), you should now be able to start and access your Harmony Core service. If you published and deployed the demo service, for example, you can start it by running Services.Host. If Services.Host is in the c:\harmonycore\tut1\distribution\linux\debug directory on the Windows machine, for example, run it from that directory:  
 
@@ -119,15 +119,15 @@ To publish and deploy a Harmony Core service to a Linux system and then start it
 
 ## Debugging a Harmony Core Service on Linux 
 
-To debug, you’ll use Visual Studio’s `Attach to Process` feature as documented in [Remote debugging](https://www.synergex.com/docs/vs/gsChap10Debuggingtraditional.htm#Remote%20debugging) in the Synergy/DE online documentation. The following summarizes the procedure documented in that topic and provides some example steps you can follow if you’ve published the Harmony Core demo service as described in Publishing, deploying, and starting your service above.  
+To debug, you’ll use Visual Studio’s `Attach to Process` feature as documented in [Remote debugging](https://www.synergex.com/docs/vs/gsChap10Debuggingtraditional.htm#Remote%20debugging) in the Synergy/DE documentation. The following summarizes the procedure documented in that topic and provides some example steps you can follow if you’ve published the Harmony Core demo service as described in Publishing, deploying, and starting your service above.  
 
 For more information on debugging with Visual Studio, see Visual Studio documentation, and note that Visual Studio documentation on attaching to processes includes information on features that are not supported for Harmony Core services—features such as attaching to a process running on Azure App Service, attaching to a process running in a Docker container, and reattaching to a process. 
 
-1. Make sure your Windows development machine and the Linux system meet the requirements listed in Remote debugging in the Synergy/DE online documentation. 
+1. Make sure your Windows development machine and the Linux system meet the requirements listed in [Remote debugging](https://www.synergex.com/docs/vs/gsChap10Debuggingtraditional.htm#Remote%20debugging) in the Synergy/DE documentation. 
 
 2. In Visual Studio, open the solution, project, or source file(s), and set breakpoints as needed. 
  
-3. If you are debugging a problem that occurs when the service starts, set the WAIT_FOR_DEBUGGER environment variable on the Linux system. Set it to any value. For example:            ***any positive non-zero value, or any value at all? 
+3. If you are debugging a problem that occurs when the service starts, set the WAIT_FOR_DEBUGGER environment variable on the Linux system. Set it to any value. For example: 
 
     ```
     $ export WAIT_FOR_DEBUGGER=1 
