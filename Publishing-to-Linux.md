@@ -357,7 +357,5 @@ The following are sample steps for installing Synergy/DE on the default Ubuntu W
     1 999    SRUN10  999 20221114 20311112 
     0 999    PSW7     30 20221114 00000000 
     0 999    PSDE     30 20221114 00000000 
-    ``` 
 
 You should now be able to deploy a Harmony Core service to this system. See Publishing, deploying, and starting your service above.  
-
