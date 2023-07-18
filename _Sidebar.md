@@ -72,7 +72,7 @@
   * [Custom File Specs](Custom-File-Specs)
   * [Custom Properties](Custom-Properties)
   * [Customizing Generated Code](Customizing-Generated-Code)
-  * [Deploying on Linux](Publishing-to-Linux)
+  * [Deploying to Linux](Deploying-to-Linux)
   * [Dynamic Call Protocol](Dynamic-Call-Protocol)
   * [Environment Variables](Environment-Variables)
   * [Field Security](Field-Security)
