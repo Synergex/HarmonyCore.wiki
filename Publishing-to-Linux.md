@@ -226,7 +226,7 @@ The following are sample steps for installing Synergy/DE on the default Ubuntu W
 
 1. Open the command prompt for your WSL 2 system. For example, if you installed the default Ubuntu system, click the Windows Start button, type Ubuntu, and select the “Ubuntu on Windows” app. 
 
-2. At the WSL 2 system command prompt, make a temporary folder and move to it. For example: 
+2. <a name="make-temp-folder-step"></a>At the WSL 2 system command prompt, make a temporary folder and move to it. For example: 
 
     ```
     $ cd ~ 
@@ -254,7 +254,7 @@ The following are sample steps for installing Synergy/DE on the default Ubuntu W
     $ ipconfig  
     ```
 
-   You should see information about your PC's network adapters (there may be several). For example, for WSL, look for the adapter named Ethernet adapter vEthernet (WSL)--e.g.,  
+   You should see information about your PC's network adapters (there may be several). For example, for WSL, look for the adapter named Ethernet adapter vEthernet (WSL)—e.g.,  
 
     ```
     Ethernet adapter vEthernet (WSL):  
@@ -265,7 +265,7 @@ The following are sample steps for installing Synergy/DE on the default Ubuntu W
     Default Gateway . . . . . . . . . :  
     ```
 
-  Now use a ping command to verify that you have access to the PC via its DNS name or IP V4 address. If you know the name of the PC you can try using it. For example: 
+     Now use a ping command to verify that you have access to the PC via its DNS name or IP V4 address. If you know the name of the PC you can try using it. For example: 
 
     ```
     $ ping –c3 mypc 
@@ -287,6 +287,7 @@ The following are sample steps for installing Synergy/DE on the default Ubuntu W
     --- 172.25.192.1 ping statistics --- 
     3 packets transmitted, 3 received, 0% packet loss, time 2077ms 
     rtt min/avg/max/mdev = 0.215/0.234/0.248/0.013 ms 
+   ```
 
    Make a note of the DNS name or TCP/IP address, you will need it later when you configure your Synergy license server. 
 
@@ -305,9 +306,9 @@ The following are sample steps for installing Synergy/DE on the default Ubuntu W
     # ./install.sde 
     ```
 
-   We recommend installing Synergy to a version-specific folder such as /synergy/<version>. For example, for version 12.1.1.3278, you could create a /synergy/1211_3278 directory. You will need to manually enter this information during the installation. 
+   We recommend installing Synergy to a version-specific folder such as /synergy/\<version\>. For example, for version 12.1.1.3278, you could create a /synergy/1211_3278 directory. You will need to manually enter this information during the installation. 
 
-8. You can now delete the installation files by deleting the tmp folder you created in **step 2**, and you can exit from the root account: 
+8. You can now delete the installation files by deleting the tmp folder you created in [step 2](#make-temp-folder-step), and you can exit from the root account: 
 
     ```
     # rm –rf tmp
@@ -315,7 +316,7 @@ The following are sample steps for installing Synergy/DE on the default Ubuntu W
     $ 
     ```
 
-9. To use Synergy licensing, you will need to enable the new Synergy/DE environment by executing the setsde script, which is in the synergyde directory. For example, move to the synergyde directory and enter the following: 
+9. To use Synergy licensing, you will need to enable the new Synergy/DE environment by executing the `setsde` script, which is in the synergyde directory. For example, move to the synergyde directory and enter the following: 
 
     ```
     $ ./setsde  
@@ -331,8 +332,8 @@ The following are sample steps for installing Synergy/DE on the default Ubuntu W
  
     ``` 
     For Linux X64 (428) 
-    Forwarding To: 55.5.5.555:5555 with backup COMET:5555
-    Licensee Name: SYNERGEX-comet 
+    Forwarding To: 55.5.5.555:5555 with backup LICSERVER:5555
+    Licensee Name: ORGNAME-LICSERVER 
     Registration String: XXXXXXX-XXXXXXX-XXXXXXX-XXXXXXX-XXX 
     
     Licensed Products: 
@@ -356,6 +357,7 @@ The following are sample steps for installing Synergy/DE on the default Ubuntu W
     1 999    SRUN10  999 20221114 20311112 
     0 999    PSW7     30 20221114 00000000 
     0 999    PSDE     30 20221114 00000000 
+    ``` 
 
 You should now be able to deploy a Harmony Core service to this system. See Publishing, deploying, and starting your service above.  
 
