@@ -14,16 +14,16 @@ In all cases, even when Harmony Core services will be deployed to a Linux system
 * [Publishing, Deploying, and Starting Your Service](#publishing-deploying-and-starting-your-service)
 * [Debugging a Harmony Core Service on Linux](#debugging-a-harmony-core-service-on-linux)
 * [Configuring SSL Certificates](#configuring-ssl-certificates)
-* [Setting Up a WSL 2 System](#setting-up-a-wsl-2-aystem) 
+* [Setting Up a WSL 2 System](#setting-up-a-wsl-2-system) 
  
 
 ## Overview
 
 The following are the basic steps for Harmony Core development and deployment for Linux: 
 
-1. Develop the Harmony Core application using Visual Studio 2022 on a Windows development machine. Any existing Harmony Core 3.x projects must be updated to .NET 6, and Windows-specific code (e.g., Windows paths in configuration files) must be removed. See [Upgrading to .NET 6 and Preparing for Linux Deployment](#upgrading-from-harmony-core-3x-and-preparing-for-linux-deployment)  below.
+1. Develop the Harmony Core application using Visual Studio 2022 on a Windows development machine. Any existing Harmony Core 3.x projects must be updated to .NET 6, and Windows-specific code (e.g., Windows paths in configuration files) must be removed. See [Upgrading from Harmony Core 3.x and Preparing for Linux Deployment](#upgrading-from-harmony-core-3x-and-preparing-for-linux-deployment)  below.
 
-2. To debug and test the application, deploy it to a Linux machine or a WSL 2 system and use Visual Studio’s remote debugging functionality. See [Publishing, Deploying, and Starting Your Service](#publishing-deploying-and-starting-your-service) and [Debugging a Harmony Core Service on Linux](#debugging-a-harmony-core-service-on-linux) below for more information. See [Setting Up a WSL 2 System](#setting-up-a-wsl-2-aystem) below for information on WSL 2. 
+2. To debug and test the application, deploy it to a Linux machine or a WSL 2 system and use Visual Studio’s remote debugging functionality. See [Publishing, Deploying, and Starting Your Service](#publishing-deploying-and-starting-your-service) and [Debugging a Harmony Core Service on Linux](#debugging-a-harmony-core-service-on-linux) below for more information. See [Setting Up a WSL 2 System](#setting-up-a-wsl-2-system) below for information on WSL 2. 
 
 3. When you're finished debugging and testing, deploy the application to the production Linux system. See  [Publishing, Deploying, and Starting Your Service](#publishing-deploying-and-starting-your-service) below. 
 
