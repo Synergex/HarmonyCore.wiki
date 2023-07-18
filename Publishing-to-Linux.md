@@ -133,7 +133,7 @@ For more information on debugging with Visual Studio, see Visual Studio document
     $ export WAIT_FOR_DEBUGGER=1 
     ```
 
-4. On the Linux system, start the Harmony Core service. For example, if you published and deployed the Harmony Core demo service as shown in the example steps in Publishing, deploying, and starting your service above, move to the directory with the published service and run Services.Host: 
+4. On the Linux system, start the Harmony Core service. For example, if you published and deployed the Harmony Core demo service as shown in the example steps in [Publishing, Deploying, and Starting Your Service](#publishing-deploying-and-starting-your-service) above, move to the directory with the published service and run Services.Host: 
 
    ```
     $ cd /mnt/c/harmonycore/tut1/distribution/linux/debug 
@@ -149,8 +149,7 @@ For more information on debugging with Visual Studio, see Visual Studio document
     Now listening on: https://localhost:8086 
     Application started. Press Ctrl+C to shut down. 
     ```
-In Visual Studio, select Debug > Attach to Process. 
- 
+In Visual Studio, select `Debug > Attach to Process`. 
 
 5. In the “Attach to Process” dialog, select the connection type and then the connection target (the Linux system the service is running on). For the `Connection type` field, select one of the following: 
 
@@ -177,7 +176,7 @@ SSL certificates are required for Harmony Core services. This is because the def
 
 With .NET 6 development on Windows, the .NET SDK enables you to create a self-signed developer certificate and register that certificate as trusted for the development system. When developing a Harmony Core service for Linux, you must create and trust a self-signed certificate, and you must configure the Harmony Core service (which is an ASP.NET application) to use the certificate: 
 
-1. On the Windows host machine, create a self-signed certificate. For example, you can use the dotnet dev-certs command at a Windows PowerShell prompt: 
+1. On the Windows host machine, create a self-signed certificate. For example, you can use the `dotnet dev-certs` command at a Windows PowerShell prompt: 
 
     ```
     dotnet dev-certs https -ep $env:USERPROFILE\.aspnet\https\Services.Host.pfx -p pswdformycert  
@@ -199,7 +198,7 @@ For testing and debugging, you can deploy test builds to a WSL 2 system. Remote 
 
 ### Installing a WSL 2 Linux system
 
-To use WSL 2 for Harmony Core, the windows machine that will host WSL 2 must meet WSL 2 system requirements. It must have either Windows 11 or Windows 10 version 1903, Build 18362 or later, and Hyper-V must be enabled.  
+To use WSL 2 for Harmony Core, the windows machine that will host WSL 2 must meet WSL 2 system requirements (see WSL 2 documentation). It must have either Windows 11 or Windows 10 version 1903, Build 18362 or later, and Hyper-V must be enabled.  
 
 For information on setting up WSL 2, see Microsoft documentation (e.g., [Install Linux on Windows with WSL](https://learn.microsoft.com/en-us/windows/wsl/install)). It takes just a few steps to install the default Ubuntu distribution:  
 
@@ -255,7 +254,7 @@ The following are sample steps for installing Synergy/DE on the default Ubuntu W
     $ ipconfig  
     ```
 
-   You should see information about your PC's network adapters (there may be several). For example, for WSL, look for the adapter named Ethernet adapter vEthernet (WSL)--e.g., ***Is this step complete, correct? 
+   You should see information about your PC's network adapters (there may be several). For example, for WSL, look for the adapter named Ethernet adapter vEthernet (WSL)--e.g.,  
 
     ```
     Ethernet adapter vEthernet (WSL):  
