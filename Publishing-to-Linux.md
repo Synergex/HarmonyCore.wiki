@@ -67,7 +67,7 @@ To publish and deploy a Harmony Core service to a Linux system and then start it
 
 4. Once your Harmony Core application has been published, you can either copy the files created by the publish to a folder on the Linux system, or if you are using a WSL 2 system, you can instruct the WSL 2 system to access the published application on the Windows system (see [step 8](#start-hc-service-step) below for an example). 
 
-5. Set up SSL certificates for the application (see [Configuring SSL certificates](#configuring-ssl-certificates) below), and configure any environment variables the application might need, such as environment variables for the SSL certificate and ports the service will listen on, which can be set with these environment variables: 
+5. Set up SSL certificates for the application (see  [Configuring SSL certificates](#configuring-ssl-certificates)  below), and configure any environment variables the application might need, such as environment variables for the SSL certificate and ports the service will listen on, which can be set with these environment variables: 
 
    * ASPNETCORE_Kestrel__Certificates__Default__Path 
    * ASPNETCORE_Kestrel__Certificates__Default__Password  
@@ -89,9 +89,9 @@ To publish and deploy a Harmony Core service to a Linux system and then start it
 
 6. If you copied the published files to the Linux system, make sure the hosting program (Services.Host) and any Traditional Bridge launch script files are marked as executable. With WSL 2, if the files reside on the host system (i.e., not in the WSL 2 environment), you may need to make sure Windows permissions for the file permit access to and execution of the files. 
 
-7. If your Harmony Core service accesses data files, make sure the service has access to these files. For example, if you published the demo service, you could copy all the data files it accesses (`customers.ism/.is1`, `orders.ism/.is1`, etc.) to the directory that contains Services.Host (e.g., c:\harmonycore\tut1\distribution\linux\debug, if that is what you specified in [step 3](#publish-hc-service-step)).
+7. If your Harmony Core service accesses data files, make sure the service has access to these files. For example, if you published the demo service, you could copy all the data files it accesses (`customers.ism/.is1`, `orders.ism/.is1`, etc.) to the directory that contains Services.Host (e.g., c:\harmonycore\tut1\distribution\linux\debug, if that is what you specified in [step 3](#publish-hc-service-step)  above).
 
-8. <a name="start-hc-service-step"></a>If your Linux system has been set up with REV11 licensing (for example, by installing Synergy/DE and running the setsde script as described in [Installing Synergy/DE for licensing on WSL 2](#installing-synergyde-for-licensing-on-wsl-2) below), you should now be able to start and access your Harmony Core service. If you published and deployed the demo service, for example, you can start it by running Services.Host. If Services.Host is in the c:\harmonycore\tut1\distribution\linux\debug directory on the Windows machine, for example, run it from that directory:  
+8. <a name="start-hc-service-step"></a>If your Linux system has been set up with REV11 licensing (for example, by installing Synergy/DE and running the setsde script as described in  [Installing Synergy/DE for Licensing on WSL 2](#installing-synergyde-for-licensing-on-wsl-2)  below), you should now be able to start and access your Harmony Core service. If you published and deployed the demo service, for example, you can start it by running Services.Host. If Services.Host is in the c:\harmonycore\tut1\distribution\linux\debug directory on the Windows machine, for example, run it from that directory:  
 
     ```
     $ cd /mnt/c/harmonycore/tut1/distribution/linux/debug 
@@ -196,7 +196,7 @@ With .NET 6 development on Windows, the .NET SDK enables you to create a self-si
 
 For testing and debugging, you can deploy test builds to a WSL 2 system. Remote debugging is supported for Harmony Core services running on remote Linux systems, including WSL 2 systems (see [Debugging a Harmony Core Service on Linux](#debugging-a-harmony-core-service-on-linux) above). 
 
-### Installing a WSL 2 Linux system
+### Installing a WSL 2 Linux System
 
 To use WSL 2 for Harmony Core, the windows machine that will host WSL 2 must meet WSL 2 system requirements (see WSL 2 documentation). It must have either Windows 11 or Windows 10 version 1903, Build 18362 or later, and Hyper-V must be enabled.  
 
@@ -216,9 +216,9 @@ For information on setting up WSL 2, see Microsoft documentation (e.g., [Install
 
 You should now have a working Ubuntu Linux system, which you can access from the Windows Start menu. For example, if you installed the default Ubuntu distribution, click the Windows Start button, type `Ubuntu`, and select the `Ubuntu on Windows` app. 
 
-Note that before you can run a Harmony Core service on the system, you must establish Synergy/DE REV11 licensing for the system by installing either Synergy/DE 12 or higher or the version 12 REV11 licensing upgrade package (LUP). See the next section, [Installing Synergy/DE for licensing on WSL 2](#installing-synergyde-for-licensing-on-wsl-2), for more information and for example steps for installing Synergy/DE. For information on licensing, see [Synergy/DE Licensing](https://www.synergex.com/docs/icg/2_Licensing.htm) in the Synergy/DE documentation. 
+Note that before you can run a Harmony Core service on the system, you must establish Synergy/DE REV11 licensing for the system by installing either Synergy/DE 12 or higher or the version 12 REV11 licensing upgrade package (LUP). See the next section, [Installing Synergy/DE for Licensing on WSL 2](#installing-synergyde-for-licensing-on-wsl-2), for more information and for example steps for installing Synergy/DE. For information on licensing, see [Synergy/DE Licensing](https://www.synergex.com/docs/icg/2_Licensing.htm) in the Synergy/DE documentation. 
 
-### Installing Synergy/DE for licensing on WSL 2
+### Installing Synergy/DE for Licensing on WSL 2
 
 Before you can run a Harmony Core service on a Linux system, you must set up REV11 licensing for the system. You can do this by either installing Synergy/DE 12 or higher or installing the version 12 REV11 licensing upgrade package (LUP).  
 
