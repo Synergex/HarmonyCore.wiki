@@ -21,11 +21,11 @@ In all cases, even when Harmony Core services will be deployed to a Linux system
 
 The following are the basic steps for Harmony Core development and deployment for Linux: 
 
-1. Develop the Harmony Core application using Visual Studio 2022 on a Windows development machine. Any existing Harmony Core 3.x projects must be updated to .NET 6, and Windows-specific code (e.g., Windows paths in configuration files) must be removed. See [Upgrading from Harmony Core 3.x and Preparing for Linux Deployment](#upgrading-from-harmony-core-3x-and-preparing-for-linux-deployment)  below.
+1. Develop the Harmony Core application using Visual Studio 2022 on a Windows development machine. Any existing Harmony Core 3.x projects must be updated to .NET 6, and Windows-specific code (e.g., Windows paths in configuration files) must be removed. See [Upgrading from Harmony Core 3.x and Preparing for Linux Deployment](#upgrading-from-harmony-core-3x-and-preparing-for-linux-deployment)  below.
 
-2. To debug and test the application, deploy it to a Linux machine or a WSL 2 system and use Visual Studio’s remote debugging functionality. See [Publishing, Deploying, and Starting Your Service](#publishing-deploying-and-starting-your-service) and [Debugging a Harmony Core Service on Linux](#debugging-a-harmony-core-service-on-linux) below for more information. See [Setting Up a WSL 2 System](#setting-up-a-wsl-2-system) below for information on WSL 2. 
+2. To debug and test the application, deploy it to a Linux machine or a WSL 2 system and use Visual Studio’s remote debugging functionality. See [Publishing, Deploying, and Starting Your Service](#publishing-deploying-and-starting-your-service)  and [Debugging a Harmony Core Service on Linux](#debugging-a-harmony-core-service-on-linux) below for more information. See [Setting Up a WSL 2 System](#setting-up-a-wsl-2-system) below for information on WSL 2. 
 
-3. When you're finished debugging and testing, deploy the application to the production Linux system. See  [Publishing, Deploying, and Starting Your Service](#publishing-deploying-and-starting-your-service) below. 
+3. When you're finished debugging and testing, deploy the application to the production Linux system. See  [Publishing, Deploying, and Starting Your Service](#publishing-deploying-and-starting-your-service)  below. 
 
 ## Requirements  
 
@@ -216,7 +216,7 @@ For information on setting up WSL 2, see Microsoft documentation (e.g., [Install
 
 You should now have a working Ubuntu Linux system, which you can access from the Windows Start menu. For example, if you installed the default Ubuntu distribution, click the Windows Start button, type `Ubuntu`, and select the `Ubuntu on Windows` app. 
 
-Note that before you can run a Harmony Core service on the system, you must establish Synergy/DE REV11 licensing for the system by installing either Synergy/DE 12 or higher or the version 12 REV11 licensing upgrade package (LUP). See the next section, [Installing Synergy/DE for licensing on WSL 2](#installing-synergyde-for-licensing-on-wsl-2), for more information and for example steps for installing Synergy/DE. For information on licensing, see [Synergy/DE Licensing](https://www.synergex.com/docs/icg/2_Licensing.htm) in the Synergy/DE online documentation. 
+Note that before you can run a Harmony Core service on the system, you must establish Synergy/DE REV11 licensing for the system by installing either Synergy/DE 12 or higher or the version 12 REV11 licensing upgrade package (LUP). See the next section, [Installing Synergy/DE for licensing on WSL 2](#installing-synergyde-for-licensing-on-wsl-2), for more information and for example steps for installing Synergy/DE. For information on licensing, see [Synergy/DE Licensing](https://www.synergex.com/docs/icg/2_Licensing.htm) in the Synergy/DE documentation. 
 
 ### Installing Synergy/DE for licensing on WSL 2
 
