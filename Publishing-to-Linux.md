@@ -8,13 +8,13 @@ In all cases, even when Harmony Core services will be deployed to a Linux system
 
 ## Contents
 
-  [Overview](#overview)
-  [Requirements](#requirements)
-  [Upgrading from Harmony Core 3.x and Preparing for Linux Deployment](#upgrading-from-harmony-core-3x-and-preparing-for-linux-deployment)
-  [Publishing, deploying, and Starting Your Service](#publishing-deploying-and-starting-your-service)
-  [Debugging a Harmony Core Service on Linux](#debugging-a-harmony-core-service-on-linux)
-  [Using Self-Signed SSL Certificates](#using-self-signed-ssl-certificates)
-  [Setting Up a WSL 2 System](#setting-up-a-wsl-2-aystem) 
+* [Overview](#overview)
+* [Requirements](#requirements)
+* [Upgrading from Harmony Core 3.x and Preparing for Linux Deployment](#upgrading-from-harmony-core-3x-and-preparing-for-linux-deployment)
+* [Publishing, deploying, and Starting Your Service](#publishing-deploying-and-starting-your-service)
+* [Debugging a Harmony Core Service on Linux](#debugging-a-harmony-core-service-on-linux)
+* [Using Self-Signed SSL Certificates](#using-self-signed-ssl-certificates)
+* [Setting Up a WSL 2 System](#setting-up-a-wsl-2-aystem) 
  
 
 ## Overview
