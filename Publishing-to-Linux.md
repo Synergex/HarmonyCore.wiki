@@ -11,9 +11,9 @@ In all cases, even when Harmony Core services will be deployed to a Linux system
 * [Overview](#overview)
 * [Requirements](#requirements)
 * [Upgrading from Harmony Core 3.x and Preparing for Linux Deployment](#upgrading-from-harmony-core-3x-and-preparing-for-linux-deployment)
-* [Publishing, deploying, and Starting Your Service](#publishing-deploying-and-starting-your-service)
+* [Publishing, Deploying, and Starting Your Service](#publishing-deploying-and-starting-your-service)
 * [Debugging a Harmony Core Service on Linux](#debugging-a-harmony-core-service-on-linux)
-* [Using Self-Signed SSL Certificates](#using-self-signed-ssl-certificates)
+* [Configuring SSL Certificates](#configuring-ssl-certificates)
 * [Setting Up a WSL 2 System](#setting-up-a-wsl-2-aystem) 
  
 
@@ -21,7 +21,7 @@ In all cases, even when Harmony Core services will be deployed to a Linux system
 
 The following are the basic steps for Harmony Core development and deployment for Linux: 
 
-1. Develop the Harmony Core application using Visual Studio 2022 on a Windows development machine. Any existing Harmony Core 3.x projects must be updated to .NET 6, and Windows-specific code (e.g., Windows paths in configuration files) must be removed. See [Upgrading to .NET 6 and Preparing for Linux](#upgrading-from-harmony-core-3x-and-preparing-for-linux-deployment) below.
+1. Develop the Harmony Core application using Visual Studio 2022 on a Windows development machine. Any existing Harmony Core 3.x projects must be updated to .NET 6, and Windows-specific code (e.g., Windows paths in configuration files) must be removed. See [Upgrading to .NET 6 and Preparing for Linux Deployment](#upgrading-from-harmony-core-3x-and-preparing-for-linux-deployment)  below.
 
 2. To debug and test the application, deploy it to a Linux machine or a WSL 2 system and use Visual Studio’s remote debugging functionality. See [Publishing, Deploying, and Starting Your Service](#publishing-deploying-and-starting-your-service) and [Debugging a Harmony Core Service on Linux](#debugging-a-harmony-core-service-on-linux) below for more information. See [Setting Up a WSL 2 System](#setting-up-a-wsl-2-aystem) below for information on WSL 2. 
 
@@ -89,7 +89,7 @@ To publish and deploy a Harmony Core service to a Linux system and then start it
 
 6. If you copied the published files to the Linux system, make sure the hosting program (Services.Host) and any Traditional Bridge launch script files are marked as executable. With WSL 2, if the files reside on the host system (i.e., not in the WSL 2 environment), you may need to make sure Windows permissions for the file permit access to and execution of the files. 
 
-7. If your Harmony Core service accesses data files, make sure the service has access to these files. For example, if you published the demo service, you can copy all the data files it accesses (`customers.ism/.is1`, `orders.ism/.is1`, etc.) to the directory that contains Services.Host (e.g., c:\harmonycore\tut1\distribution\linux\debug, if that is what you specified in [step 3](#publish-hc-service-step)).
+7. If your Harmony Core service accesses data files, make sure the service has access to these files. For example, if you published the demo service, you could copy all the data files it accesses (`customers.ism/.is1`, `orders.ism/.is1`, etc.) to the directory that contains Services.Host (e.g., c:\harmonycore\tut1\distribution\linux\debug, if that is what you specified in [step 3](#publish-hc-service-step)).
 
 8. <a name="start-hc-service-step"></a>If your Linux system has been set up with REV11 licensing (for example, by installing Synergy/DE and running the setsde script as described in [Installing Synergy/DE for licensing on WSL 2](#installing-synergyde-for-licensing-on-wsl-2) below), you should now be able to start and access your Harmony Core service. If you published and deployed the demo service, for example, you can start it by running Services.Host. If Services.Host is in the c:\harmonycore\tut1\distribution\linux\debug directory on the Windows machine, for example, run it from that directory:  
 
