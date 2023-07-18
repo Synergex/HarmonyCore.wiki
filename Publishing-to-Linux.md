@@ -21,7 +21,7 @@ In all cases, even when Harmony Core services will be deployed to a Linux system
 
 The following are the basic steps for Harmony Core development and deployment for Linux: 
 
-1. Develop the Harmony Core application using Visual Studio 2022 on a Windows development machine. Any existing Harmony Core 3.x projects must be updated to .NET 6, and Windows-specific code (e.g., Windows paths in configuration files) must be removed. See [Upgrading from Harmony Core 3.x and Preparing for Linux Deployment](#upgrading-from-harmony-core-3x-and-preparing-for-linux-deployment)  below.
+1. Develop the Harmony Core application using Visual Studio 2022 on a Windows development machine. Any existing Harmony Core 3.x projects must be updated to .NET 6, and Windows-specific code (e.g., Windows paths in configuration files) must be removed. See  [Upgrading from Harmony Core 3.x and Preparing for Linux Deployment](#upgrading-from-harmony-core-3x-and-preparing-for-linux-deployment)  below.
 
 2. To debug and test the application, deploy it to a Linux machine or a WSL 2 system and use Visual Studio’s remote debugging functionality. See [Publishing, Deploying, and Starting Your Service](#publishing-deploying-and-starting-your-service)  and [Debugging a Harmony Core Service on Linux](#debugging-a-harmony-core-service-on-linux) below for more information. See [Setting Up a WSL 2 System](#setting-up-a-wsl-2-system) below for information on WSL 2. 
 
@@ -67,14 +67,14 @@ To publish and deploy a Harmony Core service to a Linux system and then start it
 
 4. Once your Harmony Core application has been published, you can either copy the files created by the publish to a folder on the Linux system, or if you are using a WSL 2 system, you can instruct the WSL 2 system to access the published application on the Windows system (see [step 8](#start-hc-service-step) below for an example). 
 
-5. Set up SSL certificates for the application (see  [Configuring SSL certificates](#configuring-ssl-certificates)  below), and configure any environment variables the application might need, such as environment variables for the SSL certificate and ports the service will listen on, which can be set with these environment variables: 
+5. Set up SSL certificates for the application (see  [Configuring SSL certificates](#configuring-ssl-certificates)   below), and configure any environment variables the application might need, such as environment variables for the SSL certificate and ports the service will listen on, which can be set with these environment variables: 
 
    * ASPNETCORE_Kestrel__Certificates__Default__Path 
    * ASPNETCORE_Kestrel__Certificates__Default__Password  
    * ASPNETCORE_URLS 
    * ASPNETCORE_HTTPS_PORT 
 
-   For example, for the demo service published in [step 3](#publish-hc-service-step), you could create a "setup" file like this: 
+   For example, for the demo service published in [step 3](#publish-hc-service-step)  you could create a "setup" file like this: 
 
     ```
     $ cd ~ 
@@ -222,7 +222,7 @@ Note that before you can run a Harmony Core service on the system, you must esta
 
 Before you can run a Harmony Core service on a Linux system, you must set up REV11 licensing for the system. You can do this by either installing Synergy/DE 12 or higher or installing the version 12 REV11 licensing upgrade package (LUP).  
 
-The following are sample steps for installing Synergy/DE on the default Ubuntu WSL 2 system. For complete Synergy/DE installation information, see the Unix installation instructions for Synergy/DE, which are available at https://www.synergex.com/docs/index.htm#install/Title_install.htm.  
+The following are sample steps for installing Synergy/DE on the default Ubuntu WSL 2 system. For complete Synergy/DE installation information, see the Unix installation instructions for Synergy/DE, which are available at https://www.synergex.com/docs/install/Title_install.htm.  
 
 1. Open the command prompt for your WSL 2 system. For example, if you installed the default Ubuntu system, click the Windows Start button, type Ubuntu, and select the “Ubuntu on Windows” app. 
 
