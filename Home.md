@@ -1,4 +1,4 @@
-![Harmony Core Logo](images/logo.png)
+![Harmony Core Logo](images/Harmony-Core-Logo-Horizontal-Color_whitebackground.jpg)
 
 Harmony Core is an open-source framework designed to help Synergy developers build RESTful web services that expose Synergy data and business logic using [OData](http://www.odata.org) and [ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/) with minimal effort.
 
