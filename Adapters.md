@@ -1,4 +1,4 @@
-![Harmony Core Logo](images/logo.png)
+![Harmony Core Logo](images/Harmony-Core-Logo-Horizontal-Color_whitebackground.jpg)
 
 ## What Are Adapters?
 Adapters are an OData controller dispatching mechanism that allows users to specify complex query strings with filters and field selections. Unlike normal OData controllers, adapters don't make use of the EF Core provider. Instead, adapters are backed by your custom code. Adapters transform the conditions specified in the OData query into a data structure that is similar to one that might be currently used when implementing search operations within your Synergy applications. Adapters currently have support for filters based on equality, range, in set, and parameters.

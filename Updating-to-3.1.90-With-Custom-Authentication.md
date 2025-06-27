@@ -1,4 +1,4 @@
-![Harmony Core Logo](images/logo.png)
+![Harmony Core Logo](images/Harmony-Core-Logo-Horizontal-Color_whitebackground.jpg)
 
 # Updating to 3.1.90 With Custom Authentication
 

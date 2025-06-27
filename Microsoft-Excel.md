@@ -1,4 +1,4 @@
-![Harmony Core Logo](images/logo.png)
+![Harmony Core Logo](images/Harmony-Core-Logo-Horizontal-Color_whitebackground.jpg)
 
 # Microsoft Excel and OData Services
 

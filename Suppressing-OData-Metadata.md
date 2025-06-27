@@ -1,4 +1,4 @@
-![Harmony Core Logo](images/logo.png)
+![Harmony Core Logo](images/Harmony-Core-Logo-Horizontal-Color_whitebackground.jpg)
 
 > **NOTE:** This feature appears to be broken right now, and it's not us! We are investigating possible changes in the OData libraries.
 
