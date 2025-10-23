@@ -75,7 +75,7 @@ Using the CLI tool, you can:
 
 - **Enable OData support** and generate related code (models, controllers, service files). See [Enabling OData Support](Tutorial-02-03-Enabling-OData-Support) for more information.
 
-- **Generate and manage sample data.** See [Generating Harmony Core Sample Data](Tutorial-02-04-Configuring-Self-Hosting#Generating Harmony Core Sample Data) for more information. 
+- **Generate and manage sample data.** See [Generating Harmony Core Sample Data](Tutorial-02-04-Configuring-Self-Hosting#Generating-Harmon-Core-Sample-Data) for more information. 
 
 - **Add OData endpoints with query and relation expansion support.** See [Entity Collection Endpoints](Tutorial-02-05-Entity-Collection-Endpoints), [Single Entity Endpoints](Tutorial-02-07-Single-Entity-Endpoints), [OData Query Support](Tutorial-02-08-OData-Query-Support), [Alternate Key Endpoints](Tutorial-02-09-Alternate-Key-Endpoints), and [Expanding Relations](Tutorial-02-11-Expanding-Relations).
 
@@ -97,4 +97,4 @@ When you select an option that results in a new file being generated in the Harm
 
 3. Browse to the new files and add it.
 
-For an example, see [Adding the Code to the Visual Studio Projects](Tutorial-02-03-Enabling-OData-Support#Adding the Code to the Visual Studio Projects).
+For an example, see [Adding the Code to the Visual Studio Projects](Tutorial-02-03-Enabling-OData-Support#Adding-the-Code-to-the-Visual-Studio-Projects).
