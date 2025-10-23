@@ -73,9 +73,9 @@ The CLI tool GUI has the following tabbed screens:
 
 Using the CLI tool, you can:
 
-- **Enable OData support** and generate related code (models, controllers, service files). See [[Enabling OData Support]] for more information.
+- **Enable OData support** and generate related code (models, controllers, service files). See [Enabling OData Support](Tutorial-02-03-Enabling-OData-Support) for more information.
 
-- **Generate and manage sample data.** See [[Generating Harmony Core Sample Data]] for more information. 
+- **Generate and manage sample data.** See [[Tutorial-02-04-Configuring-Self-Hosting#Generating Harmony Core Sample Data]] for more information. 
 
 - **Add OData endpoints with query and relation expansion support.** See [[Entity Collection Endpoints]], [[Single Entity Endpoints]], [[OData Query Support]], [[Alternate Key Endpoints]], and [[Expanding Relations]].
 
