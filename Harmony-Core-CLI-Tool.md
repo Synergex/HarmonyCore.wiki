@@ -75,17 +75,17 @@ Using the CLI tool, you can:
 
 - **Enable OData support** and generate related code (models, controllers, service files). See [Enabling OData Support](Tutorial-02-03-Enabling-OData-Support) for more information.
 
-- **Generate and manage sample data.** See [[Tutorial-02-04-Configuring-Self-Hosting#Generating Harmony Core Sample Data]] for more information. 
+- **Generate and manage sample data.** See [Generating Harmony Core Sample Data](Tutorial-02-04-Configuring-Self-Hosting#Generating Harmony Core Sample Data) for more information. 
 
-- **Add OData endpoints with query and relation expansion support.** See [[Entity Collection Endpoints]], [[Single Entity Endpoints]], [[OData Query Support]], [[Alternate Key Endpoints]], and [[Expanding Relations]].
+- **Add OData endpoints with query and relation expansion support.** See [Entity Collection Endpoints](Tutorial-02-05-Entity-Collection-Endpoints), [Single Entity Endpoints](Tutorial-02-07-Single-Entity-Endpoints), [OData Query Support](Tutorial-02-08-OData-Query-Support), [Alternate Key Endpoints](Tutorial-02-09-Alternate-Key-Endpoints), and [Expanding Relations](Tutorial-02-11-Expanding-Relations).
 
-- **Generate Postman tests.** See [[Generating and Using Postman Tests]].
+- **Generate Postman tests.** See [Generating and Using Postman Tests](Tutorial-02-12-Postman-Tests).
 
-- **Add CRUD endpoint support** (Create, Upsert, Patch, Delete). See [[Adding a Primary Key Factory]], [[Adding Create Endpoints]], [[Adding Upsert Endpoints]], [[Adding Patch Endpoints]], and [[Adding Delete Endpoints]].
+- **Add CRUD endpoint support** (Create, Upsert, Patch, Delete). See [Adding a Primary Key Factory](Tutorial-02-14-Primary-Key-Factory-Class), [Adding Create Endpoints](Tutorial-02-15-Adding-Create-Endpoints), [Adding Upsert Endpoints](Tutorial-02-16-Adding-Upsert-Endpoints), [Adding Patch Endpoints](Tutorial-02-17-Adding-Patch-Endpoints), and [Adding Delete Endpoints](Tutorial-02-18-Adding-Delete-Endpoints).
 
-- **Implement authentication**. See [[Tutorial 3: Authentication via Custom Code]].
+- **Implement authentication**. See [Tutorial 3: Authentication via Custom Code](Tutorial-03-01-Authentication-via-Custom-Code).
 
-- **Add a Traditional Bridge project**. See [[Tutorial 4: Implementing Traditional Bridge]].
+- **Add a Traditional Bridge project**. See [Tutorial 4: Implementing Traditional Bridge](Tutorial-04-01-Implementing-Traditional-Bridge).
 
 ## Note: Adding New Generated Files
 
@@ -97,4 +97,4 @@ When you select an option that results in a new file being generated in the Harm
 
 3. Browse to the new files and add it.
 
-For an example, see [[Adding the Code to the Visual Studio Projects]].
+For an example, see [Adding the Code to the Visual Studio Projects](Tutorial-02-03-Enabling-OData-Support#Adding the Code to the Visual Studio Projects).
