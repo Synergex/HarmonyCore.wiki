@@ -50,8 +50,8 @@
 
 * [Tutorial 5: Unit Testing Generated OData Services](Tutorial-05-01-Unit-Testing-Generated-OData-Services)
 
-* Harmony Core Code Generator
-  * [Introduction](Harmony-Core-Code-Generator)
+* Harmony Core CLI Tool
+  * [Introduction](Harmony-Core-CLI-Tool)
   * [Starting from scratch](Starting-From-Scratch)
   * [Migrating from regen.bat](Migrating-From-REGEN.BAT)
 
