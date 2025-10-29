@@ -2,14 +2,12 @@
 
 # Introduction to the Harmony Core CLI Tool
 
-The Harmony Core CLI tool is a utility for managing, extending, and regenerating Harmony Core solutions. It is a replacement for regen.bat and includes a graphical interface that provides click-driven access to common Harmony Core tasks, such as:
+The Harmony Core CLI Tool is a utility for managing, extending, and regenerating Harmony Core solutions. It is a replacement for regen.bat and includes a graphical interface that provides click-driven access to common Harmony Core tasks, such as:
 
 - Configuring code generation options  
 - Regenerating Harmony Core components  
 - Managing OData settings and authentication  
 - Adding Traditional Bridge projects  
-
-The CLI tool runs on Windows where .NET 8 is available.
 
 ---
 
@@ -20,14 +18,14 @@ The CLI tool runs on Windows where .NET 8 is available.
   ```
   dotnet --version
   ```
-- A Harmony Core solution. The CLI tool can be run only in the solution directory for a Harmony Core solution.
+- A Harmony Core solution. The CLI Tool can be run only in the solution directory for a Harmony Core solution.
 ## Installing and Updating
 
-To see if the CLI tool is installed, enter the following command at a terminal prompt:
+To see if the CLI Tool is installed, enter the following command at a terminal prompt:
 ```
 dotnet tool list -g
 ```
-To install the CLI tool, enter:
+To install the CLI Tool, enter:
 ```
 dotnet tool install -g Harmony.Core.CliTool
 ```
@@ -43,11 +41,11 @@ Open a terminal and navigate to a directory containing a Harmony Core solution f
 harmonycore gui
 ```
 
-After a brief “Loading Solution” message, the Harmony Core CLI tool GUI opens with a menu and five tabs: Solution, OData, Structures, Traditional Bridge, and Interfaces.
+After a brief “Loading Solution” message, the Harmony Core CLI Tool GUI opens with a menu and five tabs: Solution, OData, Structures, Traditional Bridge, and Interfaces.
 
 ## Menus and Screens
 
-The CLI tool GUI has the following menus:
+The CLI Tool GUI has the following menus:
 
 - **File** — Save the current customization file, import regen.bat settings, or validate configuration scripts.
 
@@ -57,7 +55,7 @@ The CLI tool GUI has the following menus:
 
 - **Features** — Add Traditional Bridge projects, Synergy Method Catalogs (SMCs), or unit tests.
 
-The CLI tool GUI has the following tabbed screens:
+The CLI Tool GUI has the following tabbed screens:
 
 - **Solution** — Solution-level settings such as folder locations and namespaces.
 
@@ -71,7 +69,7 @@ The CLI tool GUI has the following tabbed screens:
 
 ## What You Can Do with the CLI Tool
 
-Using the CLI tool, you can:
+Using the CLI Tool, you can:
 
 - **Enable OData support** and generate related code (models, controllers, service files). See [Enabling OData Support](Tutorial-02-03-Enabling-OData-Support) for more information.
 
@@ -87,14 +85,4 @@ Using the CLI tool, you can:
 
 - **Add a Traditional Bridge project**. See [Tutorial 4: Implementing Traditional Bridge](Tutorial-04-01-Implementing-Traditional-Bridge).
 
-## Note: Adding New Generated Files
 
-When you select an option that results in a new file being generated in the Harmony Core solution, it will not be automatically added to your Visual Studio project. You must manually add it to the project:
-
-1. In Visual Studio, right-click the project that the new file was added for.
-
-2. Select Add > Existing Item.
-
-3. Browse to the new files and add it.
-
-For an example, see [Adding the Code to the Visual Studio Projects](Tutorial-02-03-Enabling-OData-Support#Adding-the-Code-to-the-Visual-Studio-Projects).
