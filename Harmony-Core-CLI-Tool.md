@@ -13,8 +13,7 @@ The Harmony Core CLI Tool is a utility for managing, extending, and regenerating
 
 ## System Requirements
 
-- Windows 11 or higher
-- [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0). Verify by running:
+- [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) - Verify by running:
   ```
   dotnet --version
   ```
