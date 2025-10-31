@@ -38,7 +38,7 @@ Once the CLI Tool GUI opens:
 
 1. Select File > Import from the menu.
 
-![Select File > Import](images/SelectImport.png)
+![Import Command](images/SelectingImport.png)
 
 2. The CLI Tool will import settings from your `regen.bat` (or `regen_config.bat`) and related files--e.g., the Repository project, `userDefinedTokens.tkn` (if present), etc.
 
