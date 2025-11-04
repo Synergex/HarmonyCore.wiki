@@ -6,9 +6,11 @@ For Harmony Core development, you will need the following components installed o
 
 * [Visual Studio](https://visualstudio.microsoft.com/downloads) 2022 or later with at least the ".NET desktop development" and "ASP.NET and web development" workloads installed and all updates applied.
 
-* [.NET SDK](https://dotnet.microsoft.com/en-us/download/dotnet/6.0) 6.0.
+* [.NET SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) 8.0.
+
   * To determine which version of the .NET SDK is on your machine, enter the following at a Windows command prompt:
-    ```
+
+    ``` cmd
     dotnet --version
     ```
 
@@ -20,17 +22,20 @@ For Harmony Core development, you will need the following components installed o
   * We recommend using the very latest version of all Synergy products at all times.
 
 * [CodeGen](https://github.com/Synergex/CodeGen/releases)
+
   * Always use the latest version of CodeGen for Harmony Core development.
   * See the [CodeGen documentation](http://codegen.synergex.com) for information on installing and updating CodeGen. 
   * To determine which version of CodeGen is on your machine, enter the following at a Windows command prompt:
-    ```
+
+    ``` cmd
     codegen -checkversion
     ```
 
 * [Harmony Core Solution Templates](Solution-Templates#installing-the-templates)
   * Templates to help you get up and running quickly within a recommended pre-configured development environment.
   * Ensure you have the latest templates installed by running this command:
-    ```
+
+    ``` cmd
     dotnet new install Harmony.Core.ProjectTemplates
     ```
 
@@ -40,17 +45,20 @@ For Harmony Core development, you will need the following components installed o
     * Updates CodeGen templates to match your Harmony Core version.
     * Updates your [TraditionalBridge](Traditional-Bridge) library code, if present.
   * To find out if you have the tool installed, use this command and look for harmony.core.clitool:
-    ```
+
+    ``` cmd
     dotnet tool list -g
     ```
 
   * If you don't have the tool installed, download and install it with this command:
-    ```
+
+    ``` cmd
     dotnet tool install -g Harmony.Core.CliTool 
     ```
 
   * If you do have the tool installed, check for and install any updated version with this command:
-    ```
+
+    ``` cmd
     dotnet tool update -g Harmony.Core.CliTool
     ```
 
@@ -76,13 +84,9 @@ The following tools are also recommended, but not required:
 
 ### Browser JSON Formatting Tools
 
-* Google Chrome
+* Google Chrome or Microsoft Edge
   * An extension that formats and color-codes JSON data viewed in Chrome
-    * [JSON Viewer](https://chrome.google.com/webstore/detail/json-viewer/gbmdgpbipfallnflgajpaliibnhdgobh)
-
-* Microsoft Edge (new Chromium Based version, aka "Edgeium")
-  * An extension that formats and color-codes JSON data viewed in Microsoft Edge
-    * [JSON Beauty Formatter](https://microsoftedge.microsoft.com/addons/detail/gnkhollmadkeccnogckigfedoomffpjd)
+    * [JSON Formatter](https://chromewebstore.google.com/detail/json-formatter/bcjindcccaagfpapjjmafapmmgkkhgoa)
 
 ***
 > Next topic: [Solution Templates](Solution-Templates)
