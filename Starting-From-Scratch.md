@@ -14,7 +14,7 @@ There are two Harmony Core templates that can serve as starting points for Harmo
 
 * **The harmonycore template** — recommended if you want a minimal, clean starting point and intend to follow the step‑by‑step tutorial [Creating a Basic Solution](Tutorial-02-02-Creating-a-Basic-Solution) for an introduction to Harmony Core components.
 
-* **The harmonydemo template** — recommended if you want a working demo service you can quickly set up, start, and explore. See [Tutorial 01 01 Building a Demo Service](Tutorial-01-0-Building-Demo-Service).
+* **The harmonydemo template** — recommended if you want a working demo service you can quickly set up, start, and explore. See [Tutorial 01 01 Building a Demo Service](Tutorial-01-01-Building-a-Demo-Service).
 
 Both templates are described in the [Solution Templates](Solution-Templates) page.
 
