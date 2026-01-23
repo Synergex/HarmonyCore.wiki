@@ -23,9 +23,9 @@ For information on defining structures, see [Defining a new structure](https://w
 
 ### Structure-Specific Endpoint Control
 
-By default, enabled operation endpoints are available for all structures exposed via Harmony Core. (Operation endpoints are enabled/disabled by setting options in regent.bat; see [Code Generation Batch File (regen.bat)](Code-Generation#code-generation-batch-file-regenbat).) For example, if the POST operation is enabled (via `ENABLE_POST` in regen.bat), all exposed structures will have a POST endpoint.
+Operation endpoints can be made available for all structures exposed via Harmony Core. Operation endpoints are enabled or disabled by setting options with the CLI Tool. For example, if POST operations are enabled (via the "Enable POST endpoints" option on the OData tab of the CLI Tool), all exposed structures will have a POST endpoint.
 
-You can override this behavior for a specific structure by adding one or more of the following tokens to the structure’s user-defined text string or long description: 
+You can override this behavior for a specific structure by selecting the structure on the Structures tab of the CLI Tool and then setting corresponding options in the right-hand pane, or by adding one or more of the following tokens to the structure’s user-defined text string or long description:
 
 ```
     NO_ALTERNATE_KEY_ENDPOINTS
@@ -49,7 +49,7 @@ S/DE Repository supports a large amount of field metadata, but most of it applie
 * Field name and description
 * Data type and size, as well as precision for implied decimal fields
 * Array dimensions for array fields
-* Required flag if you want the field to be required for POST and PUSH operations—i.e., if you want the corresponding property to be attributed with `{Required}` (see Microsoft’s documentation for the RequiredAttribute class for System.ComponentModel.dataannotations)
+* Required flag if you want the field to be required for POST and PUT operations—i.e., if you want the corresponding property to be attributed with `{Required}` (see Microsoft’s documentation for the RequiredAttribute class for System.ComponentModel.DataAnnotations)
 * Read-only flag (optional), which causes the set method for the corresponding property to throw an exception if used
 
 See [Working with fields](https://www.synergex.com/docs/index.htm#rps/3_Fields.htm) in the Synergy/DE documentation for more information on specifying these field attributes.
@@ -58,9 +58,9 @@ See [Working with fields](https://www.synergex.com/docs/index.htm#rps/3_Fields.h
 
 By default, CodeGen excludes overlay fields when processing structures. So by default only non-overlay fields are exposed as data model class properties, and only real fields are usable as key segments.
 
-If a structure includes overlay fields that must be exposed as model class properties, or if overlay fields are used to define key segments, remove the comment (rem) from the `ENABLE_OVERLAYS` option in regen.bat to include overlay fields in generated model and metadata classes. See [Code Generation Batch File (regen.bat)](Code-Generation#code-generation-batch-file-regenbat) for more information.
+If a structure includes overlay fields that must be exposed as model class properties, or if overlay fields are used to define key segments, set the "Enable field overlays" option on the OData tab of the CLI Tool to "yes" to include overlay fields in generated model and metadata classes.
 
-**NOTE:** Use the `ENABLE_OVERLAYS` option only when necessary. Exposing overlays exposes parts of the underlying record in more than one property, which is not a good practice. Before enabling overlays, consider reorganizing structures so that overlays are not necessary.
+**NOTE:** Use the "Enable field overlays" option only when necessary. Exposing overlays exposes parts of the underlying record in more than one property, which is not a good practice. Before enabling overlays, consider reorganizing structures so that overlays are not necessary.
 
 ### Excluding a Field
 
@@ -76,7 +76,7 @@ If a decimal or implied decimal field has a display format string, you can expos
 
 If you intend to enable user authentication or authorization for your API, you can restrict the visibility of individual fields:
 
-1. Enable the `ENABLE_AUTHENTICATION` and `ENABLE_FIELD_SECURITY` code generation options regen.bat. (See [Code Generation Batch File (regen.bat)](Code-Generation#code-generation-batch-file-regenbat).) Field visibility restrictions are effective only if both `ENABLE_AUTHENTICATION` and `ENABLE_FIELD_SECURITY` are enabled.
+1. Enable the "Enable authentication" and "Enable field security" options on the OData tab of the CLI Tool. Field visibility restrictions are effective only if both of these options are enabled.
 2. Do one of the following:
     * To restrict the visibility of a field to only authenticated users, add the text `HARMONY_AUTHENTICATE` to the field's long description.
     * To restrict the visibility of a field to only authenticated users who are members of one or more roles, add the text `HARMONY_ROLES=role1,role2;` to the field's long description.
@@ -88,7 +88,7 @@ See [Field Security](Field-Security) for details on Harmony Core's support for t
 You can add example data that will be used when generating Postman tests for your Harmony Core API. To do this, add the following to the field's long description.
 
 ```
-SAMLE_DATA=some_data;
+SAMPLE_DATA=some_data;
 ```
 
 where some_data is the data you want to be used in Postman as example data for the field. 
@@ -140,9 +140,9 @@ For Harmony Core, this becomes a “one to many to one” relationship, which is
 
 By default, when attempting to assign multiple structures to a single file definition repository compares individual key segments and looks for an exact match in the number and size of key segments, as well as a match in the overall length of the key.
 
-In some cases developers define structures with the same overall key length, but with different structures. By default repository will not allow such differing structures to be assigned to a single file definition.
+In some cases developers define structures with the same overall key length, but with different structures. By default, repository will not allow such differing structures to be assigned to a single file definition.
 
-In **Synergy 11** a work-around to this situation was implemented in Repository. By setting the undocumented (until now) environment variable ```RPS_DONT_COMPARE_SEGS``` to any value, repository will then only consider the overall length of keys.
+With **Synergy 11**, a work-around to this situation was implemented in Repository. By setting the undocumented (until now) environment variable ```RPS_DONT_COMPARE_SEGS``` to any value, repository will then only consider the overall length of keys.
 
 ## Defining Relations
 
@@ -194,7 +194,7 @@ For more information, see [Defining tags](https://www.synergex.com/docs/index.ht
 
 ## Defining Files
 
-As with fields, only minimal information is needed for file definitions for Harmony Core. You must provide a name, a description, and the "open filename", which is the file specification of the Synergy data file to be opened. See Defining files in the Synergy/DE documentation for more information.
+As with fields, only minimal information is needed for file definitions for Harmony Core. You must provide a name, a description, and the "open filename", which is the file specification of the Synergy data file to be opened. See [Defining files](https://www.synergex.com/docs/index.htm#rps/rpsChap4Definingfiles.htm) in the Synergy/DE documentation for more information.
 
 It is important that “open filename” contain a full file specification. This generally includes a logical name that defines the location of the file. For example:
 
