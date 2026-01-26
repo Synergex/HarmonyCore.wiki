@@ -51,8 +51,5 @@ end
 builder.MapODataServiceRoute("uri_base_name", "uri_base_name", ConfigureRoute)
 ```
 
-Alternatively, if you're using the project templates we provide along with the regen.bat, you can just un-comment the following line:
-
-set ENABLE_ADAPTER_ROUTING=-define ENABLE_ADAPTER_ROUTING
-
+Alternatively, you can enable the "Enable adaptor routing" option on the OData tab of the CLI Tool.
 
