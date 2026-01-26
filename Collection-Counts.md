@@ -4,25 +4,11 @@
 
 OData services have an optional feature that allows operations that return a collection of entities to instead only return the number of entities in a particular result set. This is conceptually similar to the SQL `SELECT COUNT` operation.
 
-Remember though that underlying data is still held within ISAM or relative files; it's still necessary to run the full query in order to determine the result count, but at least all of that work happens in the back end environment and does not propagate all the way through the web service. Because of this, it can still be a useful feature.
+Remember, though, that underlying data is still held within ISAM or relative files, so it's still necessary to run the full query in order to determine the result count. But at least all of that work happens in the back end environment and does not propagate all the way through the web service. Because of this, it can still be a useful feature.
 
-To obtain the count of a result set a consumer appends `/$count` to the end of a query URL, but in order to be supported, you must first enable the capability in your REST API. That is done by editing the code generation batch file (`regen.bat`) and removing the comment from the `ENABLE_COUNT` line.
+To obtain the count of a result set, a consumer appends `/$count` to the end of a query URL. But in order to be supported, you must first enable the capability in your REST API. This is done by enabling the "Enable collection count endpoints" option on the OData tab of the CLI Tool.
 
-Having done so, save the changes to the batch file and execute it to regenerate your code.
-
-## Enabling Collection Counts
-
-To add support for collection counts you must enable the set `ENABLE_COUNT` option in the regen batch file by removing the rem comments from the beginning of the line, like this:
-
-```
-set ENABLE_COUNT=-define ENABLE_COUNT
-```
-
-## Generating the Code
-
-Check that you have saved the changes to the batch file, then execute it to regenerate your code.
-
-## What Changed
+## What Changes
 
 Enabling collection counts does not cause additional files to be generated, but causes additional content to be generated into various files, specifically:
 
@@ -32,7 +18,7 @@ Enabling collection counts does not cause additional files to be generated, but 
 
 ## Testing the New Functionality
 
-In Visual Studio, press F5 (start debugging) to start the self-hosting application. Once again you should see the console window appear, and messages confirming that your service is running, open your web browser and navigate to the "all customers" endpoint:
+In Visual Studio, press F5 (Start Debugging) to start the self-hosting application. Once again you should see the console window appear, and messages confirming that your service is running. Open your web browser and navigate to the "all customers" endpoint:
 
 ```
 https://localhost:8086/odata/v1/Customers
@@ -48,7 +34,7 @@ The response should now be simply:
 ```
 38
 ```
-Another way to use this feature is to use a slightly different syntax to instruct OData to include the result count in with the result data. For example, the following URL:
+Another way to use this feature is to use a slightly different syntax to instruct OData to include the result count with the result data. For example, the following URL:
 
 ```
 https://localhost:8086/odata/v1/Customers?$count=true
@@ -67,7 +53,7 @@ Note that this functionality can be combined with other OData query expressions,
 ```
 https://localhost:8086/odata/v1/Customers?$filter=State+eq+'CA'&$count=true
 ```
-Returns a subset of the collection of customers, based on the specified filter criteria, and also includes the `@odata.count` metadata.
+This returns a subset of the collection of customers, based on the specified filter criteria, and also includes the `@odata.count` metadata.
 ```
 {
   "@odata.context": "https://harmonycoreapp.azurewebsites.net/odata/v1/$metadata#Customers",
@@ -77,4 +63,4 @@ Returns a subset of the collection of customers, based on the specified filter c
       "@odata.etag": "W/\"YmluYXJ5J0FDQUFBQUFBNHhsU3FRPT0n\"",
       "CustomerNumber": 1,
 ```
-> **NOTE:** The $count functionality should work with all endpoints and queries that return a collection, but currently it is only working with the full collection endpoint. We think this is because of a limitation in the underlying OData library that we use, and we'll be investigating further.
+> **Note:** The $count functionality should work with all endpoints and queries that return a collection, but currently it only works with the full collection endpoint. We think this is because of a limitation in the underlying OData library that we use, and we'll be investigating further.
