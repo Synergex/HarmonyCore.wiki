@@ -2,11 +2,11 @@
 
 # Stored Procedure Routing
 
-Code generating data-centric models and controllers allows you to quickly and easily expose a lot of basic CRUD functionality, and OData makes it possible to perform advanced querying of those generated endpoints that can satisfy a wide range of client application use-cases, but in most cases code generation of CRUD endpoints, even with the power of OData queries, will not satisfy 100% of the use cases for an API. There is also a requirement for developers to be able to design and implement custom endpoints which when called execute custom business logic in order to implement some piece of functionality. Harmony Core supports several mechanisms by which custom API endpoints can be implemented, one of whihc is called **Stored Procedure Routing** (sometimes referred to as **SPROC Routing**).
+Code generating data-centric models and controllers allows you to quickly and easily expose a lot of basic CRUD functionality, and OData makes it possible to perform advanced querying of those generated endpoints that can satisfy a wide range of client application use-cases, but in most cases code generation of CRUD endpoints, even with the power of OData queries, will not satisfy 100% of the use cases for an API. There is also a requirement for developers to be able to design and implement custom endpoints which when called execute custom business logic in order to implement some piece of functionality. Harmony Core supports several mechanisms by which custom API endpoints can be implemented, one of which is called **Stored Procedure Routing** (sometimes referred to as **SPROC Routing**).
 
-SPROC routine enables arbitrary code in the form of public methods of an arbitrary class to be exposed as web service operations. To enable this functionality classes containing such methods are decorated with a `{Controller}` attribute.
+SPROC routing enables arbitrary code in the form of public methods of an arbitrary class to be exposed as web service operations. To enable this functionality, classes containing such methods are decorated with a `{Controller}` attribute.
 
-If you wish to make use of stored procedure routing witin your API then the first thing you will needt to do is make a change to our Startup class to enable the use of SPROC support. This involves enabling an optional setting in the _regen.bat_ file.
+If you wish to make use of stored procedure routing within your API, the first thing you will need to do is make a change to our Startup class to enable the use of SPROC support. This involves enabling an optional setting in the _regen.bat_ file.
 
 * Edit `regen.bat` then locate and un-comment the `ENABLE_SPROC` option.
 
@@ -16,9 +16,9 @@ Enabling this option caused one additional line of code to be inserted into the 
 
 ![Custom Code Routing](images/CustomCodeRouting.png)
 
-This code extends the Web API routing rules by adding a mechanism to route inbound requests directly to methods in classes thatn are decorated with a `{Controller}` attribute.
+This code extends the Web API routing rules by adding a mechanism to route inbound requests directly to methods in classes that are decorated with a `{Controller}` attribute.
 
-The project template that we used to create the solution that we are curently working in included a sample class containing code that can be exposed via the "SPROC" mechanism, but that source file was set to not be compiled. We need to change that now.
+The project template that we used to create the solution that we are currently working in included a sample class containing code that can be exposed via the "SPROC" mechanism, but that source file was set to not be compiled. We need to change that now.
 
 * In `Solution Explorer` right-click on the `Services` project and select `Unload Project`.
      
@@ -58,17 +58,17 @@ services.TryAddEnumerable(ServiceDescriptor.Singleton<IActionInvokerProvider, Ha
 
 You should now be able to use `Postman` to test the new custom operation. You can do this by:
 
-* Importing annother Postman file named `Harmony Core Custom Functionality.postman_collection.json` which you will find in your main `HarmonyCoreWorkshop` solution directory.
+* Importing another Postman file named `Harmony Core Custom Functionality.postman_collection.json` which you will find in your main `HarmonyCoreWorkshop` solution directory.
 
 You will find that a new test collection is created, containing two tests.
 
 ![Create New OrderTests](images/CreateNewOrderTests.png)
 
-The `Create New Order (Method)` test calls the CreateNewOrder method in the OrdersMethods class via the SPROC routing convention. If you examine the request body of this test you will notice that the JSON data being pased to the method includes both a new order, and two new order items:
+The `Create New Order (Method)` test calls the CreateNewOrder method in the OrdersMethods class via the SPROC routing convention. If you examine the request body of this test you will notice that the JSON data being passed to the method includes both a new order, and two new order items:
 
 ![Create New Order](images/CreateNewOrder.png)
 
-The structure of this data coresponds to the parameters defined in the CreateNewOrder method.
+The structure of this data corresponds to the parameters defined in the CreateNewOrder method.
 
 ![Create New Order Parameters](images/CreateNewOrderParameters.png)
 
