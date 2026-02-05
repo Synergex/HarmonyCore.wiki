@@ -36,7 +36,7 @@ If you have ever worked in an ASP.NET MVC or ASP.NET Web API environment, you wi
 
 Each of the controller classes has a constructor that receives an instance of the DbContext object via dependency injection and stores the reference in a local instance variable for subsequent use by the various methods in the controller.
 
-The endpoints that are exposed by methods in these controller classes are directly determined by various options that you can select in the regen.bat file before generating code.
+The endpoints that are exposed by methods in these controller classes are directly determined by various options that you can select in the [CLI Tool](Harmony-Core-CLI-Tool) before generating code.
 
 ## Services Project
 
@@ -108,9 +108,7 @@ System.Text.Encoding.CodePages
 
 ## publish.bat
 
-This batch file contains an example of how to publish a runtime instance of your Harmony Core web service to a folder named PUBLISH. Once published you could, for example, configure IIS to host the application.
-
-To use this script, use the Tools menu to open a command prompt, cd to the main solution directory, then execute the batch file.
+This batch file contains the settings and commands used to generate the initial source code for the Harmony Core solution. It also serves as the starting point to create settings for the CLI Tool, which you'll use to manage, extend, and regenerate code for your solution. See [Harmony Core CLI Tool](Harmony-Core-CLI-Tool).
 
 ## regen.bat
 
@@ -140,5 +138,5 @@ There is one folder that is not shown by looking at the Visual Studio solution. 
 
 The sample data is shipped as sequential files (with a .txt file extension), and you will notice that XDL files are also present to describe the five main ISAM files that comprise the sample data. As currently configured, code in the self-hosting environment is used to create new instances of the data files each time the service starts, and delete those data files when the service terminates. This ensures that consistent data is exposed by the service, for testing purposes, each time the service starts.
 
-Clearly that behavior would not be desirable in a production environment, and the behavior can be controlled via the selection of options in the `regen.bat` file.
+Clearly that behavior would not be desirable in a production environment, and the behavior can be controlled via the CLI Tool.
 
