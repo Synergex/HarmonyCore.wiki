@@ -34,7 +34,7 @@ Specifically, the `harmonycore` template provides:
 
 * A Visual Studio solution file.
 
-* A solution folder named `Solution Items` containing a CodeGen user-defined templates file and a batch file (regen.bat) containing the typical CodeGen commands that can be used to generate code to define, configure host, test, and document Harmony Core services.
+* A solution folder named `Solution Items` containing a user-defined tokens file for CodeGen, CodeGen configuration files, and batch files to clean build artifacts, generate TypeScript, and publish/deploy the service.
 
 * A solution folder named `Templates` containing the Harmony Core CodeGen templates that can be used to generate the code for services based on your repository.
 
@@ -58,7 +58,7 @@ In addition to the sample repository schema mentioned earlier, we also provide a
 
 This template creates an environment that is similar to that created by the `harmonycore` template but includes the following additional components.
 
-* The `regen.bat` file is pre-configured to generate various web services based on the Harmony Core sample data, and the batch file has been executed to generate code for the environment.
+* The `regen.bat` file is pre-configured to generate various web services based on the Harmony Core sample data, and when a solution is created from this template, this batch file is executed to generate code for the environment. It also serves as the starting point to create settings for the CLI Tool. See [Harmony Core CLI Tool](Harmony-Core-CLI-Tool).
 
 * The `Services` project already contains various source files that are used to configure the sample services. Also, the HTML page in the `wwwroot` folder has additional content, including various links to example operations for the sample services.
 
