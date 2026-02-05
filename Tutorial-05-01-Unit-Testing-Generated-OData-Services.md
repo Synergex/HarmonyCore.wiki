@@ -4,23 +4,23 @@
 
 In this tutorial, you will learn how to generate, configure, and run unit tests for the OData controllers and endpoints that you are generating.
 
-In order to complete this tutorial, you must have an existing Harmony Core solution that contains code-generated OData services, that you created by following either the [Creating a Demo Service](Tutorial-01-01-Building-a-Demo-Service) or [Building a Service From Scratch](Tutorial-02-01-Building-a-Service-From-Scratch) tutorials.
+In order to complete this tutorial, you must have an existing Harmony Core solution that contains code-generated OData services that you created by following either the [Creating a Demo Service](Tutorial-01-01-Building-a-Demo-Service) or [Building a Service From Scratch](Tutorial-02-01-Building-a-Service-From-Scratch) tutorial.
 
-The unit testing environment produced by this tutorial also supports custom authentication, so if you have also followed the [Authentication via Custom Code](Tutorial-03-01-Authentication-via-Custom-Code), that's OK, things should still work here.
+The unit testing environment produced by this tutorial also supports custom authentication, so if you have also followed the [Authentication via Custom Code](Tutorial-03-01-Authentication-via-Custom-Code), that's OK; things should still work here.
 
 ## Add and Configure a Unit Testing Project
 
-The first step in the process of adding unit testing capabilities to your Harmony Core development environment is to add a new project to your solution. In .NET Core unit tests are typically defined in a console application, which is then executed from the command line.
+The first step in the process of adding unit testing capabilities to your Harmony Core development environment is to add a new project to your solution. In .NET Core, unit tests are typically defined in a console application, which is then executed from the command line.
 
-To simplify this process we provide a project template that can be used to create the new console application to host your unit tests. The advantage of this approach is that all of the necessary project references and NuGet package references will already be in place.
+To simplify this process, we provide a project template that can be used to create the new console application to host your unit tests. The advantage of this approach is that all the necessary project references and NuGet package references will already be in place.
 
 As with many things in Harmony Core, we rely on various naming conventions, and adding a unit test project is no different. For everything to come together and work optimally, the name of the unit testing project should be `Services.Test`.
 
 1. Open your existing Harmony Core solution in Visual Studio.
 
-2. From the main menu, select `Tools > Command Prompt (x64)` top open a command prompt window.
+2. From the main menu, select **Tools > Command Prompt (x64)** to open a command prompt window.
 
-3. In the command prompt window, change directory into your main solution directory (the one that contains your `.sln` file and the `Common.props` file), and set the value of the environment variable `SolutionDir` to the current folder by typing the following commands:
+3. In the command prompt window, navigate to your main solution directory (the one that contains your `.sln` file and the `Common.props` file), and set the value of the environment variable `SolutionDir` to the current folder by entering the following commands:
 
    ```
    cd ..
@@ -29,9 +29,9 @@ As with many things in Harmony Core, we rely on various naming conventions, and 
 
    Note the trailing back-slash, which is important.
 
-The next step is to make sure that you have the latest Harmony Core [Solution Templates](Solution-Templates) installed:
+The next step is to make sure that you have the latest Harmony Core [Solution Templates](Solution-Templates) installed.
 
-4. Type the following command:
+4. Enter the following command:
 
    ```
    dotnet new install Harmony.Core.ProjectTemplates
@@ -41,11 +41,11 @@ The next step is to make sure that you have the latest Harmony Core [Solution Te
 
 5. Check that you have a `Synergy` template named `harmonytest`.
 
-The `harmonytest` template is a project template that creates a Synergy Console application that is pre-configured for use as a unit testing environment. The template can only be used in the context of an existing Harmony Core development solution that was previously created from either the `harmonycore` or `harmonydemo` solution templates. This is because the new unit testing project will have various project references in place based on existing projects in your solution. The new project will also have all of the required NuGet package references already in place.
+The `harmonytest` template creates a Synergy Console application that is pre-configured for use in a unit testing environment. The template can only be used in the context of an existing Harmony Core development solution that was created from either the `harmonycore` or `harmonydemo` solution template. This is because the new unit testing project will have various project references in place based on existing projects in your solution. The new project will also have all the required NuGet package references already in place.
 
-Now you can create the new `Services.Test` project:
+Now you can create the new `Services.Test` project.
 
-6. In the same command prompt window, still in the main solution folder, type the following command to add a new unit testing project:
+6. In the same command prompt window, and still in the main solution folder, enter the following command to add a new unit testing project:
 
    ```
    dotnet new harmonytest -o Services.Test
@@ -61,26 +61,26 @@ Now you can add the newly created project to your solution.
 
 7. Leave the command prompt window open, and switch back to Visual Studio.
 
-8. In `Solution Explorer`, right-click on the main solution and select `Add > Existing Project...`.
+8. In Solution Explorer, right-click on the main solution and select **Add > Existing Project...**.
 
-9. In the `Add Existing Project` dialog, browse to your main solution folder, then into the `Services.Test` folder, select the `Services.Test.synproj` file, and click the `Open` button.
+9. In the **Add Existing Project** dialog, browse to your main solution folder and then to the `Services.Test` folder. Select the `Services.Test.synproj` file, and click **Open**.
 
-10. To ensure that the changes to the solution file are saved, select `File > Save All` from the main menu.
+10. To ensure that the changes to the solution file are saved, select **File > Save All** from the main menu.
 
-If you examine the new project you will see that it already the project references and NuGet package references that were mentioned earlier, as well as several project folders and a sample main-line program named `SelfHost.dbl`. This source file doesn't actually contain any useful code, it is there simply to make sure the project builds out of the box. The content of this file will be replaced later when you generate your unit testing code.
+If you examine the new project you will see that it already contains the project references and NuGet package references that were mentioned earlier, as well as several project folders and a sample main-line program named `SelfHost.dbl`. This source file doesn't actually contain any useful code; it is there simply to make sure the project builds out of the box. The content of this file will be replaced later when you generate your unit testing code.
 
 ## Run the Project Upgrade Tool
 
-Because it was necessary to download the latest version of the Harmony Core Solution Templates in order to install the `harmonytest` template, it is possible that the `Services.Test` project might be configured to use a more recent version of Harmony Core than the other projects in your solution. To ensure that everything is in sync, the next step will be to run the Harmony Core [Project Upgrade Tool](Updating-Harmony-Core) on your solution. To do so:
+Because it was necessary to download the latest version of the Harmony Core solution templates in order to install the `harmonytest` template, the `Services.Test` project might be configured to use a more recent version of Harmony Core than other projects in your solution. To ensure that everything is in sync, the next step will be to run the Harmony Core [Project Upgrade Tool](Updating-Harmony-Core) on your solution. To do so, do the following.
 
-11. Switch back to the command prompt window and execute the Harmony Core upgrade tool command:
+11. Switch back to the command prompt window and enter the following commands to execute the upgrade tool:
 
     ```
     dotnet tool update -g Harmony.Core.CliTool
     harmonycore upgrade-latest
     ```
 
-    The first command ensures that you have the latest version of the upgrade tool installed. If the project upgrade tool was already up to date you will see a message similar to this:
+    The first command ensures that you have the latest version of the upgrade tool installed. If the upgrade tool is already up to date, you will see a message similar to this:
    
     ```
     Tool 'harmony.core.clitool' was reinstalled with the latest stable version (version '3.1.33').
@@ -88,7 +88,7 @@ Because it was necessary to download the latest version of the Harmony Core Solu
 
     If not, you will see a message confirming the before and after version numbers.
    
-    The second command upgrades your solution to the latest version of Harmony Core. As it starts to run you will see output similar to this:
+    The second (`harmonycore upgrade-latest`) upgrades your solution to the latest version of Harmony Core. As it starts to run, you will see output similar to this:
 
     ```
     Scanning 'D:\HC_WEBINAR_MyDemoApi' for HarmonyCore project files
@@ -108,42 +108,47 @@ Because it was necessary to download the latest version of the Harmony Core Solu
     Updating traditional bridge files in D:\HC_WEBINAR_MyDemoApi\TraditionalBridge\Bridge
     ```
 
-13. Switch back to Visual Studio. If the project upgrade tool did make any changes to your projects then you will see a dialog similar to this:
+13. Switch back to Visual Studio. If the upgrade tool made changes to your projects, you will see a dialog similar to this:
 
     ![External Project Changes](images/VisualStudioExternalProjectChanges.png)
 
-    If you do see this dialog, click the `Reload All` button to reload the projects that were externally altered.
+    If you do see this dialog, click the **Reload All** button to reload the projects that were externally altered.
 
 
 ## Enable Unit Test Code Generation
 
-As with many features in Harmony Core, most of the code required to implement basic unit testing can be generated using CodeGen and templates provided by Harmony Core. And, as usual, the generation of this code is enabled via an `ENABLE_UNIT_TEST_GENERATION` option in `regen.bat`.
+As with many features in Harmony Core, most of the code required to implement basic unit testing can be generated using CodeGen and templates provided by Harmony Core. The [Harmony Core CLI Tool](Harmony-Core-CLI-Tool) provides a UI for turning this on and running CodeGen.
 
-14. Edit `regen.bat` then locate and remove the `rem` comment from the `ENABLE_UNIT_TEST_GENERATION` option, like this
+14. Open a command prompt in your solution folder and launch the CLI Tool GUI:
 
     ```
-    set ENABLE_UNIT_TEST_GENERATION=YES
+    harmonycore gui
     ```
 
-15. Save the changes to the file.
+15. In the CLI Tool GUI, open the **OData** tab and set **Enable unit tests** to `Yes`.
+
+16. If you want to persist the setting without running code generation yet, choose **File > Save**. (Running **CodeGen > Regen** will save automatically.)
 
 ## Generate Code
 
-16. Switch back to your command prompt window and execute the `regen.bat` batch file.
+17. In the CLI Tool GUI, choose one of the following:
 
-17. As always, check the `Output` window and look for the `DONE` message to indicate that code generation was successful, then leave the command prompt window open.
+    - **CodeGen > Regen** to regenerate code only.
+    - **CodeGen > Sync VS** to regenerate code and update your Visual Studio solution with generated files.
+
+    Wait for the status messages to indicate that generation has completed successfully.
 
 ## What Changed
 
-Enabling the `ENABLE_UNIT_TEST_GENERATION` option causes several new source files to be generated into various folders in your `Services.Test` project:
+Enabling the **Enable unit tests** option causes several new source files to be generated into various folders in your `Services.Test` project:
 
 * Self-hosting code was generated into the existing `SelfHost.dbl` source file
 
-  The code in the self hosting program is similar to the code in the main `Services.Host` project, except that it starts and configures a self-hosting instance specifically configured to support the execution of unit tests.
+  The code in the self-hosting program is similar to the code in the main `Services.Host` project, except that it starts and configures a self-hosting instance specifically configured to support the execution of unit tests.
 
 * Several new source files were created in the `Services.Test` project folder:
 
-  - TestConstants.Properties.dbl
+  - `TestConstants.Properties.dbl`
 
     This file defines various properties that are used by the unit tests to identify particular data entities during testing. All you will find here are the properties themselves. The values are defined in the next source file. The content of the file should look like this:
 
@@ -232,9 +237,9 @@ Enabling the `ENABLE_UNIT_TEST_GENERATION` option causes several new source file
     endnamespace
     ```
 
-  - TestConstants.Values.dbl
+  - `TestConstants.Values.dbl`
 
-    This is a partial class with the TestConstants.Properties file, and contains assignment statements to actually assign values for the various data entities to be referenced when running unit tests. The code in the file should look like this:
+    This is a partial class with the `TestConstants.Properties` file, and contains assignment statements to actually assign values for the various data entities to be referenced when running unit tests. The code in the file should look like this:
 
     ```
     import Microsoft.VisualStudio.TestTools.UnitTesting
@@ -326,41 +331,41 @@ Enabling the `ENABLE_UNIT_TEST_GENERATION` option causes several new source file
     endnamespace
     ```
 
-    The code in this file is only generated one time, and not then overwritten. The intention is that you edit this file and provide real values for the collection counts and keys to be used for each of the unit test methods.
+    The code in this file is generated only one time, and is not overwritten after that. The intention is that you edit this file and provide real values for the collection counts and keys to be used for each of the unit test methods.
  
- - UnitTestEnvironment.dbl
+ - `UnitTestEnvironment.dbl`
 
-   The code in this file is used to both establish a known consistent environment for the unit tests to run in at the beginning of each run, and also to tear down that environment after all tests have completed.
+   The code in this file is used to both establish a known consistent environment for the unit tests to run in at the beginning of each run, and to tear down that environment after all tests have completed.
 
-   Similar to the main self-hosting program, what this code mainly does is create a fresh set of data files for each test run, and delete those files after all tests have completed.
+   Similar to the main self-hosting program, what this code mainly does is create a fresh set of data files for each test run, and then delete those files after all tests have completed.
 
 * A new folder named `DataGenerators` was created in the `Services.Test` project folder, and several source files were generated into the folder:
 
-  - CustomerLoader.dbl
-  - ItemLoader.dbl
-  - OrderItemLoader.dbl
-  - OrderLoader.dbl
-  - VendorLoader.dbl
+  - `CustomerLoader.dbl`
+  - `ItemLoader.dbl`
+  - `OrderItemLoader.dbl`
+  - `OrderLoader.dbl`
+  - `VendorLoader.dbl`
 
     These data generator classes are used during the loading of data in the UnitTestEnvironment class described above.
 
 * A new folder named `Models` was created in the `Services.Test` project folder, and several source files were generated into the folder:
 
-  - Customer.dbl
-  - Item.dbl
-  - Order.dbl
-  - OrderItem.dbl
-  - Vendor.dbl
+  - `Customer.dbl`
+  - `Item.dbl`
+  - `Order.dbl`
+  - `OrderItem.dbl`
+  - `Vendor.dbl`
 
     These data model classes are simplified versions of the data model classes that are generated into the `Services.Models` project, they are used to define and represent data entities on the `client` side, as the various unit tests are essentially HTTP clients to your Harmony Core web services.
 
-* A new folder named `UntTests` was created in the `Services.Test` project folder, and several source files were generated into the folder:
+* A new folder named `UnitTests` was created in the `Services.Test` project folder, and several source files were generated into the folder:
 
-  - CustomerTests.dbl
-  - ItemTests.dbl
-  - OrderItemTests.dbl
-  - OrderTests.dbl
-  - VendorTests.dbl
+  - `CustomerTests.dbl`
+  - `ItemTests.dbl`
+  - `OrderItemTests.dbl`
+  - `OrderTests.dbl`
+  - `VendorTests.dbl`
 
     These classes are special unit test classes, and there is a unit test method generated to test each of the operational endpoints on your generated OData controllers. Each of the test methods is coded to perform a specific function, based on the key values that are defined in the `TestConstants.Values.dbl` file. For example, the `Get a single customer` test is configured to retrieve a specific customer, by primary key, and to verify that the correct entity is returned.
 
@@ -368,17 +373,17 @@ Enabling the `ENABLE_UNIT_TEST_GENERATION` option causes several new source file
 
 ## Add Code to Projects
 
-Your next task is to add all of these new files to your `Services.Test` project:
+If you used **CodeGen > Sync VS** from the CLI Tool menu, the generated files are already added to your solution and you can skip to the next section. Otherwise, add all of the new files to your `Services.Test` project by doing the following.
 
-18. Right-click on the `Services.Test` project, select `Add > Existing Item…`, then select all of the `.dbl` files and click the `Add` button.
+18. In Visual Studio Solution Explorer, right-click on the `Services.Test` project, select **Add > Existing Item**. Then select all of the `.dbl` files, and click the **Add** button.
 
-19. Right-click on the `DataGenerators` folder, select `Add > Existing Item…`, then drill into the `DataGenerators` folder, select all of the `.dbl` files and click the `Add` button.
+19. Right-click the `DataGenerators` folder, select **Add > Existing Item**. Then drill into the `DataGenerators` folder, select all of the `.dbl` files, and click the **Add** button.
 
 20. Repeat the process for the `Models` and `UnitTests` folders.
 
 ## Set Test Values
 
-21. Edit `TestConstants.Values.dbl`
+21. Edit `TestConstants.Values.dbl`.
 
 22. Replace the assignment statements in the code with the following, which you will notice includes actual values:
 
@@ -454,15 +459,15 @@ Your next task is to add all of these new files to your `Services.Test` project:
     UpdateVendor_VendorNumber = 39
     ```
 
-23. Save changes to and close the source file.
+23. Save the changes and close the source file.
 
 ## Build the Code
 
-Before we move on, let's make sure the project builds:
+Before we move on, let's make sure the project builds by doing the following.
 
-24. Right-click on the `Services.Test` project and select `Build`.
+24. In Visual Studio Solution Explorer, right-click on the `Services.Test` project and select **Build**.
 
-25. Check the `Output` window and verify that the build was successful.
+25. Check the Output window and verify that the build was successful.
 
     ```
     1>------ Build started: Project: Services.Test, Configuration: Debug Any CPU ------
@@ -471,7 +476,7 @@ Before we move on, let's make sure the project builds:
 
 ## Run Tests
 
-26. Switch back to your command prompt window and move to into the `Services.Test` folder.
+26. Switch back to your command prompt window and move to the `Services.Test` folder.
 
     ```
     cd Services.Test
