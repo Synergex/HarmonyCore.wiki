@@ -111,7 +111,7 @@ Once you’ve created a solution from the `harmonydemo` template, you can use co
 7. Now use `msbuild` to build the solution:
 
    ```
-   msbuild myapi.sln
+   msbuild HarmonyCoreService.sln
    ```
 
    As the project builds, you will see various messages, including some warnings, such as DBL-W-BIGIDEN warnings (due to a known issue). You can ignore these. The following sample output shows a couple of these warnings, but most have been removed and replaced by ellipses. However, somewhere near the center of the output, you should see a “Build succeeded” message, which indicates that your Harmony Core application is ready to run.
