@@ -113,7 +113,7 @@ Review the following project files and add or update entries only if they are mi
 
 Now enable unit-test generation in Harmony Core so that test scaffolding is included in the next regen.
 
-17. Launch the Harmony Core CLI Tool GUI from the solution root:
+17. Launch the [Harmony Core CLI Tool](Harmony-Core-CLI-Tool) GUI from the solution root:
 
     ```
     harmonycore gui
