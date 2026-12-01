@@ -4,7 +4,7 @@
 
 For Harmony Core development, you will need the following components installed on a Windows development machine:
 
-* [Visual Studio](https://visualstudio.microsoft.com/downloads) 2022 or later with at least the ".NET desktop development" and "ASP.NET and web development" workloads installed and all updates applied.
+* [Visual Studio](https://visualstudio.microsoft.com/downloads) 2026 or later with at least the ".NET desktop development" and "ASP.NET and web development" workloads installed and all updates applied.
 
 * [.NET SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) 10.0.
 
